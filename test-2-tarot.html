@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="8문항·약 1분! 타로 아키타입 6종으로 오늘의 멘탈 상태와 리셋 루틴 3가지를 찾아보세요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120d30'/%3E%3Cpath d='M40 12a22 22 0 1 0 12 40A18 18 0 0 1 40 12z' fill='%23f3c66f'/%3E%3C/svg%3E">
 
-<!-- JSON-LD 구조화 데이터 (WebApplication, FAQPage) — 배포 도메인이 확정되면 아래 url / canonical 값을 실제 주소로 바꿔 주세요. -->
+<!-- JSON-LD 구조화 데이터 (WebApplication, FAQPage) — 원본 유지. 배포 도메인이 확정되면 url / canonical 값을 실제 주소로 바꿔 주세요. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -94,430 +94,621 @@
 </script>
 
 <style>
-  :root{
-    --bg:#0c0920;
-    --panel:rgba(255,255,255,.055);
-    --line:rgba(255,255,255,.14);
-    --line-soft:rgba(255,255,255,.085);
-    --text:#f5f1ff;
-    --muted:#b9afd9;
-    --gold:#f3c66f;
-    --gold-2:#ffe7b0;
-    --lilac:#b9a7ff;
-    --radius:22px;
-    --shadow:0 20px 60px rgba(0,0,0,.45);
-    --accent:#f3c66f;
-    --accent-2:#ffe7b0;
-    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","NanumGothic",sans-serif;
-    --serif:"Nanum Myeongjo","Noto Serif KR","AppleMyungjo","Apple SD Gothic Neo","Noto Sans KR",serif;
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  [hidden]{display:none !important}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  body{
-    margin:0;min-height:100vh;font-family:var(--font);color:var(--text);background:var(--bg);
-    font-size:16px;line-height:1.62;letter-spacing:-.012em;overflow-x:hidden;
-    word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-    background:
-      radial-gradient(1100px 620px at 50% -12%, #3c2a80 0%, rgba(60,42,128,0) 62%),
-      radial-gradient(900px 700px at 105% 28%, rgba(98,62,168,.32) 0%, rgba(98,62,168,0) 58%),
-      radial-gradient(700px 540px at -10% 62%, rgba(243,198,111,.10) 0%, rgba(243,198,111,0) 60%),
-      linear-gradient(180deg,#0d0a22 0%,#120d30 52%,#0a0720 100%);
-  }
-  body::after{
-    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.8;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='30' cy='50' r='1.3' opacity='.55'/%3E%3Ccircle cx='140' cy='120' r='1' opacity='.35'/%3E%3Ccircle cx='260' cy='40' r='1.6' opacity='.5'/%3E%3Ccircle cx='390' cy='150' r='1' opacity='.4'/%3E%3Ccircle cx='470' cy='60' r='1.2' opacity='.5'/%3E%3Ccircle cx='80' cy='250' r='1' opacity='.35'/%3E%3Ccircle cx='200' cy='320' r='1.5' opacity='.5'/%3E%3Ccircle cx='330' cy='260' r='1' opacity='.35'/%3E%3Ccircle cx='450' cy='340' r='1.3' opacity='.45'/%3E%3Ccircle cx='60' cy='420' r='1.4' opacity='.45'/%3E%3Ccircle cx='180' cy='470' r='1' opacity='.35'/%3E%3Ccircle cx='300' cy='430' r='1.2' opacity='.45'/%3E%3Ccircle cx='420' cy='490' r='1.6' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
-    background-size:520px 520px;
-  }
-  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 18px}
-  @media(min-width:860px){.wrap{max-width:860px;padding:0 28px}}
+/* ============================================================
+   2호 · 오늘의 타로 (몽환적 다크 톤 + 스낵 테스트 UX)
+   인라인 CSS — 외부 리소스 없음
+   ============================================================ */
+:root{
+  --bg:#0c0920;
+  --panel:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.15);
+  --line-soft:rgba(255,255,255,.09);
+  --text:#f5f1ff;
+  --muted:#b9afd9;
+  --gold:#f3c66f;
+  --gold-2:#ffe7b0;
+  --lilac:#b9a7ff;
+  --accent:#f3c66f;
+  --accent-2:#ffe7b0;
+  --shadow:0 20px 56px rgba(0,0,0,.45);
+  --font:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","NanumGothic",system-ui,sans-serif;
+  --serif:"Nanum Myeongjo","Noto Serif KR","AppleMyungjo","Apple SD Gothic Neo","Noto Sans KR",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;font-family:var(--font);color:var(--text);background:var(--bg);
+  font-size:16px;line-height:1.62;letter-spacing:-.012em;overflow-x:hidden;
+  word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1100px 620px at 50% -12%, #3c2a80 0%, rgba(60,42,128,0) 62%),
+    radial-gradient(900px 700px at 105% 28%, rgba(98,62,168,.32) 0%, rgba(98,62,168,0) 58%),
+    radial-gradient(700px 540px at -10% 62%, rgba(243,198,111,.10) 0%, rgba(243,198,111,0) 60%),
+    linear-gradient(180deg,#0d0a22 0%,#120d30 52%,#0a0720 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.8;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='30' cy='50' r='1.3' opacity='.55'/%3E%3Ccircle cx='140' cy='120' r='1' opacity='.35'/%3E%3Ccircle cx='260' cy='40' r='1.6' opacity='.5'/%3E%3Ccircle cx='390' cy='150' r='1' opacity='.4'/%3E%3Ccircle cx='470' cy='60' r='1.2' opacity='.5'/%3E%3Ccircle cx='80' cy='250' r='1' opacity='.35'/%3E%3Ccircle cx='200' cy='320' r='1.5' opacity='.5'/%3E%3Ccircle cx='330' cy='260' r='1' opacity='.35'/%3E%3Ccircle cx='450' cy='340' r='1.3' opacity='.45'/%3E%3Ccircle cx='60' cy='420' r='1.4' opacity='.45'/%3E%3Ccircle cx='180' cy='470' r='1' opacity='.35'/%3E%3Ccircle cx='300' cy='430' r='1.2' opacity='.45'/%3E%3Ccircle cx='420' cy='490' r='1.6' opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:520px 520px;
+}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p,li,dt,dd,summary,strong{word-break:keep-all;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;border-radius:12px}
+[tabindex="-1"]:focus{outline:none}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--gold);color:#241606;padding:10px 14px;border-radius:10px;z-index:200;text-decoration:none;font-weight:800}
+.skip-link:focus{left:12px}
+.wrap{width:100%;max-width:640px;margin:0 auto;padding:0 18px}
 
-  /* ---------- 헤더 ---------- */
-  .hero{position:relative;padding:52px 0 18px;text-align:center;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;top:-190px;left:50%;transform:translateX(-50%);width:560px;height:560px;border-radius:50%;
-    background:radial-gradient(circle,rgba(243,198,111,.22) 0%,rgba(185,167,255,.14) 36%,rgba(185,167,255,0) 68%);pointer-events:none;
-  }
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:800;text-transform:uppercase}
-  .eyebrow::before,.eyebrow::after{content:"✦";font-size:11px;opacity:.85}
-  .hero h1{margin:0 0 14px;font-family:var(--serif);font-weight:800;font-size:clamp(31px,8.6vw,48px);line-height:1.24;letter-spacing:-.025em;text-shadow:0 4px 30px rgba(0,0,0,.35)}
-  .hero h1 .gold{color:var(--gold)}
-  .hero-sub{margin:0 auto 18px;max-width:540px;color:var(--muted);font-size:15px;line-height:1.66}
-  .chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:0}
-  .chips li{padding:7px 13px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:12.5px;color:#e8e1ff;font-weight:700}
-  .ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px auto 2px;max-width:260px;color:var(--gold);font-size:12px;opacity:.85}
-  .ornament::before,.ornament::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(243,198,111,.6))}
-  .ornament::after{background:linear-gradient(90deg,rgba(243,198,111,.6),transparent)}
+/* ---------- 헤더 ---------- */
+.site-header{padding-top:env(safe-area-inset-top)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;padding-bottom:4px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:850;font-size:.96rem;letter-spacing:-.02em;color:#fff}
+.brand-mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(140deg,#f3c66f,#b9a7ff);display:grid;place-items:center;flex:0 0 auto;color:#1a1236}
+.brand-mark svg{width:19px;height:19px}
+.home-link{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:750;color:#e9e2ff;text-decoration:none;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
 
-  /* ---------- 공통 섹션/패널 ---------- */
-  .section{padding:16px 0 6px;scroll-margin-top:12px}
-  .panel{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.038));border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;box-shadow:var(--shadow);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  @media(min-width:640px){.panel{padding:28px 26px}}
-  .badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--gold);border:1px solid rgba(243,198,111,.42);background:rgba(243,198,111,.1);padding:4px 10px;border-radius:999px;margin-bottom:10px}
-  h2{font-family:var(--serif);font-size:clamp(21px,5.4vw,28px);line-height:1.32;margin:0 0 10px;letter-spacing:-.02em}
-  .lead{margin:0 0 16px;color:#eae4ff;font-size:15.5px;line-height:1.72}
-  .section-head{margin-bottom:14px}
-  .section-head h2{margin-bottom:8px}
-  .section-desc{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
+/* ---------- 공통 버튼 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-weight:800;font-size:.96rem;letter-spacing:-.015em;cursor:pointer;text-decoration:none;text-align:center;color:var(--text);transition:transform .12s ease,box-shadow .18s ease,background .18s ease;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,#f3c66f,#e2a644);color:#26180a;border-color:transparent;box-shadow:0 12px 28px rgba(243,198,111,.28)}
+.btn-primary:hover{box-shadow:0 14px 32px rgba(243,198,111,.4)}
+.btn-soft{background:rgba(255,255,255,.07);border-color:var(--line);color:#f1ecff}
+.btn-ghost{background:transparent;border-color:var(--line);color:#e9e2ff}
 
-  /* ---------- 버튼 ---------- */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;font-family:inherit;font-weight:700;font-size:15px;padding:14px 18px;cursor:pointer;min-height:48px;text-align:center;text-decoration:none;color:var(--text);-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
-  .btn:active{transform:scale(.97)}
-  .btn.primary{background:linear-gradient(135deg,#f3c66f,#e2a644);color:#26180a;box-shadow:0 10px 26px rgba(243,198,111,.26)}
-  .btn.primary:hover{box-shadow:0 12px 30px rgba(243,198,111,.38)}
-  .btn.gold-outline{background:rgba(243,198,111,.1);border:1px solid rgba(243,198,111,.55);color:var(--gold-2)}
-  .btn.gold-outline:hover{background:rgba(243,198,111,.16)}
-  .btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#eee9ff}
-  .btn.small{padding:10px 14px;font-size:13.5px;min-height:42px;border-radius:12px}
-  .btn.big{width:100%;font-size:16.5px;padding:17px 20px;border-radius:16px}
-  .btn.full{width:100%}
-  .btn:disabled{opacity:.34;cursor:not-allowed;transform:none}
-  .btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.screen.is-in{animation:screenIn .36s cubic-bezier(.2,.8,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-  /* ---------- 상단 요약 ---------- */
-  .facts{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 18px;padding:0}
-  @media(min-width:600px){.facts{grid-template-columns:1fr 1fr;gap:8px 12px}}
-  .facts div{display:flex;gap:10px;align-items:baseline;padding:10px 12px;background:rgba(255,255,255,.045);border:1px solid var(--line-soft);border-radius:12px}
-  .facts dt{flex:0 0 64px;font-size:12.5px;color:var(--gold);font-weight:800;margin:0}
-  .facts dd{margin:0;font-size:13.5px;color:#eee9ff;line-height:1.5}
-  .tiny{margin:10px 0 0;font-size:12px;color:var(--muted);text-align:center}
+/* ---------- 히어로 (첫 화면) ---------- */
+.hero{padding:8px 0 6px;text-align:center;position:relative}
+.hero-art{width:min(300px,76vw);margin:2px auto 2px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.hero-art svg{width:100%;height:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;margin:4px 0 10px;padding:6px 13px;border-radius:999px;background:rgba(243,198,111,.1);border:1px solid rgba(243,198,111,.42);font-size:.76rem;font-weight:800;color:var(--gold-2);letter-spacing:.01em}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(243,198,111,.18)}
+.hero h1{margin:0;font-family:var(--serif);font-size:clamp(1.95rem,8.6vw,2.9rem);line-height:1.2;font-weight:800;letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero h1 .gold{color:var(--gold)}
+.hero h1 .lilac{color:var(--lilac)}
+.hero .lead{margin:12px auto 0;max-width:430px;color:var(--muted);font-size:.96rem;line-height:1.66}
+.chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:14px 0 0;padding:0}
+.chips li{padding:6px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:.75rem;color:#e8e1ff;font-weight:750}
+.btn-hero{width:100%;margin-top:18px;min-height:62px;font-size:1.07rem;border-radius:20px}
+.btn-hero .arrow{display:inline-block;transition:transform .2s ease}
+.btn-hero:hover .arrow{transform:translateX(4px)}
+.hero-note{margin:10px 0 0;text-align:center;font-size:.75rem;color:var(--muted);font-weight:600}
 
-  /* ---------- 퀴즈 ---------- */
-  .quiz-card{padding-top:16px}
-  .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-  .q-count{font-size:13px;color:var(--gold);font-weight:800;letter-spacing:.05em}
-  .progress{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:22px}
-  .progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#b9a7ff,#f3c66f);transition:width .38s ease}
-  .q-title{font-family:var(--serif);font-size:clamp(20px,5.2vw,25px);line-height:1.42;margin:0 0 18px;font-weight:800;letter-spacing:-.02em}
-  .options{display:grid;gap:10px}
-  .option{display:flex;align-items:flex-start;gap:12px;width:100%;padding:15px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-family:inherit;font-size:15px;line-height:1.5;text-align:left;cursor:pointer;min-height:56px;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s,transform .12s}
-  .option:hover{border-color:rgba(243,198,111,.5);background:rgba(243,198,111,.08)}
-  .option:active{transform:scale(.985)}
-  .option.selected{border-color:var(--gold);background:rgba(243,198,111,.16);box-shadow:inset 0 0 0 1px rgba(243,198,111,.4)}
-  .option:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
-  .opt-key{flex:0 0 28px;width:28px;height:28px;margin-top:1px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:var(--gold);background:rgba(243,198,111,.12);border:1px solid rgba(243,198,111,.35)}
-  .option.selected .opt-key{background:var(--gold);color:#26180a}
-  .opt-label{flex:1}
+/* ---------- 퀴즈 ---------- */
+#screen-quiz{padding-top:4px}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 10px}
+.quiz-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px 8px 8px;border:0;border-radius:12px;background:transparent;font-weight:750;font-size:.9rem;color:#e9e2ff;cursor:pointer}
+.quiz-back:hover{background:rgba(255,255,255,.07)}
+.quiz-back:disabled{opacity:.32;cursor:default}
+.quiz-count{margin-left:auto;font-size:.86rem;font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums}
+.quiz-count b{color:var(--gold-2);font-size:1.06rem;font-weight:900}
+.progress{height:12px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:16px}
+.progress > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#b9a7ff,#f3c66f);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.q-card{position:relative;padding:20px 18px 18px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));box-shadow:var(--shadow);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.q-card.q-enter-next{animation:qInNext .3s cubic-bezier(.2,.8,.2,1) both}
+.q-card.q-enter-prev{animation:qInPrev .3s cubic-bezier(.2,.8,.2,1) both}
+.q-card.q-exit-left{animation:qOutLeft .16s ease-in both}
+.q-card.q-exit-right{animation:qOutRight .16s ease-in both}
+@keyframes qInNext{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes qInPrev{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@keyframes qOutLeft{to{opacity:0;transform:translateX(-30px)}}
+@keyframes qOutRight{to{opacity:0;transform:translateX(30px)}}
+.q-step-label{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(243,198,111,.12);border:1px solid rgba(243,198,111,.34);font-size:.72rem;font-weight:800;color:var(--gold-2);letter-spacing:.06em}
+.q-title{margin:13px 0 16px;font-family:var(--serif);font-size:clamp(1.22rem,5.3vw,1.42rem);line-height:1.42;font-weight:800;letter-spacing:-.02em;color:#fff}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:13px 14px;text-align:left;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.05);color:var(--text);font-family:inherit;font-size:.97rem;font-weight:650;line-height:1.45;letter-spacing:-.02em;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .1s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+.opt:hover{border-color:rgba(243,198,111,.5);background:rgba(243,198,111,.08)}
+.opt:active{transform:scale(.99)}
+.opt .k{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:.76rem;font-weight:900;color:var(--gold);background:rgba(243,198,111,.14);border:1px solid rgba(243,198,111,.36);transition:background .15s ease,color .15s ease}
+.opt.is-selected{border-color:var(--gold);background:rgba(243,198,111,.16);box-shadow:inset 0 0 0 1px rgba(243,198,111,.4)}
+.opt.is-selected .k{background:var(--gold);color:#26180a}
+.quiz-hint{margin:14px 0 0;text-align:center;font-size:.78rem;color:var(--muted);font-weight:600}
 
-  /* ---------- 결과 ---------- */
-  .result-card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:26px;padding:24px 18px 22px;box-shadow:var(--shadow)}
-  .result-card::before{content:"";position:absolute;top:-130px;left:50%;transform:translateX(-50%);width:460px;height:340px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 68%);opacity:.22;pointer-events:none}
-  @media(min-width:640px){.result-card{padding:30px 28px 26px}}
-  .result-head{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;margin-bottom:4px}
-  .tarot-emblem{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.24),rgba(255,255,255,.05));border:1.5px solid var(--accent);box-shadow:0 0 0 6px rgba(255,255,255,.04),0 12px 30px rgba(0,0,0,.35)}
-  .card-label{margin:0;font-size:12px;letter-spacing:.16em;color:var(--accent-2);font-weight:800;text-transform:uppercase}
-  .result-alias{margin:0;font-size:14px;color:var(--muted)}
-  .result-name{font-family:var(--serif);font-size:clamp(31px,8.4vw,42px);line-height:1.24;text-align:center;margin:4px 0 8px;color:#fff;letter-spacing:-.025em}
-  .result-oneliner{text-align:center;font-size:16px;font-weight:600;line-height:1.56;color:#f2edff;margin:0 auto 12px;max-width:560px}
-  .keyword-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 20px;padding:0}
-  .keyword-chips li{font-size:12.5px;font-weight:700;color:var(--accent-2);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-  .block{border-top:1px solid var(--line-soft);padding:18px 0 4px}
-  .block-title{font-family:var(--font);font-size:16.5px;font-weight:800;margin:0 0 12px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
-  .block-title .sub{font-size:11.5px;font-weight:800;color:var(--accent-2);background:rgba(255,255,255,.08);border-radius:999px;padding:2px 8px}
-  .axis-list{display:grid;gap:14px}
-  .axis-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:6px}
-  .axis-val{color:var(--accent-2);font-size:12.5px;font-weight:700;white-space:nowrap}
-  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
-  .bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--bar-color,#b9a7ff),var(--accent));transition:width .85s cubic-bezier(.22,.8,.25,1)}
-  .axis-desc{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.52}
-  .diagnosis{margin:0 0 12px;font-size:15px;color:#ede8ff;line-height:1.74}
-  .signals{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .signals li{position:relative;padding-left:24px;font-size:14px;color:#e4ddff;line-height:1.5}
-  .signals li::before{content:"✦";position:absolute;left:2px;top:0;color:var(--accent);font-size:12px}
-  .routine-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .routine-item{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line-soft)}
-  .routine-no{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#1b1206;background:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.25)}
-  .routine-item h4{margin:1px 0 4px;font-size:15px;font-weight:800;letter-spacing:-.02em}
-  .routine-item p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
-  .tarot-message{margin:18px 0 8px;padding:14px 16px;border-left:3px solid var(--accent);background:rgba(255,255,255,.045);border-radius:0 14px 14px 0;font-family:var(--serif);font-size:15.5px;line-height:1.6;color:#f6f1ff}
-  .tarot-message span{display:block;font-family:var(--font);font-size:11.5px;letter-spacing:.14em;color:var(--accent-2);font-weight:800;margin-bottom:4px}
-  .lucky{margin:0 0 2px;font-size:12.5px;color:var(--muted)}
-  .share-area{margin-top:18px;padding-top:18px;border-top:1px solid var(--line-soft)}
-  .share-buttons{display:grid;grid-template-columns:1fr;gap:9px}
-  @media(min-width:540px){.share-buttons{grid-template-columns:1fr 1fr}}
-  .share-sheet-btn{width:100%;margin-top:9px}
-  .share-hint{margin:10px 0 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.55}
-  .result-actions{margin-top:14px;display:flex;justify-content:center}
-  .result-actions .btn{width:100%}
-  @media(min-width:540px){.result-actions .btn{width:auto;padding-left:26px;padding-right:26px}}
+/* ---------- 결과 ---------- */
+#screen-result{padding-top:4px}
+.result-card{position:relative;overflow:hidden;padding:20px 18px 20px;border-radius:30px;border:1px solid rgba(243,198,111,.26);background:linear-gradient(160deg,var(--t-bg1,#241a58) 0%,var(--t-bg2,#4a2c7a) 100%);box-shadow:var(--shadow)}
+.result-card::before{content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:420px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--t-accent,#f3c66f) 0%,transparent 68%);opacity:.24;pointer-events:none}
+.result-card::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.5) 1px, transparent 1.4px);background-size:46px 46px;opacity:.16;pointer-events:none}
+.rc-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:1}
+.rc-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:.68rem;font-weight:850;letter-spacing:.08em;color:var(--t-accent-2,#ffe7b0)}
+.rc-brand{font-size:.72rem;font-weight:800;color:rgba(255,255,255,.62)}
+.tarot-mini-card{position:relative;width:132px;margin:14px auto 0;padding:10px 10px 9px;border-radius:16px;border:2px solid var(--t-accent,#f3c66f);background:var(--t-card,#22153c);box-shadow:0 10px 26px rgba(0,0,0,.4), inset 0 0 0 4px rgba(255,255,255,.04);text-align:center;z-index:1}
+.tarot-mini-card .numeral{display:block;font-family:Georgia,"Times New Roman",serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--t-accent-2,#ffe7b0)}
+.tarot-emblem{width:74px;height:74px;margin:6px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.22),rgba(255,255,255,.04));border:1.5px solid var(--t-accent,#f3c66f);color:var(--t-accent,#f3c66f);box-shadow:0 0 0 5px rgba(255,255,255,.04)}
+.tarot-emblem svg{width:46px;height:46px}
+.tarot-mini-card .cardname{display:block;font-family:Georgia,"Times New Roman",serif;font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--t-accent-2,#ffe7b0)}
+.result-alias{margin:12px 0 0;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.12em;color:var(--t-accent-2,#ffe7b0);text-transform:uppercase}
+.type-name{margin:4px 0 0;text-align:center;font-family:var(--serif);font-size:clamp(1.74rem,7.8vw,2.2rem);line-height:1.2;font-weight:800;color:#fff;letter-spacing:-.03em}
+.type-nick{display:table;margin:8px auto 0;padding:4px 12px;border-radius:999px;background:var(--t-accent,#f3c66f);color:#241606;font-size:.78rem;font-weight:850}
+.type-line{margin:14px 0 0;text-align:center;font-size:1.06rem;font-weight:750;line-height:1.55;letter-spacing:-.03em;color:#f6f1ff}
+.type-tags{display:flex;flex-wrap:wrap;justify-content:center;list-style:none;padding:0;gap:6px;margin:12px 0 0}
+.type-tags li{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:.73rem;font-weight:750;color:var(--t-accent-2,#ffe7b0)}
+.rc-axes{position:relative;margin-top:16px;padding-top:15px;border-top:1px solid var(--line-soft);z-index:1}
+.rc-axes-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.rc-axes-head h3{margin:0;font-size:.95rem;font-weight:850}
+.axis-list{display:grid;gap:13px}
+.axis-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.88rem;font-weight:750;margin-bottom:6px}
+.axis-val{color:var(--t-accent-2,#ffe7b0);font-size:.78rem;font-weight:750;white-space:nowrap}
+.bar{height:11px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--bar-color,#b9a7ff),var(--t-accent,#f3c66f));transition:width .85s cubic-bezier(.22,.8,.25,1)}
+.axis-desc{margin:5px 0 0;font-size:.78rem;color:var(--muted);line-height:1.5}
 
-  /* ---------- 추천 슬롯 ---------- */
-  .affiliate-section{margin-top:18px}
-  .affiliate-section .block-title{margin-bottom:4px}
-  .aff-note{font-size:11.5px;color:var(--muted);margin:0 0 12px;line-height:1.5}
-  .aff-grid{display:grid;grid-template-columns:1fr;gap:10px}
-  @media(min-width:680px){.aff-grid{grid-template-columns:repeat(3,1fr)}}
-  .aff-card{display:flex;flex-direction:column;padding:16px 14px 14px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.038));border:1px solid var(--line)}
-  .aff-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
-  .aff-slot{font-size:10.5px;letter-spacing:.1em;font-weight:800;color:var(--accent-2);background:rgba(255,255,255,.08);padding:3px 8px;border-radius:999px}
-  .aff-tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap}
-  .aff-icon{font-size:26px;line-height:1;margin-bottom:6px}
-  .aff-name{margin:0 0 6px;font-size:14.5px;font-weight:800;line-height:1.42;letter-spacing:-.02em}
-  .aff-reason{margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.56;flex:1}
+.card{margin-top:14px;padding:19px 17px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));box-shadow:0 12px 34px rgba(0,0,0,.26);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card h3{margin:0;font-size:1.02rem;font-weight:850;letter-spacing:-.03em}
+.chem-sub{margin:4px 0 12px;font-size:.81rem;color:var(--muted);font-weight:600}
+.chem-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.chem{padding:14px 14px 13px;border-radius:19px;border:1px solid var(--line)}
+.chem-best{background:linear-gradient(150deg,rgba(105,211,176,.14) 0%,rgba(255,255,255,.03) 100%);border-color:rgba(105,211,176,.36)}
+.chem-caution{background:linear-gradient(150deg,rgba(243,198,111,.13) 0%,rgba(255,255,255,.03) 100%);border-color:rgba(243,198,111,.36)}
+.chem-label{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:.72rem;font-weight:850;background:rgba(255,255,255,.09)}
+.chem-best .chem-label{color:#9df0d4}
+.chem-caution .chem-label{color:#ffe0a0}
+.chem-name{display:block;margin:8px 0 0;font-size:1.1rem;font-weight:900;letter-spacing:-.03em;color:#fff}
+.chem-reason{margin:5px 0 0;font-size:.85rem;color:#d8d1f2;line-height:1.58}
 
-  /* ---------- 비교표 ---------- */
-  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04);box-shadow:var(--shadow);scrollbar-width:thin;scrollbar-color:rgba(243,198,111,.5) transparent}
-  .table-scroll::-webkit-scrollbar{height:8px}
-  .table-scroll::-webkit-scrollbar-thumb{background:rgba(243,198,111,.45);border-radius:999px}
-  .table-scroll:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
-  .compare-table{border-collapse:separate;border-spacing:0;width:100%;min-width:820px;font-size:12.5px}
-  .compare-table th,.compare-table td{padding:12px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft);line-height:1.52}
-  .compare-table thead th{position:sticky;top:0;z-index:2;background:#1c1542;font-size:11.5px;letter-spacing:.05em;color:var(--gold-2);font-weight:800;white-space:nowrap}
-  .compare-table thead th:first-child{left:0;z-index:3}
-  .compare-table tbody th{position:sticky;left:0;z-index:1;background:#181139;min-width:118px;font-weight:800;white-space:nowrap;border-right:1px solid var(--line-soft);font-size:13px}
-  .compare-table tbody th span{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
-  .compare-table tbody tr:last-child th,.compare-table tbody tr:last-child td{border-bottom:0}
-  .compare-table tbody td{color:#e8e2ff}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.diag-card .diagnosis{margin:10px 0 0;font-size:.93rem;color:#e7e1ff;line-height:1.72}
+.signals{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.signals li{position:relative;padding-left:22px;font-size:.87rem;color:#d8d1f2;line-height:1.55}
+.signals li::before{content:"✦";position:absolute;left:2px;top:0;color:var(--t-accent,#f3c66f);font-size:11px}
 
-  /* ---------- FAQ ---------- */
-  .faq-list{display:grid;gap:8px}
-  .faq-item{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.045);overflow:hidden}
-  .faq-item summary{list-style:none;cursor:pointer;padding:15px 44px 15px 16px;font-weight:700;font-size:14.5px;line-height:1.5;position:relative}
-  .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--gold);font-weight:600;line-height:1}
-  .faq-item[open] summary::after{content:"–"}
-  .faq-item summary:focus-visible{outline:2px solid var(--gold-2);outline-offset:-2px;border-radius:16px}
-  .faq-item p{margin:0;padding:0 16px 16px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.routine-list{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:11px}
+.routine-item{display:flex;gap:12px;align-items:flex-start;padding:12px 13px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line-soft)}
+.routine-no{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-size:.86rem;color:#1b1206;background:var(--t-accent,#f3c66f)}
+.routine-item h4{margin:1px 0 4px;font-size:.93rem;font-weight:850;letter-spacing:-.02em}
+.routine-item p{margin:0;font-size:.84rem;color:var(--muted);line-height:1.6}
+.tarot-message{margin:4px 0 0;padding:13px 15px;border-left:3px solid var(--t-accent,#f3c66f);background:rgba(255,255,255,.05);border-radius:0 14px 14px 0;font-family:var(--serif);font-size:.96rem;line-height:1.62;color:#f6f1ff}
+.tarot-message span{display:block;font-family:var(--font);font-size:.7rem;letter-spacing:.12em;color:var(--t-accent-2,#ffe7b0);font-weight:850;margin-bottom:4px}
+.lucky{margin:10px 0 0;font-size:.78rem;color:var(--muted)}
 
-  /* ---------- 하단 요약 ---------- */
-  .summary-grid{display:grid;gap:10px;margin:12px 0 0}
-  @media(min-width:620px){.summary-grid{grid-template-columns:1fr 1fr}}
-  .summary-grid div{padding:12px 14px;background:rgba(255,255,255,.045);border:1px solid var(--line-soft);border-radius:14px}
-  .summary-grid dt{margin:0 0 4px;font-size:12.5px;font-weight:800;color:var(--gold-2)}
-  .summary-grid dd{margin:0;font-size:13.5px;color:#eae4ff;line-height:1.62}
+.pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:.72rem;font-weight:850;color:var(--t-accent-2,#ffe7b0);white-space:nowrap}
+.item-lead{margin:0 0 13px;font-size:.86rem;color:var(--muted);line-height:1.6}
+.aff-grid{display:grid;grid-template-columns:1fr;gap:11px}
+.aff-card{display:flex;flex-direction:column;padding:15px 14px 14px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line)}
+.aff-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
+.aff-slot{font-size:.66rem;letter-spacing:.1em;font-weight:850;color:var(--t-accent-2,#ffe7b0);background:rgba(255,255,255,.09);padding:3px 8px;border-radius:999px}
+.aff-tag{font-size:.7rem;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.aff-icon{font-size:24px;line-height:1;margin-bottom:4px}
+.aff-name{margin:0 0 4px;font-size:.97rem;font-weight:850;line-height:1.42;letter-spacing:-.02em;color:#fff}
+.aff-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.aff-price{font-size:.96rem;font-weight:900;color:#ffd98c;letter-spacing:-.02em}
+.aff-rate{font-size:.76rem;font-weight:800;color:#ffe7b0}
+.aff-rev{font-size:.73rem;font-weight:650;color:var(--muted)}
+.aff-reason{margin:0 0 12px;font-size:.82rem;color:var(--muted);line-height:1.56;flex:1}
+.aff-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 15px;border-radius:13px;font-size:.85rem;font-weight:800;text-decoration:none;letter-spacing:-.01em;background:linear-gradient(135deg,#f3c66f,#e2a644);color:#26180a}
+.aff-link[data-placeholder="true"]{background:rgba(255,255,255,.08);color:#eae4ff}
+.disclosure{margin:14px 0 0;font-size:.71rem;line-height:1.6;color:var(--muted);font-weight:600}
 
-  /* ---------- 푸터 / 토스트 ---------- */
-  .footer{margin-top:28px;padding:26px 0 40px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:12px;text-align:center;line-height:1.7}
-  .footer-brand{margin:0 0 8px;color:var(--gold-2);font-weight:800;font-size:13.5px}
-  .footer p{margin:0 auto 6px;max-width:660px}
-  .toast{position:fixed;left:50%;bottom:22px;z-index:100;width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;background:#261b52;color:#fff;border:1px solid rgba(243,198,111,.55);box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:13.5px;font-weight:600;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,18px);transition:opacity .25s ease,transform .25s ease}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.actions .btn{min-height:54px;font-size:.92rem;padding-left:10px;padding-right:10px}
+.actions #btn-share-text{grid-column:1 / -1}
+.actions.has-share{grid-template-columns:repeat(3,1fr)}
+.actions-note{margin:10px 0 0;font-size:.75rem;color:var(--muted);text-align:center;font-weight:600}
+.result-foot{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 4px}
+.result-foot .btn{width:100%}
+.text-link{font-size:.85rem;font-weight:750;color:#d8d1f2;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+
+/* ---------- 토스트 ---------- */
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,18px);z-index:100;width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;background:#261b52;color:#fff;border:1px solid rgba(243,198,111,.55);box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:.85rem;font-weight:650;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 하단 GEO 아코디언 ---------- */
+.geo-wrap{padding:32px 0 8px}
+.geo-details{border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.045);box-shadow:0 12px 34px rgba(0,0,0,.24);overflow:hidden}
+.geo-details > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 18px;font-size:.93rem;font-weight:800;color:#e9e2ff;letter-spacing:-.02em}
+.geo-details > summary::-webkit-details-marker{display:none}
+.geo-details > summary::after{content:"＋";font-size:1.1rem;font-weight:700;color:var(--gold);transition:transform .2s ease}
+.geo-details[open] > summary::after{transform:rotate(45deg)}
+.geo-inner{padding:2px 16px 22px;border-top:1px solid var(--line-soft)}
+.geo-block{padding-top:22px}
+.geo-block h2{margin:0 0 10px;font-family:var(--serif);font-size:1.18rem;font-weight:800;letter-spacing:-.02em;line-height:1.34;color:#fff}
+.geo-block h3{margin:22px 0 10px;font-size:.96rem;font-weight:850;letter-spacing:-.03em;color:#fff}
+.geo-block p{margin:10px 0 0;font-size:.88rem;color:#d8d1f2;line-height:1.72}
+.facts{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0 0;padding:0}
+@media(min-width:600px){.facts{grid-template-columns:1fr 1fr;gap:8px 12px}}
+.facts div{display:flex;gap:10px;align-items:baseline;padding:10px 12px;background:rgba(255,255,255,.045);border:1px solid var(--line-soft);border-radius:12px}
+.facts dt{flex:0 0 64px;font-size:.76rem;color:var(--gold);font-weight:800;margin:0}
+.facts dd{margin:0;font-size:.82rem;color:#eee9ff;line-height:1.5}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04);scrollbar-width:thin;scrollbar-color:rgba(243,198,111,.5) transparent;margin-top:10px}
+.table-scroll::-webkit-scrollbar{height:8px}
+.table-scroll::-webkit-scrollbar-thumb{background:rgba(243,198,111,.45);border-radius:999px}
+.compare-table{border-collapse:separate;border-spacing:0;width:100%;min-width:820px;font-size:.76rem}
+.compare-table th,.compare-table td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft);line-height:1.52}
+.compare-table thead th{position:sticky;top:0;z-index:2;background:#1c1542;font-size:.7rem;letter-spacing:.05em;color:var(--gold-2);font-weight:800;white-space:nowrap}
+.compare-table thead th:first-child{left:0;z-index:3}
+.compare-table tbody th{position:sticky;left:0;z-index:1;background:#181139;min-width:118px;font-weight:800;white-space:nowrap;border-right:1px solid var(--line-soft);font-size:.78rem}
+.compare-table tbody th span{display:block;font-size:.68rem;font-weight:600;color:var(--muted);margin-top:2px}
+.compare-table tbody tr:last-child th,.compare-table tbody tr:last-child td{border-bottom:0}
+.compare-table tbody td{color:#e8e2ff}
+.compare-table caption{caption-side:top;text-align:left;padding:12px 13px 4px;font-size:.76rem;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.faq-list{display:grid;gap:8px;margin-top:12px}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.045);overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;padding:14px 42px 14px 15px;font-weight:750;font-size:.87rem;line-height:1.5;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:1.15rem;color:var(--gold);font-weight:600;line-height:1}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{margin:0;padding:0 15px 15px;font-size:.82rem;color:var(--muted);line-height:1.7}
+.summary-grid{display:grid;gap:10px;margin:12px 0 0}
+@media(min-width:620px){.summary-grid{grid-template-columns:1fr 1fr}}
+.summary-grid div{padding:12px 13px;background:rgba(255,255,255,.045);border:1px solid var(--line-soft);border-radius:14px}
+.summary-grid dt{margin:0 0 4px;font-size:.76rem;font-weight:800;color:var(--gold-2)}
+.summary-grid dd{margin:0;font-size:.82rem;color:#eae4ff;line-height:1.62}
+
+.site-footer{margin-top:36px;padding:24px 0 calc(36px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);color:var(--muted);font-size:.74rem;line-height:1.7;text-align:center}
+.site-footer strong{color:var(--gold-2);font-weight:800}
+
+@media (min-width:700px){
+  .wrap{padding:0 22px}
+  .hero{padding-top:20px}
+  .hero-art{width:340px}
+  .q-card{padding:26px 24px 22px}
+  .card{padding:22px 21px 20px}
+  .chem-grid{grid-template-columns:1fr 1fr}
+  .result-card{padding:24px 24px 22px}
+  @media(min-width:760px){.aff-grid{grid-template-columns:1fr 1fr 1fr}}
+}
+@media (max-width:420px){
+  .actions{grid-template-columns:1fr}
+  .actions #btn-share-text{grid-column:auto}
+  .actions.has-share{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;scroll-behavior:auto !important}
+}
 </style>
 </head>
-<body>
+<body id="top">
+<a class="skip-link" href="#main">본문 바로가기</a>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Tarot Mental Reset Test</p>
-    <h1>오늘의 타로 <span class="gold">멘탈 리셋</span><br>유형 테스트</h1>
-    <p class="hero-sub">메이저 아르카나 6종으로 읽어 보는 지금 나의 멘탈 상태와<br>오늘 바로 해 볼 수 있는 리셋 루틴 3가지</p>
-    <ul class="chips" aria-label="테스트 요약">
-      <li>8문항</li>
-      <li>약 1분</li>
-      <li>결과 6종</li>
-      <li>무료 · 설치 없음</li>
-    </ul>
-    <div class="ornament" aria-hidden="true">✦</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="한입 테스트 홈으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.6 7 7 0 0 1-5-15.6Z" fill="currentColor"/><path d="M18 6l1.3 3.1L22.4 10l-3.1 1.3L18 14.4l-1.3-3.1L13.6 10l3.1-.9L18 6Z" fill="currentColor"/></svg>
+      </span>
+      오늘의 타로
+    </a>
+    <a class="home-link" href="index.html">← 테스트 목록</a>
   </div>
 </header>
 
-<main>
-  <!-- ============ 테스트 소개 + 상단 구조화 요약 ============ -->
-  <section class="section" id="intro" aria-labelledby="overview-title">
-    <div class="wrap">
-      <div class="panel">
-        <span class="badge">한눈에 보기</span>
-        <h2 id="overview-title">오늘의 타로 &amp; 멘탈 리셋 유형 테스트란?</h2>
-        <p class="lead"><strong>오늘의 타로 &amp; 멘탈 리셋 유형 테스트</strong>는 타로 메이저 아르카나 6종(태양·달·은둔자·별·마법사·힘)을 빌려 지금 나의 멘탈 상태를 <strong>에너지·안정·명료함</strong> 3축으로 진단하고, 오늘 바로 실행할 수 있는 <strong>멘탈 리셋 루틴 3가지</strong>와 어울리는 힐링 아이템을 추천하는 무료 인터랙티브 테스트입니다.</p>
-        <dl class="facts">
-          <div><dt>문항 수</dt><dd>8문항 · 약 1분 (진행률 표시 · 이전 문항 이동)</dd></div>
-          <div><dt>진단 축</dt><dd>에너지 · 안정 · 명료함 (3축)</dd></div>
-          <div><dt>결과 유형</dt><dd>6종 — 태양, 달, 은둔자, 별, 마법사, 힘</dd></div>
-          <div><dt>이용 방식</dt><dd>무료 · 회원가입 없음 · 브라우저 내 계산</dd></div>
-        </dl>
-        <button class="btn primary big" id="start-btn" type="button">🔮 오늘의 타로 카드 뽑기 — 테스트 시작</button>
-        <p class="tiny">답변과 결과는 서버로 전송되지 않아요. 약 1분이면 끝나요.</p>
-      </div>
-    </div>
-  </section>
+<main id="main">
 
-  <!-- ============ 퀴즈 ============ -->
-  <section class="section" id="quiz-view" hidden aria-label="타로 멘탈 리셋 테스트 문항">
+  <!-- =========================================================
+       화면 1 · 인트로 (스낵 히어로 + CTA 1개)
+       ========================================================= -->
+  <section id="screen-intro" class="screen" aria-labelledby="hero-title">
     <div class="wrap">
-      <div class="panel quiz-card" id="quiz-card">
-        <div class="quiz-top">
-          <button class="btn ghost small" id="back-btn" type="button" disabled>← 이전 문항</button>
-          <span class="q-count" id="q-count">Q1 / 8</span>
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <!-- 오리지널 SVG 일러스트: 세 장의 타로 카드와 달 · 별 -->
+          <svg viewBox="0 0 360 250" role="img" aria-label="달과 별이 반짝이는 밤하늘 아래 펼쳐진 타로 카드 일러스트">
+            <defs>
+              <linearGradient id="t2Glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c66f" stop-opacity=".38"/><stop offset="1" stop-color="#b9a7ff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="t2Card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c2066"/><stop offset="1" stop-color="#1a1240"/></linearGradient>
+              <linearGradient id="t2Side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2b7e"/><stop offset="1" stop-color="#241a58"/></linearGradient>
+            </defs>
+            <ellipse cx="180" cy="124" rx="150" ry="110" fill="url(#t2Glow)"/>
+            <circle cx="62" cy="48" r="24" fill="#b9a7ff" opacity=".22"/>
+            <circle cx="306" cy="200" r="30" fill="#f3c66f" opacity=".16"/>
+            <!-- 별 -->
+            <path d="M78 52l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#ffe7b0"/>
+            <path d="M292 42l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6 2.6-6Z" fill="#b9a7ff"/>
+            <circle cx="264" cy="86" r="2.4" fill="#fff"/><circle cx="102" cy="96" r="2" fill="#fff"/><circle cx="318" cy="128" r="2" fill="#ffe7b0"/><circle cx="44" cy="140" r="1.8" fill="#fff"/>
+            <!-- 왼쪽 카드 -->
+            <g transform="rotate(-18 180 134)">
+              <rect x="126" y="56" width="108" height="158" rx="16" fill="url(#t2Side)" stroke="rgba(255,231,176,.45)" stroke-width="2.6"/>
+              <rect x="136" y="66" width="88" height="138" rx="10" fill="none" stroke="rgba(255,231,176,.28)" stroke-width="1.8"/>
+            </g>
+            <!-- 오른쪽 카드 -->
+            <g transform="rotate(18 180 134)">
+              <rect x="126" y="56" width="108" height="158" rx="16" fill="url(#t2Side)" stroke="rgba(255,231,176,.45)" stroke-width="2.6"/>
+              <rect x="136" y="66" width="88" height="138" rx="10" fill="none" stroke="rgba(255,231,176,.28)" stroke-width="1.8"/>
+            </g>
+            <!-- 가운데 카드 -->
+            <g>
+              <rect x="128" y="52" width="104" height="160" rx="16" fill="url(#t2Card)" stroke="#f3c66f" stroke-width="3"/>
+              <rect x="138" y="62" width="84" height="140" rx="10" fill="none" stroke="rgba(243,198,111,.5)" stroke-width="1.8"/>
+              <text x="180" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#ffe7b0" font-family="Georgia,serif">XVIII</text>
+              <path d="M196 108a24 24 0 1 0 12 40 20 20 0 0 1-12-40Z" fill="#f3c66f"/>
+              <path d="M158 124l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6 2.6-6Z" fill="#ffe7b0"/>
+              <path d="M204 160l2 4.8 4.8 2-4.8 2-2 4.8-2-4.8-4.8-2 4.8-2 2-4.8Z" fill="#b9a7ff"/>
+              <text x="180" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="#ffe7b0" font-family="Georgia,serif">THE MOON</text>
+            </g>
+          </svg>
         </div>
-        <div class="progress" id="progress-track" role="progressbar" aria-label="테스트 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="progress-fill" id="progress-fill"></div>
+        <p class="eyebrow"><i aria-hidden="true"></i>2호 · 오늘의 타로 스낵 체크</p>
+        <h1 id="hero-title">오늘 나,<br><span class="gold">건드리면 안 되는</span><br><span class="lilac">타로 유형</span>은?</h1>
+        <p class="lead">카드 한 장으로 오늘의 마음 날씨를 팩폭으로 읽어 드려요. 8문항 · 1분이면 끝나는 타로 멘탈 체크!</p>
+        <ul class="chips" aria-label="테스트 정보">
+          <li>8문항 · 약 1분</li>
+          <li>무료 · 가입 없음</li>
+          <li>결과 카드 저장</li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-hero" id="btn-start">
+          <span>1분 만에 내 타로 보기</span><span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="hero-note">회원가입·설치 없이 바로 시작 · 답변은 저장되지 않아요</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       화면 2 · 문항 (한 화면에 1문항)
+       ========================================================= -->
+  <section id="screen-quiz" class="screen" hidden aria-labelledby="quiz-title">
+    <div class="wrap">
+      <div class="quiz-top">
+        <button type="button" class="quiz-back" id="btn-prev" aria-label="이전 문항으로 돌아가기">
+          <span aria-hidden="true">←</span> 이전
+        </button>
+        <span class="quiz-count" aria-live="polite">Q <b id="quiz-step">1</b> / <span id="quiz-total">8</span></span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="테스트 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress">
+        <i id="quiz-progress-bar"></i>
+      </div>
+      <div class="q-card" id="quiz-card">
+        <span class="q-step-label" id="quiz-tag">오늘의 카드 뽑기</span>
+        <h2 class="q-title" id="quiz-title" aria-live="polite" tabindex="-1">질문</h2>
+        <div class="opts" id="quiz-options" role="group" aria-labelledby="quiz-title"></div>
+      </div>
+      <p class="quiz-hint">답을 고르면 다음 카드로 넘어가요. 잘못 골랐다면 <strong>이전</strong>으로 돌아가세요.</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       화면 3 · 결과
+       ========================================================= -->
+  <section id="screen-result" class="screen" hidden aria-labelledby="result-name">
+    <div class="wrap">
+
+      <!-- 감성 컬러 결과 카드 -->
+      <div class="result-card" id="result-card">
+        <div class="rc-top">
+          <span class="rc-badge" id="result-badge">XIX · THE SUN · 태양</span>
+          <span class="rc-brand">오늘의 타로 · 2호</span>
         </div>
-        <h2 class="q-title" id="question-text" aria-live="polite">질문</h2>
-        <div class="options" id="options" role="group" aria-label="선택지"></div>
+        <div class="tarot-mini-card" aria-hidden="true">
+          <span class="numeral" id="result-numeral">XIX</span>
+          <div class="tarot-emblem" id="result-emblem"></div>
+          <span class="cardname" id="result-cardname">THE SUN</span>
+        </div>
+        <p class="result-alias" id="result-alias">태양형</p>
+        <h2 class="type-name" id="result-name" tabindex="-1">햇살 충전형</h2>
+        <p class="type-nick" id="result-nickname">인간 햇빛</p>
+        <p class="type-line" id="result-line"></p>
+        <ul class="type-tags" id="result-keywords" aria-label="핵심 키워드"></ul>
+
+        <div class="rc-axes">
+          <div class="rc-axes-head">
+            <h3>오늘의 멘탈 지표</h3>
+            <span class="pill" id="result-typeb"></span>
+          </div>
+          <div class="axis-list" id="result-axes"></div>
+        </div>
+      </div>
+
+      <!-- 찰떡 궁합 · 주의 유형 -->
+      <section class="card chem-card" aria-labelledby="chem-title">
+        <h3 id="chem-title">찰떡 궁합 · 주의 유형</h3>
+        <p class="chem-sub">친구 카드랑 비교해 보면 더 재밌어요. 단톡방에 던져 보세요!</p>
+        <div class="chem-grid">
+          <div class="chem chem-best">
+            <span class="chem-label">💚 찰떡 궁합</span>
+            <strong class="chem-name" id="chem-best-name"></strong>
+            <p class="chem-reason" id="chem-best-reason"></p>
+          </div>
+          <div class="chem chem-caution">
+            <span class="chem-label">⚡ 주의 유형</span>
+            <strong class="chem-name" id="chem-caution-name"></strong>
+            <p class="chem-reason" id="chem-caution-reason"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card diag-card" aria-labelledby="state-title">
+        <h3 id="state-title">지금 나의 멘탈 상태</h3>
+        <p class="diagnosis" id="result-diagnosis"></p>
+        <ul class="signals" id="result-signals" aria-label="이런 신호가 보여요"></ul>
+      </section>
+
+      <section class="card routine-card" aria-labelledby="routine-title">
+        <h3 id="routine-title">오늘의 멘탈 리셋 루틴 3</h3>
+        <ol class="routine-list" id="result-routines"></ol>
+      </section>
+
+      <section class="card" aria-label="카드의 메시지와 행운 포인트">
+        <blockquote class="tarot-message"><span>카드의 한마디</span><span id="result-message" style="display:block;font-family:var(--serif);font-size:.97rem;font-weight:600;letter-spacing:-.02em;line-height:1.62;color:#f6f1ff;margin:0"></span></blockquote>
+        <p class="lucky" id="result-lucky"></p>
+      </section>
+
+      <!-- 맞춤 추천 카드 (제휴 링크) -->
+      <section class="card" id="affiliate-section" aria-labelledby="aff-title">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px">
+          <h3 id="aff-title">이 타로에게 잘 맞는 힐링 아이템</h3>
+          <span class="pill">추천 3</span>
+        </div>
+        <p class="item-lead" id="affiliate-lead"></p>
+        <div class="aff-grid" id="result-affiliates"></div>
+        <p class="disclosure" id="affiliate-disclosure">※ 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 받을 수 있습니다. 가격·재고·배송 조건은 판매처 기준이며, 표시 시점에 따라 달라질 수 있어요.</p>
+      </section>
+
+      <!-- 공유 버튼 -->
+      <div class="actions" id="result-actions">
+        <button type="button" class="btn btn-primary" id="btn-share-text">단톡방에 결과 던지기</button>
+        <button type="button" class="btn btn-soft" id="btn-copy-text">링크 복사</button>
+        <button type="button" class="btn btn-soft" id="btn-save-image">결과 카드 저장</button>
+        <button type="button" class="btn btn-soft" id="btn-share-image" hidden>결과 카드 공유</button>
+      </div>
+      <p class="actions-note">‘결과 카드 저장’을 누르면 1080×1350 결과 카드(PNG)로 저장돼요.</p>
+
+      <div class="result-foot">
+        <button type="button" class="btn btn-ghost" id="btn-restart">다시 뽑기</button>
+        <a class="text-link" href="#geo-details">상세 데이터·FAQ 보기 ↓</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ 결과 (JS 렌더링) ============ -->
-  <section class="section" id="result-view" hidden aria-label="테스트 결과">
-    <div class="wrap" id="result-wrap"></div>
-  </section>
-
-  <!--
-    =====================================================================
-    [제휴 추천 슬롯 구조 안내]
-    · 결과 화면 하단의 추천 카드 3개는 아래 형태로 결과 유형에 맞춰 렌더링됩니다.
-        <article class="aff-card" data-affiliate-card="sun-1">
-          <a class="aff-link" data-affiliate-slot="sun-1" data-affiliate-url="..." href="..." target="_blank" rel="noopener sponsored nofollow">보러 가기 →</a>
-        </article>
-    · data-affiliate-slot 키 형식은 "<유형ID>-<번호>"이며,
-      유형ID는 sun / moon / hermit / star / magician / strength, 번호는 1~3 입니다.
-    · 링크 교체는 이 파일 하단 <script> 최상단의 AFFILIATE_LINKS 객체만 수정하면
-      모든 슬롯에 한 번에 반영됩니다.
-      (쿠팡 파트너스 추적 코드 AF7062424 / Gumroad / 재인의 생활노트 https://jaein-note.tistory.com)
-    =====================================================================
-  -->
-
-  <!-- ============ GEO: 유형별 비교표 ============ -->
-  <section class="section" id="types-compare" aria-labelledby="compare-title">
+  <!-- =========================================================
+       하단 GEO 아코디언 (기본 닫힘) — AI·검색 봇용 상세 데이터·FAQ
+       ========================================================= -->
+  <div class="geo-wrap">
     <div class="wrap">
-      <div class="section-head">
-        <span class="badge">유형 비교표</span>
-        <h2 id="compare-title">6가지 타로 아키타입 한눈에 비교</h2>
-        <p class="section-desc">내 결과가 어느 유형인지, 다른 유형은 어떤 멘탈 상태와 루틴을 가졌는지 표로 확인해 보세요. 표는 좌우로 스크롤할 수 있어요.</p>
-      </div>
-      <div class="table-scroll" role="region" aria-label="타로 멘탈 리셋 유형 6종 비교표 (좌우 스크롤)" tabindex="0">
-        <table class="compare-table">
-          <caption class="sr-only">오늘의 타로 &amp; 멘탈 리셋 유형 테스트 6종 비교표</caption>
-          <thead>
-            <tr>
-              <th scope="col">유형</th>
-              <th scope="col">타로 카드</th>
-              <th scope="col">핵심 키워드</th>
-              <th scope="col">이런 멘탈 상태예요</th>
-              <th scope="col">오늘의 리셋 루틴</th>
-              <th scope="col">추천 아이템</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr data-type-row="sun">
-              <th scope="row"><span class="dot" style="background:#f6bd4f"></span>태양형<span>햇살 충전형</span></th>
-              <td>XIX · The Sun</td>
-              <td>활력 · 자신감 · 따뜻한 확산</td>
-              <td>활력·자신감이 넘쳐 사람과 새로운 시도에서 에너지를 얻는 상태</td>
-              <td>아침 햇빛 10분 · 감사 한 줄 적기 · 밤 9시 휴식 모드</td>
-              <td>시트러스 아로마 / 오렌지 허브티</td>
-            </tr>
-            <tr data-type-row="moon">
-              <th scope="row"><span class="dot" style="background:#8fa8ff"></span>달형<span>감정 잔물결형</span></th>
-              <td>XVIII · The Moon</td>
-              <td>예민함 · 직관 · 감정의 물결</td>
-              <td>감정 기복과 예민함이 커져 마음의 휴식이 필요한 상태</td>
-              <td>4-7-8 호흡 3분 · 밤 감정 쓰기 3줄 · 따뜻한 차와 화면 끄기</td>
-              <td>카모마일 티 / 라벤더 아로마</td>
-            </tr>
-            <tr data-type-row="hermit">
-              <th scope="row"><span class="dot" style="background:#69d3b0"></span>은둔자형<span>고요 충전형</span></th>
-              <td>IX · The Hermit</td>
-              <td>고독 · 내면 · 조용한 정리</td>
-              <td>혼자만의 시간에서 생각을 정리하며 에너지를 충전하는 상태</td>
-              <td>10분 디지털 디톡스 · 한 페이지 필사 · 안부 한 줄 보내기</td>
-              <td>우드 아로마 / 루이보스 티</td>
-            </tr>
-            <tr data-type-row="star">
-              <th scope="row"><span class="dot" style="background:#f4d35e"></span>별형<span>희망 회복형</span></th>
-              <td>XVII · The Star</td>
-              <td>회복 · 희망 · 작은 설렘</td>
-              <td>어려움을 지나 다시 앞을 바라보는 회복의 시기</td>
-              <td>내일의 작은 기대 정하기 · 감사 일기 3가지 · 하늘 보며 5분 산책</td>
-              <td>별빛 무드등 / 감사 일기</td>
-            </tr>
-            <tr data-type-row="magician">
-              <th scope="row"><span class="dot" style="background:#c39bff"></span>마법사형<span>몰입 과열형</span></th>
-              <td>I · The Magician</td>
-              <td>집중 · 실행력 · 과열 주의</td>
-              <td>목표에 과하게 몰입하고 긴장이 함께 쌓인 상태</td>
-              <td>목·어깨 스트레칭 3분 · 20-20-20 눈 휴식 · 오늘의 끝 정하기</td>
-              <td>페퍼민트 아로마 / 수면 안대</td>
-            </tr>
-            <tr data-type-row="strength">
-              <th scope="row"><span class="dot" style="background:#f09b6b"></span>힘형<span>꾸준한 버팀형</span></th>
-              <td>VIII · Strength</td>
-              <td>인내 · 책임감 · 단단한 지속</td>
-              <td>책임을 묵묵히 해내느라 피로가 조용히 쌓인 상태</td>
-              <td>5분 아무것도 안 하기 · 나에게 잘한 일 한 줄 · 따뜻한 물 &amp; 어깨 풀기</td>
-              <td>온열 찜질 패드 / 루이보스 티</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+      <details class="geo-details" id="geo-details">
+        <summary>상세 데이터·FAQ 보기</summary>
+        <div class="geo-inner">
 
-  <!-- ============ GEO: FAQ ============ -->
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="badge">FAQ</span>
-        <h2 id="faq-title">자주 묻는 질문</h2>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>오늘의 타로 &amp; 멘탈 리셋 유형 테스트는 어떤 테스트인가요?</summary>
-          <p>메이저 아르카나 6종(태양·달·은둔자·별·마법사·힘)을 빌려 현재 나의 멘탈 상태를 에너지·안정·명료함 3축으로 진단하고, 유형별 오늘의 멘탈 리셋 루틴 3가지를 추천하는 무료 인터랙티브 테스트입니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>문항은 몇 개이고 얼마나 걸리나요?</summary>
-          <p>총 8문항이며 약 1분이면 완료됩니다. 진행률 표시와 이전 문항 돌아가기를 지원합니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>결과 유형은 몇 가지인가요?</summary>
-          <p>결과는 태양형(햇살 충전형), 달형(감정 잔물결형), 은둔자형(고요 충전형), 별형(희망 회복형), 마법사형(몰입 과열형), 힘형(꾸준한 버팀형) 총 6가지입니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>결과는 어떻게 계산되나요?</summary>
-          <p>8개 문항의 선택지에 배정된 아키타입 가중치를 합산해 가장 높은 유형을 고르고, 같은 선택지의 점수로 에너지·안정·명료함 3축 지표를 0~100%로 계산합니다. 모든 계산은 내 브라우저 안에서만 이뤄집니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>타로 결과가 심리·의학적 진단인가요?</summary>
-          <p>아니요. 이 테스트는 재미와 자기 성찰을 위한 참고용 콘텐츠이며, 의학적·심리학적 진단이나 치료를 대신하지 않습니다. 지속적인 우울감이나 불안이 느껴지면 전문가와 상담해 주세요.</p>
-        </details>
-        <details class="faq-item">
-          <summary>결과는 어떻게 공유하나요?</summary>
-          <p>결과 화면의 ‘텍스트 복사’ 또는 ‘결과 이미지 저장’ 버튼으로 결과를 텍스트로 복사하거나 카드 이미지를 PNG로 저장·공유할 수 있습니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>개인정보가 수집되나요?</summary>
-          <p>아니요. 입력한 답변과 결과는 서버로 전송되지 않으며 브라우저 안에서만 계산됩니다.</p>
-        </details>
-        <details class="faq-item">
-          <summary>다시 테스트하면 결과가 바뀔 수 있나요?</summary>
-          <p>네. 결과는 그날의 컨디션과 기분에 따라 달라질 수 있으니, 기분이 다를 때 다시 테스트해 보세요.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+          <!-- GEO ① 테스트 소개 -->
+          <section class="geo-block" id="intro" aria-labelledby="overview-title">
+            <h2 id="overview-title">오늘의 타로 &amp; 멘탈 리셋 유형 테스트란?</h2>
+            <p><strong>오늘의 타로 &amp; 멘탈 리셋 유형 테스트</strong>는 타로 메이저 아르카나 6종(태양·달·은둔자·별·마법사·힘)을 빌려 지금 나의 멘탈 상태를 <strong>에너지·안정·명료함</strong> 3축으로 진단하고, 오늘 바로 실행할 수 있는 <strong>멘탈 리셋 루틴 3가지</strong>와 어울리는 힐링 아이템을 추천하는 무료 인터랙티브 테스트입니다.</p>
+            <dl class="facts">
+              <div><dt>문항 수</dt><dd>8문항 · 약 1분 (진행률 표시 · 이전 문항 이동)</dd></div>
+              <div><dt>진단 축</dt><dd>에너지 · 안정 · 명료함 (3축)</dd></div>
+              <div><dt>결과 유형</dt><dd>6종 — 태양, 달, 은둔자, 별, 마법사, 힘</dd></div>
+              <div><dt>이용 방식</dt><dd>무료 · 회원가입 없음 · 브라우저 내 계산</dd></div>
+            </dl>
+          </section>
 
-  <!-- ============ GEO: 하단 구조화 요약 ============ -->
-  <section class="section" id="summary" aria-labelledby="summary-title">
-    <div class="wrap">
-      <div class="panel">
-        <span class="badge">핵심 요약</span>
-        <h2 id="summary-title">오늘의 타로 &amp; 멘탈 리셋 유형 테스트 한 줄 정리</h2>
-        <dl class="summary-grid">
-          <div><dt>무엇인가요?</dt><dd>타로 아키타입으로 오늘의 멘탈 상태를 점검하고, 바로 해 볼 리셋 루틴을 추천하는 8문항 무료 테스트</dd></div>
-          <div><dt>진단 축 (3축)</dt><dd>에너지(활력) · 안정(감정 진정) · 명료함(생각 정리)</dd></div>
-          <div><dt>결과 유형 (6종)</dt><dd>태양형 · 달형 · 은둔자형 · 별형 · 마법사형 · 힘형 — 각 유형마다 리셋 루틴 3가지 제공</dd></div>
-          <div><dt>이럴 때 좋아요</dt><dd>기분이 무겁거나 생각이 정리되지 않는 날, 1분 자기 점검과 저녁 루틴 정하기</dd></div>
-          <div><dt>소요 시간 · 비용</dt><dd>8문항 · 약 1분 · 무료 (회원가입 없음)</dd></div>
-          <div><dt>데이터 처리</dt><dd>답변과 결과는 서버로 전송되지 않고 브라우저 안에서만 계산</dd></div>
-        </dl>
-      </div>
+          <!-- GEO ② 유형별 비교표 -->
+          <section class="geo-block" id="types-compare" aria-labelledby="compare-title">
+            <h2 id="compare-title">6가지 타로 아키타입 한눈에 비교</h2>
+            <p>내 결과가 어느 유형인지, 다른 유형은 어떤 멘탈 상태와 루틴을 가졌는지 표로 확인해 보세요. 표는 좌우로 스크롤할 수 있어요.</p>
+            <div class="table-scroll" role="region" aria-label="타로 멘탈 리셋 유형 6종 비교표 (좌우 스크롤)" tabindex="0">
+              <table class="compare-table">
+                <caption>오늘의 타로 &amp; 멘탈 리셋 유형 테스트 6종 비교표</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">유형</th>
+                    <th scope="col">타로 카드</th>
+                    <th scope="col">핵심 키워드</th>
+                    <th scope="col">이런 멘탈 상태예요</th>
+                    <th scope="col">오늘의 리셋 루틴</th>
+                    <th scope="col">추천 아이템</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-type-row="sun">
+                    <th scope="row"><span class="dot" style="background:#f6bd4f"></span>태양형<span>햇살 충전형</span></th>
+                    <td>XIX · The Sun</td>
+                    <td>활력 · 자신감 · 따뜻한 확산</td>
+                    <td>활력·자신감이 넘쳐 사람과 새로운 시도에서 에너지를 얻는 상태</td>
+                    <td>아침 햇빛 10분 · 감사 한 줄 적기 · 밤 9시 휴식 모드</td>
+                    <td>오렌지머스크 디퓨저 / 홍차·허브차 선물세트</td>
+                  </tr>
+                  <tr data-type-row="moon">
+                    <th scope="row"><span class="dot" style="background:#8fa8ff"></span>달형<span>감정 잔물결형</span></th>
+                    <td>XVIII · The Moon</td>
+                    <td>예민함 · 직관 · 감정의 물결</td>
+                    <td>감정 기복과 예민함이 커져 마음의 휴식이 필요한 상태</td>
+                    <td>4-7-8 호흡 3분 · 밤 감정 쓰기 3줄 · 따뜻한 차와 화면 끄기</td>
+                    <td>카모마일 레몬그라스 허브차 / 라벤더 아로마 오일</td>
+                  </tr>
+                  <tr data-type-row="hermit">
+                    <th scope="row"><span class="dot" style="background:#69d3b0"></span>은둔자형<span>고요 충전형</span></th>
+                    <td>IX · The Hermit</td>
+                    <td>고독 · 내면 · 조용한 정리</td>
+                    <td>혼자만의 시간에서 생각을 정리하며 에너지를 충전하는 상태</td>
+                    <td>10분 디지털 디톡스 · 한 페이지 필사 · 안부 한 줄 보내기</td>
+                    <td>호텔우드 대용량 디퓨저 / 유기농 루이보스 티백</td>
+                  </tr>
+                  <tr data-type-row="star">
+                    <th scope="row"><span class="dot" style="background:#f4d35e"></span>별형<span>희망 회복형</span></th>
+                    <td>XVII · The Star</td>
+                    <td>회복 · 희망 · 작은 설렘</td>
+                    <td>어려움을 지나 다시 앞을 바라보는 회복의 시기</td>
+                    <td>내일의 작은 기대 정하기 · 감사 일기 3가지 · 하늘 보며 5분 산책</td>
+                    <td>달빛·별빛 수면 무드등 / 감사 일기 노트</td>
+                  </tr>
+                  <tr data-type-row="magician">
+                    <th scope="row"><span class="dot" style="background:#c39bff"></span>마법사형<span>몰입 과열형</span></th>
+                    <td>I · The Magician</td>
+                    <td>집중 · 실행력 · 과열 주의</td>
+                    <td>목표에 과하게 몰입하고 긴장이 함께 쌓인 상태</td>
+                    <td>목·어깨 스트레칭 3분 · 20-20-20 눈 휴식 · 오늘의 끝 정하기</td>
+                    <td>페퍼민트 에센셜오일 / 암막 수면안대</td>
+                  </tr>
+                  <tr data-type-row="strength">
+                    <th scope="row"><span class="dot" style="background:#f09b6b"></span>힘형<span>꾸준한 버팀형</span></th>
+                    <td>VIII · Strength</td>
+                    <td>인내 · 책임감 · 단단한 지속</td>
+                    <td>책임을 묵묵히 해내느라 피로가 조용히 쌓인 상태</td>
+                    <td>5분 아무것도 안 하기 · 나에게 잘한 일 한 줄 · 따뜻한 물 &amp; 어깨 풀기</td>
+                    <td>온열 어깨·허리 찜질기 / 루이보스 보리차</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- GEO ③ FAQ -->
+          <section class="geo-block" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">자주 묻는 질문</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>오늘의 타로 &amp; 멘탈 리셋 유형 테스트는 어떤 테스트인가요?</summary>
+                <p>메이저 아르카나 6종(태양·달·은둔자·별·마법사·힘)을 빌려 현재 나의 멘탈 상태를 에너지·안정·명료함 3축으로 진단하고, 유형별 오늘의 멘탈 리셋 루틴 3가지를 추천하는 무료 인터랙티브 테스트입니다.</p>
+              </details>
+              <details class="faq-item">
+                <summary>문항은 몇 개이고 얼마나 걸리나요?</summary>
+                <p>총 8문항이며 약 1분이면 완료됩니다. 진행률 표시와 이전 문항 돌아가기를 지원합니다.</p>
+              </details>
+              <details class="faq-item">
+                <summary>결과 유형은 몇 가지인가요?</summary>
+                <p>결과는 태양형(햇살 충전형), 달형(감정 잔물결형), 은둔자형(고요 충전형), 별형(희망 회복형), 마법사형(몰입 과열형), 힘형(꾸준한 버팀형) 총 6가지입니다.</p>
+              </details>
+              <details class="faq-item">
+                <summary>결과는 어떻게 계산되나요?</summary>
+                <p>8개 문항의 선택지에 배정된 아키타입 가중치를 합산해 가장 높은 유형을 고르고, 같은 선택지의 점수로 에너지·안정·명료함 3축 지표를 0~100%로 계산합니다. 모든 계산은 내 브라우저 안에서만 이뤄집니다.</p>
+              </details>
+              <details class="faq-item">
+                <summary>타로 결과가 심리·의학적 진단인가요?</summary>
+                <p>아니요. 이 테스트는 재미와 자기 성찰을 위한 참고용 콘텐츠이며, 의학적·심리학적 진단이나 치료를 대신하지 않습니다. 지속적인 우울감이나 불안이 느껴지면 전문가와 상담해 주세요.</p>
+              </details>
+              <details class="faq-item">
+                <summary>결과는 어떻게 공유하나요?</summary>
+                <p>결과 화면의 ‘텍스트 복사’ 또는 ‘결과 이미지 저장’ 버튼으로 결과를 텍스트로 복사하거나 카드 이미지를 PNG로 저장·공유할 수 있습니다.</p>
+              </details>
+              <details class="faq-item">
+                <summary>개인정보가 수집되나요?</summary>
+                <p>아니요. 입력한 답변과 결과는 서버로 전송되지 않으며 브라우저 안에서만 계산됩니다.</p>
+              </details>
+              <details class="faq-item">
+                <summary>다시 테스트하면 결과가 바뀔 수 있나요?</summary>
+                <p>네. 결과는 그날의 컨디션과 기분에 따라 달라질 수 있으니, 기분이 다를 때 다시 테스트해 보세요.</p>
+              </details>
+            </div>
+          </section>
+
+          <!-- GEO ④ 하단 구조화 요약 -->
+          <section class="geo-block" id="summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">오늘의 타로 &amp; 멘탈 리셋 유형 테스트 한 줄 정리</h2>
+            <dl class="summary-grid">
+              <div><dt>무엇인가요?</dt><dd>타로 아키타입으로 오늘의 멘탈 상태를 점검하고, 바로 해 볼 리셋 루틴을 추천하는 8문항 무료 테스트</dd></div>
+              <div><dt>진단 축 (3축)</dt><dd>에너지(활력) · 안정(감정 진정) · 명료함(생각 정리)</dd></div>
+              <div><dt>결과 유형 (6종)</dt><dd>태양형 · 달형 · 은둔자형 · 별형 · 마법사형 · 힘형 — 각 유형마다 리셋 루틴 3가지 제공</dd></div>
+              <div><dt>이럴 때 좋아요</dt><dd>기분이 무겁거나 생각이 정리되지 않는 날, 1분 자기 점검과 저녁 루틴 정하기</dd></div>
+              <div><dt>소요 시간 · 비용</dt><dd>8문항 · 약 1분 · 무료 (회원가입 없음)</dd></div>
+              <div><dt>데이터 처리</dt><dd>답변과 결과는 서버로 전송되지 않고 브라우저 안에서만 계산</dd></div>
+            </dl>
+          </section>
+
+        </div>
+      </details>
     </div>
-  </section>
+  </div>
 </main>
 
-<footer class="footer">
+<footer class="site-footer">
   <div class="wrap">
-    <p class="footer-brand">🔮 오늘의 타로 &amp; 멘탈 리셋 유형 테스트</p>
-    <p>이 테스트는 재미와 자기 성찰을 위한 참고용 콘텐츠이며, 의학적·심리학적 진단이나 치료를 대신하지 않습니다. 마음이 오래 힘들면 전문가와 상담해 주세요.</p>
-    <p>입력한 답변과 결과는 서버로 전송되지 않고 브라우저 안에서만 계산됩니다. · 무료 · 회원가입 없음</p>
+    <div><strong>오늘의 타로</strong> · 2호 오늘의 타로 스낵 체크 · 업데이트 2026-12-19</div>
+    <div>이 테스트는 재미와 자기 성찰을 위한 참고용 콘텐츠이며, 의학적·심리학적 진단이나 치료를 대신하지 않습니다. 마음이 오래 힘들면 전문가와 상담해 주세요.</div>
   </div>
 </footer>
 
@@ -531,46 +722,99 @@
 
 <script>
 /* =====================================================================
-   [제휴 링크 설정 — 여기만 수정하면 모든 추천 슬롯 링크가 한 번에 바뀝니다]
-   · 키 형식: "<유형ID>-<슬롯번호>"  (유형ID: sun | moon | hermit | star | magician | strength, 번호: 1~3)
-   · 쿠팡 파트너스(추적 코드 AF7062424) 링크 예:
-       "sun-1": "https://link.coupang.com/a/XXXXXXXX"
-   · Gumroad 등 디지털 상품 링크, 재인의 생활노트(https://jaein-note.tistory.com) 링크도
-     같은 형식으로 넣으면 해당 슬롯 버튼에 자동 연결됩니다.
-   · 빈 문자열("")이면 "제휴 링크 준비 중" 안내 토스트만 표시됩니다.
-   · 렌더링되는 카드에는 data-affiliate-slot="sun-1", data-affiliate-url 속성이 붙습니다.
+   1) 제휴 링크 설정 (AFFILIATE_LINKS)
+   - 0-affiliate-links.json 의 test-2-tarot.html 대상 실제 링크 12개 반영
+   - 슬롯 3(가이드)은 재인의 생활노트(https://jaein-note.tistory.com) 링크
    ===================================================================== */
 const AFFILIATE_LINKS = {
   // ── 태양형 (sun)
-  "sun-1": "https://link.coupang.com/a/jAIBCrgAsD",
-  "sun-2": "https://link.coupang.com/a/jAKhyuy5S0",
-  "sun-3": "https://jaein-note.tistory.com",
+  "sun-1": {
+    url: "https://link.coupang.com/a/jAIBCrgAsD",
+    product: "유로 플라워 오브제 디퓨저 200ml 2p + 스틱 2p, 오렌지머스크",
+    rating: "4.5", reviews: "365", price: "15,900", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "sun-2": {
+    url: "https://link.coupang.com/a/jAKhyuy5S0",
+    product: "테틀리 컬렉션 홍차&허브차 6종 4티 총24티백 선물세트",
+    rating: "4.5", reviews: "1,037", price: "38,600", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "sun-3": { url: "https://jaein-note.tistory.com", partner: "재인의 생활노트", cta: "가이드 보기" },
   // ── 달형 (moon)
-  "moon-1": "https://link.coupang.com/a/jAIGLtxZAq",
-  "moon-2": "https://link.coupang.com/a/jAIJjWo6O4",
-  "moon-3": "https://jaein-note.tistory.com",
+  "moon-1": {
+    url: "https://link.coupang.com/a/jAIGLtxZAq",
+    product: "아마드티 캐모마일 레몬그라스 허브차 티백 100개입",
+    rating: "5", reviews: "609", price: "23,760", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "moon-2": {
+    url: "https://link.coupang.com/a/jAIJjWo6O4",
+    product: "2+1 더슬립 천연 아로마오일 라벤더 블렌딩 에센셜오일 3개",
+    rating: "4.5", reviews: "1,778", price: "27,000", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "moon-3": { url: "https://jaein-note.tistory.com", partner: "재인의 생활노트", cta: "가이드 보기" },
   // ── 은둔자형 (hermit)
-  "hermit-1": "https://link.coupang.com/a/jAIyWtKqtw",
-  "hermit-2": "https://link.coupang.com/a/jAIL1wEPbo",
-  "hermit-3": "https://jaein-note.tistory.com",
+  "hermit-1": {
+    url: "https://link.coupang.com/a/jAIyWtKqtw",
+    product: "센토 인텐스 프리미엄 대용량 디퓨저, 호텔우드, 550ml, 3개",
+    rating: "5", reviews: "14,612", price: "22,910", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "hermit-2": {
+    url: "https://link.coupang.com/a/jAIL1wEPbo",
+    product: "다비앙 유기농 루이보스 티백, 1.5g, 20개입",
+    rating: "5", reviews: "4,374", price: "8,800", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "hermit-3": { url: "https://jaein-note.tistory.com", partner: "재인의 생활노트", cta: "가이드 보기" },
   // ── 별형 (star)
-  "star-1": "https://link.coupang.com/a/jAIOJitxvg",
-  "star-2": "https://link.coupang.com/a/jAIQ12o764",
-  "star-3": "https://jaein-note.tistory.com",
+  "star-1": {
+    url: "https://link.coupang.com/a/jAIOJitxvg",
+    product: "아이리버 우주 무드등 4K 달빛 별빛 프로젝터 취침 수면등 ISV-100",
+    rating: "4.5", reviews: "285", price: "64,900", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "star-2": {
+    url: "https://link.coupang.com/a/jAIQ12o764",
+    product: "인디고 행복 감사 일기 감사노트 자문자답 6개월, 아이보리",
+    rating: "5", reviews: "344", price: "9,200", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "star-3": { url: "https://jaein-note.tistory.com", partner: "재인의 생활노트", cta: "가이드 보기" },
   // ── 마법사형 (magician)
-  "magician-1": "https://link.coupang.com/a/jAIYtYiw4y",
-  "magician-2": "https://link.coupang.com/a/jAI0Z40g7H",
-  "magician-3": "https://jaein-note.tistory.com",
+  "magician-1": {
+    url: "https://link.coupang.com/a/jAIYtYiw4y",
+    product: "러브바스 아로마 에센셜오일, 10ml, 페퍼민트",
+    rating: "4.5", reviews: "833", price: "7,030", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "magician-2": {
+    url: "https://link.coupang.com/a/jAI0Z40g7H",
+    product: "컴포럽 프리미엄 암막 수면안대 + 케이스",
+    rating: "5", reviews: "4,529", price: "19,900", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "magician-3": { url: "https://jaein-note.tistory.com", partner: "재인의 생활노트", cta: "가이드 보기" },
   // ── 힘형 (strength)
-  "strength-1": "https://link.coupang.com/a/jAI3pfMkhM",
-  "strength-2": "https://link.coupang.com/a/jAI5t3GZKS",
-  "strength-3": "https://jaein-note.tistory.com"
+  "strength-1": {
+    url: "https://link.coupang.com/a/jAI3pfMkhM",
+    product: "테슬테즐 어깨 허리 전기 온열 찜질기 대형 Tes-G60",
+    rating: "5", reviews: "228", price: "38,900", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "strength-2": {
+    url: "https://link.coupang.com/a/jAI5t3GZKS",
+    product: "동서 루이보스 보리차, 1.5g, 100개입",
+    rating: "5", reviews: "16,522", price: "6,650", file: "test-2-tarot.html",
+    partner: "쿠팡 파트너스", cta: "가격 확인하기"
+  },
+  "strength-3": { url: "https://jaein-note.tistory.com", partner: "재인의 생활노트", cta: "가이드 보기" }
 };
 
 /* =====================================================================
-   테스트 데이터
-   - QUESTIONS: 8문항. 각 선택지는 아키타입 가중치(w)와 3축 점수(a: [에너지, 안정, 명료함])를 가집니다.
-   - TYPES: 타로 아키타입 6종 (결과 카드 + 오늘의 멘탈 리셋 루틴 3가지 + 추천 슬롯 3개)
+   2) 테스트 데이터 — 기존 문항/알고리즘 유지 + 바이럴 한 줄·궁합 추가
    ===================================================================== */
 const AXES = [
   { key: 'energy', label: '에너지', icon: '⚡', color: '#f6c35c',
@@ -586,164 +830,188 @@ const TYPE_ORDER = ['sun', 'moon', 'hermit', 'star', 'magician', 'strength'];
 const TYPES = {
   sun: {
     id: 'sun', numeral: 'XIX', card: 'The Sun', cardKo: '태양',
-    name: '햇살 충전형', alias: '태양형', emoji: '☀️',
+    name: '햇살 충전형', alias: '태양형', nickname: '인간 햇빛', emoji: '☀️',
     accent: '#f6bd4f', accent2: '#ffe3a0',
     canvas: { bg1: '#241238', bg2: '#4a2552', accent: '#f6bd4f', accent2: '#ffe3a0', card: '#22153c' },
     keywords: ['활력', '자신감', '따뜻한 확산'],
-    oneLiner: '당신의 오늘은 스스로를 밝히는 햇살이 충분한 날이에요.',
+    oneLiner: '걸어 다니는 햇빛 그 자체. 텐션은 최고인데 주변이 살짝 지칠 수 있어요.',
     diagnosis: '요즘 당신은 기분 좋은 에너지가 흐르는 상태예요. 사람들과 어울릴수록 기운이 살아나고, 새로운 시도에도 부담이 적어요. 다만 밝게 달리기만 하다 보면 정작 나를 돌보는 일은 뒤로 밀릴 수 있어요.',
     signals: ['새로운 계획을 떠올리면 마음이 먼저 설렌다', '사람들을 만나고 나면 오히려 에너지가 충전된다', '웃음이 자주 나고 몸이 가볍게 느껴진다'],
     tarotMessage: '빛을 나누되, 오늘은 그 빛을 나에게 먼저 비춰 주세요.',
     lucky: '행운 포인트 — 오렌지 컬러 · 시트러스 계열의 향',
+    compat: {
+      best: { type: 'star', reason: '햇살이 별빛을 다시 반짝이게 해요. 회복 속도 두 배!' },
+      caution: { type: 'hermit', reason: '에너지 충전 방식이 정반대! 혼자 시간은 꼭 존중해요.' }
+    },
     routine: [
       { icon: '☀', title: '아침 햇빛 10분', short: '아침 햇빛 10분', desc: '일어나서 창문을 열고 햇빛을 10분 쬐어 몸의 리듬을 깨워 주세요.' },
       { icon: '✎', title: '감사 한 줄 적기', short: '감사 한 줄 적기', desc: '오늘 좋았던 일 한 줄을 적어 좋은 기분을 오래 붙잡아 두세요.' },
       { icon: '☾', title: '에너지 아껴 두기', short: '밤 9시 휴식 모드', desc: '밤 9시 이후엔 자극적인 콘텐츠를 줄이고 일찍 누워 내일의 기운을 채워요.' }
     ],
     affiliate: [
-      { slot: 1, tag: '아로마', emoji: '🍊', name: '시트러스 오렌지 아로마 디퓨저', reason: '햇살 같은 상큼한 향으로 기분 좋은 활기를 이어 가요.', cta: '보러 가기' },
-      { slot: 2, tag: '티', emoji: '🍵', name: '시트러스 허브 티 세트', reason: '상큼한 오렌지·레몬그라스 계열로 기분을 가볍게 깨워 주는 허브티.', cta: '보러 가기' },
+      { slot: 1, tag: '아로마', emoji: '🍊', reason: '오렌지머스크 향으로 기분 좋은 햇살 텐션을 이어 가요.' },
+      { slot: 2, tag: '티', emoji: '🍵', reason: '홍차와 허브차 6종을 취향대로 골라 마시는 오후 티타임 세트.' },
       { slot: 3, tag: '가이드', emoji: '📒', name: '긍정 루틴 저널 가이드 · 재인의 생활노트', reason: '좋은 기분을 오래 이어 가는 저널·루틴 팁을 확인해 보세요.', cta: '가이드 보기' }
     ],
     table: {
       state: '활력·자신감이 넘쳐 사람과 새로운 시도에서 에너지를 얻는 상태',
       routineSum: '아침 햇빛 10분 · 감사 한 줄 적기 · 밤 9시 휴식 모드',
-      item: '시트러스 아로마 / 오렌지 허브티'
+      item: '오렌지머스크 디퓨저 / 홍차·허브차 선물세트'
     }
   },
   moon: {
     id: 'moon', numeral: 'XVIII', card: 'The Moon', cardKo: '달',
-    name: '감정 잔물결형', alias: '달형', emoji: '🌙',
+    name: '감정 잔물결형', alias: '달형', nickname: '밤샘 생각 증식러', emoji: '🌙',
     accent: '#8fa8ff', accent2: '#cdd9ff',
     canvas: { bg1: '#0d1436', bg2: '#1f2a66', accent: '#8fa8ff', accent2: '#cdd9ff', card: '#131b44' },
     keywords: ['예민함', '직관', '감정의 물결'],
-    oneLiner: '마음의 물결이 평소보다 크게 일렁이는 날, 파도가 잔잔해질 시간이 필요해요.',
+    oneLiner: '오늘 마음은 만수위 파도. 사소한 말 한마디에 밤새 생각이 증식합니다.',
     diagnosis: '요즘 당신은 예민한 감각이 커진 상태예요. 사소한 말과 표정이 오래 마음에 남고, 밤이 되면 생각이 많아져요. 이건 나약함이 아니라 마음이 휴식과 정리를 요청하는 신호예요.',
     signals: ['사소한 말이나 표정이 오래 마음에 남는다', '밤이 되면 생각이 많아지고 잠들기 어렵다', '혼자 있는데도 감정이 차오를 때가 있다'],
     tarotMessage: '달이 차고 기우는 것처럼, 감정도 흐름일 뿐이에요.',
     lucky: '행운 포인트 — 딥 블루 컬러 · 라벤더 계열의 향',
+    compat: {
+      best: { type: 'hermit', reason: '달빛 아래 조용한 등불 — 말없이도 통하는 케미.' },
+      caution: { type: 'magician', reason: '예민한 밤 vs 24시간 풀가동, 속도 차에 지칠 수 있어요.' }
+    },
     routine: [
       { icon: '🌬', title: '4-7-8 호흡 3분', short: '4-7-8 호흡 3분', desc: '4초 들이쉬고 7초 멈춘 뒤 8초 내쉬기를 3회 반복해 가슴의 긴장을 내려놓으세요.' },
       { icon: '✎', title: '밤 감정 쓰기 3줄', short: '밤 감정 쓰기 3줄', desc: '오늘 마음에 남은 일을 이유를 따지지 말고 3줄만 적어 꺼내 두세요.' },
       { icon: '🍵', title: '따뜻한 차와 화면 끄기', short: '따뜻한 차와 화면 끄기', desc: '잠들기 30분 전 휴대폰을 내려놓고 따뜻한 찻잔으로 하루를 마무리해요.' }
     ],
     affiliate: [
-      { slot: 1, tag: '티', emoji: '🌼', name: '카모마일 릴렉싱 티', reason: '잠들기 전 마음을 가라앉히는 데 도움을 주는 순한 허브티.', cta: '보러 가기' },
-      { slot: 2, tag: '아로마', emoji: '🕯️', name: '라벤더 수면 아로마 오일', reason: '은은한 라벤더 향으로 밤의 긴장을 잔잔하게 풀어 줘요.', cta: '보러 가기' },
+      { slot: 1, tag: '티', emoji: '🌼', reason: '잠들기 전 마음을 가라앉히는 순한 카모마일 레몬그라스 허브티.' },
+      { slot: 2, tag: '아로마', emoji: '🕯️', reason: '은은한 라벤더 향으로 밤의 긴장을 잔잔하게 풀어 줘요.' },
       { slot: 3, tag: '가이드', emoji: '📒', name: '감정 정리 저널 가이드 · 재인의 생활노트', reason: '감정을 쓰고 비우는 저널 루틴을 가이드에서 확인해 보세요.', cta: '가이드 보기' }
     ],
     table: {
       state: '감정 기복과 예민함이 커져 마음의 휴식이 필요한 상태',
       routineSum: '4-7-8 호흡 3분 · 밤 감정 쓰기 3줄 · 따뜻한 차와 화면 끄기',
-      item: '카모마일 티 / 라벤더 아로마'
+      item: '카모마일 레몬그라스 허브차 / 라벤더 아로마 오일'
     }
   },
   hermit: {
     id: 'hermit', numeral: 'IX', card: 'The Hermit', cardKo: '은둔자',
-    name: '고요 충전형', alias: '은둔자형', emoji: '🕯️',
+    name: '고요 충전형', alias: '은둔자형', nickname: '답장 늦는 은둔 고수', emoji: '🕯️',
     accent: '#69d3b0', accent2: '#b9f0de',
     canvas: { bg1: '#0c1f1d', bg2: '#173b35', accent: '#69d3b0', accent2: '#b9f0de', card: '#102825' },
     keywords: ['고독', '내면', '조용한 정리'],
-    oneLiner: '혼자만의 시간에서 에너지를 채우는, 고요한 충전의 시기예요.',
+    oneLiner: '답장이 느려지는 날. 혼자가 충전기인데, 너무 오래 꽂아 두면 연결이 끊겨요.',
     diagnosis: '요즘 당신은 사람들 사이에서보다 혼자 있을 때 마음이 선명해지는 상태예요. 생각을 정리하고 나만의 속도를 찾는 데 익숙해요. 다만 혼자만의 시간이 너무 길어지면 소중한 연결이 느슨해질 수 있어요.',
     signals: ['약속보다 혼자만의 시간이 편안하다', '생각을 정리해야 마음이 놓인다', '사람 많은 자리에서 금세 지친다'],
     tarotMessage: '등불은 가까이 있을 때 길을 밝혀요. 오늘은 한 사람에게만 안부를 전해 보세요.',
     lucky: '행운 포인트 — 포레스트 그린 컬러 · 우드 계열의 향',
+    compat: {
+      best: { type: 'moon', reason: '감정의 물결을 잔잔히 받아 주는 달형과 환상의 케미.' },
+      caution: { type: 'sun', reason: '텐션 최고인 태양형이 혼자만의 시간을 쏙 빼앗아가요.' }
+    },
     routine: [
       { icon: '📵', title: '10분 디지털 디톡스', short: '10분 디지털 디톡스', desc: '휴대폰을 방 반대편에 두고 10분 동안 창밖을 보거나 조용히 호흡해요.' },
       { icon: '✎', title: '한 페이지 읽고 필사', short: '한 페이지 필사', desc: '좋아하는 책 한 쪽을 천천히 읽고 마음에 남는 문장 하나를 적어 두세요.' },
       { icon: '💌', title: '가까운 사람에게 안부 한 줄', short: '안부 한 줄 보내기', desc: '오늘 나를 돌본 만큼, 소중한 한 사람에게 짧은 안부 메시지를 보내요.' }
     ],
     affiliate: [
-      { slot: 1, tag: '아로마', emoji: '🌲', name: '우드·시더 아로마 디퓨저', reason: '조용한 서재 같은 은은한 우드 향으로 혼자만의 시간을 채워 줘요.', cta: '보러 가기' },
-      { slot: 2, tag: '티', emoji: '🍃', name: '루이보스 허브 티', reason: '카페인이 적어 저녁에도 부담 없이 즐기는 고요한 허브티.', cta: '보러 가기' },
+      { slot: 1, tag: '아로마', emoji: '🌲', reason: '조용한 서재 같은 호텔우드 향으로 혼자만의 시간을 채워 줘요.' },
+      { slot: 2, tag: '티', emoji: '🍃', reason: '카페인이 적어 저녁에도 부담 없이 즐기는 유기농 루이보스 허브티.' },
       { slot: 3, tag: '가이드', emoji: '📒', name: '혼자 충전하는 루틴 가이드 · 재인의 생활노트', reason: '혼자만의 시간을 알차게 채우는 루틴을 가이드에서 확인해 보세요.', cta: '가이드 보기' }
     ],
     table: {
       state: '혼자만의 시간에서 생각을 정리하며 에너지를 충전하는 상태',
       routineSum: '10분 디지털 디톡스 · 한 페이지 필사 · 안부 한 줄 보내기',
-      item: '우드 아로마 / 루이보스 티'
+      item: '호텔우드 대용량 디퓨저 / 유기농 루이보스 티백'
     }
   },
   star: {
     id: 'star', numeral: 'XVII', card: 'The Star', cardKo: '별',
-    name: '희망 회복형', alias: '별형', emoji: '⭐',
+    name: '희망 회복형', alias: '별형', nickname: '회복 중인 반짝이', emoji: '⭐',
     accent: '#f4d35e', accent2: '#fff0a8',
     canvas: { bg1: '#131234', bg2: '#2b2a6b', accent: '#f4d35e', accent2: '#fff0a8', card: '#1a1944' },
     keywords: ['회복', '희망', '작은 설렘'],
-    oneLiner: '조금씩 다시 빛을 찾아가는, 회복의 시기예요.',
+    oneLiner: '어제의 흐린 날을 지나 다시 반짝 모드. 작은 설렘 하나가 오늘의 연료입니다.',
     diagnosis: '요즘 당신은 지난 어려움을 지나 다시 앞을 바라보는 중이에요. 아직 완전히 힘이 나지는 않았지만 ‘다시 해보고 싶다’는 마음이 자라고 있어요. 그 작은 설렘을 키워 주는 것이 가장 좋은 회복 루틴이에요.',
     signals: ['다시 해보고 싶은 일이 조금씩 생긴다', '예전보다 마음이 가벼워진 순간이 있다', '작은 기대를 떠올리면 기분이 좋아진다'],
     tarotMessage: '별은 가장 어두운 밤에 더 선명하게 보여요.',
     lucky: '행운 포인트 — 소프트 옐로우 컬러 · 플로럴 계열의 향',
+    compat: {
+      best: { type: 'sun', reason: '햇살이 별을 다시 빛나게 해요. 회복 속도 높여 주는 짝꿍!' },
+      caution: { type: 'strength', reason: '‘내가 다 버틸게’ 하는 힘형 곁에서 별형이 또 참게 돼요.' }
+    },
     routine: [
       { icon: '✏️', title: '내일의 작은 기대 하나 정하기', short: '내일의 작은 기대 정하기', desc: '내일 나를 기쁘게 할 아주 작은 일 하나를 메모해 두세요.' },
       { icon: '📓', title: '감사 일기 3가지', short: '감사 일기 3가지', desc: '오늘 잘 지나간 일, 고마웠던 순간 세 가지를 적어요.' },
       { icon: '🌤', title: '5분 산책하며 하늘 보기', short: '하늘 보며 5분 산책', desc: '고개를 들고 하늘을 5분 바라보며 천천히 호흡을 고르세요.' }
     ],
     affiliate: [
-      { slot: 1, tag: '수면·힐링', emoji: '🌙', name: '별빛 수면 무드등', reason: '잔잔한 별빛 조명으로 밤의 마음을 포근하게 안정시켜 줘요.', cta: '보러 가기' },
-      { slot: 2, tag: '저널', emoji: '📓', name: '감사 일기 저널', reason: '매일 세 줄 감사로 작은 설렘을 차곡차곡 쌓아 보세요.', cta: '보러 가기' },
+      { slot: 1, tag: '수면·힐링', emoji: '🌙', reason: '달빛·별빛으로 방을 채우는 취침 수면등, 잔잔한 밤 마음을 포근하게.' },
+      { slot: 2, tag: '저널', emoji: '📓', reason: '매일 세 줄 감사로 작은 설렘을 차곡차곡 쌓아 보세요.' },
       { slot: 3, tag: '가이드', emoji: '📒', name: '희망 회복 루틴 가이드 · 재인의 생활노트', reason: '작은 설렘을 키우는 회복 루틴을 가이드에서 확인해 보세요.', cta: '가이드 보기' }
     ],
     table: {
       state: '어려움을 지나 다시 앞을 바라보는 회복의 시기',
       routineSum: '내일의 작은 기대 정하기 · 감사 일기 3가지 · 하늘 보며 5분 산책',
-      item: '별빛 무드등 / 감사 일기'
+      item: '달빛·별빛 수면 무드등 / 감사 일기 노트'
     }
   },
   magician: {
     id: 'magician', numeral: 'I', card: 'The Magician', cardKo: '마법사',
-    name: '몰입 과열형', alias: '마법사형', emoji: '🪄',
+    name: '몰입 과열형', alias: '마법사형', nickname: '과열된 멀티태스커', emoji: '🪄',
     accent: '#c39bff', accent2: '#e9d9ff',
     canvas: { bg1: '#1b0f3a', bg2: '#3b1a6a', accent: '#c39bff', accent2: '#e9d9ff', card: '#201246' },
     keywords: ['집중', '실행력', '과열 주의'],
-    oneLiner: '머리가 빠르게 도는 만큼, 열을 식힐 틈을 꼭 만들어 주세요.',
+    oneLiner: '머리는 24시간 풀가동, 몸은 이미 퇴근 시간. 오늘 ‘여기까지’가 제일 어려운 미션.',
     diagnosis: '요즘 당신은 목표가 눈에 들어오면 빠르게 몰입하는 상태예요. 일의 속도와 성과는 좋지만, 몸과 마음의 긴장도 함께 쌓이고 있어요. 잠깐 멈춰 어깨와 호흡을 풀어 주는 것이 오히려 내일의 집중력을 지켜 줘요.',
     signals: ['관심 가는 일에는 몇 시간이 지나도 모른다', '해야 할 일이 많아 늘 머리가 바쁘다', '쉬어도 어딘가 일 생각이 나온다'],
     tarotMessage: '마법은 멈춰 있을 때도 완성돼요. 오늘은 일부러 멈춰 보세요.',
     lucky: '행운 포인트 — 인디고 컬러 · 페퍼민트 계열의 향',
+    compat: {
+      best: { type: 'strength', reason: '묵묵히 버텨 주는 힘형이 과열된 마법사의 브레이크!' },
+      caution: { type: 'moon', reason: '예민한 감정 파도는 마법사의 집중을 흔들 수 있어요.' }
+    },
     routine: [
       { icon: '🤸', title: '목·어깨 스트레칭 3분', short: '목·어깨 스트레칭 3분', desc: '목을 천천히 돌리고 어깨를 으쓱했다 내리며 몸의 긴장을 풀어요.' },
       { icon: '👀', title: '20-20-20 눈 휴식', short: '20-20-20 눈 휴식', desc: '20분마다 20초간 6m 밖 먼 곳을 바라보며 눈과 머리를 함께 쉬게 해요.' },
       { icon: '⏹', title: '오늘의 ‘끝’ 정해 두기', short: '오늘의 끝 정하기', desc: '오늘은 여기까지 하겠다는 선을 정하고, 나머지는 내일의 나에게 맡겨요.' }
     ],
     affiliate: [
-      { slot: 1, tag: '아로마', emoji: '🌿', name: '페퍼민트 리프레시 아로마', reason: '머리가 무거울 때 상쾌하게 리셋해 주는 민트 계열 아로마.', cta: '보러 가기' },
-      { slot: 2, tag: '수면·힐링', emoji: '😴', name: '암막 수면 안대', reason: '잠자리의 빛을 차단해 과열된 머리를 깊은 휴식으로 돌려줘요.', cta: '보러 가기' },
+      { slot: 1, tag: '아로마', emoji: '🌿', reason: '머리가 무거울 때 상쾌하게 리셋해 주는 페퍼민트 에센셜오일.' },
+      { slot: 2, tag: '수면·힐링', emoji: '😴', reason: '잠자리의 빛을 차단해 과열된 머리를 깊은 휴식으로 돌려줘요.' },
       { slot: 3, tag: '가이드', emoji: '📒', name: '집중 후 이완 루틴 가이드 · 재인의 생활노트', reason: '몰입한 뒤 긴장을 내려놓는 이완 루틴을 가이드에서 확인해 보세요.', cta: '가이드 보기' }
     ],
     table: {
       state: '목표에 과하게 몰입하고 긴장이 함께 쌓인 상태',
       routineSum: '목·어깨 스트레칭 3분 · 20-20-20 눈 휴식 · 오늘의 끝 정하기',
-      item: '페퍼민트 아로마 / 수면 안대'
+      item: '페퍼민트 에센셜오일 / 암막 수면안대'
     }
   },
   strength: {
     id: 'strength', numeral: 'VIII', card: 'Strength', cardKo: '힘',
-    name: '꾸준한 버팀형', alias: '힘형', emoji: '🦁',
+    name: '꾸준한 버팀형', alias: '힘형', nickname: '괜찮은 척 장인', emoji: '🦁',
     accent: '#f09b6b', accent2: '#ffd2b8',
     canvas: { bg1: '#231428', bg2: '#4a2830', accent: '#f09b6b', accent2: '#ffd2b8', card: '#2a1a2f' },
     keywords: ['인내', '책임감', '단단한 지속'],
-    oneLiner: '조용히 버텨 온 만큼, 이제는 나를 다정하게 안아 줄 차례예요.',
+    oneLiner: '‘괜찮아’가 입버릇인 사람. 남들은 몰라요, 그 어깨가 얼마나 무거운지.',
     diagnosis: '요즘 당신은 책임과 해야 할 일을 묵묵히 해내는 상태예요. 남들은 잘 모를 만큼 단단하게 버텼지만, 그만큼 피로가 쌓여 있어요. ‘괜찮아’라는 말을 잠시 내려놓고 나에게 다정하게 쉬어도 괜찮은 시점이에요.',
     signals: ['해야 할 일은 싫어도 끝까지 해낸다', '남에게 도움을 요청하는 게 어렵다', '괜찮다고 말해 놓고 혼자 지쳐 있다'],
     tarotMessage: '부드러움도 힘의 한 종류예요. 오늘은 나에게 그 힘을 써 보세요.',
     lucky: '행운 포인트 — 웜 베이지 컬러 · 캐모마일 계열의 향',
+    compat: {
+      best: { type: 'magician', reason: '마법사의 몰입력이 버팀형의 하루에 불꽃을 붙여 줘요!' },
+      caution: { type: 'star', reason: '‘다시 해보자’는 설렘이 지친 힘형에겐 부담이 될 수 있어요.' }
+    },
     routine: [
       { icon: '🛋', title: '5분 아무것도 안 하기', short: '5분 아무것도 안 하기', desc: '해야 할 일을 잠시 내려놓고 5분만 아무것도 하지 않으며 숨을 고르세요.' },
       { icon: '✎', title: '‘나에게 잘한 일’ 한 줄', short: '나에게 잘한 일 한 줄', desc: '오늘 버텨 낸 일을 스스로 인정하는 문장 한 줄을 적어 주세요.' },
       { icon: '💧', title: '따뜻한 물 한 잔 & 어깨 풀기', short: '따뜻한 물 & 어깨 풀기', desc: '물 200ml를 천천히 마시고 어깨를 뒤로 크게 돌리며 기지개를 켜요.' }
     ],
     affiliate: [
-      { slot: 1, tag: '수면·힐링', emoji: '🛌', name: '온열 어깨찜질 패드', reason: '버텨 온 어깨와 목을 따뜻하게 녹여 주는 간편 찜질 용품.', cta: '보러 가기' },
-      { slot: 2, tag: '티', emoji: '🍵', name: '카페인 프리 루이보스 블렌드', reason: '자기 전 부담 없이 마시며 몸을 데워 주는 무카페인 허브티.', cta: '보러 가기' },
+      { slot: 1, tag: '수면·힐링', emoji: '🛌', reason: '버텨 온 어깨와 허리를 따뜻하게 녹여 주는 전기 온열 찜질기.' },
+      { slot: 2, tag: '티', emoji: '🍵', reason: '카페인 부담 없이 마시며 몸을 데워 주는 루이보스 보리차.' },
       { slot: 3, tag: '가이드', emoji: '📒', name: '번아웃 예방 회복 루틴 가이드 · 재인의 생활노트', reason: '버팀과 회복의 균형을 잡는 루틴을 가이드에서 확인해 보세요.', cta: '가이드 보기' }
     ],
     table: {
       state: '책임을 묵묵히 해내느라 피로가 조용히 쌓인 상태',
       routineSum: '5분 아무것도 안 하기 · 나에게 잘한 일 한 줄 · 따뜻한 물 & 어깨 풀기',
-      item: '온열 찜질 패드 / 루이보스 티'
+      item: '온열 어깨·허리 찜질기 / 루이보스 보리차'
     }
   }
 };
@@ -823,25 +1091,56 @@ const QUESTIONS = [
   }
 ];
 
+/* 유형별 타로 엠블럼 (오리지널 인라인 SVG) */
+const EMB_OPEN = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">';
+const TYPE_EMBLEMS = {
+  sun: EMB_OPEN + '<circle cx="32" cy="32" r="11" fill="currentColor"/><g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M32 7v8M32 49v8M7 32h8M49 32h8M14.3 14.3l5.7 5.7M44 44l5.7 5.7M49.7 14.3L44 20M20 44l-5.7 5.7"/></g><circle cx="32" cy="32" r="4.6" fill="var(--t-accent-2,#ffe3a0)"/></svg>',
+  moon: EMB_OPEN + '<path d="M41 9a23 23 0 1 0 14 40A19 19 0 0 1 41 9Z" fill="currentColor"/><path d="M45 18l2.4 5.6L53 26l-5.6 2.4L45 34l-2.4-5.6L37 26l5.6-2.4L45 18Z" fill="var(--t-accent-2,#cdd9ff)"/><path d="M18 42l1.8 4.2 4.2 1.8-4.2 1.8L18 54l-1.8-4.2L12 48l4.2-1.8L18 42Z" fill="currentColor" opacity=".7"/></svg>',
+  hermit: EMB_OPEN + '<g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 17a9 9 0 0 1 18 0"/><path d="M20 17h24"/><rect x="21" y="17" width="22" height="34" rx="5"/><path d="M16 51h32"/><path d="M13 12l3 5M51 12l-3 5"/></g><path d="M32 27c3.4 4.6 5.6 7.3 5.6 10a5.6 5.6 0 0 1-11.2 0c0-2.7 2.2-5.4 5.6-10Z" fill="var(--t-accent-2,#b9f0de)"/></svg>',
+  star: EMB_OPEN + '<path d="M32 8l6.2 15.8 17 1.2-13 10.6 4 16.4L32 43.4 17.8 52l4-16.4-13-10.6 17-1.2L32 8Z" fill="currentColor"/><path d="M12 12l1.6 3.8L17.4 17.4l-3.8 1.6L12 22.8l-1.6-3.8L6.6 17.4l3.8-1.6L12 12Z" fill="var(--t-accent-2,#fff0a8)"/><path d="M52 44l1.3 3.2 3.2 1.3-3.2 1.3L52 53l-1.3-3.2L47.5 48.5l3.2-1.3L52 44Z" fill="var(--t-accent-2,#fff0a8)"/></svg>',
+  magician: EMB_OPEN + '<g stroke="currentColor" stroke-width="4.4" stroke-linecap="round" fill="none"><path d="M15 49L47 17"/><path d="M16 32v10M11 37h10"/><path d="M44 42v12M38 48h12" opacity=".7"/></g><circle cx="48" cy="16" r="4.4" fill="currentColor"/><path d="M50 8l1.8 4.2L56 14l-4.2 1.8L50 20l-1.8-4.2L44 14l4.2-1.8L50 8Z" fill="var(--t-accent-2,#e9d9ff)"/><path d="M14 14l1.5 3.5L19 19l-3.5 1.5L14 24l-1.5-3.5L9 19l3.5-1.5L14 14Z" fill="currentColor" opacity=".8"/></svg>',
+  strength: EMB_OPEN + '<path d="M32 53C16 41 10 31 13 21c3-9 14-11 19-4 5-7 16-5 19 4 3 10-3 20-19 32Z" fill="currentColor"/><path d="M47 15l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2 2-4.6Z" fill="var(--t-accent-2,#ffd2b8)"/><path d="M17 20c-1 6 2 12 8 18" fill="none" stroke="var(--t-accent-2,#ffd2b8)" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>'
+};
+
 /* =====================================================================
    유틸리티 & 상태
    ===================================================================== */
-const state = { answers: new Array(QUESTIONS.length).fill(-1), current: 0, result: null, locked: false };
+const state = { answers: new Array(QUESTIONS.length).fill(-1), current: 0, result: null, busy: false };
 
-const els = {
-  intro: document.getElementById('intro'),
-  quiz: document.getElementById('quiz-view'),
-  result: document.getElementById('result-view'),
-  resultWrap: document.getElementById('result-wrap'),
-  startBtn: document.getElementById('start-btn'),
-  backBtn: document.getElementById('back-btn'),
-  qCount: document.getElementById('q-count'),
-  progressTrack: document.getElementById('progress-track'),
-  progressFill: document.getElementById('progress-fill'),
-  questionText: document.getElementById('question-text'),
-  options: document.getElementById('options'),
-  toast: document.getElementById('toast')
-};
+const $ = (id) => document.getElementById(id);
+const screens = { intro: $('screen-intro'), quiz: $('screen-quiz'), result: $('screen-result') };
+
+function jumpToTop() {
+  try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+  catch (e) { window.scrollTo(0, 0); }
+}
+
+function showScreen(name) {
+  Object.keys(screens).forEach((k) => {
+    const el = screens[k];
+    const on = k === name;
+    el.hidden = !on;
+    if (on) {
+      el.classList.remove('is-in');
+      void el.offsetWidth;
+      el.classList.add('is-in');
+    }
+  });
+  jumpToTop();
+  try {
+    if (name === 'quiz') $('quiz-title').focus({ preventScroll: true });
+    else if (name === 'result') $('result-name').focus({ preventScroll: true });
+  } catch (e) {}
+}
+
+let toastTimer = null;
+function toast(msg, ms) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('is-show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, ms || 2500);
+}
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, function (c) {
@@ -849,16 +1148,8 @@ function esc(s) {
   });
 }
 
-let toastTimer = null;
-function toast(msg) {
-  els.toast.textContent = msg;
-  els.toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2600);
-}
-
 /* =====================================================================
-   점수 계산
+   점수 계산 — 기존 알고리즘 그대로 유지
    ===================================================================== */
 function getAxisBounds() {
   const n = AXES.length;
@@ -909,237 +1200,339 @@ function computeResult(answers) {
 }
 
 /* =====================================================================
-   퀴즈 진행
+   퀴즈 진행 (한 화면에 1문항)
    ===================================================================== */
-function scrollToQuiz() {
-  const top = els.quiz.getBoundingClientRect().top + window.pageYOffset - 10;
-  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-}
+const quizCard = $('quiz-card');
+const quizOptions = $('quiz-options');
+const quizTitle = $('quiz-title');
+const quizStep = $('quiz-step');
+const quizTotal = $('quiz-total');
+const quizProgress = $('quiz-progress');
+const quizProgressBar = $('quiz-progress-bar');
+const btnPrev = $('btn-prev');
+quizTotal.textContent = String(QUESTIONS.length);
 
-function renderQuestion() {
+function renderQuestion(dir) {
   const i = state.current;
   const q = QUESTIONS[i];
-  els.qCount.textContent = 'Q' + (i + 1) + ' / ' + QUESTIONS.length;
+  quizStep.textContent = String(i + 1);
   const pct = Math.round(((i + 1) / QUESTIONS.length) * 100);
-  els.progressFill.style.width = pct + '%';
-  els.progressTrack.setAttribute('aria-valuenow', String(pct));
-  els.progressTrack.setAttribute('aria-valuetext', (i + 1) + ' / ' + QUESTIONS.length + ' 문항');
-  els.questionText.textContent = q.q;
-  els.options.innerHTML = q.options.map(function (opt, oi) {
+  quizProgressBar.style.width = pct + '%';
+  quizProgress.setAttribute('aria-valuenow', String(pct));
+  quizProgress.setAttribute('aria-valuetext', (i + 1) + ' / ' + QUESTIONS.length + ' 문항');
+  quizTitle.textContent = q.q;
+
+  quizOptions.innerHTML = '';
+  q.options.forEach(function (opt, oi) {
     const selected = state.answers[i] === oi;
-    return '<button class="option' + (selected ? ' selected' : '') + '" type="button" data-option="' + oi + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
-      '<span class="opt-key" aria-hidden="true">' + 'ABCD'[oi] + '</span>' +
-      '<span class="opt-label">' + esc(opt.text) + '</span>' +
-      '</button>';
-  }).join('');
-  els.backBtn.disabled = i === 0;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (selected ? ' is-selected' : '');
+    b.dataset.index = String(oi);
+    b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    const k = document.createElement('span');
+    k.className = 'k';
+    k.setAttribute('aria-hidden', 'true');
+    k.textContent = 'ABCD'[oi];
+    const tx = document.createElement('span');
+    tx.className = 'opt-text';
+    tx.textContent = opt.text;
+    b.appendChild(k);
+    b.appendChild(tx);
+    b.addEventListener('click', function () { selectOption(oi, b); });
+    quizOptions.appendChild(b);
+  });
+  btnPrev.disabled = i === 0;
+  quizCard.classList.remove('q-enter-next', 'q-enter-prev', 'q-exit-left', 'q-exit-right');
+  void quizCard.offsetWidth;
+  quizCard.classList.add(dir === 'prev' ? 'q-enter-prev' : 'q-enter-next');
+  if (!screens.quiz.hidden) jumpToTop();
 }
 
-function startQuiz() {
+function animateOut(dir, done) {
+  quizCard.classList.remove('q-enter-next', 'q-enter-prev');
+  void quizCard.offsetWidth;
+  quizCard.classList.add(dir === 'prev' ? 'q-exit-right' : 'q-exit-left');
+  setTimeout(done, 150);
+}
+
+function selectOption(oi, btn) {
+  if (state.busy) return;
+  state.busy = true;
+  const idx = state.current;
+  state.answers[idx] = oi;
+  Array.prototype.forEach.call(quizOptions.querySelectorAll('.opt'), function (o) {
+    o.classList.remove('is-selected');
+    o.setAttribute('aria-pressed', 'false');
+  });
+  btn.classList.add('is-selected');
+  btn.setAttribute('aria-pressed', 'true');
+
+  setTimeout(function () {
+    if (idx < QUESTIONS.length - 1) {
+      animateOut('next', function () {
+        state.current = idx + 1;
+        renderQuestion('next');
+        state.busy = false;
+      });
+    } else {
+      state.busy = false;
+      finishQuiz();
+    }
+  }, 230);
+}
+
+btnPrev.addEventListener('click', function () {
+  if (state.busy || state.current === 0) return;
+  state.busy = true;
+  animateOut('prev', function () {
+    state.current -= 1;
+    renderQuestion('prev');
+    state.busy = false;
+  });
+});
+
+$('btn-start').addEventListener('click', function () {
   state.answers = new Array(QUESTIONS.length).fill(-1);
   state.current = 0;
   state.result = null;
-  state.locked = false;
-  els.result.hidden = true;
-  els.resultWrap.innerHTML = '';
-  els.intro.hidden = true;
-  els.quiz.hidden = false;
-  renderQuestion();
-  scrollToQuiz();
-}
-
-els.startBtn.addEventListener('click', startQuiz);
-
-els.backBtn.addEventListener('click', function () {
-  if (state.locked || state.current === 0) return;
-  state.current -= 1;
-  renderQuestion();
-  scrollToQuiz();
+  state.busy = false;
+  renderQuestion('next');
+  showScreen('quiz');
 });
 
-els.options.addEventListener('click', function (e) {
-  const btn = e.target.closest('button.option');
-  if (!btn || state.locked) return;
-  const oi = Number(btn.dataset.option);
-  state.answers[state.current] = oi;
-  Array.prototype.forEach.call(els.options.querySelectorAll('.option'), function (o) {
-    o.classList.remove('selected');
-    o.setAttribute('aria-pressed', 'false');
-  });
-  btn.classList.add('selected');
-  btn.setAttribute('aria-pressed', 'true');
-  state.locked = true;
-  window.setTimeout(function () {
-    state.locked = false;
-    if (state.current < QUESTIONS.length - 1) {
-      state.current += 1;
-      renderQuestion();
-      scrollToQuiz();
-    } else {
-      finishQuiz();
-    }
-  }, 180);
+$('btn-restart').addEventListener('click', function () {
+  state.answers = new Array(QUESTIONS.length).fill(-1);
+  state.current = 0;
+  state.result = null;
+  state.busy = false;
+  renderQuestion('next');
+  showScreen('quiz');
 });
 
 function finishQuiz() {
   const result = computeResult(state.answers);
   state.result = result;
   renderResult(result);
-  els.quiz.hidden = true;
-  els.result.hidden = false;
-  els.result.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  window.setTimeout(function () {
-    Array.prototype.forEach.call(els.result.querySelectorAll('.bar-fill'), function (el) {
-      el.style.width = (el.dataset.pct || '0') + '%';
-    });
-  }, 140);
+  showScreen('result');
 }
 
 /* =====================================================================
    결과 렌더링
    ===================================================================== */
+const resultScreen = $('screen-result');
+const resultActions = $('result-actions');
+const btnShareImage = $('btn-share-image');
+
+function isPlaceholderUrl(url) {
+  return !url || !/^https?:\/\//i.test(url) || /PLACEHOLDER/i.test(url);
+}
+
 function renderResult(result) {
   const t = result.type;
-  const axesHtml = result.axes.map(function (ax) {
-    return '<div class="axis-row">' +
-      '<div class="axis-head"><span class="axis-label">' + ax.icon + ' ' + esc(ax.label) + '</span><span class="axis-val">' + ax.pct + '% · ' + ax.levelLabel + '</span></div>' +
-      '<div class="bar" role="img" aria-label="' + esc(ax.label) + ' ' + ax.pct + '%"><div class="bar-fill" data-pct="' + ax.pct + '" style="--bar-color:' + ax.color + '"></div></div>' +
-      '<p class="axis-desc">' + esc(ax.descText) + '</p>' +
-      '</div>';
-  }).join('');
+  const pal = t.canvas;
+  resultScreen.style.setProperty('--t-accent', t.accent);
+  resultScreen.style.setProperty('--t-accent-2', t.accent2);
+  resultScreen.style.setProperty('--t-bg1', pal.bg1);
+  resultScreen.style.setProperty('--t-bg2', pal.bg2);
+  resultScreen.style.setProperty('--t-card', pal.card);
 
-  const routineHtml = t.routine.map(function (r, i) {
-    return '<li class="routine-item">' +
-      '<span class="routine-no" aria-hidden="true">' + (i + 1) + '</span>' +
-      '<div><h4>' + esc(r.title) + '</h4><p>' + esc(r.desc) + '</p></div>' +
-      '</li>';
-  }).join('');
+  $('result-badge').textContent = t.numeral + ' · ' + t.card.toUpperCase() + ' · ' + t.cardKo;
+  $('result-numeral').textContent = t.numeral;
+  $('result-emblem').innerHTML = TYPE_EMBLEMS[t.id] || '';
+  $('result-cardname').textContent = t.card.toUpperCase();
+  $('result-alias').textContent = t.alias;
+  $('result-name').textContent = t.name;
+  $('result-nickname').textContent = t.nickname;
+  $('result-line').textContent = '“' + t.oneLiner + '”';
+  $('result-typeb').textContent = t.alias + ' · ' + t.name;
 
-  const signalsHtml = t.signals.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
-  const keywordsHtml = t.keywords.map(function (k) { return '<li>#' + esc(k) + '</li>'; }).join('');
+  const kw = $('result-keywords');
+  kw.innerHTML = '';
+  t.keywords.forEach(function (k) {
+    const li = document.createElement('li');
+    li.textContent = '#' + k;
+    kw.appendChild(li);
+  });
 
-  const affHtml = t.affiliate.map(function (item) {
-    const slotKey = t.id + '-' + item.slot;
-    const url = AFFILIATE_LINKS[slotKey] || '';
-    const hasUrl = !!url;
-    const hrefAttrs = hasUrl
-      ? ' href="' + esc(url) + '" target="_blank" rel="noopener sponsored nofollow"'
-      : ' href="#" rel="nofollow"';
-    return '<article class="aff-card" data-affiliate-card="' + slotKey + '">' +
-      '<div class="aff-top"><span class="aff-slot">SLOT ' + item.slot + '</span><span class="aff-tag">' + esc(item.tag) + '</span></div>' +
-      '<div class="aff-icon" aria-hidden="true">' + item.emoji + '</div>' +
-      '<h4 class="aff-name">' + esc(item.name) + '</h4>' +
-      '<p class="aff-reason">' + esc(item.reason) + '</p>' +
-      '<a class="aff-link btn ' + (hasUrl ? 'primary' : 'ghost') + ' small full" data-affiliate-slot="' + slotKey + '" data-affiliate-url="' + esc(url) + '"' + hrefAttrs + '>' + esc(item.cta) + (hasUrl ? ' →' : '') + '</a>' +
-      '</article>';
-  }).join('');
-
-  els.resultWrap.innerHTML =
-    '<article class="result-card" id="result-card" data-result-type="' + t.id + '" style="--accent:' + t.accent + ';--accent-2:' + t.accent2 + '">' +
-      '<div class="result-head">' +
-        '<div class="tarot-emblem" aria-hidden="true">' + t.emoji + '</div>' +
-        '<p class="card-label">' + t.numeral + ' · ' + esc(t.card) + ' · ' + esc(t.cardKo) + '</p>' +
-        '<p class="result-alias">' + esc(t.alias) + '</p>' +
-      '</div>' +
-      '<h2 class="result-name" id="result-title">' + esc(t.name) + '</h2>' +
-      '<p class="result-oneliner">“' + esc(t.oneLiner) + '”</p>' +
-      '<ul class="keyword-chips" aria-label="핵심 키워드">' + keywordsHtml + '</ul>' +
-
-      '<section class="block" aria-labelledby="axis-title">' +
-        '<h3 class="block-title" id="axis-title">오늘의 멘탈 지표 <span class="sub">3축</span></h3>' +
-        '<div class="axis-list">' + axesHtml + '</div>' +
-      '</section>' +
-
-      '<section class="block" aria-labelledby="state-title">' +
-        '<h3 class="block-title" id="state-title">지금 나의 멘탈 상태</h3>' +
-        '<p class="diagnosis">' + esc(t.diagnosis) + '</p>' +
-        '<ul class="signals" aria-label="이런 신호가 보여요">' + signalsHtml + '</ul>' +
-      '</section>' +
-
-      '<section class="block" aria-labelledby="routine-title">' +
-        '<h3 class="block-title" id="routine-title">오늘의 멘탈 리셋 루틴 <span class="sub">3</span></h3>' +
-        '<ol class="routine-list">' + routineHtml + '</ol>' +
-      '</section>' +
-
-      '<blockquote class="tarot-message"><span>카드의 메시지</span>' + esc(t.tarotMessage) + '</blockquote>' +
-      '<p class="lucky">' + esc(t.lucky) + '</p>' +
-
-      '<div class="share-area">' +
-        '<div class="share-buttons">' +
-          '<button class="btn primary" id="btn-copy-text" type="button">📋 결과 텍스트 복사</button>' +
-          '<button class="btn gold-outline" id="btn-save-image" type="button">🖼 결과 이미지 저장</button>' +
-        '</div>' +
-        '<button class="btn ghost share-sheet-btn" id="btn-share-sheet" type="button" hidden>공유 시트로 공유하기</button>' +
-        '<p class="share-hint">이미지는 4:5 결과 카드(PNG)로 저장돼요. 모바일에서는 공유 시트로 바로 보낼 수 있어요.</p>' +
-      '</div>' +
-    '</article>' +
-
-    '<section class="affiliate-section" id="affiliate-section" aria-labelledby="aff-title" data-affiliate-type="' + t.id + '">' +
-      '<h3 class="block-title" id="aff-title">' + esc(t.alias) + '에게 잘 맞는 힐링 아이템</h3>' +
-      '<p class="aff-note">※ 아래 추천 슬롯은 제휴 링크 연결용 슬롯입니다. (광고·제휴 포함 가능)</p>' +
-      '<div class="aff-grid" id="affiliate-grid">' + affHtml + '</div>' +
-    '</section>' +
-
-    '<div class="result-actions">' +
-      '<button class="btn ghost" id="btn-retry" type="button">↺ 다시 테스트하기</button>' +
-    '</div>';
-
-  // 버튼 바인딩
-  document.getElementById('btn-copy-text').addEventListener('click', shareTextResult);
-  document.getElementById('btn-save-image').addEventListener('click', saveResultImage);
-  document.getElementById('btn-retry').addEventListener('click', startQuiz);
-
-  const shareSheetBtn = document.getElementById('btn-share-sheet');
-  if (typeof navigator.share === 'function') {
-    shareSheetBtn.hidden = false;
-    shareSheetBtn.addEventListener('click', async function () {
-      try {
-        await navigator.share({ title: document.title, text: buildShareText() });
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-        toast('공유 시트를 열지 못했어요. 텍스트 복사나 이미지 저장을 이용해 주세요.');
-      }
-    });
-  }
-
-  // 제휴 슬롯 클릭: 링크가 비어 있으면 안내만 표시
-  Array.prototype.forEach.call(els.resultWrap.querySelectorAll('[data-affiliate-slot]'), function (a) {
-    a.addEventListener('click', function (e) {
-      const url = a.getAttribute('data-affiliate-url');
-      if (!url) {
-        e.preventDefault();
-        toast('제휴 링크를 준비 중이에요. 곧 연결될 예정이에요.');
-      }
+  // 3축 지표
+  const axesEl = $('result-axes');
+  axesEl.innerHTML = '';
+  result.axes.forEach(function (ax) {
+    const row = document.createElement('div');
+    row.className = 'axis-row';
+    const head = document.createElement('div');
+    head.className = 'axis-head';
+    head.innerHTML = '<span>' + ax.icon + ' ' + esc(ax.label) + '</span><span class="axis-val">' + ax.pct + '% · ' + ax.levelLabel + '</span>';
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', ax.label + ' ' + ax.pct + '%');
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill';
+    fill.style.setProperty('--bar-color', ax.color);
+    bar.appendChild(fill);
+    const desc = document.createElement('p');
+    desc.className = 'axis-desc';
+    desc.textContent = ax.descText;
+    row.appendChild(head);
+    row.appendChild(bar);
+    row.appendChild(desc);
+    axesEl.appendChild(row);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { fill.style.width = ax.pct + '%'; });
     });
   });
+
+  // 찰떡 궁합 · 주의 유형
+  const bestT = TYPES[t.compat.best.type];
+  const cautionT = TYPES[t.compat.caution.type];
+  $('chem-best-name').textContent = bestT.alias + ' · ' + bestT.name + ' (' + bestT.nickname + ')';
+  $('chem-best-reason').textContent = t.compat.best.reason;
+  $('chem-caution-name').textContent = cautionT.alias + ' · ' + cautionT.name + ' (' + cautionT.nickname + ')';
+  $('chem-caution-reason').textContent = t.compat.caution.reason;
+
+  // 진단
+  $('result-diagnosis').textContent = t.diagnosis;
+  const sig = $('result-signals');
+  sig.innerHTML = '';
+  t.signals.forEach(function (s) {
+    const li = document.createElement('li');
+    li.textContent = s;
+    sig.appendChild(li);
+  });
+
+  // 루틴
+  const routinesEl = $('result-routines');
+  routinesEl.innerHTML = '';
+  t.routine.forEach(function (r, i) {
+    const li = document.createElement('li');
+    li.className = 'routine-item';
+    li.innerHTML = '<span class="routine-no" aria-hidden="true">' + (i + 1) + '</span>' +
+      '<div><h4>' + esc(r.title) + '</h4><p>' + esc(r.desc) + '</p></div>';
+    routinesEl.appendChild(li);
+  });
+
+  $('result-message').textContent = t.tarotMessage;
+  $('result-lucky').textContent = t.lucky;
+
+  // 맞춤 추천 카드 3개 (실제 제휴 링크 + 상품명·가격·평점·리뷰)
+  $('affiliate-lead').textContent = t.alias + '에게 잘 맞는 힐링 아이템 3가지예요. 상품명·가격을 확인하고 버튼을 누르면 새 창에서 열려요.';
+  const affEl = $('result-affiliates');
+  affEl.innerHTML = '';
+  t.affiliate.forEach(function (item) {
+    const slotKey = t.id + '-' + item.slot;
+    const slot = AFFILIATE_LINKS[slotKey] || {};
+    const url = slot.url || '';
+    const hasUrl = !isPlaceholderUrl(url);
+    const art = document.createElement('article');
+    art.className = 'aff-card';
+    art.dataset.affiliateCard = slotKey;
+    art.dataset.affiliateSlot = slotKey;
+    art.dataset.affiliateKey = slotKey;
+
+    const top = document.createElement('div');
+    top.className = 'aff-top';
+    top.innerHTML = '<span class="aff-slot">SLOT ' + item.slot + '</span><span class="aff-tag">' + esc(item.tag) + '</span>';
+
+    const icon = document.createElement('div');
+    icon.className = 'aff-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = item.emoji || '✨';
+
+    const name = document.createElement('h4');
+    name.className = 'aff-name';
+    name.textContent = slot.product || item.name || '';
+
+    const meta = document.createElement('p');
+    meta.className = 'aff-meta';
+    if (slot.price) {
+      const price = document.createElement('span');
+      price.className = 'aff-price';
+      price.textContent = slot.price + '원';
+      const rate = document.createElement('span');
+      rate.className = 'aff-rate';
+      rate.textContent = '★ ' + slot.rating;
+      const rev = document.createElement('span');
+      rev.className = 'aff-rev';
+      rev.textContent = '리뷰 ' + slot.reviews;
+      meta.appendChild(price); meta.appendChild(rate); meta.appendChild(rev);
+      meta.setAttribute('aria-label', '가격 ' + slot.price + '원, 평점 ' + slot.rating + ', 리뷰 ' + slot.reviews + '개');
+    } else {
+      meta.hidden = true;
+    }
+
+    const reason = document.createElement('p');
+    reason.className = 'aff-reason';
+    reason.textContent = item.reason || '';
+
+    const a = document.createElement('a');
+    a.className = 'aff-link';
+    a.dataset.affiliateSlot = slotKey;
+    a.dataset.affiliateUrl = url;
+    a.target = '_blank';
+    a.rel = 'noopener sponsored nofollow';
+    a.textContent = (slot.cta || item.cta || '보러 가기') + (hasUrl ? ' →' : '');
+    if (hasUrl) {
+      a.href = url;
+      a.dataset.placeholder = 'false';
+    } else {
+      a.href = '#';
+      a.dataset.placeholder = 'true';
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        toast('제휴 링크를 준비 중이에요. 곧 연결될 예정이에요.');
+      });
+    }
+    a.setAttribute('aria-label', (slot.product || item.name || slotKey) + ' — ' + (slot.cta || item.cta || '보러 가기') + ' (새 창)');
+
+    art.appendChild(top);
+    art.appendChild(icon);
+    art.appendChild(name);
+    art.appendChild(meta);
+    art.appendChild(reason);
+    art.appendChild(a);
+    affEl.appendChild(art);
+  });
+
+  const canShareImg = canShareFiles();
+  btnShareImage.hidden = !canShareImg;
+  resultActions.classList.toggle('has-share', canShareImg);
 }
 
 /* =====================================================================
-   공유: 텍스트 복사 / 공유 시트 fallback
+   공유: 텍스트 복사 / 단톡방에 던지기
    ===================================================================== */
 function getShareUrl() {
   if (!/^https?:$/.test(location.protocol)) return '';
   return location.href.split('#')[0];
 }
 
-function buildShareText() {
-  const r = state.result;
+function buildShareText(resultArg) {
+  const r = resultArg || state.result;
   if (!r) return '';
   const t = r.type;
+  const bestT = TYPES[t.compat.best.type];
+  const cautionT = TYPES[t.compat.caution.type];
   const lines = [
-    '🔮 오늘의 타로 & 멘탈 리셋 유형 테스트',
-    '나의 결과: ' + t.alias + ' · ' + t.name + ' (' + t.card + ')',
+    '🔮 오늘의 타로 스낵 체크 결과',
+    '',
+    '오늘 내 타로는 「' + t.alias + ' · ' + t.name + '」 (' + t.numeral + ' ' + t.card + ')',
+    '‘' + t.nickname + '’',
     '“' + t.oneLiner + '”',
     '',
     '오늘의 멘탈 지표: ' + r.axes.map(function (ax) { return ax.label + ' ' + ax.pct + '%'; }).join(' · '),
+    '',
+    '💚 찰떡 궁합: ' + bestT.alias + ' · ' + bestT.name + ' — ' + t.compat.best.reason,
+    '⚡ 주의 유형: ' + cautionT.alias + ' · ' + cautionT.name + ' — ' + t.compat.caution.reason,
     '',
     '오늘의 멘탈 리셋 루틴'
   ];
   t.routine.forEach(function (rt, i) { lines.push((i + 1) + '. ' + rt.title + ' — ' + rt.desc); });
   lines.push('');
-  lines.push('카드의 메시지: ' + t.tarotMessage);
+  lines.push('카드의 한마디: ' + t.tarotMessage);
   const url = getShareUrl();
-  if (url) lines.push('나도 테스트 해보기: ' + url);
+  if (url) lines.push('👉 너도 한입 해봐: ' + url);
   return lines.join('\n');
 }
 
@@ -1163,7 +1556,7 @@ function legacyCopy(text) {
 
 async function copyToClipboard(text) {
   try {
-    if (navigator.clipboard && window.isSecureContext) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       await navigator.clipboard.writeText(text);
       return true;
     }
@@ -1171,28 +1564,30 @@ async function copyToClipboard(text) {
   return legacyCopy(text);
 }
 
-async function shareTextResult() {
+$('btn-copy-text').addEventListener('click', async function () {
+  if (!state.result) return;
+  const ok = await copyToClipboard(buildShareText());
+  toast(ok ? '결과랑 링크를 복사했어요. 단톡방에 붙여넣기!' : '복사가 어려워요. 화면의 글자를 길게 눌러 복사해 주세요.');
+});
+
+$('btn-share-text').addEventListener('click', async function () {
+  if (!state.result) return;
   const text = buildShareText();
-  const copied = await copyToClipboard(text);
-  if (copied) {
-    toast('결과 텍스트를 복사했어요. 원하는 곳에 붙여넣어 보세요!');
-    return;
-  }
-  // 클립보드 복사가 안 되는 환경: navigator.share fallback
+  const title = '오늘의 타로 스낵 체크: ' + state.result.type.alias + ' · ' + state.result.type.name;
   if (typeof navigator.share === 'function') {
     try {
-      await navigator.share({ title: document.title, text: text });
-      toast('공유 시트를 열었어요.');
+      await navigator.share({ title: title, text: text });
       return;
     } catch (err) {
       if (err && err.name === 'AbortError') return;
     }
   }
-  toast('복사가 어려워요. 결과 화면의 글자를 길게 눌러 복사해 주세요.');
-}
+  const ok = await copyToClipboard(text);
+  toast(ok ? '공유 시트 대신 결과를 복사했어요. 단톡방에 던져 보세요!' : '공유 시트와 클립보드를 사용할 수 없어요.');
+});
 
 /* =====================================================================
-   결과 카드 이미지 (Canvas → PNG)
+   결과 카드 이미지 (Canvas 1080×1350 → PNG)
    ===================================================================== */
 function hexToRgba(hex, alpha) {
   const h = hex.replace('#', '');
@@ -1234,7 +1629,7 @@ function fitSingleLine(ctx, text, maxWidth) {
   return s + '…';
 }
 
-// 한글 줄바꿈: 단어(어절) 경계를 우선으로 줄을 나누고, 한 단어가 너무 길 때만 글자 단위로 나눕니다.
+// 한글 줄바꿈: 어절 경계 우선, 한 단어가 너무 길 때만 글자 단위로
 function wrapCanvasText(ctx, text, maxWidth, maxLines) {
   const out = [];
   String(text).split('\n').forEach(function (para) {
@@ -1292,7 +1687,7 @@ function starPath(ctx, cx, cy, rOuter, rInner, points) {
   ctx.closePath();
 }
 
-// 유형별 타로 엠블럼 (canvas 벡터 드로잉)
+// 유형별 타로 엠블럼 (canvas 벡터 드로잉 — 원본 유지)
 const drawEmblem = {
   sun: function (ctx, cx, cy, s, accent, accent2) {
     ctx.save();
@@ -1315,7 +1710,6 @@ const drawEmblem = {
     ctx.save();
     ctx.fillStyle = accent;
     ctx.beginPath(); ctx.arc(cx, cy, s * 0.66, 0, Math.PI * 2); ctx.fill();
-    // 초승달 모양: 카드 배경색 원으로 안쪽을 잘라 냄
     ctx.fillStyle = cardColor;
     ctx.beginPath(); ctx.arc(cx + s * 0.3, cy - s * 0.14, s * 0.56, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = accent2;
@@ -1326,16 +1720,11 @@ const drawEmblem = {
   hermit: function (ctx, cx, cy, s, accent, accent2) {
     ctx.save();
     ctx.strokeStyle = accent; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    // 손잡이
     ctx.beginPath(); ctx.arc(cx, cy - s * 0.58, s * 0.26, Math.PI, 0); ctx.stroke();
-    // 뚜껑
     ctx.beginPath(); ctx.moveTo(cx - s * 0.32, cy - s * 0.38); ctx.lineTo(cx + s * 0.32, cy - s * 0.38); ctx.stroke();
-    // 등불 몸체
     rr(ctx, cx - s * 0.36, cy - s * 0.36, s * 0.72, s * 0.86, s * 0.12); ctx.stroke();
-    // 불꽃
     ctx.fillStyle = accent2;
     ctx.beginPath(); ctx.ellipse(cx, cy + s * 0.08, s * 0.14, s * 0.24, 0, 0, Math.PI * 2); ctx.fill();
-    // 바닥
     ctx.beginPath(); ctx.moveTo(cx - s * 0.44, cy + s * 0.64); ctx.lineTo(cx + s * 0.44, cy + s * 0.64); ctx.stroke();
     ctx.restore();
   },
@@ -1382,15 +1771,18 @@ function buildResultCanvas(result) {
   if (!r) return null;
   const t = r.type;
   const pal = t.canvas;
+  const bestT = TYPES[t.compat.best.type];
+  const cautionT = TYPES[t.compat.caution.type];
   const W = 1080;
   const H = 1350;
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
-  const FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","NanumGothic",sans-serif';
+  const FONT = '"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","NanumGothic",sans-serif';
   const SERIF = 'Georgia,"Times New Roman",serif';
-  const layout = { width: W, height: H, overflow: false, bottom: 0, onelinerBottom: 0, dividerY: 0 };
+  const layout = { width: W, height: H, overflow: false, bottom: 0, onelinerBottom: 0, dividerY: 0, onelinerTruncated: false, compatTruncated: false };
+  const PAD = 96;
 
   // 1. 배경 그라데이션
   const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -1400,13 +1792,13 @@ function buildResultCanvas(result) {
   ctx.fillRect(0, 0, W, H);
 
   // 2. 은은한 빛무리
-  const glow = ctx.createRadialGradient(W / 2, 330, 30, W / 2, 330, 560);
+  const glow = ctx.createRadialGradient(W / 2, 300, 30, W / 2, 300, 540);
   glow.addColorStop(0, hexToRgba(pal.accent, 0.3));
   glow.addColorStop(1, hexToRgba(pal.accent, 0));
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
-  // 3. 별가루 (유형별 고정 시드 → 같은 결과면 항상 같은 이미지)
+  // 3. 별가루 (유형별 고정 시드)
   const rand = mulberry32(hashCode(t.id));
   for (let i = 0; i < 70; i++) {
     const sx = rand() * W;
@@ -1435,120 +1827,161 @@ function buildResultCanvas(result) {
 
   // 5. 상단 라벨
   ctx.fillStyle = pal.accent2;
-  ctx.font = '600 27px ' + FONT;
-  ctx.fillText('오늘의 타로 & 멘탈 리셋 유형 테스트', W / 2, 110);
+  ctx.font = '600 26px ' + FONT;
+  ctx.fillText('오늘의 타로 & 멘탈 리셋 유형 테스트', W / 2, 96);
 
   // 6. 타로 카드 프레임 + 엠블럼
-  const cw = 252, chh = 326;
-  const cx = (W - cw) / 2, cy = 146;
+  const cw = 196, chh = 256;
+  const cx = (W - cw) / 2, cy = 118;
   ctx.fillStyle = pal.card;
-  rr(ctx, cx, cy, cw, chh, 22);
+  rr(ctx, cx, cy, cw, chh, 20);
   ctx.fill();
   ctx.strokeStyle = pal.accent;
   ctx.lineWidth = 3.5;
-  rr(ctx, cx, cy, cw, chh, 22);
+  rr(ctx, cx, cy, cw, chh, 20);
   ctx.stroke();
   ctx.strokeStyle = hexToRgba(pal.accent, 0.5);
   ctx.lineWidth = 1.5;
-  rr(ctx, cx + 11, cy + 11, cw - 22, chh - 22, 14);
+  rr(ctx, cx + 10, cy + 10, cw - 20, chh - 20, 13);
   ctx.stroke();
   ctx.fillStyle = pal.accent2;
-  ctx.font = '600 25px ' + SERIF;
-  ctx.fillText(t.numeral, W / 2, cy + 50);
-  drawEmblem[t.id](ctx, W / 2, cy + 166, 90, pal.accent, pal.accent2, pal.card);
+  ctx.font = '600 22px ' + SERIF;
+  ctx.fillText(t.numeral, W / 2, cy + 42);
+  drawEmblem[t.id](ctx, W / 2, cy + 130, 76, pal.accent, pal.accent2, pal.card);
   ctx.fillStyle = pal.accent2;
-  ctx.font = '600 21px ' + SERIF;
-  ctx.fillText(t.card.toUpperCase(), W / 2, cy + chh - 32);
+  ctx.font = '600 18px ' + SERIF;
+  ctx.fillText(t.card.toUpperCase(), W / 2, cy + chh - 26);
 
-  // 7. 유형명 + 별칭
-  let y = 548;
+  // 7. 유형명 + 별칭 · 닉네임
+  let y = 444;
+  let nameSize = 72;
+  ctx.font = '800 ' + nameSize + 'px ' + FONT;
+  while (ctx.measureText(t.name).width > 920 && nameSize > 46) {
+    nameSize -= 3;
+    ctx.font = '800 ' + nameSize + 'px ' + FONT;
+  }
   ctx.fillStyle = '#ffffff';
-  ctx.font = '800 76px ' + FONT;
-  ctx.fillText(fitSingleLine(ctx, t.name, 920), W / 2, y);
-  y += 54;
-  ctx.fillStyle = pal.accent2;
-  ctx.font = '600 31px ' + FONT;
-  ctx.fillText(t.alias + ' · ' + t.cardKo, W / 2, y);
-  y += 54;
+  ctx.fillText(t.name, W / 2, y);
 
-  // 8. 한 줄 진단 (최대 2줄, 넘치면 말줄임)
+  y += 46;
+  ctx.fillStyle = pal.accent2;
+  ctx.font = '600 28px ' + FONT;
+  ctx.fillText(t.alias + ' · ' + t.cardKo + '  |  ‘' + t.nickname + '’', W / 2, y);
+
+  y += 52;
   ctx.fillStyle = 'rgba(248,245,255,0.95)';
-  ctx.font = '500 33px ' + FONT;
+  ctx.font = '600 32px ' + FONT;
   const ol = wrapCanvasText(ctx, '“' + t.oneLiner + '”', 900, 2);
-  ol.lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, y + i * 46); });
-  const onelinerBottom = y + (ol.lines.length - 1) * 46 + 12;
-  if (ol.truncated) layout.overflow = true;
+  ol.lines.forEach(function (ln, i) { ctx.fillText(ln, W / 2, y + i * 44); });
+  const onelinerBottom = y + (ol.lines.length - 1) * 44 + 10;
+  if (ol.truncated) { layout.overflow = true; layout.onelinerTruncated = true; }
   layout.onelinerBottom = onelinerBottom;
 
   // 9. 구분선
-  const divY = 738;
+  const divY = Math.max(656, onelinerBottom + 34);
   layout.dividerY = divY;
   ctx.strokeStyle = hexToRgba(pal.accent, 0.32);
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(96, divY); ctx.lineTo(W - 96, divY); ctx.stroke();
+  ctx.moveTo(PAD, divY); ctx.lineTo(W - PAD, divY); ctx.stroke();
   ctx.fillStyle = pal.accent;
-  sparkle(ctx, W / 2, divY, 10);
+  sparkle(ctx, W / 2, divY, 9);
 
   // 10. 3축 지표 바
   ctx.textAlign = 'left';
   ctx.fillStyle = pal.accent2;
-  ctx.font = '700 25px ' + FONT;
-  ctx.fillText('오늘의 멘탈 지표', 96, 792);
+  ctx.font = '700 24px ' + FONT;
+  ctx.fillText('오늘의 멘탈 지표', PAD, divY + 42);
 
-  const barX = 270, barW = 640, barH = 17;
+  const barX = 268, barW = 640, barH = 15;
+  const row0 = divY + 92, rowStep = 52;
   r.axes.forEach(function (ax, i) {
-    const rowY = 846 + i * 68;
+    const rowY = row0 + i * rowStep;
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(255,255,255,0.92)';
-    ctx.font = '600 29px ' + FONT;
-    ctx.fillText(ax.label, 96, rowY);
+    ctx.font = '600 27px ' + FONT;
+    ctx.fillText(ax.label, PAD, rowY);
     ctx.fillStyle = 'rgba(255,255,255,0.14)';
-    rr(ctx, barX, rowY - 17, barW, barH, barH / 2); ctx.fill();
+    rr(ctx, barX, rowY - 15, barW, barH, barH / 2); ctx.fill();
     const fillW = Math.max(barH, Math.round(barW * ax.pct / 100));
     const g = ctx.createLinearGradient(barX, 0, barX + barW, 0);
     g.addColorStop(0, ax.color);
     g.addColorStop(1, pal.accent);
     ctx.fillStyle = g;
-    rr(ctx, barX, rowY - 17, fillW, barH, barH / 2); ctx.fill();
+    rr(ctx, barX, rowY - 15, fillW, barH, barH / 2); ctx.fill();
     ctx.textAlign = 'right';
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 29px ' + FONT;
-    ctx.fillText(ax.pct + '%', W - 96, rowY);
+    ctx.font = '700 27px ' + FONT;
+    ctx.fillText(ax.pct + '%', W - PAD, rowY);
   });
+  const axesBottom = row0 + 2 * rowStep + 4;
 
-  // 11. 오늘의 리셋 루틴 3가지 (짧은 제목)
+  // 11. 찰떡 궁합 / 주의 유형 박스
+  const boxTop = axesBottom + 26;
+  const gap = 28;
+  const boxW = (W - PAD * 2 - gap) / 2;
+  const boxH = 148;
+  const boxes = [
+    { label: '💚 찰떡 궁합', typeName: bestT.alias + ' · ' + bestT.name, reason: t.compat.best.reason, bg: 'rgba(255,255,255,0.10)', accent: pal.accent },
+    { label: '⚡ 주의 유형', typeName: cautionT.alias + ' · ' + cautionT.name, reason: t.compat.caution.reason, bg: 'rgba(255,255,255,0.06)', accent: '#f3c66f' }
+  ];
+  boxes.forEach(function (b, i) {
+    const bx = PAD + i * (boxW + gap);
+    ctx.fillStyle = b.bg;
+    rr(ctx, bx, boxTop, boxW, boxH, 24); ctx.fill();
+    ctx.strokeStyle = hexToRgba(b.accent, 0.45);
+    ctx.lineWidth = 2;
+    rr(ctx, bx, boxTop, boxW, boxH, 24); ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = pal.accent2;
+    ctx.font = '800 22px ' + FONT;
+    ctx.fillText(b.label, bx + 22, boxTop + 36);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 29px ' + FONT;
+    ctx.fillText(fitSingleLine(ctx, b.typeName, boxW - 44), bx + 22, boxTop + 74);
+    ctx.fillStyle = 'rgba(240,236,255,0.86)';
+    ctx.font = '500 19px ' + FONT;
+    const rl = wrapCanvasText(ctx, b.reason, boxW - 44, 2);
+    if (rl.truncated) layout.compatTruncated = true;
+    rl.lines.forEach(function (ln, li) { ctx.fillText(ln, bx + 22, boxTop + 106 + li * 26); });
+  });
+  const compatBottom = boxTop + boxH;
+
+  // 12. 오늘의 리셋 루틴 3가지
+  const labelY = compatBottom + 40;
   ctx.textAlign = 'left';
   ctx.fillStyle = pal.accent2;
-  ctx.font = '700 26px ' + FONT;
-  ctx.fillText('오늘의 멘탈 리셋 루틴', 96, 1058);
+  ctx.font = '700 24px ' + FONT;
+  ctx.fillText('오늘의 멘탈 리셋 루틴', PAD, labelY);
 
+  const routineStart = labelY + 40;
   t.routine.forEach(function (rt, i) {
-    const rowY = 1112 + i * 58;
+    const rowY = routineStart + i * 46;
     ctx.fillStyle = pal.accent;
-    ctx.beginPath(); ctx.arc(116, rowY - 10, 17, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(PAD + 15, rowY - 9, 15, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = pal.card;
-    ctx.font = '800 20px ' + FONT;
+    ctx.font = '800 18px ' + FONT;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(String(i + 1), 116, rowY - 9);
+    ctx.fillText(String(i + 1), PAD + 15, rowY - 8);
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(255,255,255,0.95)';
-    ctx.font = '600 29px ' + FONT;
-    ctx.fillText(fitSingleLine(ctx, rt.short || rt.title, 800), 148, rowY);
+    ctx.font = '600 27px ' + FONT;
+    ctx.fillText(fitSingleLine(ctx, rt.short || rt.title, 860), PAD + 46, rowY);
   });
-  layout.bottom = 1112 + 2 * 58 + 10;
+  layout.bottom = routineStart + 2 * 46 + 8;
 
-  // 12. 푸터
+  // 13. 푸터
   ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(255,255,255,0.52)';
+  ctx.fillStyle = 'rgba(255,255,255,0.62)';
   ctx.font = '500 21px ' + FONT;
-  ctx.fillText('무료 인터랙티브 테스트 · 결과는 자기 성찰을 위한 참고용이에요', W / 2, 1286);
+  ctx.fillText('8문항 · 약 1분 · 무료 스낵 테스트 · 결과는 재미로 보는 참고용이에요', W / 2, 1288);
 
-  // 레이아웃 검증 플래그 (겹침/넘침 여부)
+  // 레이아웃 검증 플래그
   if (onelinerBottom > divY - 8) layout.overflow = true;
-  if (layout.bottom > 1272) layout.overflow = true;
+  if (layout.bottom > 1262) layout.overflow = true;
+  if (compatBottom > labelY - 10) layout.overflow = true;
   canvas.__layout = layout;
   return canvas;
 }
@@ -1557,30 +1990,28 @@ async function saveResultImage() {
   if (!state.result) return;
   const canvas = buildResultCanvas(state.result);
   if (!canvas) { toast('결과 이미지를 만들지 못했어요.'); return; }
-  const fileName = 'today-tarot-reset-' + state.result.type.id + '.png';
+  const fileName = 'today-tarot-snack-' + state.result.type.id + '.png';
 
   const blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
   if (!blob) { toast('이미지 변환에 실패했어요. 다시 시도해 주세요.'); return; }
 
   const file = (typeof File !== 'undefined') ? new File([blob], fileName, { type: 'image/png' }) : null;
 
-  // 모바일 등 파일 공유가 가능한 환경: navigator.share 파일 공유 연동
+  // 모바일 등 파일 공유 가능 환경: navigator.share 파일 공유
   if (file && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] }) && typeof navigator.share === 'function') {
     try {
       await navigator.share({
         files: [file],
         title: document.title,
-        text: state.result.type.alias + ' · ' + state.result.type.name + ' — 오늘의 타로 & 멘탈 리셋 유형 테스트'
+        text: state.result.type.alias + ' · ' + state.result.type.name + ' — 오늘의 타로 스낵 체크'
       });
-      toast('결과 이미지를 공유했어요.');
+      toast('결과 카드를 공유했어요.');
       return;
     } catch (err) {
       if (err && err.name === 'AbortError') return;
-      // 공유 실패 시 아래 다운로드로 fallback
     }
   }
 
-  // PNG 다운로드
   try {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1590,19 +2021,62 @@ async function saveResultImage() {
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-    toast('결과 이미지를 PNG로 저장했어요. 갤러리나 다운로드 폴더를 확인해 보세요!');
+    toast('결과 카드를 저장했어요. 단톡방에 던져 보세요!');
   } catch (err) {
     toast('이 브라우저에서는 이미지 저장을 지원하지 않아요.');
   }
 }
 
-/* 테스트/디버깅용 훅 (동작에는 영향 없음) */
-window.__GEO_TEST__ = {
+function canShareFiles() {
+  try {
+    if (typeof navigator.share !== 'function' || typeof navigator.canShare !== 'function') return false;
+    const testFile = new File(['x'], 'test.png', { type: 'image/png' });
+    return navigator.canShare({ files: [testFile] });
+  } catch (e) {
+    return false;
+  }
+}
+
+$('btn-save-image').addEventListener('click', saveResultImage);
+
+$('btn-share-image').addEventListener('click', async function () {
+  if (!state.result) return;
+  try {
+    const canvas = buildResultCanvas(state.result);
+    const blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
+    if (!blob) return;
+    const fileName = 'today-tarot-snack-' + state.result.type.id + '.png';
+    let file = null;
+    try { file = new File([blob], fileName, { type: 'image/png' }); } catch (e) { file = null; }
+    if (!file || typeof navigator.canShare !== 'function' || !navigator.canShare({ files: [file] }) || typeof navigator.share !== 'function') {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      toast('이 기기에서는 카드 공유 대신 PNG로 저장했어요.');
+      return;
+    }
+    await navigator.share({ files: [file], title: document.title, text: buildShareText() });
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    console.error(err);
+    toast('카드 공유에 실패했어요. ‘결과 카드 저장’을 이용해 주세요.');
+  }
+});
+
+/* =====================================================================
+   초기화 + 테스트/검증용 훅
+   ===================================================================== */
+renderQuestion('next');
+
+window.__SNACK__ = {
   computeResult: computeResult,
   buildResultCanvas: buildResultCanvas,
   buildShareText: buildShareText,
   AFFILIATE_LINKS: AFFILIATE_LINKS,
+  TYPES: TYPES,
   QUESTIONS: QUESTIONS,
+  TYPE_ORDER: TYPE_ORDER,
   getState: function () {
     return { current: state.current, answers: state.answers.slice(), result: state.result ? state.result.typeId : null };
   }

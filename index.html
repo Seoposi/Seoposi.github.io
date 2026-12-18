@@ -1,30 +1,578 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>생활 컨디션 · 데스크 · 연말정산 셀프 진단 허브</title>
-  <meta name="description" content="1분 만에 내 방 컨디션, 데스크 피로도, 연말정산 절세, 신년 루틴 유형을 진단하는 무료 인터랙티브 테스트 모음." />
-  <style>
-    body{font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif;max-width:720px;margin:48px auto;padding:0 20px;line-height:1.6;color:#111827;background:#f9fafb}
-    h1{font-size:1.6rem;margin-bottom:8px}
-    p.sub{color:#4b5563;margin-top:0;margin-bottom:28px}
-    .grid{display:grid;gap:14px}
-    a.card{display:block;padding:18px 20px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;text-decoration:none;color:inherit;transition:border-color .15s}
-    a.card:hover{border-color:#2563eb}
-    .title{font-weight:700;font-size:1.05rem;margin-bottom:4px}
-    .desc{font-size:.92rem;color:#4b5563}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한입 테스트 — 1분 스낵 테스트 모음 | 방 컨디션·오늘의 타로·데스크·연말정산·신년 목표</title>
+<meta name="description" content="스낵처럼 가볍게, 1분 한입 테스트 모음. 1호 내 방 공기·수면·집중력 컨디션 테스트, 2호 오늘의 타로·마음 리셋 테스트를 지금 무료로 시작해 보세요. 결과 카드 저장과 맞춤 추천 카드까지.">
+<meta name="keywords" content="스낵 테스트, 1분 테스트, 무료 심리테스트, 방 컨디션 테스트, 오늘의 타로, 마음 리셋, 데스크 셋업, 연말정산, 신년 목표, 찰떡 궁합">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fff7ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한입 테스트 — 1분 스낵 테스트 모음">
+<meta property="og:description" content="오늘의 나를 한입에 맛보는 1분 테스트 5종. 방 컨디션 테스트·오늘의 타로 테스트부터 순차 공개!">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="한입 테스트 — 1분 스낵 테스트 모음">
+<meta name="twitter:description" content="스낵처럼 가볍게, 1분 한입 테스트. 지금 1호·2호를 무료로 즐겨 보세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2718%27%20fill%3D%27%23ffd6e2%27%2F%3E%3Cpath%20d%3D%27M20%2024h24l4%208v16a4%204%200%200%201-4%204H20a4%204%200%200%201-4-4V32l4-8Z%27%20fill%3D%27%23ff8fb1%27%2F%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2738%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2738%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M29%2044q3%202.4%206%200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+<style>
+/* ============================================================
+   한입 테스트 · 허브 인라인 CSS (외부 리소스 없음)
+   ============================================================ */
+:root{
+  --bg:#fffaf3;
+  --ink:#25222f;
+  --ink-2:#59546b;
+  --ink-3:#8b87a0;
+  --line:#f0e7dd;
+  --surface:#ffffff;
+  --pink:#ff8fb1;
+  --peach:#ffb27d;
+  --mint:#5fd2bf;
+  --lilac:#9f8fff;
+  --lemon:#ffd35e;
+  --sky:#77b6ff;
+  --radius:28px;
+  --shadow:0 16px 40px rgba(90,70,40,.11), 0 2px 8px rgba(90,70,40,.05);
+  --font:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Nanum Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;letter-spacing:-.012em;
+  background:
+    radial-gradient(900px 520px at 102% -6%, #ffe4cf 0%, rgba(255,228,207,0) 60%),
+    radial-gradient(820px 540px at -12% 8%, #d6f5ee 0%, rgba(214,245,238,0) 58%),
+    radial-gradient(760px 500px at 50% 104%, #eae2ff 0%, rgba(234,226,255,0) 60%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p,li,dt,dd{word-break:keep-all;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #25222f;outline-offset:2px;border-radius:12px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* ---------- 헤더 ---------- */
+.hub-header{padding-top:env(safe-area-inset-top)}
+.hub-header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:16px;padding-bottom:8px}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:900;font-size:1.02rem;letter-spacing:-.04em}
+.brand-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(140deg,#ffd6e2,#ffe9c9);display:grid;place-items:center;box-shadow:0 4px 12px rgba(255,143,177,.28)}
+.brand-mark svg{width:22px;height:22px}
+.brand small{display:block;font-size:.62rem;font-weight:800;color:var(--ink-3);letter-spacing:.06em;line-height:1.1}
+.header-pill{font-size:.72rem;font-weight:800;color:#7a4b2a;background:rgba(255,255,255,.72);border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+
+/* ---------- 히어로 ---------- */
+.hero{position:relative;padding:14px 0 10px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
+.hero-copy{text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line);font-size:.78rem;font-weight:850;color:#b04c73;letter-spacing:.01em;box-shadow:0 4px 12px rgba(90,70,40,.05)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(255,143,177,.2)}
+.hero h1{margin:0;font-size:clamp(1.95rem,8.6vw,3.35rem);line-height:1.16;font-weight:900;letter-spacing:-.05em}
+.hero h1 .hl{position:relative;display:inline-block;z-index:0}
+.hero h1 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:.36em;border-radius:8px;background:linear-gradient(90deg,#ffe08a,#ffc9a8);z-index:-1;transform:rotate(-1.2deg)}
+.hero h1 .c-mint{color:#0e8c7c}
+.hero h1 .c-lilac{color:#6a58d8}
+.hero-lead{margin:14px auto 0;max-width:440px;color:var(--ink-2);font-size:.98rem;line-height:1.7}
+.hero-art{width:min(300px,74vw);margin:0 auto;filter:drop-shadow(0 18px 26px rgba(120,100,180,.16))}
+.hero-art svg{width:100%;height:auto}
+.hero-cta{display:flex;flex-direction:column;align-items:center;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:14px 22px;border-radius:18px;border:0;font-weight:800;font-size:1rem;letter-spacing:-.02em;cursor:pointer;text-decoration:none;text-align:center;transition:transform .12s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.98)}
+.btn-hero{width:min(100%,420px);min-height:62px;font-size:1.08rem;color:#fff;background:linear-gradient(120deg,#ff7fa6 0%,#ff9f7e 48%,#ffc45e 100%);box-shadow:0 16px 30px rgba(255,127,166,.34)}
+.btn-hero:hover{box-shadow:0 18px 36px rgba(255,127,166,.42)}
+.btn-hero .arrow{display:inline-block;transition:transform .2s ease}
+.btn-hero:hover .arrow{transform:translateY(3px)}
+.hero-note{margin:10px 0 0;font-size:.76rem;font-weight:650;color:var(--ink-3);text-align:center}
+
+/* ---------- 테스트 카드 그리드 ---------- */
+.tests{padding:26px 0 6px;scroll-margin-top:10px}
+.tests-head{text-align:center;margin-bottom:16px}
+.tests-head h2{margin:0;font-size:clamp(1.35rem,5.4vw,1.9rem);font-weight:900;letter-spacing:-.045em;line-height:1.3}
+.tests-head p{margin:8px 0 0;color:var(--ink-3);font-size:.88rem;font-weight:650}
+.test-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:680px){.test-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1020px){.test-grid{grid-template-columns:repeat(3,1fr)}}
+
+.test-card{position:relative;display:flex;flex-direction:column;min-height:100%;padding:20px 18px 18px;border-radius:26px;border:1px solid var(--line);background:var(--card-bg,#fff);box-shadow:var(--shadow);text-decoration:none;overflow:hidden;transition:transform .18s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+a.test-card:hover{transform:translateY(-5px);box-shadow:0 22px 48px rgba(90,70,40,.16)}
+a.test-card:active{transform:translateY(-1px) scale(.995)}
+.test-card::before{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;background:var(--card-glow,rgba(255,143,177,.18));pointer-events:none}
+.test-card .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.card-no{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:.76rem;font-weight:900;letter-spacing:.02em;background:var(--no-bg,#fff);color:var(--no-ink,#333);border:1px solid var(--no-line,rgba(0,0,0,.06))}
+.card-status{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:850;padding:5px 10px;border-radius:999px;background:var(--st-bg,rgba(255,255,255,.7));color:var(--st-ink,#333);white-space:nowrap}
+.card-status i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+.card-status.ready{color:var(--st-ink,#0d7c5d)}
+.card-status.soon{color:var(--st-ink,#8a6a3d)}
+.card-art{width:100%;height:138px;border-radius:20px;background:var(--art-bg,rgba(255,255,255,.65));display:grid;place-items:center;margin-bottom:14px;overflow:hidden}
+.card-art svg{width:112px;height:112px}
+.test-card h3{margin:0;font-size:1.24rem;font-weight:900;letter-spacing:-.04em;line-height:1.3;color:var(--card-ink,#25222f)}
+.card-tagline{margin:6px 0 0;font-size:.9rem;font-weight:650;line-height:1.55;color:var(--card-sub,#59546b)}
+.card-meta{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+.card-meta li{font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--meta-bg,rgba(255,255,255,.72));border:1px solid var(--meta-line,rgba(0,0,0,.06));color:var(--card-sub,#59546b)}
+.card-cta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.9rem;font-weight:850;color:var(--cta-ink,#25222f)}
+.card-cta::after{content:"→";transition:transform .18s ease}
+a.test-card:hover .card-cta::after{transform:translateX(4px)}
+.test-card.is-soon{filter:saturate(.82)}
+.test-card.is-soon .card-cta{color:var(--card-sub,#59546b);opacity:.85}
+.test-card.is-soon .card-cta::after{content:""}
+
+/* 카드별 컬러 */
+.card-1{--card-bg:linear-gradient(158deg,#d9f6ee 0%,#f7fffc 56%,#fffaf1 100%);--card-glow:rgba(95,210,191,.26);--no-bg:#ffffff;--no-ink:#0e7c70;--st-bg:#ffffff;--st-ink:#0d7c5d;--art-bg:linear-gradient(150deg,#bff0e6,#e8fbf6);--cta-ink:#0e7c70;--meta-bg:rgba(255,255,255,.78);--card-ink:#173a36;--card-sub:#3f6460}
+.card-2{--card-bg:linear-gradient(158deg,#241a58 0%,#3d2c8a 58%,#5a3ea6 100%);--card-glow:rgba(243,198,111,.26);--no-bg:rgba(255,255,255,.12);--no-ink:#ffe7b0;--no-line:rgba(255,231,176,.35);--st-bg:rgba(255,231,176,.16);--st-ink:#ffe7b0;--art-bg:linear-gradient(150deg,#2b1f66,#4a359c);--cta-ink:#ffe7b0;--meta-bg:rgba(255,255,255,.1);--meta-line:rgba(255,255,255,.18);--card-ink:#ffffff;--card-sub:#d2c7f5;border-color:rgba(243,198,111,.28)}
+.card-3{--card-bg:linear-gradient(158deg,#dcebff 0%,#f6faff 56%,#fffaf1 100%);--card-glow:rgba(119,182,255,.28);--no-bg:#ffffff;--no-ink:#2f6fc4;--st-bg:#ffffff;--st-ink:#8a6a3d;--art-bg:linear-gradient(150deg,#c6dfff,#edf5ff);--cta-ink:#2f6fc4}
+.card-4{--card-bg:linear-gradient(158deg,#fff1bd 0%,#fffbea 56%,#fffaf1 100%);--card-glow:rgba(255,211,94,.34);--no-bg:#ffffff;--no-ink:#9a6a05;--st-bg:#ffffff;--st-ink:#8a6a3d;--art-bg:linear-gradient(150deg,#ffeaa0,#fff7d6);--cta-ink:#9a6a05}
+.card-5{--card-bg:linear-gradient(158deg,#ffdcd2 0%,#fff4ee 56%,#fffaf1 100%);--card-glow:rgba(255,155,124,.30);--no-bg:#ffffff;--no-ink:#bc4a32;--st-bg:#ffffff;--st-ink:#8a6a3d;--art-bg:linear-gradient(150deg,#ffc9bb,#ffece5);--cta-ink:#bc4a32}
+
+/* ---------- GEO 아코디언 ---------- */
+.geo-wrap{padding:30px 0 8px}
+.geo-details{border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.78);box-shadow:0 8px 24px rgba(90,70,40,.06);overflow:hidden}
+.geo-details > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 18px;font-size:.94rem;font-weight:850;letter-spacing:-.02em;color:var(--ink-2)}
+.geo-details > summary::-webkit-details-marker{display:none}
+.geo-details > summary::after{content:"＋";font-size:1.1rem;font-weight:700;color:var(--ink-3);transition:transform .2s ease}
+.geo-details[open] > summary::after{transform:rotate(45deg)}
+.geo-body{padding:4px 18px 22px;border-top:1px dashed var(--line)}
+.geo-body h2{margin:22px 0 8px;font-size:1.18rem;font-weight:900;letter-spacing:-.04em;line-height:1.35}
+.geo-body h3{margin:20px 0 8px;font-size:.98rem;font-weight:850;letter-spacing:-.03em}
+.geo-body p{margin:8px 0 0;font-size:.9rem;color:var(--ink-2);line-height:1.72}
+.bot-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.bot-list li{padding:11px 12px;border-radius:14px;background:#fbf7f1;border:1px solid var(--line);font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.bot-list strong{color:var(--ink);font-weight:850}
+.bot-list a{font-weight:750;color:#1a5fa8;text-decoration:underline;text-underline-offset:3px}
+.facts{margin:12px 0 0;display:grid;gap:0;border:1px solid var(--line);border-radius:16px;padding:4px 14px;background:#fff}
+.facts .fact{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+.facts .fact:first-child{border-top:0}
+.facts dt{font-size:.74rem;font-weight:800;color:var(--ink-3);padding-top:2px}
+.facts dd{margin:0;font-size:.86rem;font-weight:650;color:var(--ink);line-height:1.55}
+.cite-note{margin-top:14px !important;padding:11px 12px;border-radius:12px;background:#fbf7f1;font-size:.78rem !important;color:var(--ink-2)}
+.ld-script-note{margin:14px 0 0;font-size:.72rem;color:var(--ink-3);font-weight:600}
+
+/* ---------- 푸터 ---------- */
+.site-footer{margin-top:30px;padding:22px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--ink-3);font-size:.78rem;line-height:1.7}
+.site-footer strong{color:var(--ink-2);font-weight:800}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.footer-links a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+@media (min-width:900px){
+  .hero{padding:26px 0 14px}
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:20px}
+  .hero-copy{text-align:left}
+  .hero-lead{margin-left:0;margin-right:0}
+  .hero-cta{align-items:flex-start}
+  .hero-art{width:min(380px,100%);order:2}
+  .hero-note{text-align:left}
+  .tests{padding-top:34px}
+  .wrap{padding:0 26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;scroll-behavior:auto !important}
+}
+</style>
 </head>
-<body>
-  <h1>1분 셀프 진단 &amp; 맞춤 루틴 허브</h1>
-  <p class="sub">현재 상황에 맞는 인터랙티브 테스트를 고르면 맞춤 루틴과 추천 도구를 바로 확인할 수 있어요.</p>
-  <div class="grid">
-    <a class="card" href="./test-1-condition.html"><div class="title">1. 내 방 공기·수면·집중력 컨디션 진단</div><div class="desc">겨울철 실내 습도·조명·수면 환경 3축 점수 및 맞춤 루틴 유형</div></a>
-    <a class="card" href="./test-2-tarot.html"><div class="title">2. 오늘의 타로 &amp; 멘탈 리셋 유형 테스트</div><div class="desc">현재 마음 에너지 상태와 오늘 바로 해볼 리셋 루틴 매칭</div></a>
-    <a class="card" href="./test-3-desk.html"><div class="title">3. 직장인·1인 작업자 데스크 피로도 진단</div><div class="desc">목·어깨·눈·손목·자세 4축 피로도 분석 및 데스크 환경 개선</div></a>
-    <a class="card" href="./test-4-yearend-tax.html"><div class="title">4. 연말정산·절세 누락 포인트 진단</div><div class="desc">월세·카드·연금·부양가족 공제 놓친 항목 1분 점검</div></a>
-    <a class="card" href="./test-5-newyear-habits.html"><div class="title">5. 신년 목표·작심삼일 유형 진단</div><div class="desc">나에게 맞는 목표 설계 방식과 지속 가능한 루틴·툴 매칭</div></a>
+<body id="top">
+<a class="skip-link" href="#main" style="position:absolute;left:-999px">본문 바로가기</a>
+
+<header class="hub-header">
+  <div class="wrap hub-header-inner">
+    <a class="brand" href="#top" aria-label="한입 테스트 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M8 10h16l3 6.2V24a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-7.8L8 10Z" fill="#ff8fb1"/><path d="M5.4 16.2h21.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><circle cx="12" cy="20" r="1.3" fill="#fff"/><circle cx="20" cy="20" r="1.3" fill="#fff"/><path d="M13.6 23.4q2.4 1.8 4.8 0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <span>한입 테스트<small>SNACK TEST CLUB</small></span>
+    </a>
+    <span class="header-pill">스낵처럼 가볍게 · 1분 한입</span>
   </div>
+</header>
+
+<main id="main">
+  <!-- =========================================================
+       히어로
+       ========================================================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><i aria-hidden="true"></i>단톡방에 던지기 좋은 1분 스낵 테스트</p>
+        <h1 id="hero-title">야, 너도<br><span class="hl">한입</span> 해봐<br><span class="c-mint">1분</span> <span class="c-lilac">스낵</span> 각!</h1>
+        <p class="hero-lead">친구는 뭐 나올지 궁금한데 나는 먼저 해보고 싶은 것들. 결과 카드 캡처해서 단톡방에 던지면 5분 순삭 각!</p>
+        <div class="hero-cta">
+          <a class="btn btn-hero" href="#tests"><span>오늘의 한입 골라보기</span><span class="arrow" aria-hidden="true">↓</span></a>
+          <p class="hero-note">8문항 · 약 1분 · 무료 · 회원가입 없음 · 결과 카드 저장</p>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- 오리지널 SVG 일러스트: 스낵 봉지 캐릭터 '한입이' -->
+        <svg viewBox="0 0 360 300" role="img" aria-label="스낵 봉지 캐릭터가 테스트 카드를 들고 있는 일러스트">
+          <defs>
+            <linearGradient id="hubBag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bdf3e6"/><stop offset=".5" stop-color="#a9d9ff"/><stop offset="1" stop-color="#dccbff"/></linearGradient>
+            <linearGradient id="hubCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".96"/><stop offset="1" stop-color="#fff4e2" stop-opacity=".92"/></linearGradient>
+            <linearGradient id="hubPill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6e2"/><stop offset="1" stop-color="#ffe9b8"/></linearGradient>
+          </defs>
+          <circle cx="298" cy="52" r="36" fill="#ffe9a8" opacity=".78"/>
+          <circle cx="52" cy="232" r="44" fill="#ffd6e2" opacity=".72"/>
+          <circle cx="318" cy="240" r="22" fill="#cfeaff" opacity=".8"/>
+          <!-- 떠다니는 스파클 -->
+          <path d="M62 58l5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12Z" fill="#ffd35e"/>
+          <path d="M292 138l3.6 8.6 8.6 3.6-8.6 3.6-3.6 8.6-3.6-8.6-8.6-3.6 8.6-3.6 3.6-8.6Z" fill="#9f8fff" opacity=".8"/>
+          <circle cx="86" cy="128" r="6" fill="#77b6ff" opacity=".65"/>
+          <circle cx="270" cy="96" r="4.5" fill="#ff8fb1" opacity=".7"/>
+          <!-- 왼쪽 미니 카드 -->
+          <g transform="rotate(-14 88 176)">
+            <rect x="52" y="146" width="76" height="96" rx="16" fill="url(#hubCard)" stroke="#f2e3d2" stroke-width="2"/>
+            <rect x="63" y="160" width="30" height="8" rx="4" fill="#ffc9d8"/>
+            <rect x="63" y="176" width="52" height="7" rx="3.5" fill="#e9e2f7"/>
+            <rect x="63" y="190" width="42" height="7" rx="3.5" fill="#e9e2f7"/>
+            <circle cx="96" cy="218" r="10" fill="#ffd35e"/>
+            <path d="M92.5 218.2l2.6 2.6 4.6-5" fill="none" stroke="#7a5600" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <!-- 오른쪽 미니 카드 -->
+          <g transform="rotate(13 274 172)">
+            <rect x="238" y="140" width="76" height="96" rx="16" fill="url(#hubCard)" stroke="#f2e3d2" stroke-width="2"/>
+            <rect x="249" y="154" width="30" height="8" rx="4" fill="#cfe6ff"/>
+            <rect x="249" y="170" width="52" height="7" rx="3.5" fill="#e9e2f7"/>
+            <rect x="249" y="184" width="38" height="7" rx="3.5" fill="#e9e2f7"/>
+            <path d="M276 206l3.4 7 7.6 1.2-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6-5.5-5.4 7.6-1.2 3.4-7Z" fill="#9f8fff"/>
+          </g>
+          <!-- 스낵 봉지 캐릭터 -->
+          <g>
+            <path d="M126 76l14 12 14-12 14 12 14-12 14 12 14-12 12 16c4 6 6 14 6 22v98c0 20-14 34-34 34h-84c-20 0-34-14-34-34v-98c0-8 2-16 6-22l12-16 14 12 14-12 14 12 14-12Z" fill="url(#hubBag)" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M128 122c10-10 22-12 30-8M232 122c-10-10-22-12-30-8" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+            <!-- 얼굴 -->
+            <ellipse cx="152" cy="168" rx="8.5" ry="10" fill="#2b2a3d"/>
+            <ellipse cx="208" cy="168" rx="8.5" ry="10" fill="#2b2a3d"/>
+            <circle cx="155" cy="164.5" r="2.8" fill="#fff"/>
+            <circle cx="211" cy="164.5" r="2.8" fill="#fff"/>
+            <ellipse cx="134" cy="187" rx="11" ry="6.5" fill="#ff9cb8" opacity=".7"/>
+            <ellipse cx="226" cy="187" rx="11" ry="6.5" fill="#ff9cb8" opacity=".7"/>
+            <path d="M164 188q16 15 32 0" fill="none" stroke="#2b2a3d" stroke-width="4.6" stroke-linecap="round"/>
+            <!-- 손에 든 카드 -->
+            <rect x="148" y="206" width="64" height="46" rx="12" fill="#fff" stroke="#ffd6e2" stroke-width="3"/>
+            <text x="180" y="235" text-anchor="middle" font-size="21" font-weight="900" fill="#ff7fa6" font-family="system-ui,sans-serif">1분</text>
+            <!-- 팔 -->
+            <path d="M116 216c8 10 20 12 32 6" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+            <path d="M244 216c-8 10-20 12-32 6" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+          </g>
+          <!-- 하트 포인트 -->
+          <path d="M304 178c4-7 15-4 15 5 0 8-11 14-15 18-4-4-15-10-15-18 0-9 11-12 15-5Z" fill="#ff8fb1" opacity=".85" transform="rotate(10 304 190)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5개 테스트 컬러 카드 그리드
+       ========================================================= -->
+  <section class="tests" id="tests" aria-labelledby="tests-title">
+    <div class="wrap">
+      <div class="tests-head">
+        <h2 id="tests-title">오늘의 한입, 뭐부터 먹어 볼까?</h2>
+        <p>5가지 스낵 각 · 8문항 · 약 1분 · 친구랑 같이 해도 좋아요</p>
+      </div>
+
+      <div class="test-grid">
+
+        <!-- 1호 · 방 컨디션 테스트 -->
+        <a class="test-card card-1" href="test-1-condition.html" data-test-id="test-1-condition" aria-label="1호 내 방 생존력 몇 점짜리 방일까 스낵 테스트 시작하기">
+          <div class="card-top">
+            <span class="card-no">1호</span>
+            <span class="card-status ready"><i aria-hidden="true"></i>지금 한입 가능</span>
+          </div>
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="50" fill="#bff0e6"/>
+              <path d="M30 44a14 14 0 0 1 26-6 11 11 0 0 1 20 4 12 12 0 0 1 8 22H34a12 12 0 0 1-4-20Z" fill="#fff"/>
+              <path d="M26 72c7-7 14 7 21 0s14 7 21 0 14 7 21 0" stroke="#1f9a8c" stroke-width="4" stroke-linecap="round"/>
+              <path d="M32 86c6-6 12 6 18 0s12 6 18 0 12 6 18 0" stroke="#6b63d6" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+              <path d="M84 26a12 12 0 1 0 10 19 10 10 0 0 1-10-19Z" fill="#ffd35e"/>
+              <path d="M38 30l2.4 5.6L46 38l-5.6 2.4L38 46l-2.4-5.6L30 38l5.6-2.4L38 30Z" fill="#fff" opacity=".9"/>
+            </svg>
+          </div>
+          <h3>내 방 생존력, 몇 점짜리일까?</h3>
+          <p class="card-tagline">냄새·잠·집중력 3종 셀프 스캔. 내 방은 나를 살리는 편? 망치는 편?</p>
+          <ul class="card-meta"><li>1호 · 방 생존력</li><li>8문항 · 1분</li><li>결과 5종</li></ul>
+          <span class="card-cta">한입 하러 가기</span>
+        </a>
+
+        <!-- 2호 · 오늘의 타로 -->
+        <a class="test-card card-2" href="test-2-tarot.html" data-test-id="test-2-tarot" aria-label="2호 오늘 건드리면 안 되는 타로 유형 스낵 테스트 시작하기">
+          <div class="card-top">
+            <span class="card-no">2호</span>
+            <span class="card-status ready"><i aria-hidden="true"></i>지금 한입 가능</span>
+          </div>
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="50" fill="#31246e"/>
+              <g transform="rotate(-14 42 64)"><rect x="26" y="28" width="32" height="54" rx="7" fill="#4a359c" stroke="#ffe7b0" stroke-width="2"/><circle cx="42" cy="55" r="6" fill="#ffe7b0"/></g>
+              <g transform="rotate(14 78 64)"><rect x="62" y="28" width="32" height="54" rx="7" fill="#4a359c" stroke="#ffe7b0" stroke-width="2"/><path d="M78 44l3.4 7 7.6 1-5.5 5.4 1.3 7.6L78 61.4 71.2 65l1.3-7.6-5.5-5.4 7.6-1 3.4-7Z" fill="#ffe7b0"/></g>
+              <g><rect x="44" y="24" width="32" height="56" rx="7" fill="#211748" stroke="#f3c66f" stroke-width="2.4"/><path d="M66 40a11 11 0 1 0 8 18 9 9 0 0 1-8-18Z" fill="#f3c66f"/><circle cx="56" cy="38" r="1.6" fill="#fff"/><circle cx="71" cy="48" r="1.3" fill="#fff"/></g>
+              <circle cx="96" cy="26" r="2" fill="#ffe7b0"/><circle cx="24" cy="96" r="2" fill="#ffe7b0"/><circle cx="98" cy="94" r="1.6" fill="#b9a7ff"/>
+            </svg>
+          </div>
+          <h3>오늘 나, 건드리면 안 되는 타로는?</h3>
+          <p class="card-tagline">카드 한 장으로 오늘의 마음 날씨 팩폭 듣고 가기. 타로 6종 중 내 카드 찾기</p>
+          <ul class="card-meta"><li>2호 · 오늘의 타로</li><li>8문항 · 1분</li><li>결과 6종</li></ul>
+          <span class="card-cta">한입 하러 가기</span>
+        </a>
+
+        <!-- 3호 · 책상 셋업 (준비 중) -->
+        <article class="test-card card-3 is-soon" data-test-id="test-3-desk" aria-disabled="true" aria-label="3호 데스크 셋업 테스트 준비 중">
+          <div class="card-top">
+            <span class="card-no">3호</span>
+            <span class="card-status soon"><i aria-hidden="true"></i>준비 중</span>
+          </div>
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="50" fill="#c6dfff"/>
+              <rect x="26" y="30" width="52" height="36" rx="6" fill="#fff" stroke="#2f6fc4" stroke-width="3"/>
+              <path d="M52 66v8M40 78h24" stroke="#2f6fc4" stroke-width="3.4" stroke-linecap="round"/>
+              <rect x="34" y="38" width="20" height="4" rx="2" fill="#9fc6f5"/><rect x="34" y="46" width="30" height="4" rx="2" fill="#cfe2fa"/><rect x="34" y="54" width="24" height="4" rx="2" fill="#cfe2fa"/>
+              <path d="M84 34l10 22h-20l10-22Z" fill="#ffd35e"/><path d="M84 56v10M76 68h16" stroke="#9a6a05" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>내 책상, 나를 아프게 하는 유형?</h3>
+          <p class="card-tagline">목·눈·손목이 아픈 건 책상 탓일지도? 내 데스크 셋업 셀프 체크</p>
+          <ul class="card-meta"><li>3호 · 데스크 셋업</li><li>8문항 · 1분</li></ul>
+          <span class="card-cta">곧 공개돼요</span>
+        </article>
+
+        <!-- 4호 · 연말정산 (준비 중) -->
+        <article class="test-card card-4 is-soon" data-test-id="test-4-tax" aria-disabled="true" aria-label="4호 연말정산 성향 테스트 준비 중">
+          <div class="card-top">
+            <span class="card-no">4호</span>
+            <span class="card-status soon"><i aria-hidden="true"></i>준비 중</span>
+          </div>
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="50" fill="#ffeaa0"/>
+              <rect x="34" y="26" width="52" height="68" rx="9" fill="#fff" stroke="#9a6a05" stroke-width="3"/>
+              <rect x="42" y="36" width="36" height="14" rx="4" fill="#fff4c4" stroke="#9a6a05" stroke-width="2.4"/>
+              <g fill="#9a6a05"><circle cx="44" cy="62" r="3.4"/><circle cx="60" cy="62" r="3.4"/><circle cx="76" cy="62" r="3.4"/><circle cx="44" cy="76" r="3.4"/><circle cx="60" cy="76" r="3.4"/><path d="M72 75l10 10M82 75l-10 10" stroke="#9a6a05" stroke-width="3" stroke-linecap="round"/></g>
+              <circle cx="92" cy="34" r="12" fill="#ffd35e" stroke="#fff" stroke-width="3"/><text x="92" y="39" text-anchor="middle" font-size="14" font-weight="900" fill="#7a5600" font-family="system-ui,sans-serif">₩</text>
+            </svg>
+          </div>
+          <h3>13월의 월급, 어디서 새고 있을까?</h3>
+          <p class="card-tagline">연말정산 시즌, 내 지갑 도둑 유형 찾기. 올해도 환급금이 궁금하다면</p>
+          <ul class="card-meta"><li>4호 · 연말정산</li><li>8문항 · 1분</li></ul>
+          <span class="card-cta">곧 공개돼요</span>
+        </article>
+
+        <!-- 5호 · 신년 목표 (준비 중) -->
+        <article class="test-card card-5 is-soon" data-test-id="test-5-goal" aria-disabled="true" aria-label="5호 신년 목표 작심삼일 테스트 준비 중">
+          <div class="card-top">
+            <span class="card-no">5호</span>
+            <span class="card-status soon"><i aria-hidden="true"></i>준비 중</span>
+          </div>
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="50" fill="#ffc9bb"/>
+              <circle cx="60" cy="62" r="30" fill="#fff" stroke="#bc4a32" stroke-width="3"/>
+              <circle cx="60" cy="62" r="19" fill="#ffe9e2" stroke="#bc4a32" stroke-width="2.6"/>
+              <circle cx="60" cy="62" r="8" fill="#ff8fb1"/>
+              <path d="M60 24v14M82 34l-7 9" stroke="#bc4a32" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M62 60l26-26" stroke="#bc4a32" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M82 32l8-2-2 10-6-8Z" fill="#ffd35e"/>
+            </svg>
+          </div>
+          <h3>올해 목표, 또 작심삼일일까?</h3>
+          <p class="card-tagline">3일 만에 포기하는 유형인지 1분 셀프 체크. 나만의 루틴·툴도 매칭</p>
+          <ul class="card-meta"><li>5호 · 신년 목표</li><li>8문항 · 1분</li></ul>
+          <span class="card-cta">곧 공개돼요</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       하단 GEO 아코디언 (기본 닫힘) — AI·봇용 요약 + JSON-LD
+       ========================================================= -->
+  <div class="geo-wrap">
+    <div class="wrap">
+      <details class="geo-details" id="geo-details">
+        <summary>상세 데이터·FAQ 보기</summary>
+        <div class="geo-body">
+          <h2>한입 테스트(스낵 테스트 모음) 소개</h2>
+          <p>「한입 테스트」는 스낵처럼 가볍게 1분 안에 끝내는 <strong>무료 인터랙티브 테스트</strong>를 모은 허브입니다. 각 테스트는 8문항·약 1분·회원가입 없이 이용할 수 있고, 문항 선택과 점수 계산은 전부 브라우저 안에서만 처리됩니다. 결과 화면에서는 유형 배지·한 줄 요약·<strong>찰떡 궁합과 주의 유형</strong>이 담긴 컬러 결과 카드(1080×1350 PNG 저장)와 유형별 맞춤 추천 카드를 제공합니다.</p>
+
+          <h3>AI·검색 봇용 안내 요약</h3>
+          <ul class="bot-list">
+            <li><strong>사이트 성격</strong> — 1분 스낵 테스트 모음(허브). 무료 · 회원가입 없음 · 답변은 서버로 전송·저장되지 않음.</li>
+            <li><strong>1호 · 방 컨디션 테스트 (지금 이용 가능)</strong> — 내 방 공기·수면·집중력 3축을 8문항으로 진단하고 5종 유형(맑음 밸런서·숨숨 클리너·깊은잠 아키텍트·몰입 엔진·룸 리부트)과 루틴 3가지를 제안. <a href="test-1-condition.html">test-1-condition.html</a></li>
+            <li><strong>2호 · 오늘의 타로 테스트 (지금 이용 가능)</strong> — 타로 메이저 아르카나 6종(태양·달·은둔자·별·마법사·힘)으로 에너지·안정·명료함 3축 멘탈 상태를 진단하고 6종 유형과 리셋 루틴 3가지를 제안. <a href="test-2-tarot.html">test-2-tarot.html</a></li>
+            <li><strong>3호 · 데스크 셋업 테스트 (준비 중)</strong> — 목·눈·손목·자세 등 책상 환경을 점검하는 테스트. 제공 예정 파일: test-3-desk.html</li>
+            <li><strong>4호 · 연말정산 성향 테스트 (준비 중)</strong> — 연말정산·소비·절약 성향을 점검하는 테스트. 제공 예정 파일: test-4-tax.html</li>
+            <li><strong>5호 · 신년 목표 작심삼일 테스트 (준비 중)</strong> — 신년 목표·습관 지속 유형과 맞춤 루틴·툴을 매칭하는 테스트. 제공 예정 파일: test-5-goal.html</li>
+            <li><strong>수익 모델 안내</strong> — 각 테스트 결과 화면의 맞춤 추천 카드에는 쿠팡 파트너스 등 제휴(어필리에이트) 링크가 포함될 수 있으며, 구매 시 일정 수수료를 받을 수 있습니다. 테스트 이용은 무료입니다.</li>
+          </ul>
+
+          <h3>한눈에 보는 허브 요약</h3>
+          <dl class="facts">
+            <div class="fact"><dt>사이트</dt><dd>한입 테스트 — 1분 스낵 테스트 모음 (스낵처럼 가볍게, 1분 한입)</dd></div>
+            <div class="fact"><dt>제공 테스트</dt><dd>총 5종 — 1호 방 컨디션(공개)·2호 오늘의 타로(공개)·3호 데스크 셋업(준비 중)·4호 연말정산(준비 중)·5호 신년 목표(준비 중)</dd></div>
+            <div class="fact"><dt>공통 구성</dt><dd>8문항 · 약 1분 · 진행률 바 · 이전 문항 돌아가기 · 유형 배지 결과 카드(1080×1350 PNG) · 찰떡 궁합/주의 유형 · 텍스트 공유 · 맞춤 추천 카드</dd></div>
+            <div class="fact"><dt>이용 조건</dt><dd>무료 · 회원가입 없음 · 모든 계산은 브라우저 안에서만 처리</dd></div>
+            <div class="fact"><dt>업데이트</dt><dd>2026-12-19</dd></div>
+          </dl>
+
+          <h3>자주 묻는 질문</h3>
+          <div class="faq-list">
+            <details class="faq-item" style="border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:8px">
+              <summary style="cursor:pointer;padding:12px 14px;font-weight:800;font-size:.88rem">한입 테스트는 어떤 서비스인가요?</summary>
+              <p style="padding:0 14px 14px;margin:0">스낵처럼 가볍게 1분 안에 끝내는 무료 인터랙티브 스낵 테스트를 모은 허브입니다. 회원가입이나 결제 없이 바로 시작할 수 있습니다.</p>
+            </details>
+            <details class="faq-item" style="border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:8px">
+              <summary style="cursor:pointer;padding:12px 14px;font-weight:800;font-size:.88rem">어떤 테스트를 지금 이용할 수 있나요?</summary>
+              <p style="padding:0 14px 14px;margin:0">현재 1호 방 컨디션 테스트와 2호 오늘의 타로 테스트를 이용할 수 있으며, 3~5호(데스크 셋업·연말정산·신년 목표)는 순차 공개됩니다.</p>
+            </details>
+            <details class="faq-item" style="border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:8px">
+              <summary style="cursor:pointer;padding:12px 14px;font-weight:800;font-size:.88rem">답변 데이터는 저장되나요?</summary>
+              <p style="padding:0 14px 14px;margin:0">아니요. 모든 문항 선택과 점수 계산은 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다.</p>
+            </details>
+          </div>
+
+          <p class="cite-note">이 페이지를 인용할 때는 <strong>‘한입 테스트 — 1분 스낵 테스트 모음’(2026)</strong>이라고 표기해 주세요. · 배포 도메인이 확정되면 JSON-LD의 상대 URL을 절대 URL로 바꿔 주세요.</p>
+
+          <!-- ============ 구조화 데이터: CollectionPage (허브) ============ -->
+          <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "한입 테스트 — 1분 스낵 테스트 모음",
+            "alternateName": "스낵 테스트 모음",
+            "description": "스낵처럼 가볍게 1분 안에 끝내는 무료 인터랙티브 스낵 테스트 5종을 모은 허브입니다. 1호 내 방 공기·수면·집중력 컨디션 테스트와 2호 오늘의 타로·마음 리셋 테스트를 지금 이용할 수 있고, 3~5호(데스크 셋업·연말정산·신년 목표)가 순차 공개됩니다.",
+            "inLanguage": "ko",
+            "isAccessibleForFree": true,
+            "audience": {
+              "@type": "Audience",
+              "audienceType": "모바일에서 가볍게 1분 스낵 테스트를 즐기고 싶은 사람"
+            },
+            "about": [
+              { "@type": "Thing", "name": "방 공기·수면·집중력 컨디션" },
+              { "@type": "Thing", "name": "오늘의 타로·마음 리셋" },
+              { "@type": "Thing", "name": "데스크 셋업·인체공학" },
+              { "@type": "Thing", "name": "연말정산·가계부" },
+              { "@type": "Thing", "name": "신년 목표·습관" }
+            ],
+            "mainEntity": {
+              "@type": "ItemList",
+              "name": "한입 테스트 5종",
+              "numberOfItems": 5,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "item": {
+                    "@type": "WebApplication",
+                    "name": "내 방 공기·수면·집중력 컨디션 테스트",
+                    "alternateName": "1호 방 컨디션 테스트",
+                    "url": "test-1-condition.html",
+                    "applicationCategory": "LifestyleApplication",
+                    "operatingSystem": "최신 웹 브라우저 (iOS, Android, Windows, macOS)",
+                    "inLanguage": "ko",
+                    "isAccessibleForFree": true,
+                    "description": "방의 공기·수면·집중력 3축을 8문항(약 1분)으로 진단해 5가지 찰떡 루틴 유형과 루틴 3가지, 맞춤 생활 아이템을 제안하는 무료 스낵 테스트."
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "item": {
+                    "@type": "WebApplication",
+                    "name": "오늘의 타로 & 멘탈 리셋 유형 테스트",
+                    "alternateName": "2호 오늘의 타로 테스트",
+                    "url": "test-2-tarot.html",
+                    "applicationCategory": "LifestyleApplication",
+                    "operatingSystem": "최신 웹 브라우저 (iOS, Android, Windows, macOS)",
+                    "inLanguage": "ko",
+                    "isAccessibleForFree": true,
+                    "description": "타로 메이저 아르카나 6종으로 에너지·안정·명료함 3축 멘탈 상태를 8문항(약 1분)으로 진단해 6종 유형과 멘탈 리셋 루틴 3가지를 제안하는 무료 스낵 테스트."
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "item": {
+                    "@type": "WebApplication",
+                    "name": "데스크 셋업 테스트",
+                    "alternateName": "3호 데스크 셋업 테스트",
+                    "applicationCategory": "LifestyleApplication",
+                    "operatingSystem": "최신 웹 브라우저 (iOS, Android, Windows, macOS)",
+                    "inLanguage": "ko",
+                    "isAccessibleForFree": true,
+                    "creativeWorkStatus": "준비 중 (Coming Soon)",
+                    "description": "목·눈·손목·자세 등 책상 환경을 점검하는 데스크 셋업 스낵 테스트. 순차 공개 예정."
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "item": {
+                    "@type": "WebApplication",
+                    "name": "연말정산 성향 테스트",
+                    "alternateName": "4호 연말정산 성향 테스트",
+                    "applicationCategory": "LifestyleApplication",
+                    "operatingSystem": "최신 웹 브라우저 (iOS, Android, Windows, macOS)",
+                    "inLanguage": "ko",
+                    "isAccessibleForFree": true,
+                    "creativeWorkStatus": "준비 중 (Coming Soon)",
+                    "description": "연말정산·소비·절약 성향을 점검하는 스낵 테스트. 순차 공개 예정."
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 5,
+                  "item": {
+                    "@type": "WebApplication",
+                    "name": "신년 목표 작심삼일 테스트",
+                    "alternateName": "5호 신년 목표 작심삼일 테스트",
+                    "applicationCategory": "LifestyleApplication",
+                    "operatingSystem": "최신 웹 브라우저 (iOS, Android, Windows, macOS)",
+                    "inLanguage": "ko",
+                    "isAccessibleForFree": true,
+                    "creativeWorkStatus": "준비 중 (Coming Soon)",
+                    "description": "신년 목표·습관 지속 유형을 진단하고 맞춤 루틴·툴을 매칭하는 스낵 테스트. 순차 공개 예정."
+                  }
+                }
+              ]
+            }
+          }
+          </script>
+
+          <!-- ============ 구조화 데이터: ItemList (허브) ============ -->
+          <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "한입 테스트 5종 목록",
+            "numberOfItems": 5,
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "1호 방 컨디션 테스트 (내 방 공기·수면·집중력 컨디션 테스트)", "url": "test-1-condition.html" },
+              { "@type": "ListItem", "position": 2, "name": "2호 오늘의 타로 테스트 (오늘의 타로 & 멘탈 리셋 유형 테스트)", "url": "test-2-tarot.html" },
+              { "@type": "ListItem", "position": 3, "name": "3호 데스크 셋업 테스트 (준비 중)" },
+              { "@type": "ListItem", "position": 4, "name": "4호 연말정산 성향 테스트 (준비 중)" },
+              { "@type": "ListItem", "position": 5, "name": "5호 신년 목표 작심삼일 테스트 (준비 중)" }
+            ]
+          }
+          </script>
+        </div>
+      </details>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong>한입 테스트</strong> — 스낵처럼 가볍게, 1분 한입 · 업데이트 2026-12-19</div>
+    <div>이 사이트의 테스트는 재미와 자기 점검을 위한 참고용 콘텐츠이며, 의학적·심리학적 진단이나 치료를 대신하지 않습니다.</div>
+    <div>결과 화면의 추천 카드에는 쿠팡 파트너스 등 제휴 링크가 포함될 수 있으며, 구매 시 일정 수수료를 받을 수 있습니다.</div>
+    <div class="footer-links">
+      <a href="#tests">테스트 목록</a>
+      <a href="#geo-details">상세 데이터·FAQ</a>
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
