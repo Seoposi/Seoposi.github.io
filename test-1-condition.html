@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 방 공기·수면·집중력 컨디션 진단 &amp; 찰떡 루틴 유형 테스트 | 1분 무료 셀프 진단</title>
+<meta name="description" content="8개 질문, 약 1분이면 끝나는 무료 셀프 진단. 내 방의 공기·수면·집중력 컨디션을 3축 점수(각 100점 만점)로 진단하고, 5가지 찰떡 루틴 유형과 오늘 바로 적용할 루틴 3가지, 유형별 맞춤 생활 아이템을 알려드려요.">
+<meta name="keywords" content="방 공기, 수면, 집중력, 컨디션 진단, 찰떡 루틴 유형 테스트, 무료 심리테스트, 셀프 진단, 환기, 온습도, 수면 루틴, 집중력 루틴">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f2e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%231c2230%27%2F%3E%3Cpath%20d%3D%27M12%2024q6-7%2012%200t12%200%2012%200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M12%2034q6-7%2012%200t12%200%2012%200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M12%2044q6-7%2012%200t12%200%2012%200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내 방 공기·수면·집중력 컨디션 진단 &amp; 찰떡 루틴 유형 테스트">
+<meta property="og:description" content="8문항 · 약 1분 무료 진단. 공기·수면·집중력 3축 점수와 5가지 찰떡 루틴 유형, 오늘의 루틴 3가지를 알려드려요.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="내 방 공기·수면·집중력 컨디션 진단 &amp; 찰떡 루틴 유형 테스트">
+<meta name="twitter:description" content="8문항 · 약 1분 무료 진단. 3축 점수와 찰떡 루틴 유형을 바로 확인해 보세요.">
+<!--
+  [배포 메모]
+  - 배포 도메인이 확정되면 아래 WebApplication JSON-LD에 "url" 필드를 추가하고,
+    og:image / twitter:image 메타 태그를 추가해 주세요. (예: <meta property="og:image" content="https://도메인/og.png">)
+  - 외부 CSS/JS/이미지/CDN 의존성이 없는 단일 파일입니다. 그대로 열어도 바로 동작합니다.
+-->
+
+<!-- ===================== 구조화 데이터 (GEO) : WebApplication ===================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "내 방 공기·수면·집중력 컨디션 진단 & 찰떡 루틴 유형 테스트",
+  "alternateName": "방 컨디션 진단 테스트",
+  "description": "방의 공기·수면·집중력 3축을 8문항(약 1분)으로 진단해 5가지 찰떡 루틴 유형, 3축 점수(각 100점 만점), 오늘 바로 적용할 루틴 3가지와 유형별 맞춤 생활 아이템을 제안하는 무료 인터랙티브 셀프 진단 웹 테스트입니다.",
+  "applicationCategory": "LifestyleApplication",
+  "applicationSubCategory": "무료 셀프 진단 · 성향/컨디션 테스트",
+  "operatingSystem": "최신 웹 브라우저 (iOS, Android, Windows, macOS)",
+  "browserRequirements": "HTML5 Canvas와 JavaScript를 지원하는 모든 최신 브라우저 (Chrome, Safari, Edge, Firefox)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "8문항 · 약 1분 무료 셀프 진단, 진행률 표시와 이전 문항 돌아가기 지원",
+    "공기·수면·집중력 3축 점수(축별 100점 만점) 계산과 5종 유형 분류",
+    "유형별 방 컨디션 진단, 한 줄 진단, 오늘 바로 적용할 찰떡 루틴 3가지",
+    "결과 요약 텍스트 클립보드 복사 및 공유 시트(navigator.share) 연동",
+    "HTML5 캔버스 기반 결과 카드 PNG 이미지 생성 · 저장 · 파일 공유",
+    "유형별 맞춤 생활 아이템 추천 슬롯 3개(온습도계·저소음 가습기, 간접 스탠드 조명, 수면·집중 루틴 가이드)",
+    "유형별 스펙·루틴 비교표와 FAQ, JSON-LD(WebApplication·FAQPage) 구조화 데이터"
+  ],
+  "keywords": "방 공기, 수면, 집중력, 컨디션 진단, 찰떡 루틴 유형 테스트, 무료 테스트, 셀프 진단, 환기, 습도, 수면 루틴, 집중력 루틴",
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "자취·1인 가구, 재택근무자, 수면과 집중력 관리에 관심 있는 사람"
+  },
+  "about": [
+    { "@type": "Thing", "name": "실내 공기 관리" },
+    { "@type": "Thing", "name": "수면 습관" },
+    { "@type": "Thing", "name": "집중력 관리" }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "재인의 생활노트",
+    "url": "https://jaein-note.tistory.com"
+  }
+}
+</script>
+
+<!-- ===================== 구조화 데이터 (GEO) : FAQPage ===================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "내 방 공기·수면·집중력 컨디션 테스트는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "방의 공기, 수면, 집중력 3가지 축을 8개 문항으로 점검해 100점 만점 점수와 5가지 '찰떡 루틴 유형' 중 하나를 알려 주는 무료 인터랙티브 진단 테스트입니다. 약 1분이면 끝나고 회원가입이나 결제가 필요 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결과 유형은 몇 가지이며 어떻게 결정되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과는 맑음 밸런서, 숨숨 클리너, 깊은잠 아키텍트, 몰입 엔진, 룸 리부트의 5종입니다. 공기·수면·집중력 각 축 점수를 100점으로 환산한 뒤 평균과 축 간 균형을 기준으로 유형이 정해집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "문항을 잘못 골랐을 때 되돌릴 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 각 문항 화면의 '이전' 버튼으로 돌아가 다시 선택할 수 있고, 결과 화면의 '다시 테스트하기'로 처음부터 다시 시작할 수도 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결과를 이미지나 텍스트로 공유할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. '결과 텍스트 복사' 또는 '텍스트 공유'로 요약을 공유할 수 있고, '결과 이미지 저장'을 누르면 유형명·3축 점수·한 줄 진단이 담긴 PNG 카드가 만들어집니다. 파일 공유를 지원하는 기기에서는 이미지 공유 시트도 사용할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "추천 생활 아이템은 어떤 기준으로 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모든 유형에 공통으로 ① 온습도계·저소음 가습기, ② 눈 편한 간접 스탠드 조명, ③ 수면·집중 루틴 가이드(재인의 생활노트) 3가지 슬롯이 나오며, 유형에 따라 추천 이유 문구가 달라집니다. 일부 버튼에는 제휴 링크가 포함될 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "내 답변 데이터는 저장되거나 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 문항 선택과 점수 계산은 전부 브라우저 안에서만 처리되며 서버로 전송되거나 저장되지 않습니다. 새로고침하면 답변은 사라집니다."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   방 컨디션 진단 테스트 · 인라인 CSS (외부 리소스 없음)
+   ============================================================ */
+:root{
+  --bg:#f6f2e9;
+  --bg-2:#efe9db;
+  --surface:#ffffff;
+  --ink:#1c2230;
+  --ink-2:#475066;
+  --ink-3:#76809a;
+  --line:#e6dfd0;
+  --line-2:#d6cdb9;
+  --air:#1f8f8b;
+  --air-ink:#0f625f;
+  --air-soft:#e0f2f0;
+  --sleep:#5f5ec8;
+  --sleep-ink:#3d3c99;
+  --sleep-soft:#e9e8fb;
+  --focus:#d97a28;
+  --focus-ink:#934a0b;
+  --focus-soft:#fcefdd;
+  --radius:22px;
+  --shadow:0 12px 34px rgba(60,48,20,.10), 0 2px 6px rgba(60,48,20,.05);
+  --font:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Nanum Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.65;
+  letter-spacing:-0.012em;
+  background:
+    radial-gradient(1100px 560px at 105% -8%, #fce7cd 0%, rgba(252,231,205,0) 58%),
+    radial-gradient(900px 520px at -15% 4%, #d9efec 0%, rgba(217,239,236,0) 55%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3,h4,.summary-card .sub,.card h3,.faq-item summary,.type-name,.type-line,.item-name,.routine-title,.axis-label,.geo-block h2,.geo-block h3{word-break:keep-all;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #1c2230;outline-offset:2px;border-radius:10px}
+[tabindex="-1"]:focus{outline:none}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:200;text-decoration:none;font-weight:700}
+.skip-link:focus{left:12px}
+
+.wrap{width:100%;max-width:680px;margin:0 auto;padding:0 20px}
+
+/* ---------- 헤더 ---------- */
+.site-header{padding-top:env(safe-area-inset-top)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:10px}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:850;font-size:.98rem;letter-spacing:-0.03em}
+.brand-mark{width:30px;height:30px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.brand-mark svg{width:18px;height:18px}
+.site-nav{display:flex;gap:4px}
+.site-nav a{font-size:.82rem;font-weight:700;color:var(--ink-2);text-decoration:none;padding:8px 10px;border-radius:999px}
+.site-nav a:hover{background:rgba(28,34,48,.06)}
+
+/* ---------- 공통 버튼 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:13px 18px;border-radius:16px;border:1.5px solid var(--line-2);
+  background:var(--surface);font-weight:750;font-size:.98rem;letter-spacing:-0.01em;
+  cursor:pointer;text-decoration:none;text-align:center;
+  transition:transform .12s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{border-color:#bdb29b}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(180deg,#273044 0%,#161c29 100%);color:#fff;border-color:transparent;box-shadow:0 12px 24px rgba(28,24,12,.24)}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(28,24,12,.30)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--ink-2)}
+
+/* ---------- 스크린 전환 ---------- */
+.screen.is-in{animation:screenIn .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- 인트로 ---------- */
+.hero{padding:26px 0 8px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:6px 12px;border-radius:999px;background:rgba(28,34,48,.06);font-size:.78rem;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#2aa39e;box-shadow:0 0 0 4px rgba(42,163,158,.18)}
+.hero h1{margin:0;font-size:clamp(1.72rem,7.4vw,2.5rem);line-height:1.26;font-weight:900;letter-spacing:-0.045em;word-break:keep-all}
+.hero h1 .mark{box-shadow:inset 0 -0.44em 0 var(--m-soft);border-radius:3px;padding:0 1px}
+.mark-air{--m-soft:var(--air-soft)}
+.mark-sleep{--m-soft:var(--sleep-soft)}
+.mark-focus{--m-soft:var(--focus-soft)}
+.hero .lead{margin:16px 0 0;color:var(--ink-2);font-size:1rem;line-height:1.7;word-break:keep-all}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.chips li{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.72);font-size:.8rem;font-weight:700;color:var(--ink-2)}
+.chips li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink-3)}
+.btn-hero{width:100%;margin-top:24px;min-height:60px;font-size:1.08rem;border-radius:20px}
+.btn-hero .arrow{display:inline-block;transition:transform .2s ease}
+.btn-hero:hover .arrow{transform:translateX(4px)}
+.hero-note{margin:12px 0 0;text-align:center;font-size:.78rem;color:var(--ink-3);font-weight:600}
+
+/* ---------- 구조화 요약 카드 ---------- */
+.summary-card{margin:30px 0 8px;padding:20px 18px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(255,255,255,.84);box-shadow:var(--shadow);backdrop-filter:blur(4px)}
+.summary-card h2{margin:0 0 4px;font-size:1.05rem;font-weight:850;letter-spacing:-0.03em}
+.summary-card .sub{margin:0 0 14px;font-size:.82rem;color:var(--ink-3);font-weight:600}
+.facts{margin:0;display:grid;gap:0}
+.facts .fact{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-top:1px dashed var(--line)}
+.facts .fact:first-child{border-top:0;padding-top:2px}
+.facts dt{font-size:.76rem;font-weight:800;color:var(--ink-3);letter-spacing:.01em;padding-top:2px}
+.facts dd{margin:0;font-size:.9rem;font-weight:650;color:var(--ink);line-height:1.55;word-break:keep-all}
+.facts dd .hl{font-weight:800}
+
+/* ---------- 퀴즈 ---------- */
+#screen-quiz{padding-top:6px}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px}
+.quiz-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px 8px 8px;border:0;border-radius:12px;background:transparent;font-weight:750;font-size:.9rem;color:var(--ink-2);cursor:pointer}
+.quiz-back:hover{background:rgba(28,34,48,.06)}
+.quiz-count{margin-left:auto;font-size:.86rem;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.quiz-count b{color:var(--ink);font-size:1.05rem;font-weight:850}
+.progress{height:10px;border-radius:999px;background:#e5decf;overflow:hidden;margin-bottom:18px}
+.progress > i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2aa39e 0%,#5f5ec8 55%,#d97a28 100%);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.q-card{position:relative;padding:22px 18px 18px;border-radius:26px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.q-card.q-in{animation:qIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes qIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.q-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:.76rem;font-weight:800;background:var(--bg);color:var(--ink-2)}
+.q-tag[data-axis="air"]{background:var(--air-soft);color:var(--air-ink)}
+.q-tag[data-axis="sleep"]{background:var(--sleep-soft);color:var(--sleep-ink)}
+.q-tag[data-axis="focus"]{background:var(--focus-soft);color:var(--focus-ink)}
+.q-title{margin:14px 0 18px;font-size:clamp(1.22rem,5.2vw,1.42rem);line-height:1.42;font-weight:850;letter-spacing:-0.035em;word-break:keep-all}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:13px 14px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:#fff;font-size:.98rem;font-weight:650;line-height:1.45;letter-spacing:-0.02em;cursor:pointer;word-break:keep-all;transition:border-color .15s ease,background .15s ease,transform .1s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+.opt:hover{border-color:#c4b9a1;background:#fdfbf6}
+.opt:active{transform:scale(.99)}
+.opt .k{flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:.78rem;font-weight:850;color:var(--ink-3);transition:background .15s ease,color .15s ease}
+.opt.is-selected{border-color:var(--ink);background:#f8f5ed;box-shadow:0 0 0 3px rgba(28,34,48,.07)}
+.opt.is-selected .k{background:var(--ink);color:#fff}
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;min-height:40px}
+.quiz-hint{margin:0;font-size:.78rem;color:var(--ink-3);font-weight:600}
+
+/* ---------- 결과 ---------- */
+#screen-result{padding-top:8px}
+.result-hero{position:relative;overflow:hidden;padding:24px 20px 22px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(158deg,var(--t-soft) 0%,#ffffff 72%);box-shadow:var(--shadow)}
+.result-hero::after{content:"";position:absolute;right:-70px;top:-70px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--t-soft) 0%,rgba(255,255,255,0) 70%);pointer-events:none}
+.result-kicker{display:inline-flex;align-items:center;gap:7px;margin:0;font-size:.78rem;font-weight:800;color:var(--t-ink);letter-spacing:.01em}
+.result-kicker i{width:7px;height:7px;border-radius:50%;background:var(--t-main)}
+.result-head{display:flex;align-items:center;gap:14px;margin-top:12px}
+.type-icon{flex:0 0 auto;width:64px;height:64px;border-radius:20px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--t-main);box-shadow:0 4px 12px rgba(60,48,20,.08)}
+.type-icon svg{width:38px;height:38px}
+.type-name{margin:0;font-size:clamp(1.75rem,8vw,2.15rem);line-height:1.15;font-weight:900;letter-spacing:-0.05em;color:var(--t-ink)}
+.type-en{margin:3px 0 0;font-size:.7rem;font-weight:850;letter-spacing:.13em;color:var(--ink-3)}
+.type-line{margin:16px 0 0;font-size:1.06rem;font-weight:750;line-height:1.55;letter-spacing:-0.03em;color:var(--ink);word-break:keep-all}
+.type-tags{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:7px;margin:14px 0 0}
+.type-tags li{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);font-size:.76rem;font-weight:700;color:var(--ink-2)}
+.type-tags li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--t-main)}
+
+.card{margin-top:14px;padding:20px 18px;border-radius:24px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+.card h3{margin:0;font-size:1.04rem;font-weight:850;letter-spacing:-0.035em}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.score-avg{font-size:.8rem;font-weight:800;color:var(--t-ink);background:var(--t-soft);padding:5px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis-list{display:flex;flex-direction:column;gap:16px}
+.axis-row{display:block}
+.axis-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
+.axis-label{display:inline-flex;align-items:center;gap:7px;font-size:.95rem;font-weight:800;letter-spacing:-0.02em}
+.axis-label .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.axis-desc{margin-left:2px;font-size:.76rem;font-weight:600;color:var(--ink-3);letter-spacing:-0.01em}
+.axis-score{font-size:1.02rem;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.axis-score small{font-size:.76rem;font-weight:750;color:var(--ink-3);margin-left:1px}
+.axis-score em{font-style:normal;font-size:.74rem;font-weight:800;color:var(--c);margin-left:6px}
+.axis-bar{height:13px;border-radius:999px;background:#efe9dc;overflow:hidden}
+.axis-bar > span{display:block;height:100%;width:var(--w,0%);border-radius:999px;background:var(--c);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.score-note{margin:14px 0 0;font-size:.76rem;color:var(--ink-3);line-height:1.5;font-weight:600}
+
+.diag-card p{margin:10px 0 0;font-size:.94rem;color:var(--ink-2);line-height:1.72;word-break:keep-all}
+.room-line{display:flex;align-items:flex-start;gap:8px;margin-top:14px !important;padding:12px 13px;border-radius:14px;background:var(--t-soft);color:var(--ink) !important;font-weight:700}
+.room-line .room-label{flex:0 0 auto;padding:2px 8px;border-radius:999px;background:var(--t-main);color:#fff;font-size:.72rem;font-weight:800;line-height:1.5;margin-top:2px}
+.watch{margin-top:12px !important;padding-left:13px;border-left:3px solid var(--t-main);font-size:.88rem !important}
+.watch strong{color:var(--ink);font-weight:800}
+
+.routine-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.routine{display:flex;gap:12px;align-items:flex-start}
+.routine-no{flex:0 0 auto;width:32px;height:32px;border-radius:11px;background:var(--t-soft);color:var(--t-ink);display:grid;place-items:center;font-weight:900;font-size:.9rem;font-variant-numeric:tabular-nums;margin-top:1px}
+.routine-title{margin:0;font-size:.98rem;font-weight:800;letter-spacing:-0.025em}
+.routine-desc{margin:3px 0 0;font-size:.87rem;color:var(--ink-2);line-height:1.62;word-break:keep-all}
+
+.pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--bg);font-size:.74rem;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.item-lead{margin:0 0 14px;font-size:.88rem;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+.item-list{display:flex;flex-direction:column;gap:12px}
+.item-card{display:flex;gap:13px;padding:14px;border-radius:20px;border:1px solid var(--line);background:#fdfcf8}
+.item-thumb{flex:0 0 auto;width:50px;height:50px;border-radius:16px;background:var(--t-soft);color:var(--t-ink);display:grid;place-items:center}
+.item-thumb svg{width:26px;height:26px}
+.item-main{flex:1 1 auto;min-width:0}
+.item-kicker{margin:0;font-size:.72rem;font-weight:800;color:var(--t-ink);letter-spacing:.01em}
+.item-name{margin:2px 0 0;font-size:.99rem;font-weight:850;letter-spacing:-0.03em;word-break:keep-all}
+.item-reason{margin:5px 0 10px;font-size:.86rem;color:var(--ink-2);line-height:1.58;word-break:keep-all}
+.item-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 15px;border-radius:13px;background:var(--ink);color:#fff;font-size:.86rem;font-weight:750;text-decoration:none;letter-spacing:-0.01em;transition:transform .12s ease,background .15s ease}
+.item-btn:hover{background:#2b3448}
+.item-btn:active{transform:scale(.98)}
+.item-btn[data-placeholder="true"]{background:#3a4257}
+.disclosure{margin:14px 0 0;font-size:.73rem;line-height:1.55;color:var(--ink-3);font-weight:600;word-break:keep-all}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.actions .btn{min-height:54px;font-size:.93rem;padding-left:10px;padding-right:10px}
+.actions #btn-save-image{grid-column:1 / -1}
+.actions.has-share #btn-save-image{grid-column:auto}
+.actions .btn-primary{grid-column:1 / -1}
+.actions.has-share .btn-primary{grid-column:1 / -1}
+.actions-note{margin:10px 0 0;font-size:.76rem;color:var(--ink-3);text-align:center;font-weight:600}
+.result-foot{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 6px}
+.result-foot .btn{width:100%}
+.text-link{font-size:.86rem;font-weight:750;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-2)}
+
+/* ---------- 하단 GEO 콘텐츠 ---------- */
+.geo-block{padding-top:40px}
+.geo-block h2{margin:0 0 10px;font-size:1.32rem;font-weight:900;letter-spacing:-0.04em;line-height:1.32;word-break:keep-all}
+.geo-block h3{margin:26px 0 10px;font-size:1.02rem;font-weight:850;letter-spacing:-0.03em}
+.geo-block p{margin:10px 0 0;font-size:.93rem;color:var(--ink-2);line-height:1.75;word-break:keep-all}
+.geo-body{padding:22px 18px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.82);box-shadow:var(--shadow)}
+.geo-body > h2:first-child{margin-top:0}
+.geo-lead{font-size:.95rem !important}
+.q-list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.q-list li{position:relative;padding:10px 12px 10px 34px;border-radius:13px;background:var(--bg);font-size:.88rem;font-weight:650;color:var(--ink);line-height:1.5;word-break:keep-all}
+.q-list li::before{content:"Q";position:absolute;left:11px;top:10px;width:17px;height:17px;border-radius:6px;background:var(--ink);color:#fff;font-size:.66rem;font-weight:900;display:grid;place-items:center}
+.spec-list{margin:14px 0 0;display:grid;gap:0}
+.spec-list .row{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:11px 0;border-top:1px dashed var(--line)}
+.spec-list .row:first-child{border-top:0}
+.spec-list dt{font-size:.76rem;font-weight:800;color:var(--ink-3);padding-top:2px}
+.spec-list dd{margin:0;font-size:.89rem;font-weight:650;line-height:1.58;word-break:keep-all}
+.cite-note{margin-top:16px !important;padding:12px 13px;border-radius:13px;background:var(--bg);font-size:.8rem !important;color:var(--ink-2);line-height:1.6}
+.type-summary{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.type-summary li{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:start;padding:11px 12px;border-radius:14px;background:var(--bg);font-size:.87rem;line-height:1.55}
+.type-summary .ts-name{display:inline-flex;align-items:center;gap:6px;font-weight:850;font-size:.88rem;letter-spacing:-0.02em}
+.type-summary .ts-name i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.type-summary .ts-desc{color:var(--ink-2);font-weight:600;word-break:keep-all}
+
+.table-wrap{margin-top:16px}
+.scroll-hint{margin:0 0 8px !important;font-size:.76rem !important;color:var(--ink-3) !important;font-weight:650;text-align:center}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:800px;font-size:.86rem;line-height:1.55}
+.table-scroll caption{caption-side:top;text-align:left;padding:14px 16px 0;font-size:.8rem;font-weight:750;color:var(--ink-3)}
+.table-scroll th,.table-scroll td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:keep-all}
+.table-scroll thead th{background:#faf7f0;font-size:.76rem;font-weight:800;color:var(--ink-2);white-space:nowrap;letter-spacing:.01em}
+.table-scroll tbody th{white-space:nowrap;font-weight:850;font-size:.9rem}
+.table-scroll tbody tr:last-child th,.table-scroll tbody tr:last-child td{border-bottom:0}
+.table-scroll td strong{font-weight:800;color:var(--ink)}
+.profile{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font-size:.74rem;font-weight:800;white-space:nowrap;margin:0 4px 4px 0}
+.profile.hi{background:#e3f4ea;color:#14603f}
+.profile.mid{background:#fdf0dd;color:#8a4a0d}
+.profile.low{background:#f9e3e6;color:#8a2c3e}
+
+.item-static{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.item-static li{display:grid;grid-template-columns:34px 1fr;gap:11px;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.item-static .num{width:28px;height:28px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-size:.82rem;font-weight:900;color:var(--ink-2)}
+.item-static strong{display:block;font-size:.92rem;font-weight:850;letter-spacing:-0.02em}
+.item-static span.desc{display:block;margin-top:2px;font-size:.82rem;color:var(--ink-2);line-height:1.55;word-break:keep-all}
+.item-static a{font-weight:750;color:var(--t-link,#1a4f8b);text-decoration:underline;text-underline-offset:3px}
+
+.faq-list{margin-top:14px;display:grid;gap:9px}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;position:relative;padding:15px 42px 15px 15px;font-size:.94rem;font-weight:800;letter-spacing:-0.025em;line-height:1.5;word-break:keep-all}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"Q";position:absolute;left:15px;top:16px;width:20px;height:20px;border-radius:7px;background:var(--ink);color:#fff;font-size:.68rem;font-weight:900;display:none;place-items:center}
+.faq-item summary{padding-left:44px}
+.faq-item summary::after{content:"+";position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:1.2rem;font-weight:700;color:var(--ink-3);transition:transform .2s ease}
+.faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq-item summary::before{display:grid}
+.faq-item p{margin:0;padding:0 15px 16px 44px;font-size:.88rem;color:var(--ink-2);line-height:1.7;word-break:keep-all}
+.faq-item p{position:relative}
+.faq-item p::before{content:"A";position:absolute;left:17px;top:2px;width:20px;height:20px;border-radius:7px;background:var(--bg);color:var(--ink-2);font-size:.68rem;font-weight:900;display:grid;place-items:center}
+
+.site-footer{margin-top:44px;padding:26px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.footer-inner{display:flex;flex-direction:column;gap:8px;font-size:.78rem;color:var(--ink-3);line-height:1.6}
+.footer-inner strong{color:var(--ink-2);font-weight:800}
+.footer-links{display:flex;gap:14px;flex-wrap:wrap}
+.footer-links a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 토스트 ---------- */
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,18px);z-index:100;max-width:calc(100% - 32px);padding:12px 18px;border-radius:999px;background:#1c2230;color:#fff;font-size:.88rem;font-weight:650;line-height:1.4;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:420px){
+  .facts .fact{grid-template-columns:80px 1fr;gap:10px}
+  .spec-list .row{grid-template-columns:76px 1fr}
+  .type-summary li{grid-template-columns:1fr;gap:3px}
+  .item-card{flex-direction:column}
+  .item-thumb{width:44px;height:44px}
+  .actions{grid-template-columns:1fr}
+  .actions #btn-save-image{grid-column:auto}
+}
+@media (min-width:700px){
+  .wrap{padding:0 24px}
+  .hero{padding-top:40px}
+  .summary-card{padding:24px 22px}
+  .q-card{padding:28px 24px 22px}
+  .card{padding:24px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="방 컨디션 랩 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9q2.1-2.4 4.2 0t4.2 0 4.2 0 4.4 0"/><path d="M3.5 13q2.1-2.4 4.2 0t4.2 0 4.2 0 4.4 0"/><path d="M3.5 17q2.1-2.4 4.2 0t4.2 0 4.2 0 4.4 0"/></svg>
+      </span>
+      방 컨디션 랩
+    </a>
+    <nav class="site-nav" aria-label="페이지 바로가기">
+      <a href="#types-table">유형 비교</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- =========================================================
+       화면 1 · 인트로 (테스트 소개 + 상단 구조화 요약)
+       ========================================================= -->
+  <section id="screen-intro" class="screen" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero">
+        <p class="eyebrow"><i aria-hidden="true"></i>1분 무료 셀프 진단</p>
+        <h1 id="hero-title">내 방 <span class="mark mark-air">공기</span>·<span class="mark mark-sleep">수면</span>·<span class="mark mark-focus">집중력</span> 컨디션 진단 &amp; 찰떡 루틴 유형 테스트</h1>
+        <p class="lead">8가지 질문, 약 1분이면 끝나요. 지금 내 방의 공기·수면·집중력 컨디션을 3축 점수로 진단하고, 오늘 바로 해볼 수 있는 찰떡 루틴 3가지와 유형에 맞는 생활 아이템을 알려드려요.</p>
+        <ul class="chips" aria-label="테스트 정보">
+          <li>8문항 · 약 1분</li>
+          <li>무료 · 가입 없음</li>
+          <li>결과 카드 PNG 저장</li>
+          <li>답변은 저장되지 않음</li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-hero" id="btn-start">
+          <span>진단 시작하기</span><span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="hero-note">회원가입·결제 없이 바로 시작할 수 있어요</p>
+      </div>
+
+      <!-- [GEO] 상단 구조화 요약 : 테스트 목적 · 소요 시간 · 진단 축 · 결과 유형 -->
+      <section class="summary-card" aria-labelledby="summary-top-title">
+        <h2 id="summary-top-title">테스트 한눈에 보기</h2>
+        <p class="sub">테스트 목적·소요 시간·진단 축·결과 유형을 한눈에 정리했어요</p>
+        <dl class="facts">
+          <div class="fact">
+            <dt>테스트 목적</dt>
+            <dd>내 방의 공기·수면·집중력 컨디션을 3축 점수로 진단하고, 오늘 바로 실천할 찰떡 루틴과 맞춤 생활 아이템을 제안하는 <span class="hl">무료 인터랙티브 셀프 진단 테스트</span></dd>
+          </div>
+          <div class="fact">
+            <dt>문항 · 시간</dt>
+            <dd><span class="hl">8문항 · 약 1분</span> (진행률 표시, 이전 문항 돌아가기 지원)</dd>
+          </div>
+          <div class="fact">
+            <dt>진단 축</dt>
+            <dd><span class="hl">공기</span>(환기·온습도·침구) · <span class="hl">수면</span>(입면·기상·취침 환경) · <span class="hl">집중력</span>(몰입 지속·책상 환경) — 3축, 각 100점 만점</dd>
+          </div>
+          <div class="fact">
+            <dt>결과 유형</dt>
+            <dd><span class="hl">5종</span> — 맑음 밸런서 · 숨숨 클리너 · 깊은잠 아키텍트 · 몰입 엔진 · 룸 리부트</dd>
+          </div>
+          <div class="fact">
+            <dt>결과물</dt>
+            <dd>3축 점수 · 한 줄 진단 · 오늘의 루틴 3가지 · 맞춤 생활 아이템 3슬롯 · 결과 카드 PNG 이미지</dd>
+          </div>
+          <div class="fact">
+            <dt>이용 조건</dt>
+            <dd>무료 · 회원가입 없음 · 답변과 결과는 브라우저 안에서만 계산됩니다</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       화면 2 · 문항 (8문항, 진행률, 이전 문항 돌아가기)
+       ========================================================= -->
+  <section id="screen-quiz" class="screen" hidden aria-labelledby="quiz-title">
+    <div class="wrap">
+      <div class="quiz-top">
+        <button type="button" class="quiz-back" id="btn-prev" aria-label="이전 문항으로 돌아가기">
+          <span aria-hidden="true">←</span> 이전
+        </button>
+        <span class="quiz-count" aria-live="polite">Q <b id="quiz-step">1</b> / <span id="quiz-total">8</span></span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="테스트 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress">
+        <i id="quiz-progress-bar"></i>
+      </div>
+      <div class="q-card" id="quiz-card">
+        <span class="q-tag" id="quiz-tag" data-axis="air">공기</span>
+        <h2 class="q-title" id="quiz-title" aria-live="polite" tabindex="-1">질문</h2>
+        <div class="opts" id="quiz-options" role="group" aria-labelledby="quiz-title"></div>
+      </div>
+      <div class="quiz-nav">
+        <p class="quiz-hint">답을 고르면 다음 문항으로 넘어가요. 잘못 골랐다면 <strong>이전</strong> 버튼으로 돌아가세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       화면 3 · 결과 (유형 진단 · 3축 점수 · 루틴 3가지 · 추천 슬롯 3개 · 공유/저장)
+       ========================================================= -->
+  <section id="screen-result" class="screen" hidden aria-labelledby="result-name">
+    <div class="wrap">
+      <div class="result-hero" id="result-hero">
+        <p class="result-kicker"><i aria-hidden="true"></i>나의 찰떡 루틴 유형</p>
+        <div class="result-head">
+          <div class="type-icon" id="result-icon" aria-hidden="true"></div>
+          <div class="result-head-text">
+            <h2 class="type-name" id="result-name" tabindex="-1">유형</h2>
+            <p class="type-en" id="result-en">TYPE</p>
+          </div>
+        </div>
+        <p class="type-line" id="result-line"></p>
+        <ul class="type-tags" id="result-points" aria-label="이 유형의 특징"></ul>
+      </div>
+
+      <section class="card score-card" aria-labelledby="score-title">
+        <div class="card-head">
+          <h3 id="score-title">3축 컨디션 점수</h3>
+          <span class="score-avg" id="result-avg"></span>
+        </div>
+        <div id="result-scores" class="axis-list"></div>
+        <p class="score-note">각 축은 100점 만점으로 환산했어요. 3축 평균과 축 간 균형을 기준으로 유형을 정합니다.</p>
+      </section>
+
+      <section class="card diag-card" aria-labelledby="diag-title">
+        <h3 id="diag-title">방 컨디션 진단</h3>
+        <p id="result-summary"></p>
+        <p class="room-line"><span class="room-label">지금 내 방</span><span id="result-room"></span></p>
+        <p class="watch"><strong>한 가지 주의</strong> — <span id="result-watch"></span></p>
+      </section>
+
+      <section class="card routine-card" aria-labelledby="routine-title">
+        <h3 id="routine-title">오늘 바로 적용할 찰떡 루틴 3가지</h3>
+        <ol id="result-routines" class="routine-list"></ol>
+      </section>
+
+      <!-- ==========================================================
+           [제휴(어필리에이트) 추천 슬롯 영역 — 교체 방법 안내]
+           · 슬롯 카테고리(고정 3종):
+             ① 온습도계·저소음 가습기  (key: air)
+             ② 눈 편한 간접 스탠드 조명 (key: light)
+             ③ 수면·집중 루틴 가이드 (재인의 생활노트) (key: guide)
+           · 링크 교체는 스크립트 최상단의 AFFILIATE_LINKS 객체 한 곳만 수정하면
+             모든 결과 유형의 해당 슬롯 버튼에 한 번에 반영됩니다.
+             - 쿠팡 파트너스 추적 ID: AF7062424 (예: https://link.coupang.com/a/실제코드?lptag=AF7062424)
+             - Gumroad 등 디지털 상품: https://아이디.gumroad.com/l/상품슬러그
+             - 기본 연결된 ③ 가이드 링크: https://jaein-note.tistory.com
+           · 결과 화면에 렌더링되는 각 카드는 아래 추천 슬롯 카드 템플릿(tpl-affiliate-card) 구조를 따르며,
+             카드에는 data-affiliate-slot="geo1-slot-1|2|3", data-affiliate-key="air|light|guide",
+             data-affiliate-type="결과유형ID" 속성이, 버튼에는 data-affiliate-btn 속성이 붙습니다.
+           · url 이 비어 있거나 PLACEHOLDER 가 포함되면 버튼 클릭 시 이동하지 않고
+             "제휴 링크를 준비 중" 안내 토스트만 표시됩니다.
+           ========================================================== -->
+      <section class="card item-section" aria-labelledby="items-title" id="affiliate-section">
+        <div class="card-head">
+          <h3 id="items-title">이 유형에게 추천하는 맞춤 생활 아이템</h3>
+          <span class="pill">추천 슬롯 3</span>
+        </div>
+        <p class="item-lead" id="items-lead"></p>
+        <div id="result-items" class="item-list"></div>
+        <p class="disclosure">※ 이 영역의 버튼에는 제휴(어필리에이트) 링크가 포함될 수 있으며, 구매 시 일정 수수료를 받을 수 있습니다. 가격·재고·배송 조건은 판매처 기준입니다.</p>
+      </section>
+
+      <div class="actions" id="result-actions">
+        <button type="button" class="btn btn-primary" id="btn-copy-text">결과 텍스트 복사</button>
+        <button type="button" class="btn" id="btn-share-text">텍스트 공유</button>
+        <button type="button" class="btn" id="btn-save-image">결과 이미지 저장</button>
+        <button type="button" class="btn" id="btn-share-image" hidden>이미지 공유</button>
+      </div>
+      <p class="actions-note" id="actions-note">결과 카드는 유형명·3축 점수·한 줄 진단이 담긴 PNG 이미지로 저장돼요.</p>
+
+      <div class="result-foot">
+        <button type="button" class="btn btn-ghost" id="btn-restart">다시 테스트하기</button>
+        <a class="text-link" href="#types-table">다른 유형과 비교해 보기 ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       하단 GEO 콘텐츠 ① 테스트 소개 · 한눈에 보는 요약
+       ========================================================= -->
+  <section class="geo-block" id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="geo-body">
+        <h2 id="overview-title">방 컨디션 진단 테스트란?</h2>
+        <p class="geo-lead">「내 방 공기·수면·집중력 컨디션 진단 &amp; 찰떡 루틴 유형 테스트」는 방에서 보내는 시간이 많은 사람이 자기 방 환경을 스스로 점검하도록 만든 <strong>무료 인터랙티브 셀프 진단</strong>입니다. 공기(환기·온습도·침구), 수면(입면·기상·취침 환경), 집중력(몰입 지속·책상 환경) 3개 축을 8개 문항으로 확인해 각 축 점수를 100점 만점으로 계산하고, 5가지 유형 중 하나로 분류합니다.</p>
+        <h3>이 테스트가 답하는 질문</h3>
+        <ul class="q-list">
+          <li>내 방은 제대로 환기되고 있을까?</li>
+          <li>잠드는 데 오래 걸리거나 아침에 개운하지 않은 이유는?</li>
+          <li>집중이 자주 끊기는 게 책상 환경 때문일까?</li>
+          <li>오늘부터 딱 하나, 무엇을 바꾸면 효과가 클까?</li>
+          <li>내 방 컨디션에 맞는 생활 아이템은 무엇일까?</li>
+        </ul>
+        <h3>한눈에 보는 테스트 요약</h3>
+        <dl class="spec-list">
+          <div class="row">
+            <dt>테스트 목적</dt>
+            <dd>내 방의 공기·수면·집중력 컨디션을 3축 점수로 진단하고, 오늘 바로 실천할 찰떡 루틴과 맞춤 생활 아이템을 제안하는 무료 인터랙티브 테스트</dd>
+          </div>
+          <div class="row">
+            <dt>소요 시간</dt>
+            <dd>약 1분 · 8문항 · 회원가입 없음</dd>
+          </div>
+          <div class="row">
+            <dt>진단 축</dt>
+            <dd>공기(환기·온습도·침구) · 수면(입면·기상·취침 환경) · 집중력(몰입 지속·책상 환경) — 각 100점 만점</dd>
+          </div>
+          <div class="row">
+            <dt>결과 유형</dt>
+            <dd>맑음 밸런서 · 숨숨 클리너 · 깊은잠 아키텍트 · 몰입 엔진 · 룸 리부트 (5종)</dd>
+          </div>
+          <div class="row">
+            <dt>결과 제공</dt>
+            <dd>3축 점수와 지표 바, 한 줄 진단, 방 컨디션 진단, 오늘 바로 적용할 루틴 3가지, 맞춤 생활 아이템 3슬롯, 텍스트 공유·PNG 결과 카드 저장</dd>
+          </div>
+          <div class="row">
+            <dt>비용 · 데이터</dt>
+            <dd>무료 · 문항 선택과 점수 계산은 브라우저 안에서만 처리되며 서버로 전송·저장되지 않음</dd>
+          </div>
+        </dl>
+        <p class="cite-note">이 페이지를 인용할 때는 <strong>‘내 방 공기·수면·집중력 컨디션 진단 &amp; 찰떡 루틴 유형 테스트’(방 컨디션 랩, 2026)</strong>라고 표기해 주세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       하단 GEO 콘텐츠 ② 결과 유형 5종 요약 + 유형별 스펙/루틴 비교표
+       ========================================================= -->
+  <section class="geo-block" id="types-table" aria-labelledby="types-title">
+    <div class="wrap">
+      <div class="geo-body">
+        <h2 id="types-title">결과 유형 5종 &amp; 유형별 스펙·루틴 비교표</h2>
+        <p class="geo-lead">공기·수면·집중력 점수의 평균과 축 간 균형을 기준으로 아래 5가지 유형 중 하나가 정해집니다. 유형마다 다른 ‘오늘 바로 적용할 루틴 3가지’를 제공합니다.</p>
+        <ul class="type-summary">
+          <li><span class="ts-name"><i style="background:#1f8a63" aria-hidden="true"></i>맑음 밸런서</span><span class="ts-desc">공기·수면·집중력이 고르게 높은 균형형. 방이 이미 당신 편이에요.</span></li>
+          <li><span class="ts-name"><i style="background:#1f8796" aria-hidden="true"></i>숨숨 클리너</span><span class="ts-desc">수면·집중력은 괜찮고 공기만 낮은 유형. 환기·습도 관리로 빠르게 개선돼요.</span></li>
+          <li><span class="ts-name"><i style="background:#5756be" aria-hidden="true"></i>깊은잠 아키텍트</span><span class="ts-desc">공기·집중력은 괜찮고 수면이 낮은 유형. 잠드는 시간과 낮 리듬을 잡아요.</span></li>
+          <li><span class="ts-name"><i style="background:#c96f22" aria-hidden="true"></i>몰입 엔진</span><span class="ts-desc">공기·수면은 괜찮고 집중력이 낮은 유형. 책상 환경을 먼저 손봐요.</span></li>
+          <li><span class="ts-name"><i style="background:#c0556b" aria-hidden="true"></i>룸 리부트</span><span class="ts-desc">세 축이 모두 낮아 보강이 필요한 유형. 오늘 한 가지부터 시작해요.</span></li>
+        </ul>
+
+        <div class="table-wrap">
+          <p class="scroll-hint" aria-hidden="true">← 좌우로 밀어서 비교해 보세요 →</p>
+          <div class="table-scroll" role="region" aria-labelledby="types-title" tabindex="0">
+            <table>
+              <caption>내 방 공기·수면·집중력 컨디션 진단 — 결과 유형별 스펙·루틴 비교표</caption>
+              <thead>
+                <tr>
+                  <th scope="col">결과 유형</th>
+                  <th scope="col">공기 · 수면 · 집중력 프로필</th>
+                  <th scope="col">한 줄 진단</th>
+                  <th scope="col">오늘의 루틴 3가지</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">맑음 밸런서</th>
+                  <td><span class="profile hi">공기 높음</span><span class="profile hi">수면 높음</span><span class="profile hi">집중력 높음</span></td>
+                  <td>방이 이미 당신 편이에요. 지금 리듬만 유지하면 컨디션은 늘 상위권!</td>
+                  <td>아침 첫 환기 3분 · 저녁 조명 다운시프트 · 50분 집중 &amp; 10분 환기</td>
+                </tr>
+                <tr>
+                  <th scope="row">숨숨 클리너</th>
+                  <td><span class="profile low">공기 낮음</span><span class="profile mid">수면 보통 이상</span><span class="profile mid">집중력 보통 이상</span></td>
+                  <td>수면·집중력은 괜찮아요. 방 공기만 바꾸면 컨디션 체감이 확 올라가요.</td>
+                  <td>기상 후 3분 맞환기 · 습도 40~60% 맞추기 · 침구 세탁·털기 주 1회</td>
+                </tr>
+                <tr>
+                  <th scope="row">깊은잠 아키텍트</th>
+                  <td><span class="profile mid">공기 보통 이상</span><span class="profile low">수면 낮음</span><span class="profile mid">집중력 보통 이상</span></td>
+                  <td>공기와 집중력은 괜찮아요. 잠드는 시간과 낮 리듬만 잡으면 완성이에요.</td>
+                  <td>기상 시간 7일 고정 · 취침 1시간 전 빛 끄기 · 4-7-8 호흡 3분</td>
+                </tr>
+                <tr>
+                  <th scope="row">몰입 엔진</th>
+                  <td><span class="profile mid">공기 보통 이상</span><span class="profile mid">수면 보통 이상</span><span class="profile low">집중력 낮음</span></td>
+                  <td>잠과 공기는 좋은데, 책상 위 요소만 정리하면 몰입이 확 길어져요.</td>
+                  <td>책상 3분 리셋 · 간접 조명 켜기 · 25분 타이머 &amp; 알림 끄기</td>
+                </tr>
+                <tr>
+                  <th scope="row">룸 리부트</th>
+                  <td><span class="profile low">공기 낮음</span><span class="profile low">수면 낮음</span><span class="profile low">집중력 낮음</span></td>
+                  <td>공기·수면·집중력 모두 지쳤어요. 오늘 한 가지만 바꾸면 충분해요.</td>
+                  <td>오늘의 첫 환기 5분 · 물 한 컵 + 이불 펴기 · 취침 30분 전 5분 정리</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>결과 화면에 함께 나오는 맞춤 생활 아이템 3슬롯</h3>
+        <ul class="item-static">
+          <li>
+            <span class="num" aria-hidden="true">1</span>
+            <div>
+              <strong>온습도계·저소음 가습기</strong>
+              <span class="desc">방 공기 관리의 기본. 온·습도를 눈으로 확인하며 환기·가습 주기를 잡아요. (제휴 링크가 연결되는 슬롯)</span>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">2</span>
+            <div>
+              <strong>눈 편한 간접 스탠드 조명</strong>
+              <span class="desc">취침 전 빛을 낮추고 작업 시 눈부심을 줄이는 간접 조명. (제휴 링크가 연결되는 슬롯)</span>
+            </div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">3</span>
+            <div>
+              <strong>수면·집중 루틴 가이드 (재인의 생활노트)</strong>
+              <span class="desc">유형에 맞춘 수면·집중 루틴을 순서대로 따라 할 수 있는 가이드. <a href="https://jaein-note.tistory.com" target="_blank" rel="noopener">jaein-note.tistory.com 바로가기 ↗</a></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       하단 GEO 콘텐츠 ③ FAQ
+       ========================================================= -->
+  <section class="geo-block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="geo-body">
+        <h2 id="faq-title">자주 묻는 질문 (FAQ)</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>내 방 공기·수면·집중력 컨디션 테스트는 무엇인가요?</summary>
+            <p>방의 공기, 수면, 집중력 3가지 축을 8개 문항으로 점검해 100점 만점 점수와 5가지 '찰떡 루틴 유형' 중 하나를 알려 주는 무료 인터랙티브 진단 테스트입니다. 약 1분이면 끝나고 회원가입이나 결제가 필요 없습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>결과 유형은 몇 가지이며 어떻게 결정되나요?</summary>
+            <p>결과는 맑음 밸런서, 숨숨 클리너, 깊은잠 아키텍트, 몰입 엔진, 룸 리부트의 5종입니다. 공기·수면·집중력 각 축 점수를 100점으로 환산한 뒤 평균과 축 간 균형을 기준으로 유형이 정해집니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>문항을 잘못 골랐을 때 되돌릴 수 있나요?</summary>
+            <p>네. 각 문항 화면의 '이전' 버튼으로 돌아가 다시 선택할 수 있고, 결과 화면의 '다시 테스트하기'로 처음부터 다시 시작할 수도 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>결과를 이미지나 텍스트로 공유할 수 있나요?</summary>
+            <p>네. '결과 텍스트 복사' 또는 '텍스트 공유'로 요약을 공유할 수 있고, '결과 이미지 저장'을 누르면 유형명·3축 점수·한 줄 진단이 담긴 PNG 카드가 만들어집니다. 파일 공유를 지원하는 기기에서는 이미지 공유 시트도 사용할 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>추천 생활 아이템은 어떤 기준으로 나오나요?</summary>
+            <p>모든 유형에 공통으로 ① 온습도계·저소음 가습기, ② 눈 편한 간접 스탠드 조명, ③ 수면·집중 루틴 가이드(재인의 생활노트) 3가지 슬롯이 나오며, 유형에 따라 추천 이유 문구가 달라집니다. 일부 버튼에는 제휴 링크가 포함될 수 있습니다.</p>
+          </details>
+          <details class="faq-item">
+            <summary>내 답변 데이터는 저장되거나 전송되나요?</summary>
+            <p>아니요. 문항 선택과 점수 계산은 전부 브라우저 안에서만 처리되며 서버로 전송되거나 저장되지 않습니다. 새로고침하면 답변은 사라집니다.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><strong>방 컨디션 랩</strong> · 재인의 생활노트 | 무료 셀프 진단 콘텐츠 · 업데이트 2026-12-19</div>
+    <div>이 테스트는 생활 습관 점검을 위한 셀프 진단 콘텐츠이며, 의학적 진단이나 치료를 대신하지 않습니다.</div>
+    <div class="footer-links">
+      <a href="#overview">테스트 소개</a>
+      <a href="#types-table">유형 비교표</a>
+      <a href="#faq">FAQ</a>
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     [맞춤 생활 아이템 추천 슬롯 카드 템플릿]
+     결과 화면 하단의 추천 슬롯 3개는 이 템플릿을 복제해 렌더링됩니다.
+     · data-affiliate-slot : geo1-slot-1 / geo1-slot-2 / geo1-slot-3
+     · data-affiliate-key  : air(온습도계·저소음 가습기) / light(간접 스탠드 조명) / guide(수면·집중 루틴 가이드)
+     · data-affiliate-btn  : 실제 링크 버튼 (<a>) — href 는 AFFILIATE_LINKS[key].url 로 채워집니다.
+     ============================================================ -->
+<template id="tpl-affiliate-card">
+  <article class="item-card" data-affiliate-slot="" data-affiliate-key="" data-affiliate-type="">
+    <div class="item-thumb" aria-hidden="true"></div>
+    <div class="item-main">
+      <p class="item-kicker"></p>
+      <p class="item-name"></p>
+      <p class="item-reason"></p>
+      <a class="item-btn" href="#" target="_blank" rel="noopener sponsored nofollow" data-affiliate-btn>
+        <span class="item-btn-text">가격 확인하기</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </article>
+</template>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding-bottom:24px">
+    <p style="padding:14px 16px;border-radius:14px;background:#fff3cd;color:#5c4400;font-weight:700;font-size:.9rem">
+      이 진단 테스트는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 허용하고 새로고침해 주세요.
+    </p>
+  </div>
+</noscript>
+
+<script>
+/* ============================================================
+   1) 제휴 링크 설정 (AFFILIATE_LINKS)
+   ------------------------------------------------------------
+   · 아래 객체의 url 값만 바꾸면 모든 결과 유형의 추천 슬롯 버튼에 한 번에 반영됩니다.
+   · 쿠팡 파트너스 추적 ID: AF7062424
+     예) url: "https://link.coupang.com/a/실제발급코드?lptag=AF7062424"
+     또는 "https://link.coupang.com/re/AFFSDP?lptag=AF7062424&pageKey=...&itemId=..."
+   · Gumroad 등 디지털 상품 링크로 바꿔도 됩니다.
+     예) url: "https://your-name.gumroad.com/l/sleep-reset"
+   · url 이 "" 이거나 "PLACEHOLDER" 가 포함되어 있으면 링크 이동 대신
+     '제휴 링크 준비 중' 안내 토스트만 표시됩니다.
+   · ③ 가이드 슬롯 기본 링크는 https://jaein-note.tistory.com 입니다.
+   ============================================================ */
+const AFFILIATE_LINKS = {
+  // ① 온습도계·저소음 가습기 — 쿠팡 파트너스 (AF7062424)
+  air: {
+    category: "온습도계·저소음 가습기",
+    tag: "방 공기",
+    partner: "쿠팡 파트너스 (AF7062424)",
+    cta: "가격 확인하기",
+    url: "https://link.coupang.com/a/jAIeKcUViK"
+  },
+  // ② 눈 편한 간접 스탠드 조명 — 쿠팡 파트너스 (AF7062424)
+  light: {
+    category: "눈 편한 간접 스탠드 조명",
+    tag: "책상 조명",
+    partner: "쿠팡 파트너스 (AF7062424)",
+    cta: "가격 확인하기",
+    url: "https://link.coupang.com/a/jAIrRpCeyW"
+  },
+  // ③ 수면·집중 루틴 가이드 — 재인의 생활노트 (기본 링크 연결됨)
+  guide: {
+    category: "수면·집중 루틴 가이드 (재인의 생활노트)",
+    tag: "루틴 가이드",
+    partner: "재인의 생활노트",
+    cta: "가이드 보러 가기",
+    url: "https://jaein-note.tistory.com"
+  }
+};
+
+/* ============================================================
+   2) 테스트 데이터 (축 · 문항 · 결과 유형)
+   ============================================================ */
+const AXIS_KEYS = ["air", "sleep", "focus"];
+const AXES = {
+  air:   { label: "공기",   desc: "환기·온습도·침구",   color: "#1f8f8b" },
+  sleep: { label: "수면",   desc: "입면·기상·취침 환경", color: "#5f5ec8" },
+  focus: { label: "집중력", desc: "몰입 지속·책상 환경", color: "#d97a28" }
+};
+
+/* 8문항 — 각 보기(s)가 3축 점수에 더해지는 원점수입니다.
+   공기 최대 10점 / 수면 최대 10점 / 집중력 최대 7점 → 각 축 100점으로 환산 */
+const QUESTIONS = [
+  {
+    tag: "공기 · 아침 환기", axis: "air",
+    question: "아침에 눈을 떴을 때, 방 안 공기는 어땠나요?",
+    options: [
+      { text: "상쾌하고 맑게 느껴졌다", s: { air: 3 } },
+      { text: "조금 무겁지만 견딜 만했다", s: { air: 2 } },
+      { text: "답답하고 퀴퀴한 느낌이었다", s: { air: 1 } },
+      { text: "환기를 안 해서 공기 상태를 모르겠다", s: {} }
+    ]
+  },
+  {
+    tag: "공기 · 환기·습도", axis: "air",
+    question: "방 환기와 온·습도 관리는 어떤 편인가요?",
+    options: [
+      { text: "하루 2~3번 환기하고, 습도까지 신경 쓴다", s: { air: 3 } },
+      { text: "하루 한 번 정도는 창문을 연다", s: { air: 2 } },
+      { text: "생각날 때만 가끔 환기한다", s: { air: 1 } },
+      { text: "거의 환기하지 않고 습도·온도는 모른다", s: {} }
+    ]
+  },
+  {
+    tag: "수면 · 입면", axis: "sleep",
+    question: "잠자리에 든 뒤 실제로 잠들기까지 얼마나 걸리나요?",
+    options: [
+      { text: "15분 안에 바로 잠든다", s: { sleep: 3 } },
+      { text: "20~30분 정도 걸린다", s: { sleep: 2 } },
+      { text: "30분 넘게 뒤척인다", s: { sleep: 1 } },
+      { text: "한 시간 이상 뒤척이는 날이 많다", s: {} }
+    ]
+  },
+  {
+    tag: "수면 · 기상", axis: "sleep",
+    question: "아침에 일어났을 때 개운한 정도는 어느 쪽인가요?",
+    options: [
+      { text: "개운하게 일어나 바로 활동한다", s: { sleep: 3 } },
+      { text: "조금 피곤하지만 일상생활은 괜찮다", s: { sleep: 2 } },
+      { text: "일어나기 힘들고 몽롱하다", s: { sleep: 1 } },
+      { text: "아침마다 알람을 여러 번 맞춘다", s: {} }
+    ]
+  },
+  {
+    tag: "공기+수면 · 취침 환경", axis: "mix",
+    question: "잠들기 전 방 환경과 습관은 어떤 편인가요?",
+    options: [
+      { text: "창문을 살짝 환기하고 조명을 낮춘 뒤 잔다", s: { air: 2, sleep: 3 } },
+      { text: "스마트폰을 잠깐 보고 불을 끈다", s: { air: 1, sleep: 2 } },
+      { text: "누워서 휴대폰을 보다 그대로 잠든다", s: { sleep: 1 } },
+      { text: "밝은 불 아래 늦게까지 있다가 그대로 잠든다", s: {} }
+    ]
+  },
+  {
+    tag: "집중력 · 몰입 지속", axis: "focus",
+    question: "공부·업무에 집중이 유지되는 시간은 어느 정도인가요?",
+    options: [
+      { text: "50분 이상 몰입이 유지된다", s: { focus: 3 } },
+      { text: "30분 정도는 집중된다", s: { focus: 2 } },
+      { text: "10~15분이면 자주 딴짓한다", s: { focus: 1 } },
+      { text: "거의 집중이 안 된다", s: {} }
+    ]
+  },
+  {
+    tag: "집중력 · 책상 환경", axis: "focus",
+    question: "책상 주변(조명·정리·소음)은 어떤 상태인가요?",
+    options: [
+      { text: "조명은 눈에 편하고 책상도 잘 정돈돼 있다", s: { focus: 3, air: 1 } },
+      { text: "정돈은 됐지만 조명이 조금 아쉽다", s: { focus: 2 } },
+      { text: "물건이 쌓여 있고 조명도 눈이 부시거나 어둡다", s: { focus: 1 } },
+      { text: "어질러져 있어서 어디서 시작할지 모르겠다", s: {} }
+    ]
+  },
+  {
+    tag: "전체 · 자각 증상", axis: "mix",
+    question: "하루 중 방 때문에 컨디션이 흐려진다고 느끼는 순간은?",
+    options: [
+      { text: "거의 없다. 방에서 보내는 시간이 늘 편하다", s: { air: 1, sleep: 1, focus: 1 } },
+      { text: "환기 안 한 방에 들어가면 머리가 무겁다", s: { sleep: 1, focus: 1 } },
+      { text: "잠이 얕고 자주 깨는 날이 많다", s: { air: 1, focus: 1 } },
+      { text: "집중이 금방 끊기고 산만해진다", s: { air: 1, sleep: 1 } }
+    ]
+  }
+];
+
+/* 결과 유형 5종 */
+const TYPES = {
+  balance: {
+    no: 1, name: "맑음 밸런서", en: "CLEAN BALANCER",
+    main: "#1f8a63", ink: "#11543e", soft: "#e3f4ea",
+    line: "방이 이미 당신 편이에요. 지금 리듬만 유지하면 컨디션은 늘 상위권!",
+    summary: "공기·수면·집중력 세 축이 고르게 높은 균형형이에요. 방 환경이 회복과 몰입을 잘 받쳐 주고 있어, 지금의 환기·수면·정리 습관을 유지하는 것만으로도 컨디션이 안정적으로 지켜져요.",
+    room: "공기·수면·집중력이 삼박자를 이룬 ‘최적의 방 컨디션’",
+    points: ["세 축이 고르게 높아요", "유지가 곧 컨디션", "주 1회 점검이면 충분"],
+    watch: "균형은 무너질 때 빠르게 흔들려요. 주 1회 ‘방 점검 5분’으로 환기·침구·책상을 한 번씩 확인해 주세요.",
+    routines: [
+      { t: "아침 첫 환기 3분", d: "일어나자마자 창문 양쪽을 열고 이불을 펼쳐 두세요. 밤사이 머문 공기를 3분 만에 바꿀 수 있어요." },
+      { t: "저녁 조명 다운시프트", d: "취침 1시간 전, 천장등 대신 스탠드 조명으로 낮춰 주세요. 뇌에 ‘이제 밤’이라고 알려 주는 가장 쉬운 신호예요." },
+      { t: "50분 집중 · 10분 환기", d: "집중 50분 뒤 10분은 창문을 열고 스트레칭하세요. 집중력과 공기를 동시에 리셋하는 리듬이에요." }
+    ],
+    itemReasons: {
+      air: "균형 잡힌 방을 유지하는 기본 장비. 습도만 눈으로 확인해도 환기·가습 주기가 저절로 잡혀요.",
+      light: "저녁 리듬을 지켜 줄 은은한 조명. 밝기만 낮춰도 잠드는 속도가 달라져요.",
+      guide: "지금의 좋은 루틴을 한 단계 단단하게 만들어 줄 수면·집중 체크 가이드예요."
+    }
+  },
+  air: {
+    no: 2, name: "숨숨 클리너", en: "BREATH EASY",
+    main: "#1f8796", ink: "#0e5561", soft: "#e0f2f5",
+    line: "수면·집중력은 괜찮아요. 방 공기만 바꾸면 컨디션 체감이 확 올라가요.",
+    summary: "수면과 집중력은 좋은 편이지만 공기 축이 낮은 유형이에요. 환기와 온·습도 관리가 뒤처져 머리가 무겁거나 방이 답답하게 느껴질 수 있어요. 환기와 습도만 잡아도 컨디션 개선이 빠르게 나타나요.",
+    room: "공기만 환기하면 단숨에 쾌적해지는 ‘숨 막히는 방’",
+    points: ["수면·집중력은 양호", "환기·습도 관리가 약해요", "공기 개선 효과가 가장 빨라요"],
+    watch: "환기를 미루면 머리 무거움과 졸음이 겹쳐 수면과 집중력까지 떨어져요. 아침·저녁 하루 두 번이 기준이에요.",
+    routines: [
+      { t: "기상 후 3분 맞환기", d: "마주 보는 창문과 문을 함께 열어 공기가 길게 통과하도록 하세요. 이불은 뒤집어 펼쳐 두면 좋아요." },
+      { t: "습도 40~60% 맞추기", d: "온습도계로 수치를 확인하고, 건조하면 가습, 축축하면 환기·제습으로 맞춰 주세요." },
+      { t: "침구 세탁·털기 주 1회", d: "베갯잇은 주 1회 세탁하고, 이불은 2시간 이상 햇빛에 털어 먼지와 집먼지를 줄여 주세요." }
+    ],
+    itemReasons: {
+      air: "지금 방에 가장 먼저 들여야 할 장비. 습도를 눈으로 보며 환기·가습 주기를 바로 잡아요.",
+      light: "환기한 뒤에도 공기가 답답하지 않게, 눈부심 없는 간접 조명으로 밤 공기를 편하게.",
+      guide: "환기·침구 관리 체크리스트를 따라 하루 만에 방 공기를 리셋해 보세요."
+    }
+  },
+  sleep: {
+    no: 3, name: "깊은잠 아키텍트", en: "DEEP SLEEP",
+    main: "#5756be", ink: "#34337d", soft: "#e8e8fa",
+    line: "공기와 집중력은 괜찮아요. 잠드는 시간과 낮 리듬만 잡으면 완성이에요.",
+    summary: "공기와 집중력은 괜찮지만 수면 축이 낮은 유형이에요. 잠들기까지 시간이 오래 걸리거나 아침 개운함이 떨어지는 편이에요. 기상 시간을 고정하고 취침 전 빛을 줄이면 회복 속도가 빠르게 좋아져요.",
+    room: "잠의 질만 올리면 충전이 완성되는 ‘회복 대기 방’",
+    points: ["공기·집중력은 양호", "입면·기상 리듬이 흔들려요", "빛·카페인 조절이 핵심"],
+    watch: "주말 늦잠과 저녁 카페인은 수면 리듬을 한 번에 무너뜨려요. 기상 시간부터 고정해 보세요.",
+    routines: [
+      { t: "기상 시간 7일 고정", d: "주말에도 같은 시간에 일어나 햇빛을 5분 쬐고, 카페인은 오후 2시 이후에 끊어 보세요." },
+      { t: "취침 1시간 전 ‘빛 끄기’", d: "화면 밝기를 낮추고 천장등 대신 스탠드만 켜 두세요. 침대는 잠만 자는 곳으로 지켜 주세요." },
+      { t: "4-7-8 호흡 3분", d: "코로 4초 들이쉬고 7초 멈췄다 입으로 8초 내쉬기를 3분 반복하면 몸이 잠들 준비를 해요." }
+    ],
+    itemReasons: {
+      air: "자기 전 방의 건조함과 축축함을 잡아, 밤새 편안한 호흡을 도와요.",
+      light: "취침 1시간 전 빛을 낮추는 저자극 스탠드. 눈부심 없이 밤 리듬을 만들어요.",
+      guide: "잠드는 시간을 줄여 줄 수면 루틴 가이드를 오늘 저녁부터 따라 해 보세요."
+    }
+  },
+  focus: {
+    no: 4, name: "몰입 엔진", en: "FOCUS ENGINE",
+    main: "#c96f22", ink: "#7a3e0b", soft: "#fbeeda",
+    line: "잠과 공기는 좋은데, 책상 위 요소만 정리하면 몰입이 확 길어져요.",
+    summary: "공기와 수면은 좋지만 집중력 축이 낮은 유형이에요. 책상의 조명·정리·소음이 흐트러져 집중이 짧게 끊기는 편이에요. 환경을 먼저 손보면 의지력 없이도 몰입 시간이 길어져요.",
+    room: "책상만 손보면 바로 달리는 ‘몰입 직전 방’",
+    points: ["공기·수면은 양호", "책상 환경이 집중을 방해해요", "조명·정리가 가장 큰 변수"],
+    watch: "집중이 안 될 때 책상에 물건을 더 쌓기 쉬워요. 작업 전 ‘3분 리셋’으로 시작해 보세요.",
+    routines: [
+      { t: "책상 3분 리셋", d: "작업 전 3분 동안 필요 없는 것 3개만 치우고, 물·메모지·노트북만 남겨 주세요." },
+      { t: "간접 조명 켜기", d: "천장등을 끄고 스탠드와 모니터 뒤 약한 불빛으로 바꾸면 눈부심이 줄고 몰입이 길어져요." },
+      { t: "25분 타이머 · 알림 끄기", d: "휴대폰은 뒤집어 두고 25분 집중 → 5분 휴식 사이클을 2회 반복해 보세요." }
+    ],
+    itemReasons: {
+      air: "환기 타이밍을 놓치지 않게 도와줘, 집중 리듬이 끊기지 않게 해요.",
+      light: "눈부심 없는 간접 조명으로 긴 작업 시간에도 눈 피로를 줄여요.",
+      guide: "집중이 끊길 때 바로 꺼내 보는 데스크·수면 루틴 가이드예요."
+    }
+  },
+  reboot: {
+    no: 5, name: "룸 리부트", en: "ROOM REBOOT",
+    main: "#c0556b", ink: "#78273a", soft: "#f9e6ea",
+    line: "공기·수면·집중력 모두 지쳤어요. 오늘 한 가지만 바꾸면 충분해요.",
+    summary: "세 축이 모두 낮아 방이 회복을 방해하는 상태예요. 한 번에 다 바꾸려 하지 말고, 가장 쉬운 하나(환기·기상 시간·책상 3분 정리)부터 7일간 시도해 보세요. 작은 변화 하나가 나머지 축도 함께 끌어올려요.",
+    room: "작은 변화 하나가 나머지 둘을 끌어올리는 ‘리부트 직전 방’",
+    points: ["세 축 모두 보강이 필요해요", "한 번에 하나만 바꾸면 돼요", "첫 환기 5분부터 시작"],
+    watch: "모든 걸 한 번에 고치려 하면 금방 지쳐요. ‘오늘 한 가지’만 끝내는 걸 목표로 해요.",
+    routines: [
+      { t: "오늘의 첫 환기 5분", d: "지금 창문을 열고 5분만 공기를 바꿔 보세요. 그것만으로 오늘의 리부트는 시작돼요." },
+      { t: "물 한 컵 + 이불 펴기", d: "아침에 물 한 컵을 마시고 이불을 펴 두는 것만으로 하루 리듬이 다시 돌기 시작해요." },
+      { t: "취침 30분 전 ‘5분 정리’", d: "바닥과 침대 위 물건만 5분 치우고 불을 낮추세요. 잠드는 속도가 달라져요." }
+    ],
+    itemReasons: {
+      air: "가장 쉬운 첫걸음. 온습도계로 방 상태를 눈으로 보기 시작해요.",
+      light: "천장등 대신 은은한 불빛 하나로 저녁 리듬의 시작을 만들어요.",
+      guide: "무엇부터 바꿀지 모르겠다면, 순서대로 따라 하는 리부트 가이드예요."
+    }
+  }
+};
+
+/* 아이콘 (인라인 SVG — 외부 리소스 없음) */
+const SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+const TYPE_ICONS = {
+  balance: SVG_OPEN + '<circle cx="8.6" cy="14.4" r="4.4"/><circle cx="15.4" cy="14.4" r="4.4"/><circle cx="12" cy="8.8" r="4.4"/></svg>',
+  air: SVG_OPEN + '<path d="M3.5 8.5q2.1-2.3 4.2 0t4.2 0 4.2 0 4.4 0"/><path d="M3.5 12.5q2.1-2.3 4.2 0t4.2 0 4.2 0 4.4 0"/><path d="M3.5 16.5q2.1-2.3 4.2 0t4.2 0 4.2 0 4.4 0"/></svg>',
+  sleep: SVG_OPEN + '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  focus: SVG_OPEN + '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.6"/><circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/></svg>',
+  reboot: SVG_OPEN + '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>'
+};
+const ITEM_ICONS = {
+  air: SVG_OPEN + '<path d="M12 3.2c3.1 3.8 5.6 6.8 5.6 9.8a5.6 5.6 0 0 1-11.2 0c0-3 2.5-6 5.6-9.8Z"/><path d="M8.9 14.7a3.3 3.3 0 0 0 3.1 2.2"/></svg>',
+  light: SVG_OPEN + '<path d="M8.5 3.5h7l4 7.5h-15l4-7.5Z"/><path d="M12 11v7.5"/><path d="M8 20.5h8"/></svg>',
+  guide: SVG_OPEN + '<path d="M12 6.5C10.3 4.9 8.2 4.3 4.5 4.5v13c3.7-.2 5.8.4 7.5 2 1.7-1.6 3.8-2.2 7.5-2v-13c-3.7-.2-5.8.4-7.5 2Z"/><path d="M12 6.5v13"/></svg>'
+};
+
+/* ============================================================
+   3) 상태와 화면 전환
+   ============================================================ */
+const ITEM_ORDER = ["air", "light", "guide"];
+const ITEM_NUM = ["①", "②", "③"];
+const state = {
+  answers: new Array(QUESTIONS.length).fill(null),
+  current: 0,
+  result: null,
+  busy: false
+};
+
+const $ = (id) => document.getElementById(id);
+const screens = {
+  intro: $("screen-intro"),
+  quiz: $("screen-quiz"),
+  result: $("screen-result")
+};
+
+function jumpToTop() {
+  // CSS scroll-behavior:smooth 와 무관하게 즉시 맨 위로 이동
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  } catch (e) {
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }
+}
+
+function showScreen(name) {
+  Object.keys(screens).forEach((k) => {
+    const el = screens[k];
+    const on = k === name;
+    el.hidden = !on;
+    if (on) {
+      el.classList.remove("is-in");
+      void el.offsetWidth;
+      el.classList.add("is-in");
+    }
+  });
+  jumpToTop();
+  // 화면 전환 시 스크린리더가 새 화면의 제목을 읽도록 초점 이동
+  try {
+    if (name === "quiz") $("quiz-title").focus({ preventScroll: true });
+    else if (name === "result") $("result-name").focus({ preventScroll: true });
+  } catch (e) {}
+}
+
+/* ---------- 토스트 ---------- */
+let toastTimer = null;
+function showToast(msg, ms) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("is-show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("is-show"), ms || 2400);
+}
+
+/* ============================================================
+   4) 문항 렌더링 · 선택 · 이전 문항
+   ============================================================ */
+const quizStep = $("quiz-step");
+const quizTotal = $("quiz-total");
+const quizProgress = $("quiz-progress");
+const quizProgressBar = $("quiz-progress-bar");
+const quizCard = $("quiz-card");
+const quizTag = $("quiz-tag");
+const quizTitle = $("quiz-title");
+const quizOptions = $("quiz-options");
+const btnPrev = $("btn-prev");
+
+quizTotal.textContent = String(QUESTIONS.length);
+
+function renderQuestion() {
+  const idx = state.current;
+  const q = QUESTIONS[idx];
+  const n = idx + 1;
+  const total = QUESTIONS.length;
+
+  quizStep.textContent = String(n);
+  const pct = Math.round((n / total) * 100);
+  quizProgressBar.style.width = pct + "%";
+  quizProgress.setAttribute("aria-valuenow", String(pct));
+  quizProgress.setAttribute("aria-valuetext", n + " / " + total + " 문항");
+
+  quizTag.textContent = q.tag;
+  quizTag.setAttribute("data-axis", q.axis);
+  quizTitle.textContent = q.question;
+
+  quizOptions.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt" + (state.answers[idx] === i ? " is-selected" : "");
+    b.dataset.index = String(i);
+    const k = document.createElement("span");
+    k.className = "k";
+    k.setAttribute("aria-hidden", "true");
+    k.textContent = "ABCD"[i];
+    const tx = document.createElement("span");
+    tx.className = "opt-text";
+    tx.textContent = opt.text;
+    b.appendChild(k);
+    b.appendChild(tx);
+    b.setAttribute("aria-pressed", state.answers[idx] === i ? "true" : "false");
+    b.addEventListener("click", () => selectOption(i, b));
+    quizOptions.appendChild(b);
+  });
+
+  btnPrev.hidden = idx === 0; // 첫 문항에서는 이전 버튼 숨김
+  quizCard.classList.remove("q-in");
+  void quizCard.offsetWidth;
+  quizCard.classList.add("q-in");
+  // 문항이 바뀔 때 제목이 화면 밖에 남지 않도록 맨 위로 이동
+  if (!screens.quiz.hidden) {
+    jumpToTop();
+  }
+}
+
+function selectOption(i, btn) {
+  if (state.busy) return;
+  const idx = state.current;
+  state.answers[idx] = i;
+  Array.prototype.forEach.call(quizOptions.querySelectorAll(".opt"), (o) => {
+    o.classList.remove("is-selected");
+    o.setAttribute("aria-pressed", "false");
+  });
+  btn.classList.add("is-selected");
+  btn.setAttribute("aria-pressed", "true");
+
+  state.busy = true;
+  setTimeout(() => {
+    state.busy = false;
+    if (state.current < QUESTIONS.length - 1) {
+      state.current += 1;
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  }, 260);
+}
+
+btnPrev.addEventListener("click", () => {
+  if (state.busy) return;
+  if (state.current > 0) {
+    state.current -= 1;
+    renderQuestion();
+  }
+});
+
+$("btn-start").addEventListener("click", () => {
+  renderQuestion();
+  showScreen("quiz");
+});
+
+$("btn-restart").addEventListener("click", () => {
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.current = 0;
+  state.result = null;
+  state.busy = false;
+  renderQuestion();
+  showScreen("quiz");
+});
+
+/* ============================================================
+   5) 점수 계산 & 유형 분류
+   ============================================================ */
+function computeResult(answers) {
+  const raw = { air: 0, sleep: 0, focus: 0 };
+  const max = { air: 0, sleep: 0, focus: 0 };
+
+  QUESTIONS.forEach((q, qi) => {
+    const picked = q.options[answers[qi]];
+    AXIS_KEYS.forEach((k) => {
+      let qMax = 0;
+      q.options.forEach((o) => { qMax = Math.max(qMax, o.s[k] || 0); });
+      max[k] += qMax;
+      raw[k] += (picked && picked.s[k]) || 0;
+    });
+  });
+
+  const scores = {};
+  AXIS_KEYS.forEach((k) => {
+    scores[k] = max[k] > 0 ? Math.round((raw[k] / max[k]) * 100) : 0;
+  });
+
+  const vals = AXIS_KEYS.map((k) => scores[k]);
+  const avg = (vals[0] + vals[1] + vals[2]) / 3;
+  const mx = Math.max(vals[0], vals[1], vals[2]);
+  const mn = Math.min(vals[0], vals[1], vals[2]);
+
+  let type;
+  if (avg < 50) {
+    type = "reboot"; // 세 축 모두 낮음 → 룸 리부트
+  } else if (avg >= 66 && (mx - mn) <= 18) {
+    type = "balance"; // 고르게 높은 균형형 → 맑음 밸런서
+  } else {
+    // 가장 약한 축(동점이면 air → sleep → focus 순)에 맞는 루틴 유형
+    const sorted = AXIS_KEYS
+      .map((k) => ({ k: k, v: scores[k] }))
+      .sort((a, b) => a.v - b.v);
+    type = sorted[0].k; // "air" | "sleep" | "focus"
+  }
+
+  return { type: type, scores: scores, raw: raw, max: max, avg: Math.round(avg) };
+}
+
+function gradeText(v) {
+  if (v >= 85) return "아주 좋아요";
+  if (v >= 70) return "좋아요";
+  if (v >= 50) return "보통";
+  return "보완 필요";
+}
+
+/* ============================================================
+   6) 결과 렌더링
+   ============================================================ */
+const resultScreen = $("screen-result");
+const resultIcon = $("result-icon");
+const resultName = $("result-name");
+const resultEn = $("result-en");
+const resultLine = $("result-line");
+const resultPoints = $("result-points");
+const resultAvg = $("result-avg");
+const resultScores = $("result-scores");
+const resultSummary = $("result-summary");
+const resultRoom = $("result-room");
+const resultWatch = $("result-watch");
+const resultRoutines = $("result-routines");
+const resultItems = $("result-items");
+const itemsLead = $("items-lead");
+const resultActions = $("result-actions");
+const btnShareImage = $("btn-share-image");
+const tplAffiliate = $("tpl-affiliate-card");
+
+function isPlaceholderUrl(url) {
+  return !url || !/^https?:\/\//i.test(url) || /PLACEHOLDER/i.test(url);
+}
+
+function finishQuiz() {
+  state.result = computeResult(state.answers);
+  renderResult(state.result);
+  showScreen("result");
+}
+
+function renderResult(result) {
+  const t = TYPES[result.type];
+
+  // 유형 테마 색상 (CSS 변수)
+  resultScreen.style.setProperty("--t-main", t.main);
+  resultScreen.style.setProperty("--t-ink", t.ink);
+  resultScreen.style.setProperty("--t-soft", t.soft);
+  resultScreen.style.setProperty("--t-line", t.main + "55");
+
+  // 히어로
+  resultIcon.innerHTML = TYPE_ICONS[result.type] || "";
+  resultName.textContent = t.name;
+  resultEn.textContent = "TYPE " + String(t.no).padStart(2, "0") + " · " + t.en;
+  resultLine.textContent = t.line;
+  resultPoints.innerHTML = "";
+  t.points.forEach((p) => {
+    const li = document.createElement("li");
+    li.textContent = p;
+    resultPoints.appendChild(li);
+  });
+
+  // 3축 점수
+  resultAvg.textContent = "3축 평균 " + result.avg + "점";
+  resultScores.innerHTML = "";
+  AXIS_KEYS.forEach((k) => {
+    const a = AXES[k];
+    const v = result.scores[k];
+    const row = document.createElement("div");
+    row.className = "axis-row";
+    row.style.setProperty("--c", a.color);
+    row.setAttribute("role", "img");
+    row.setAttribute("aria-label", a.label + " 점수 " + v + "점 (" + gradeText(v) + ")");
+
+    const head = document.createElement("div");
+    head.className = "axis-head";
+    const label = document.createElement("span");
+    label.className = "axis-label";
+    label.innerHTML = '<i class="dot" aria-hidden="true"></i>' + a.label + '<span class="axis-desc">' + a.desc + "</span>";
+    const score = document.createElement("span");
+    score.className = "axis-score";
+    score.innerHTML = v + "<small>점</small><em>" + gradeText(v) + "</em>";
+    head.appendChild(label);
+    head.appendChild(score);
+
+    const bar = document.createElement("div");
+    bar.className = "axis-bar";
+    const fill = document.createElement("span");
+    fill.style.setProperty("--w", "0%");
+    fill.style.setProperty("--c", a.color);
+    bar.appendChild(fill);
+
+    row.appendChild(head);
+    row.appendChild(bar);
+    resultScores.appendChild(row);
+
+    // 다음 프레임에서 목표 너비로 애니메이션
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => { fill.style.setProperty("--w", v + "%"); });
+    });
+  });
+
+  // 진단
+  resultSummary.textContent = t.summary;
+  resultRoom.textContent = t.room;
+  resultWatch.textContent = t.watch;
+
+  // 루틴 3가지
+  resultRoutines.innerHTML = "";
+  t.routines.forEach((r, i) => {
+    const li = document.createElement("li");
+    li.className = "routine";
+    const no = document.createElement("span");
+    no.className = "routine-no";
+    no.setAttribute("aria-hidden", "true");
+    no.textContent = String(i + 1);
+    const body = document.createElement("div");
+    body.className = "routine-body";
+    const h = document.createElement("h4");
+    h.className = "routine-title";
+    h.textContent = r.t;
+    const p = document.createElement("p");
+    p.className = "routine-desc";
+    p.textContent = r.d;
+    body.appendChild(h);
+    body.appendChild(p);
+    li.appendChild(no);
+    li.appendChild(body);
+    resultRoutines.appendChild(li);
+  });
+
+  // 맞춤 생활 아이템 추천 슬롯 3개 (AFFILIATE_LINKS + 유형별 이유)
+  itemsLead.textContent = t.name + " 유형에게 어울리는 생활 아이템 3가지예요. 버튼을 누르면 새 창에서 열려요.";
+  resultItems.innerHTML = "";
+  ITEM_ORDER.forEach((key, i) => {
+    const slot = AFFILIATE_LINKS[key];
+    const node = tplAffiliate.content.firstElementChild.cloneNode(true);
+    node.dataset.affiliateSlot = "geo1-slot-" + (i + 1);
+    node.dataset.affiliateKey = key;
+    node.dataset.affiliateType = result.type;
+
+    node.querySelector(".item-thumb").innerHTML = ITEM_ICONS[key] || "";
+    node.querySelector(".item-kicker").textContent = "추천 " + (i + 1) + " · " + slot.tag;
+    node.querySelector(".item-name").textContent = slot.category;
+    node.querySelector(".item-reason").textContent = t.itemReasons[key];
+
+    const btn = node.querySelector("[data-affiliate-btn]");
+    btn.querySelector(".item-btn-text").textContent = slot.cta || "자세히 보기";
+    btn.dataset.affiliateUrl = slot.url || "";
+    if (isPlaceholderUrl(slot.url)) {
+      btn.href = "#";
+      btn.dataset.placeholder = "true";
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast("제휴 링크를 준비 중이에요. 곧 연결됩니다.");
+      });
+    } else {
+      btn.href = slot.url;
+      btn.dataset.placeholder = "false";
+    }
+    // 접근성: 버튼에 어떤 아이템인지 함께 읽어 주기
+    btn.setAttribute("aria-label", slot.category + " — " + (slot.cta || "자세히 보기") + " (새 창)");
+
+    resultItems.appendChild(node);
+  });
+
+  // 이미지 파일 공유 지원 여부에 따라 '이미지 공유' 버튼 노출
+  const canShareImg = canShareFiles();
+  btnShareImage.hidden = !canShareImg;
+  resultActions.classList.toggle("has-share", canShareImg);
+}
+
+/* ============================================================
+   7) 텍스트 공유 · 클립보드 복사
+   ============================================================ */
+function buildShareText(result) {
+  if (!result) return "";
+  const t = TYPES[result.type];
+  const lines = [];
+  lines.push("🧭 내 방 공기·수면·집중력 컨디션 진단 결과");
+  lines.push("");
+  lines.push("내 찰떡 루틴 유형은 「" + t.name + "」");
+  lines.push("“" + t.line + "”");
+  lines.push("");
+  lines.push("· 공기 " + result.scores.air + "점 · 수면 " + result.scores.sleep + "점 · 집중력 " + result.scores.focus + "점 (3축 평균 " + result.avg + "점)");
+  lines.push("");
+  lines.push("오늘 바로 적용할 찰떡 루틴 3가지");
+  t.routines.forEach((r, i) => {
+    lines.push((i + 1) + ". " + r.t + " — " + r.d);
+  });
+  const url = (location.protocol === "http:" || location.protocol === "https:") ? location.href : "";
+  if (url) {
+    lines.push("");
+    lines.push("👉 나도 1분 만에 진단해 보기: " + url);
+  }
+  return lines.join("\n");
+}
+
+async function copyToClipboard(text) {
+  // 1) 최신 Clipboard API
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* 아래 폴백 진행 */ }
+  // 2) 구형 브라우저/비보안 컨텍스트 폴백
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+$("btn-copy-text").addEventListener("click", async () => {
+  if (!state.result) return;
+  const ok = await copyToClipboard(buildShareText(state.result));
+  showToast(ok ? "결과 요약을 클립보드에 복사했어요." : "복사에 실패했어요. 텍스트를 길게 눌러 복사해 주세요.");
+});
+
+$("btn-share-text").addEventListener("click", async () => {
+  if (!state.result) return;
+  const text = buildShareText(state.result);
+  const title = "내 방 찰떡 루틴 유형: " + TYPES[state.result.type].name;
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({ title: title, text: text });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return; // 사용자가 공유 시트를 닫음
+      // 공유 실패 시 클립보드 복사로 폴백
+    }
+  }
+  const ok = await copyToClipboard(text);
+  showToast(ok ? "공유 시트를 지원하지 않아 결과 텍스트를 복사했어요." : "공유 시트와 클립보드 복사를 사용할 수 없어요.");
+});
+
+/* ============================================================
+   8) 결과 카드 이미지 (HTML5 Canvas → PNG)
+   ============================================================ */
+const CARD_W = 1080;
+const CARD_H = 1350;
+const CARD_FONT = '"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+
+function hexToRgba(hex, alpha) {
+  const h = String(hex || "#000000").replace("#", "");
+  const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const num = parseInt(full, 16);
+  const r = (num >> 16) & 255, g = (num >> 8) & 255, b = num & 255;
+  return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+/* 한글 줄바꿈: 공백 우선 + 글자 단위 폴백, 최대 줄 수 초과 시 말줄임 */
+function wrapText(ctx, text, maxWidth, maxLines) {
+  const src = String(text || "").replace(/\s+/g, " ").trim();
+  const lines = [];
+  let line = "";
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    const test = line + ch;
+    if (ctx.measureText(test).width <= maxWidth || line === "") {
+      line = test;
+    } else {
+      const lastSpace = line.lastIndexOf(" ");
+      if (lastSpace > 0 && ch !== " ") {
+        lines.push(line.slice(0, lastSpace));
+        line = line.slice(lastSpace + 1) + ch;
+      } else {
+        lines.push(line);
+        line = ch === " " ? "" : ch;
+      }
+    }
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    const cut = lines.slice(0, maxLines);
+    let last = cut[maxLines - 1];
+    while (last.length > 1 && ctx.measureText(last + "…").width > maxWidth) {
+      last = last.slice(0, -1);
+    }
+    cut[maxLines - 1] = last + "…";
+    return cut;
+  }
+  return lines;
+}
+
+/* 캔버스용 유형 아이콘 (벡터 드로잉) */
+function drawTypeIcon(ctx, typeId, cx, cy, size, color, bgColor) {
+  const r = size / 2;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = Math.max(3, size * 0.085);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  if (typeId === "balance") {
+    const rr = r * 0.46;
+    [[-0.4, 0.2], [0.4, 0.2], [0, -0.34]].forEach((p) => {
+      ctx.beginPath();
+      ctx.arc(cx + p[0] * r, cy + p[1] * r, rr, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+  } else if (typeId === "air") {
+    [-1, 0, 1].forEach((i) => {
+      const y = cy + i * r * 0.48;
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 0.72, y);
+      ctx.bezierCurveTo(cx - r * 0.36, y - r * 0.34, cx - r * 0.12, y - r * 0.34, cx, y);
+      ctx.bezierCurveTo(cx + r * 0.12, y + r * 0.34, cx + r * 0.36, y + r * 0.34, cx + r * 0.72, y);
+      ctx.stroke();
+    });
+  } else if (typeId === "sleep") {
+    ctx.beginPath();
+    ctx.arc(cx - r * 0.08, cy, r * 0.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = bgColor;
+    ctx.beginPath();
+    ctx.arc(cx + r * 0.2, cy - r * 0.16, r * 0.52, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (typeId === "focus") {
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.62, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.3, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.09, 0, Math.PI * 2); ctx.fill();
+  } else {
+    // reboot : 원형 화살표
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.56, -Math.PI * 0.32, Math.PI * 1.32);
+    ctx.stroke();
+    const a = -Math.PI * 0.32;
+    const ax = cx + Math.cos(a) * r * 0.56;
+    const ay = cy + Math.sin(a) * r * 0.56;
+    const ah = r * 0.3;
+    ctx.beginPath();
+    ctx.moveTo(ax - ah * 0.85, ay - ah * 0.1);
+    ctx.lineTo(ax + ah * 0.55, ay - ah * 0.55);
+    ctx.lineTo(ax + ah * 0.42, ay + ah * 0.78);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function renderResultCanvas(result) {
+  const t = TYPES[result.type];
+  const canvas = document.createElement("canvas");
+  canvas.width = CARD_W;
+  canvas.height = CARD_H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas 2D를 사용할 수 없습니다.");
+
+  // 1) 배경
+  ctx.fillStyle = "#f6f2e9";
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  const g1 = ctx.createRadialGradient(980, 70, 10, 980, 70, 640);
+  g1.addColorStop(0, hexToRgba(t.main, 0.22));
+  g1.addColorStop(1, hexToRgba(t.main, 0));
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  const g2 = ctx.createRadialGradient(30, 1320, 10, 30, 1320, 560);
+  g2.addColorStop(0, "rgba(31,143,139,0.16)");
+  g2.addColorStop(1, "rgba(31,143,139,0)");
+  ctx.fillStyle = g2;
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+  ctx.textBaseline = "alphabetic";
+
+  // 2) 헤더
+  ctx.fillStyle = "#1c2230";
+  ctx.font = "800 30px " + CARD_FONT;
+  ctx.textAlign = "left";
+  ctx.fillText("방 컨디션 랩", 64, 88);
+  ctx.fillStyle = "#76809a";
+  ctx.font = "600 26px " + CARD_FONT;
+  ctx.textAlign = "right";
+  ctx.fillText("1분 무료 셀프 진단", CARD_W - 64, 88);
+  ctx.textAlign = "left";
+
+  // 3) 카드 패널
+  const cx0 = 64, cy0 = 136, cw = 952, ch = 1080; // y: 136 ~ 1216
+  ctx.save();
+  ctx.shadowColor = "rgba(60,48,20,0.16)";
+  ctx.shadowBlur = 44;
+  ctx.shadowOffsetY = 18;
+  ctx.fillStyle = "#ffffff";
+  roundRectPath(ctx, cx0, cy0, cw, ch, 48);
+  ctx.fill();
+  ctx.restore();
+
+  const px = cx0 + 60;          // 124
+  const innerW = cw - 120;      // 832
+  let y = cy0 + 56;             // 192
+
+  // 4) 아이콘 배지 + 라벨
+  const bs = 96;
+  ctx.fillStyle = t.soft;
+  roundRectPath(ctx, px, y, bs, bs, 28);
+  ctx.fill();
+  drawTypeIcon(ctx, result.type, px + bs / 2, y + bs / 2, 60, t.main, t.soft);
+
+  ctx.fillStyle = "#76809a";
+  ctx.font = "700 27px " + CARD_FONT;
+  ctx.fillText("나의 찰떡 루틴 유형", px + bs + 26, y + 40);
+  ctx.fillStyle = t.main;
+  ctx.font = "800 25px " + CARD_FONT;
+  ctx.fillText("TYPE " + String(t.no).padStart(2, "0") + " · " + t.en, px + bs + 26, y + 78);
+
+  // 5) 유형명 (길면 자동 축소)
+  y += bs + 76; // 364
+  let nameSize = 86;
+  ctx.font = "900 " + nameSize + "px " + CARD_FONT;
+  while (ctx.measureText(t.name).width > innerW && nameSize > 52) {
+    nameSize -= 4;
+    ctx.font = "900 " + nameSize + "px " + CARD_FONT;
+  }
+  ctx.fillStyle = t.ink;
+  ctx.fillText(t.name, px, y);
+
+  // 6) 구분선
+  y += 34;
+  ctx.strokeStyle = "#ece6d9";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(px, y);
+  ctx.lineTo(px + innerW, y);
+  ctx.stroke();
+
+  // 7) 한 줄 진단 (줄바꿈 처리)
+  y += 52;
+  ctx.fillStyle = "#76809a";
+  ctx.font = "700 27px " + CARD_FONT;
+  ctx.fillText("한 줄 진단", px, y);
+
+  y += 56;
+  ctx.fillStyle = "#1c2230";
+  ctx.font = "700 43px " + CARD_FONT;
+  const lineH = 60;
+  const dLines = wrapText(ctx, t.line, innerW, 3);
+  dLines.forEach((ln, i) => ctx.fillText(ln, px, y + i * lineH));
+  y += (dLines.length - 1) * lineH;
+
+  // 8) 3축 점수 바 (진단이 3줄이면 위쪽 여백을 조금 줄여 하단 루틴 영역과 겹치지 않게 함)
+  y += dLines.length >= 3 ? 44 : 66;
+  const barH = 26;
+  AXIS_KEYS.forEach((k) => {
+    const a = AXES[k];
+    const v = result.scores[k];
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1c2230";
+    ctx.font = "800 34px " + CARD_FONT;
+    ctx.fillText(a.label, px, y + 30);
+    ctx.textAlign = "right";
+    ctx.fillStyle = a.color;
+    ctx.fillText(v + "점", px + innerW, y + 30);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#efe9dc";
+    roundRectPath(ctx, px, y + 46, innerW, barH, 13);
+    ctx.fill();
+    const fw = Math.max(barH, Math.round((innerW * v) / 100));
+    ctx.fillStyle = a.color;
+    roundRectPath(ctx, px, y + 46, fw, barH, 13);
+    ctx.fill();
+    y += 46 + barH + 36;
+  });
+
+  // 9) 오늘의 찰떡 루틴 3가지 (하단 여백에 맞춰 배치)
+  const labelY = Math.max(y + 4, 1010);
+  ctx.fillStyle = "#76809a";
+  ctx.font = "700 27px " + CARD_FONT;
+  ctx.textAlign = "left";
+  ctx.fillText("오늘의 찰떡 루틴 3가지", px, labelY);
+
+  let ry = labelY + 50;
+  t.routines.forEach((r, i) => {
+    ctx.fillStyle = t.main;
+    ctx.beginPath();
+    ctx.arc(px + 17, ry - 12, 17, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 22px " + CARD_FONT;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(i + 1), px + 17, ry - 11);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#1c2230";
+    ctx.font = "800 34px " + CARD_FONT;
+    const titleLine = wrapText(ctx, r.t, innerW - 52, 1)[0] || "";
+    ctx.fillText(titleLine, px + 50, ry);
+    ry += 50;
+  });
+
+  // 10) 푸터
+  ctx.fillStyle = "#475066";
+  ctx.font = "700 27px " + CARD_FONT;
+  ctx.textAlign = "left";
+  ctx.fillText("공기 · 수면 · 집중력 3축 진단 · 8문항 · 약 1분", 64, 1268);
+  ctx.fillStyle = "#76809a";
+  ctx.font = "600 23px " + CARD_FONT;
+  ctx.fillText("내 방 공기·수면·집중력 컨디션 진단 & 찰떡 루틴 유형 테스트", 64, 1310);
+
+  return canvas;
+}
+
+function canvasToBlob(canvas) {
+  return new Promise((resolve, reject) => {
+    if (typeof canvas.toBlob === "function") {
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error("이미지 변환에 실패했습니다."));
+      }, "image/png");
+      return;
+    }
+    try {
+      const dataUrl = canvas.toDataURL("image/png");
+      const bin = atob(dataUrl.split(",")[1]);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      resolve(new Blob([arr], { type: "image/png" }));
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+function resultFileName() {
+  const t = TYPES[state.result.type];
+  return "방컨디션_" + t.name + ".png";
+}
+
+function downloadBlob(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fileName;
+  a.rel = "noopener";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+}
+
+$("btn-save-image").addEventListener("click", async () => {
+  if (!state.result) return;
+  try {
+    const canvas = renderResultCanvas(state.result);
+    const blob = await canvasToBlob(canvas);
+    downloadBlob(blob, resultFileName());
+    showToast("결과 카드 이미지를 PNG로 저장했어요.");
+  } catch (err) {
+    console.error(err);
+    showToast("이미지 저장에 실패했어요. 브라우저를 최신 버전으로 업데이트해 주세요.");
+  }
+});
+
+function canShareFiles() {
+  try {
+    if (typeof navigator.share !== "function" || typeof navigator.canShare !== "function") return false;
+    const testFile = new File(["x"], "test.png", { type: "image/png" });
+    return navigator.canShare({ files: [testFile] });
+  } catch (e) {
+    return false;
+  }
+}
+
+$("btn-share-image").addEventListener("click", async () => {
+  if (!state.result) return;
+  try {
+    const canvas = renderResultCanvas(state.result);
+    const blob = await canvasToBlob(canvas);
+    const fileName = resultFileName();
+    let file = null;
+    try { file = new File([blob], fileName, { type: "image/png" }); } catch (e) { file = null; }
+    if (!file || typeof navigator.canShare !== "function" || !navigator.canShare({ files: [file] }) || typeof navigator.share !== "function") {
+      downloadBlob(blob, fileName);
+      showToast("이 기기에서는 이미지 공유 대신 PNG로 저장했어요.");
+      return;
+    }
+    const t = TYPES[state.result.type];
+    await navigator.share({
+      files: [file],
+      title: "내 방 찰떡 루틴 유형: " + t.name,
+      text: buildShareText(state.result)
+    });
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    console.error(err);
+    showToast("이미지 공유에 실패했어요. ‘결과 이미지 저장’을 이용해 주세요.");
+  }
+});
+
+/* ============================================================
+   9) 초기화
+   ============================================================ */
+renderQuestion();
+</script>
+</body>
+</html>
