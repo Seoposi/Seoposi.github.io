@@ -1,0 +1,6 @@
+{
+  "schema": "truedeal.history.v1",
+  "retention_days": 90,
+  "updated_at": "2026-12-26T14:23:38+09:00",
+  "items": {}
+}

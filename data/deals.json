@@ -1,0 +1,65 @@
+{
+  "schema": "truedeal.deals.v1",
+  "generated_at": "2026-12-26T14:23:38+09:00",
+  "rubric": {
+    "name": "TrueDeal Radar Score",
+    "version": "1.0",
+    "max_score": 100,
+    "pass_threshold": 80,
+    "weights": {
+      "price_drop": 40,
+      "trend_stability": 15,
+      "trust": 15,
+      "demand_category": 15,
+      "honesty": 15
+    },
+    "category_weights": {
+      "C1": 10.0,
+      "C3": 9.3,
+      "C2": 8.8,
+      "C4": 7.5,
+      "OTHER": 4.8
+    },
+    "category_names": {
+      "C1": "영양제·건강기능식품",
+      "C3": "대용량 생활소모품",
+      "C2": "데일리 스킨케어·퍼스널케어",
+      "C4": "디지털 주변기기·가전 액세서리",
+      "OTHER": "기타"
+    }
+  },
+  "history_window_days": 90,
+  "min_score": 80,
+  "summary": {
+    "collected": 0,
+    "unique_items": 0,
+    "scored": 0,
+    "passed": 0,
+    "history_items": 0,
+    "history_points": 0
+  },
+  "adapters": {
+    "kca": {
+      "status": "skipped",
+      "reason": "missing env: DATA_GO_KR_API_KEY",
+      "items": 0
+    },
+    "naver": {
+      "status": "skipped",
+      "reason": "missing env: NAVER_CLIENT_ID, NAVER_CLIENT_SECRET",
+      "items": 0
+    },
+    "coupang": {
+      "status": "skipped",
+      "reason": "missing env: COUPANG_ACCESS_KEY, COUPANG_SECRET_KEY",
+      "items": 0
+    },
+    "global": {
+      "status": "skipped",
+      "reason": "missing env: EBAY_APP_ID/EBAY_CLIENT_SECRET or ALIEXPRESS_APP_KEY/ALIEXPRESS_APP_SECRET or GLOBAL_RSS_URLS",
+      "items": 0
+    }
+  },
+  "deals": [],
+  "disclaimer": "본 정보는 각 판매처 공개 정보를 수집 시점에 정리한 참고 자료이며, 판매처의 공식 입장이 아닙니다. 가격·재고·쿠폰 조건은 예고 없이 달라질 수 있고, 최종 결제대금은 판매처 결제 화면에서 확인해야 합니다. 점수·배지는 공개된 가격 이력과 정해진 산식으로 계산한 결과입니다. 이 페이지에 제휴 링크가 포함될 경우, 링크를 통한 구매 시 일정 수수료를 받을 수 있으며 상품 가격에는 영향을 주지 않습니다."
+}

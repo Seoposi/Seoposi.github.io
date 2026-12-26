@@ -1,0 +1,450 @@
+"""모킹 응답 파싱 — 4종 어댑터가 각 공식 API/RSS 응답을 표준 DealItem 으로 정규화하는지."""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import urllib.parse
+
+from truedeal_pipeline.adapters import (
+    CoupangPartnersAdapter,
+    GlobalFeedsAdapter,
+    KcaPriceAdapter,
+    NaverShoppingAdapter,
+)
+from truedeal_pipeline.adapters.coupang_partners import build_coupang_query
+from truedeal_pipeline.http_client import FakeHttp, FakeResponse
+
+# ---------------------------------------------------------------------------
+# ① KCA 참가격 (XML)
+# ---------------------------------------------------------------------------
+KCA_INFO_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+  <body>
+    <items>
+      <item><goodId>G100</goodId><goodName>프로바이오틱스 60캡슐</goodName></item>
+      <item><goodId>G200</goodId><goodName>세탁세제 리필 2.1L</goodName></item>
+    </items>
+  </body>
+</response>"""
+
+KCA_PRICE_XML = {
+    "G100": """<response><header><resultCode>00</resultCode></header><body><items>
+      <item><goodId>G100</goodId><goodName>프로바이오틱스 60캡슐</goodName><storeName>가상마트</storeName>
+            <salePrice>27,900</salePrice><saleYn>Y</saleYn><normalPrice>45,000</normalPrice></item>
+      <item><goodId>G100</goodId><goodName>프로바이오틱스 60캡슐</goodName><storeName>가상백화점</storeName>
+            <salePrice>31,000</salePrice><saleYn>N</saleYn><normalPrice>45,000</normalPrice></item>
+    </items></body></response>""",
+    "G200": """<response><header><resultCode>00</resultCode></header><body><items>
+      <item><goodId>G200</goodId><goodName>세탁세제 리필 2.1L</goodName><storeName>가상마트</storeName>
+            <salePrice>12,900</salePrice><saleYn>N</saleYn></item>
+    </items></body></response>""",
+}
+
+
+def _kca_http():
+    def price_route(url, params=None, headers=None, data=None):
+        gid = (params or {}).get("goodId", "")
+        return FakeResponse(200, text=KCA_PRICE_XML.get(gid, "<response><body><items/></body></response>"))
+
+    return FakeHttp(routes=[
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductInfoSvc.do", FakeResponse(200, text=KCA_INFO_XML)),
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc.do", price_route),
+    ])
+
+
+def test_kca_parses_product_list_then_prices(cred):
+    key = cred()
+    http = _kca_http()
+    adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": key, "TRUEDEAL_KEYWORDS": "유산균"}, http=http)
+    items = adapter.collect()
+
+    assert adapter.status == {"status": "ok", "reason": "", "items": 3}
+    by_id = {it.id: it for it in items}
+    assert set(by_id) == {"kca:G100:가상마트", "kca:G100:가상백화점", "kca:G200:가상마트"}
+
+    first = by_id["kca:G100:가상마트"]
+    assert first.source == "kca"
+    assert first.price_krw == 27900
+    assert first.list_price_krw == 45000           # saleYn=Y + normalPrice>salePrice
+    assert first.category == "C1"
+    assert first.seller == "가상마트"
+    assert first.shipping_fee_krw == 0
+    assert first.url == "https://www.price.go.kr"
+
+    second = by_id["kca:G100:가상백화점"]
+    assert second.list_price_krw is None           # saleYn=N 이면 정가 미반영
+
+    third = by_id["kca:G200:가상마트"]
+    assert third.category == "C3"                  # 세탁세제 → 대용량 생활소모품
+    assert third.price_krw == 12900
+
+    # 인증키는 쿼리 파라미터로만 전달된다 (헤더/URL 하드코딩 없음)
+    assert all("serviceKey" in (c["params"] or {}) for c in http.calls)
+    assert all(c["params"]["serviceKey"] == key for c in http.calls)
+
+
+def test_kca_uses_good_ids_env_and_skips_product_list(cred):
+    http = _kca_http()
+    adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": cred(), "KCA_GOOD_IDS": "G200"}, http=http)
+    items = adapter.collect()
+    assert [it.id for it in items] == ["kca:G200:가상마트"]
+    assert not any("getProductInfoSvc.do" in c["url"] for c in http.calls)
+
+
+# ---------------------------------------------------------------------------
+# ② 네이버 쇼핑 검색 API (JSON)
+# ---------------------------------------------------------------------------
+NAVER_PAYLOAD = {
+    "total": 3,
+    "items": [
+        {
+            "title": "<b>프로바이오틱스</b> 60캡슐 유산균",
+            "link": "https://search.shopping.naver.com/catalog/100001",
+            "lprice": "27900",
+            "hprice": "45000",
+            "mallName": "브랜드 공식스토어",
+            "productId": "100001",
+            "category1": "식품",
+            "category3": "건강기능식품",
+        },
+        {
+            "title": "세탁세제 리필 2.1L",
+            "link": "https://search.shopping.naver.com/catalog/100002",
+            "lprice": "12900",
+            "hprice": "",
+            "mallName": "가상마트",
+            "productId": "100002",
+            "category1": "생활/건강",
+        },
+        {"title": "가격 없음", "link": "https://x", "lprice": "0", "hprice": "", "mallName": "x", "productId": "100003"},
+    ],
+}
+
+
+def test_naver_parses_items_and_strips_tags(cred):
+    cid, csec = cred(), cred()
+    http = FakeHttp(routes=[("GET", "https://openapi.naver.com/v1/search/shop.json", FakeResponse(200, json_data=NAVER_PAYLOAD))])
+    adapter = NaverShoppingAdapter(
+        env={"NAVER_CLIENT_ID": cid, "NAVER_CLIENT_SECRET": csec, "TRUEDEAL_KEYWORDS": "유산균,세탁세제"},
+        http=http,
+    )
+    items = adapter.collect()
+    assert len(items) == 2
+
+    a = items[0]
+    assert a.id == "naver:100001"
+    assert a.title == "프로바이오틱스 60캡슐 유산균"      # <b> 제거 + HTML 엔티티 복원
+    assert a.price_krw == 27900
+    assert a.list_price_krw == 45000
+    assert a.seller == "브랜드 공식스토어"
+    assert a.seller_official is True
+    assert a.category == "C1"
+
+    b = items[1]
+    assert b.list_price_krw is None
+    assert b.seller_official is False
+    assert b.category == "C3"
+
+    # 키워드 2개 → 요청 2회, 헤더 인증
+    assert len(http.calls) == 2
+    for call in http.calls:
+        assert call["headers"]["X-Naver-Client-Id"] == cid
+        assert call["headers"]["X-Naver-Client-Secret"] == csec
+    assert [c["params"]["query"] for c in http.calls] == ["유산균", "세탁세제"]
+
+
+def test_naver_falls_back_to_hash_id_when_product_id_missing(cred):
+    payload = {"items": [{"title": "비타민D3", "link": "https://example.com/x", "lprice": "9900", "mallName": "m"}]}
+    adapter = NaverShoppingAdapter(env={"NAVER_CLIENT_ID": cred(), "NAVER_CLIENT_SECRET": cred()}, http=FakeHttp())
+    items = adapter.parse_items(payload)
+    assert len(items) == 1
+    assert items[0].source_item_id.startswith("naver-")
+    assert items[0].category == "C1"
+
+
+# ---------------------------------------------------------------------------
+# ③ 쿠팡 파트너스 (JSON, HMAC 서명)
+# ---------------------------------------------------------------------------
+COUPANG_PAYLOAD = {
+    "rCode": "0",
+    "rMessage": "OK",
+    "data": {
+        "productData": [
+            {
+                "productId": 7654321,
+                "productName": "비타민D3 90정",
+                "productPrice": 12900,
+                "productImage": "https://img.example/1.jpg",
+                "productUrl": "https://www.coupang.com/vp/products/7654321",
+                "keyword": "유산균",
+                "rank": 1,
+                "isRocket": True,
+                "isFreeShipping": True,
+            },
+            {
+                "productId": 7654322,
+                "productName": "루테인 60정",
+                "productPrice": 23900,
+                "productUrl": "https://www.coupang.com/vp/products/7654322",
+                "keyword": "유산균",
+                "rank": 5,
+                "isRocket": False,
+                "isFreeShipping": False,
+            },
+            {"productId": 7654323, "productName": "", "productPrice": 1000},
+        ]
+    },
+}
+
+
+def test_coupang_parses_products_and_signs_request_consistently(cred):
+    access, secret = cred(), cred()
+    http = FakeHttp(routes=[
+        ("GET", "https://api-gateway.coupang.com/v2/providers/affiliate_open_api/apis/openapi/products/search",
+         FakeResponse(200, json_data=COUPANG_PAYLOAD)),
+    ])
+    adapter = CoupangPartnersAdapter(
+        env={"COUPANG_ACCESS_KEY": access, "COUPANG_SECRET_KEY": secret, "TRUEDEAL_KEYWORDS": "유산균"},
+        http=http,
+    )
+    items = adapter.collect()
+    assert [it.id for it in items] == ["coupang:7654321", "coupang:7654322"]
+
+    a = items[0]
+    assert a.price_krw == 12900
+    assert a.url == "https://www.coupang.com/vp/products/7654321"
+    assert a.category == "C1"
+    assert a.demand_signal == 1.0            # rank 1 → 1.0
+    assert a.conditions == {}                # 무료배송
+    b = items[1]
+    assert b.demand_signal == 0.6            # rank 5 → (11-5)/10
+    assert b.conditions == {"shipping_not_free": True}
+    assert b.category == "C1"
+
+    # 서명은 실제로 보낸 URL 의 path+query 와 정확히 일치해야 한다
+    call = http.calls[0]
+    path_and_query = call["url"].split("api-gateway.coupang.com", 1)[1]
+    path, query = path_and_query.split("?", 1)
+    auth = call["headers"]["Authorization"]
+    assert auth.startswith("CEA algorithm=HmacSHA256,access-key=" + access)
+    signed_date = dict(part.split("=", 1) for part in auth.split("algorithm=HmacSHA256,", 1)[1].split(","))["signed-date"]
+    assert len(signed_date) == 14 and signed_date.endswith("Z")   # yyMMdd'T'HHmmss'Z'
+    msg = f"{signed_date}GET{path}{query}".encode()
+    import hmac as _hmac
+    expected = _hmac.new(secret.encode(), msg, hashlib.sha256).hexdigest()
+    assert auth.endswith("signature=" + expected)
+    assert query == build_coupang_query("유산균", 10)
+    assert call["params"] is None and "keyword=" in query
+
+
+def test_coupang_rcode_error_is_reported_as_error_status(cred):
+    http = FakeHttp(routes=[(
+        "GET", "https://api-gateway.coupang.com/v2/providers/affiliate_open_api/apis/openapi/products/search",
+        FakeResponse(200, json_data={"rCode": "ERROR", "rMessage": "too many requests"}),
+    )])
+    adapter = CoupangPartnersAdapter(
+        env={"COUPANG_ACCESS_KEY": cred(), "COUPANG_SECRET_KEY": cred(), "TRUEDEAL_KEYWORDS": "유산균"}, http=http
+    )
+    assert adapter.collect() == []
+    assert adapter.status["status"] == "error"
+
+
+# ---------------------------------------------------------------------------
+# ④ 해외 — eBay · AliExpress · 공식 RSS
+# ---------------------------------------------------------------------------
+EBAY_TOKEN_URL = "https://api.ebay.com/identity/v1/oauth2/token"
+EBAY_SEARCH_URL = "https://api.ebay.com/buy/browse/v1/item_summary/search"
+ALI_URL = "https://api.taobao.com/router/rest"
+RSS_URL = "https://feeds.example.com/deals.xml"
+
+
+def test_ebay_oauth_then_search_and_usd_conversion(cred):
+    client_id, client_secret = cred(), cred()
+    ebay_payload = {
+        "itemSummaries": [
+            {
+                "itemId": "v1|123|0",
+                "title": "Vitamin D3 5000IU 180 Softgels",
+                "price": {"value": "19.99", "currency": "USD"},
+                "itemWebUrl": "https://www.ebay.com/itm/123",
+                "shippingOptions": [{"shippingCost": {"value": "3.50", "currency": "USD"}}],
+                "seller": {"username": "vitastore", "feedbackPercentage": "99.0"},
+            },
+            {
+                "itemId": "v1|124|0",
+                "title": "Overpriced thing",
+                "price": {"value": "10.00", "currency": "GBP"},   # USD 외 통화는 지원하지 않음 → 제외
+            },
+        ]
+    }
+    http = FakeHttp(routes=[
+        ("POST", EBAY_TOKEN_URL, FakeResponse(200, json_data={"access_token": "oauth-token", "expires_in": 7200})),
+        ("GET", EBAY_SEARCH_URL, FakeResponse(200, json_data=ebay_payload)),
+    ])
+    adapter = GlobalFeedsAdapter(
+        env={"EBAY_APP_ID": client_id, "EBAY_CLIENT_SECRET": client_secret, "TRUEDEAL_USD_KRW": "1400", "TRUEDEAL_KEYWORDS": "vitamin"},
+        http=http,
+    )
+    items = adapter.collect()
+    assert len(items) == 1
+    it = items[0]
+    assert it.source == "ebay"
+    assert it.id == "ebay:v1|123|0"
+    assert it.price_krw == round(19.99 * 1400, 2)
+    assert it.shipping_fee_krw == round(3.50 * 1400, 2)
+    assert it.seller == "vitastore"
+    assert it.seller_rating == 4.95
+    assert it.category == "C1"
+
+    # OAuth: Basic 헤더에 client_id:client_secret, grant_type=client_credentials
+    token_call = http.calls[0]
+    expected_basic = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
+    assert token_call["headers"]["Authorization"] == f"Basic {expected_basic}"
+    assert token_call["data"]["grant_type"] == "client_credentials"
+    search_call = http.calls[1]
+    assert search_call["headers"]["Authorization"] == "Bearer oauth-token"
+    assert search_call["headers"]["X-EBAY-C-MARKETPLACE-ID"] == "EBAY_US"
+    assert search_call["params"]["q"] == "vitamin"
+
+
+def test_aliexpress_signs_md5_and_parses_orders_signal(cred):
+    app_key, app_secret = cred(), cred()
+    ali_payload = {
+        "aliexpress_affiliate_product_query_response": {
+            "result": {
+                "products": {
+                    "product": [
+                        {
+                            "product_id": "1005001234567890",
+                            "product_title": "Collagen Peptides Powder 500g",
+                            "target_sale_price": "18.90",
+                            "target_original_price": "35.00",
+                            "target_sale_price_currency": "USD",
+                            "target_original_price_currency": "USD",
+                            "product_detail_url": "https://www.aliexpress.com/item/1005001234567890.html",
+                            "shop_url": "https://www.aliexpress.com/store/123",
+                            "evaluate_rate": "97.5%",
+                            "lastest_volume": 1500,
+                        }
+                    ]
+                }
+            }
+        }
+    }
+    http = FakeHttp(routes=[("POST", ALI_URL, FakeResponse(200, json_data=ali_payload))])
+    adapter = GlobalFeedsAdapter(
+        env={"ALIEXPRESS_APP_KEY": app_key, "ALIEXPRESS_APP_SECRET": app_secret, "TRUEDEAL_USD_KRW": "1400", "TRUEDEAL_KEYWORDS": "collagen"},
+        http=http,
+    )
+    items = adapter.collect()
+    assert len(items) == 1
+    it = items[0]
+    assert it.source == "aliexpress"
+    assert it.price_krw == round(18.90 * 1400, 2)
+    assert it.list_price_krw == round(35.00 * 1400, 2)
+    assert it.seller_rating == 4.88          # 97.5% → 4.875 → 4.88
+    assert abs(it.demand_signal - 0.794) < 0.01  # log10(1501)/4
+
+    posted = urllib.parse.parse_qs(http.calls[0]["data"])
+    params = {k: v[0] for k, v in posted.items()}
+    assert params["method"] == "aliexpress.affiliate.product.query"
+    assert params["app_key"] == app_key
+    assert params["sign_method"] == "md5"
+    # TOP MD5 서명 재계산: md5(secret + key1value1... + secret).upper()
+    sign_given = params.pop("sign")
+    joined = "".join(f"{k}{params[k]}" for k in sorted(params))
+    expected = hashlib.md5(f"{app_secret}{joined}{app_secret}".encode("utf-8")).hexdigest().upper()
+    assert sign_given == expected
+
+
+RSS_FEED = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Official Deals Feed</title>
+    <item>
+      <title>오메가3 180캡슐</title>
+      <link>https://feeds.example.com/p/1</link>
+      <guid>feed-1</guid>
+      <description>오늘의 특가 ₩24,900 (정가 39,000원)</description>
+    </item>
+    <item>
+      <title>가격 없는 글</title>
+      <link>https://feeds.example.com/p/2</link>
+      <guid>feed-2</guid>
+      <description>가격 미표기</description>
+    </item>
+    <item>
+      <title>선크림 50ml 1+1</title>
+      <link>https://feeds.example.com/p/3</link>
+      <guid>feed-3</guid>
+      <g:price currency="KRW">19,800</g:price>
+      <g:listPrice currency="KRW">33,000</g:listPrice>
+    </item>
+    <item>
+      <title>Vitamin C supplement 100 tablets</title>
+      <link>https://feeds.example.com/p/4</link>
+      <guid>feed-4</guid>
+      <price currency="USD">12.50</price>
+      <listPrice>$20.00</listPrice>
+    </item>
+  </channel>
+</rss>"""
+
+ATOM_FEED = """<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Atom Deals</title>
+  <entry>
+    <title>치약 120g 6개입</title>
+    <id>atom-1</id>
+    <link href="https://feeds.example.com/a/1"/>
+    <summary>오늘만 4,900원</summary>
+  </entry>
+</feed>"""
+
+
+def test_rss_feed_parsing_with_and_without_price_fields(cred):
+    http = FakeHttp(routes=[
+        ("GET", RSS_URL, FakeResponse(200, text=RSS_FEED)),
+        ("GET", "https://feeds.example.com/atom.xml", FakeResponse(200, text=ATOM_FEED)),
+    ])
+    adapter = GlobalFeedsAdapter(
+        env={"GLOBAL_RSS_URLS": f"{RSS_URL}, https://feeds.example.com/atom.xml", "TRUEDEAL_USD_KRW": "1400"},
+        http=http,
+    )
+    items = adapter.collect()
+    by_id = {it.id: it for it in items}
+    assert set(by_id) == {"rss:feed-1", "rss:feed-3", "rss:feed-4", "rss:atom-1"}  # 가격 없는 feed-2 제외
+
+    assert by_id["rss:feed-1"].price_krw == 24900
+    assert by_id["rss:feed-1"].currency == "KRW"
+    assert by_id["rss:feed-1"].seller == "feeds.example.com"
+    assert by_id["rss:feed-1"].category == "C1"
+
+    assert by_id["rss:feed-3"].price_krw == 19800
+    assert by_id["rss:feed-3"].list_price_krw == 33000
+    assert by_id["rss:feed-3"].category == "C2"      # 선크림 → 데일리 스킨케어
+
+    assert by_id["rss:feed-4"].price_krw == round(12.5 * 1400, 2)
+    assert by_id["rss:feed-4"].list_price_krw == round(20.0 * 1400, 2)
+    assert by_id["rss:feed-4"].currency == "USD"
+
+    atom = by_id["rss:atom-1"]
+    assert atom.price_krw == 4900
+    assert atom.url == "https://feeds.example.com/a/1"   # Atom <link href>
+    assert atom.category == "C2"                          # 치약
+
+
+def test_rss_failure_on_one_feed_does_not_block_the_other(cred):
+    http = FakeHttp(routes=[
+        ("GET", "https://feeds.example.com/bad.xml", FakeResponse(500, text="err")),
+        ("GET", RSS_URL, FakeResponse(200, text=RSS_FEED)),
+    ])
+    adapter = GlobalFeedsAdapter(
+        env={"GLOBAL_RSS_URLS": "https://feeds.example.com/bad.xml," + RSS_URL},
+        http=http,
+    )
+    items = adapter.collect()
+    assert len(items) == 3
+    assert adapter.status["status"] == "ok"
