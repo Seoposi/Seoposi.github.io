@@ -12,9 +12,15 @@
 <meta property="og:title" content="한입 테스트 — 1분 스낵 테스트 모음">
 <meta property="og:description" content="오늘의 나를 한입에 맛보는 1분 스낵 테스트 5종. 방 컨디션·타로·책상 피로·연말정산·신년 목표까지 지금 모두 무료!">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://seoposi.github.io/">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한입 테스트 — 1분 스낵 테스트 모음">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="한입 테스트 — 1분 스낵 테스트 모음">
 <meta name="twitter:description" content="스낵처럼 가볍게, 1분 한입 테스트. 지금 5종 모두 무료로 즐겨 보세요.">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2718%27%20fill%3D%27%23ffd6e2%27%2F%3E%3Cpath%20d%3D%27M20%2024h24l4%208v16a4%204%200%200%201-4%204H20a4%204%200%200%201-4-4V32l4-8Z%27%20fill%3D%27%23ff8fb1%27%2F%3E%3Ccircle%20cx%3D%2726%27%20cy%3D%2738%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2738%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M29%2044q3%202.4%206%200%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 <style>
 /* ============================================================
@@ -167,6 +173,24 @@ a.test-card:hover .card-cta::after{transform:translateX(4px)}
   .tests{padding-top:34px}
   .wrap{padding:0 26px}
 }
+/* ---------- NEW 피처드: 2027 병맛 운빨 사주 ---------- */
+.featured-saju{
+  position:relative;display:flex;flex-direction:column;gap:8px;
+  margin:0 0 22px;padding:15px 16px 15px 18px;border-radius:24px;
+  border:3px solid #1F1B2E;background:linear-gradient(120deg,#FFE066 0%,#FFC078 55%,#FF9CC2 100%);
+  box-shadow:0 5px 0 #1F1B2E;text-decoration:none;color:#1F1B2E;overflow:hidden;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+a.featured-saju:hover{transform:translateY(-3px);box-shadow:0 8px 0 #1F1B2E}
+a.featured-saju:active{transform:translateY(2px);box-shadow:0 2px 0 #1F1B2E}
+.featured-saju::after{content:"🔮";position:absolute;right:-10px;bottom:-24px;font-size:100px;opacity:.18;pointer-events:none;transform:rotate(-12deg)}
+.featured-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.featured-badge{display:inline-flex;align-items:center;gap:4px;background:#1F1B2E;color:#FFD43B;font-size:.72rem;font-weight:900;letter-spacing:.04em;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.featured-go{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;font-weight:900;background:#fff;border:2px solid #1F1B2E;border-radius:999px;padding:6px 11px;white-space:nowrap;box-shadow:0 2px 0 #1F1B2E}
+.featured-body{display:flex;flex-direction:column;gap:3px;min-width:0;position:relative;z-index:1}
+.featured-body strong{font-size:1.16rem;font-weight:900;letter-spacing:-.04em;line-height:1.28}
+.featured-sub{font-size:.86rem;font-weight:850;color:#3E2B00;line-height:1.45}
+.featured-desc{font-size:.76rem;font-weight:750;color:#5A4310;line-height:1.5}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;scroll-behavior:auto !important}
 }
@@ -266,6 +290,22 @@ a.test-card:hover .card-cta::after{transform:translateX(4px)}
        ========================================================= -->
   <section class="tests" id="tests" aria-labelledby="tests-title">
     <div class="wrap">
+
+      <!-- =========================================================
+           NEW 피처드 · 2027 병맛 운빨 사주
+           ========================================================= -->
+      <a class="featured-saju" href="saju-2027.html" data-test-id="saju-2027" aria-label="NEW · 2027 병맛 운빨 사주 — 올해 터질 흑역사와 단톡방 팩폭 보러 가기">
+        <span class="featured-top">
+          <span class="featured-badge">🔮 NEW</span>
+          <span class="featured-go" aria-hidden="true">까보기 →</span>
+        </span>
+        <span class="featured-body">
+          <strong>2027 병맛 운빨 사주</strong>
+          <span class="featured-sub">올해 터질 흑역사 &amp; 단톡방 팩폭 1줄 처방</span>
+          <span class="featured-desc">생년·달·기분만 고르면 5초 완성 · 운빨 등급 · 직장·연애·결혼 3대 운세 · 결과 카드 PNG</span>
+        </span>
+      </a>
+
       <div class="tests-head">
         <h2 id="tests-title">오늘의 한입, 뭐부터 먹어 볼까?</h2>
         <p>5가지 스낵 각 · 8문항 · 약 1분 · 친구랑 같이 해도 좋아요</p>
