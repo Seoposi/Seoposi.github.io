@@ -8,6 +8,14 @@
 <meta name="keywords" content="2027 사주, 병맛 사주, 운빨 사주, 신년 운세, 흑역사 테스트, 단톡방 공유, 카톡 공유 테스트, 팩폭, 재미 사주, 한입 테스트">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFF7EA">
+<!-- GA4 (Google Analytics 4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0XLJ4YXY4J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0XLJ4YXY4J');
+</script>
 <link rel="canonical" href="https://seoposi.github.io/saju-2027.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한입 테스트">
@@ -204,6 +212,21 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
 .stat-val{font-size:.95rem;font-weight:900;color:var(--accent-ink);white-space:nowrap}
 .rc-foot{margin:14px 0 0;font-size:.7rem;color:var(--ink-3);text-align:center;line-height:1.6;font-weight:650}
 
+/* ---------- 행운력 UP 아이템 (쿠팡 특가) 추천 슬롯 ---------- */
+.lucky-slot{margin-top:14px;position:relative;background:linear-gradient(160deg,#FFFDF2 0%,#FFF3C4 100%);border:2.5px dashed #C99A00;border-radius:22px;padding:14px 13px 12px}
+.lucky-slot-head{display:flex;flex-direction:column;gap:5px}
+.lucky-slot-kicker{align-self:flex-start;font-size:.64rem;font-weight:900;letter-spacing:.08em;color:#7A4A00;background:#FFE066;border:2px solid #7A4A00;border-radius:999px;padding:3px 9px}
+.lucky-slot h2{margin:2px 0 0;font-size:1.02rem;font-weight:900;letter-spacing:-.035em;line-height:1.32;color:var(--ink)}
+.lucky-slot h2 em{font-style:normal;color:#9C5200;font-size:.86rem;font-weight:900}
+.lucky-item-line{margin:9px 0 0;font-size:.9rem;font-weight:750;color:var(--ink-2);line-height:1.45}
+.lucky-item-line strong{font-size:1rem;font-weight:900;color:var(--ink)}
+.lucky-slot-desc{margin:5px 0 0;font-size:.82rem;font-weight:700;color:var(--ink-2);line-height:1.55}
+.lucky-slot-desc strong{color:var(--ink);font-weight:900}
+.lucky-slot-link{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;min-height:50px;padding:10px 12px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font-size:.9rem;font-weight:900;text-decoration:none;box-shadow:0 3px 0 var(--ink);text-align:center;line-height:1.3}
+.lucky-slot-link:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.lucky-slot-products{margin-top:10px;display:grid;gap:8px}
+.lucky-slot-note{margin:9px 0 0;font-size:.68rem;font-weight:650;color:var(--ink-3);line-height:1.55}
+
 /* ---------- 공유 영역 (엄지 닿는 결과 맨 아래) ---------- */
 .share-area{margin-top:16px}
 .share-secondary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -383,6 +406,20 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       <p class="rc-foot">※ 순수 재미용 병맛 사주입니다. 흑역사는 알아서 조심하세요.<br>seoposi.github.io/saju-2027.html · 한입 테스트</p>
     </article>
 
+    <!-- 2027년 행운력 UP 아이템 (쿠팡 특가) 추천 슬롯 — 검증된 실제 제휴 링크만 연결 -->
+    <section class="lucky-slot" id="lucky-slot" aria-labelledby="lucky-slot-title" data-slot="saju-lucky-item">
+      <div class="lucky-slot-head">
+        <span class="lucky-slot-kicker">🛒 LUCKY ITEM SLOT</span>
+        <h2 id="lucky-slot-title">🍀 2027년 행운력 UP 아이템 <em>(쿠팡 특가)</em></h2>
+      </div>
+      <p class="lucky-item-line"><span id="lucky-item-lead"></span><strong id="lucky-item-name"></strong></p>
+      <p class="lucky-slot-desc">운은 타고나는 거지만 템은 사면 생긴다 😎 지금은 검증된 특가 상품 링크를 연결하기 전 단계! 먼저 <strong>가격 판단 계산기</strong>로 “진짜 특가인지” 30초 확인부터 해 보자.</p>
+      <a class="lucky-slot-link" href="price-check.html">🧮 진짜 특가인지 30초 가격 체크하러 가기 →</a>
+      <!-- 실제 상품 링크 연결 자리: 검증된 쿠팡 파트너스 상품 URL만 이 블록에 추가 (가짜 링크·가짜 가격 금지) -->
+      <div class="lucky-slot-products" id="lucky-slot-products" hidden></div>
+      <p class="lucky-slot-note">※ 이 영역은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받을 수 있는 추천 슬롯입니다. 가격·재고는 판매처 기준이며, 검증된 상품만 연결돼요.</p>
+    </section>
+
     <div class="share-area" id="share-area">
       <div class="share-secondary">
         <button type="button" class="btn btn-soft btn-copy" id="btn-copy">📋 카톡 복붙 공유 문구 복사</button>
@@ -456,6 +493,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신은 대박을 향해 달리는데 지갑이 먼저 지쳐 있다.",
       lucky: "편의점 3+1 행사 — 안 사면 손해라며 2묶음 사기",
       rx: "카드값 알림 켜고, 가전은 3일 냉동 숙성 후 결제",
+      luckyItem: "비상금 1만 원 봉투",
       job: "월급날 통장에 찍히는 순간 카드값·할부가 줄 서서 3초 만에 스쳐 지나간다.",
       love: "썸 상대가 “커피 한잔” 하면 2만 원 디저트까지 세팅하고 계산서에 식은땀 낸다.",
       marriage: "축의금만 나가다 적금을 깨고, 정작 내 결혼 예약금은 카드 할부로 긁는다.",
@@ -474,6 +512,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 답장 속도는 5G인데 전송 버튼이 유독 무겁다.",
       lucky: "카톡 프로필 사진 바꾸기 — 아무도 안 봤다",
       rx: "알림 배지 99개, 오늘 한 번에 0으로 밀기",
+      luckyItem: "답장 템플릿 이모티콘",
       job: "팀장 카톡 “확인 부탁”을 읽고 까먹어서 회의 시작 5분 전에 허둥지둥 들어간다.",
       love: "썸 상대 메시지를 읽고 답을 고민하다 그대로 잠들어서, 아침에 “잘 자”부터 보낸다.",
       marriage: "배우자가 보낸 웨딩홀 후보 메시지를 읽씹했다가, 어느새 식장이 하루아침에 정해진다.",
@@ -492,6 +531,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 ‘메시지 전송 취소’ 버튼이 올해 제일 바쁠 예정이다.",
       lucky: "보낸 메시지 삭제 — 나만 삭제라 다 봤다",
       rx: "새벽 2시 이후 카톡은 초안에만 저장하기",
+      luckyItem: "전송 취소 키캡",
       job: "“넵” 한 글자에도 3분 고민하고, 결국 “넵ㅠㅠ”를 보내서 상사가 전화를 한다.",
       love: "썸 상대에게 장문 카톡을 썼다 지웠다 14번 하고, 결국 “ㅋ” 한 글자만 보낸다.",
       marriage: "프러포즈 멘트를 카톡 초안으로 열 번 쓰다가 최종본이 “간식 사 갈까?”로 전락한다.",
@@ -510,6 +550,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 의지는 밤 11시에 가장 짧고, 치킨 앱 랭킹은 가장 길다.",
       lucky: "배달 최소금액 맞추려 사이드 추가한 뻘짓",
       rx: "닭가슴살은 냉장고에, 배달 앱은 폴더 속으로",
+      luckyItem: "공기튀김기 (다이어트용이라 우기는)",
       job: "점심은 샐러드로 먹고 오후 3시에 동료 간식에 손을 대며 “업무 효율”이라고 우긴다.",
       love: "데이트에서 “맛있는 거 먹자”며 대패 3인분을 시키고, 상대가 식어도 눈치 못 챈다.",
       marriage: "결혼식 날짜를 “살 좀 빼고”로 미루려다가 예식장 예약금이 먼저 나간다.",
@@ -528,6 +569,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 행운은 항상 가장 비싼 수업료를 받고 도착한다.",
       lucky: "할인 쿠폰 모으기 — 유효기간은 내 생일 다음 날",
       rx: "약속은 10분 당겨 적고, 지출은 하룻밤 재우기",
+      luckyItem: "알람 3개짜리 탁상시계",
       job: "면접 당일 2호선이 10분 지연돼 지각했는데, 회사 사람들도 같은 2호선을 타고 있었다.",
       love: "고백하려고 마음먹은 순간 딸꾹질이 터져서 “나… 딸꾹… 좋아해”가 된다.",
       marriage: "상견례 날 예식장 세일을 잡아뒀는데, 그날 하객이 몰려 주차장에서 한 시간을 보낸다.",
@@ -546,6 +588,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신 인생의 하이라이트는 항상 배터리 잔량 3%에서 시작된다.",
       lucky: "보조배터리 5개 사서 집에만 꽂아 두기",
       rx: "충전기를 사람보다 먼저 챙기기 (진심)",
+      luckyItem: "20000mAh 보조배터리",
       job: "오전 9시 회의 링크가 터지는데 노트북이 업데이트 중이라 30분을 그냥 버린다.",
       love: "상대가 “오늘 보고 싶다”고 보낸 그 순간 폰이 꺼져서, 답장은 다음 날 아침에 한다.",
       marriage: "청첩장 문의 답장을 보내다 폰이 꺼져서, 예식 시간을 하객에게 되묻는다.",
@@ -564,6 +607,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 2027년 계획표는 완벽한데, 2027년이 그걸 따라오지 못한다.",
       lucky: "플래너 3권 사서 “이번엔 다를 거야” 하기",
       rx: "목표는 딱 하나만, 나머지 칸은 “자유 시간”",
+      luckyItem: "속지 갈아 끼우는 플래너",
       job: "올해는 프로젝트 관리자를 하겠다고 선언하고, 첫 회의 일정을 잊어버린다.",
       love: "“올해는 연애하기”를 목표에 적어 놓고, 스크린 타임에 연애 항목이 없다.",
       marriage: "“결혼은 언제 하냐”는 질문에 회피력 MAX를 찍고, 정작 계획표에는 “올해 연애하기”만 적혀 있다.",
@@ -582,6 +626,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 운세는 최고 수준인데, 그 운이 가는 곳이 하필 ‘미꾸라지 3마리’ 같은 데다.",
       lucky: "줍는 100원으로 로또 사기 — 5천 원 되어 사라짐",
       rx: "쓸데없는 운은 반납, 연애·통장엔 아껴 쓰기",
+      luckyItem: "네잎클로버 키링",
       job: "사내 경품 추첨에서 1등을 뽑고, 승진 명단에는 내 이름이 없다.",
       love: "상대가 던진 취향 저격 밈에만 반응 잘하다가 “우리 뭐지?” 질문에는 말을 더듬는다.",
       marriage: "결혼 상대를 운명처럼 만날 것 같았는데, 요즘 가장 자주 보는 사람은 배달 기사님이다.",
@@ -600,6 +645,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신은 대한민국 최고의 연애 강사, 다만 담당 고객은 남뿐이다.",
       lucky: "남 상담하다가 내 연애 일기 대신 쓰기",
       rx: "남 연애 분석력의 10%만 내 연애에 쓰기",
+      luckyItem: "연애 상담용 리액션 스티커",
       job: "회사 동료 짝사랑 상담은 척척 해 주는데, 내 사내 연애는 눈치만 보다 끝난다.",
       love: "상대의 “나 오늘 뭐 했게”를 분석해서 “이건 어장이야”라고 혼자 결론 내고, 다음 날 또 좋아한다.",
       marriage: "“결혼은 제도야”라고 말하다가 친구 결혼식에서 울컥하고, 다음 주에 소개팅을 알아본다.",
@@ -618,6 +664,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 2027년은 “아무거나” 세 글자에 인생을 건다.",
       lucky: "메뉴판 룰렛 10번 — 결국 첫 번째 걸 먹는다",
       rx: "점심 메뉴는 오전 11시에 미리 정해 두기",
+      luckyItem: "점심 메뉴 룰렛 앱",
       job: "결정을 요구하는 회의에서 “그게 좋을 것 같아요”만 20분 하다가 결국 팀장이 정한다.",
       love: "상대가 “어디 갈래?” 하면 “아무 데나!” 해 놓고, 상대가 30분째 메뉴 고민 중이다.",
       marriage: "결혼 날짜·장소·신혼집까지 전부 상대가 정하고, 나는 “좋아!”만 해서 억울하다.",
@@ -636,6 +683,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 다이어트는 내려가는 체중계만큼 내일의 나를 굳게 믿는 중이다.",
       lucky: "다이어트 식단 가계부 쓰고 배달비 할인 계산",
       rx: "오늘 단백질 하나 더, 내일 계획은 일부러 패스",
+      luckyItem: "닭가슴살 소스 3종 세트",
       job: "점심 “다이어트용” 계란 샐러드를 사 놓고, 오후 4시에 탕비실 과자를 개인 소유물로 만든다.",
       love: "데이트에서 “저는 적게 먹어요” 하다가 상대 앞에서 치킨을 해치우고, 다음 주에 또 밥 약속을 잡는다.",
       marriage: "결혼 준비하는 상대에게 “식장보다 살을 먼저 빼야 한다”고 조르다가 예식장 세 곳이 먼저 예약된다.",
@@ -654,6 +702,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신은 준비 없이도 가끔 1등을 한다. 문제는 그 1등이 쓸데없는 1등이라는 것.",
       lucky: "주운 택배 송장 번호로 추첨 응모하기",
       rx: "이번 행운을 남 돕는 데 써서 복 3배 실험",
+      luckyItem: "럭키박스 랜덤 피규어",
       job: "회의에서 “그건 좀 아닌 것 같아요” 한마디가 팀장 심장을 찌르고, 내가 TF 팀장이 된다.",
       love: "길에서 우연히 빌려준 우산의 주인이 다음 주 소개팅 상대로 등장한다.",
       marriage: "이번 해엔 식장도 없이 잘 살다가, 연말에 갑자기 혼인신고 얘기가 슬그머니 나온다.",
@@ -672,6 +721,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 입은 3잔째부터 사회생활의 단추가 풀린다.",
       lucky: "2차에서 “저는 각자 도생합니다” 외치기",
       rx: "회식은 1차까지, 2차 언급에 택시 앱 켜기",
+      luckyItem: "숙취해소제 (회식 다음 날 필수)",
       job: "회식에서 “팀장님 술 잘 드시네요” 했는데, 그날이 팀장님의 금주 선포식이었다.",
       love: "썸 상대와 한잔하고 “너를 좋아하는 것 같아”라고 말했다가, 다음 날 기억이 없다고 우긴다.",
       marriage: "상견례에서 “저는 예식보다 신혼집이 중요합니다”라고 말해 어머님 표정이 그 자리에서 굳는다.",
@@ -690,6 +740,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 폰은 항상 켜져 있는데, 당신만 심해에 있다.",
       lucky: "안 읽은 메일 999+ 앞에서 “뭐 없나” 하기",
       rx: "알림 배지는 하루 한 번만, 중요한 사람은 핀 고정",
+      luckyItem: "스마트워치 충전 독",
       job: "중요한 공지 메일을 “나중에” 하고 넘겨서 회식 시간을 하루 늦게 안다.",
       love: "상대가 3시간 전에 “보고 싶어”라고 보냈는데, 지금 확인하고 “ㅋㅋㅋ”만 보낸다.",
       marriage: "배우자가 보낸 “우리 결혼 준비 언제 할까?” 메시지를 3일 뒤에 읽고 “ㅇㅋ”라고 답한다.",
@@ -708,6 +759,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신은 남의 인생을 박사급으로 분석하지만, 내 인생은 숙제다.",
       lucky: "뉴스 댓글 보고 “이건 아니다” 하며 공유하기",
       rx: "댓글 한 줄보다 내 할 일 메모 한 줄 먼저",
+      luckyItem: "대용량 팝콘 (구경용)",
       job: "다른 부서 정치 분석은 환하게 꿰고 있는데, 내가 오늘 낼 보고서에는 “작성 중”만 3일째.",
       love: "남의 연애는 “그 남자 분명 아니다”라며 소설을 쓰는데, 내 썸 상대가 “집 어디야?” 물으면 말을 못 잇는다.",
       marriage: "친구 결혼 소식에 “얘네는 부모님이 문제지” 하고 혼자 결론 내리고, 나는 아직 첫 대화 중이다.",
@@ -726,6 +778,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       fact: "당신의 결심 유통기한은 3일. 이번엔 냉동 보관을 배워 볼 차례다.",
       lucky: "헬스장 등록하고 운동복만 세탁하기",
       rx: "오늘 한 것만 체크하는 달력 하나 두기",
+      luckyItem: "헬스장 회원권 (아니면 운동화)",
       job: "연초에 “올해는 모든 메일 1시간 내 답장”을 다짐하고, 1월 4일부터 미답장 87개를 만든다.",
       love: "“올해는 먼저 연락하는 사람”을 다짐했지만, 마음에 드는 사람이 생기면 3일째 “뭐 하고 있었어?”를 고민한다.",
       marriage: "1월에 결혼·연애 계획표를 완성하고 1월 4일에 까먹은 뒤, 12월에 “왜 또 혼자지”를 되뇐다.",
@@ -903,6 +956,8 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
     $("rc-fact").textContent = t.fact;
     $("rc-lucky").textContent = t.lucky;
     $("rc-rx").textContent = t.rx;
+    $("lucky-item-lead").textContent = q.name + "님의 2027 행운템은 ";
+    $("lucky-item-name").textContent = "“" + t.luckyItem + "”";
 
     // 레이더 바
     var radarList = $("rc-radar");
