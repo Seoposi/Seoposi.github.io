@@ -124,6 +124,7 @@ def test_readme_has_structure_run_commands_and_five_line_checklist():
         "EBAY_APP_ID",
         "ALIEXPRESS_APP_KEY",
         "GLOBAL_RSS_URLS",
+        "75점",
         "80점",
         "90일",
     ):
@@ -139,10 +140,14 @@ def test_readme_has_structure_run_commands_and_five_line_checklist():
 
 
 def test_initial_data_files_are_valid_json():
+    from truedeal_pipeline.config import DEFAULT_MIN_SCORE
+
     hist = json.loads((ROOT / "data" / "history.json").read_text(encoding="utf-8"))
     deals = json.loads((ROOT / "data" / "deals.json").read_text(encoding="utf-8"))
     assert hist["schema"] == "truedeal.history.v1"
     assert deals["schema"] == "truedeal.deals.v1"
     assert isinstance(hist["items"], dict)
     assert isinstance(deals["deals"], list)
-    assert deals["rubric"]["pass_threshold"] == 80
+    # deals.json 헤더의 게이트 값은 config.DEFAULT_MIN_SCORE 와 같아야 한다(첫 파이프라인 실행 전 커밋에서도 일치)
+    assert deals["rubric"]["pass_threshold"] == DEFAULT_MIN_SCORE
+    assert deals["min_score"] == DEFAULT_MIN_SCORE

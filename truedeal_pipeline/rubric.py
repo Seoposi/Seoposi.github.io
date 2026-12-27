@@ -3,8 +3,10 @@
 기존 TrueDeal 판별 루브릭(deliverables/truedeal-spec/truedeal_rubric_v1.js)의 철학을 이어받는다:
   - 가격 비교는 항상 '배송비 포함 실구매가(delivered)' 와 '최근 롤링 이력의 중앙값·최저가'로 한다.
   - 정가 부풀리기(표시 할인율 vs 실제 할인율 격차)와 조건부 할인(쿠폰·멤버십·카드)에 감점한다.
-  - 이력 14일·7포인트 미만이면 '관측 부족'으로 점수 상한 69(→ 80점 게이트 통과 불가).
+  - 이력 14일·7포인트 미만이면 '관측 부족'으로 점수 상한 69(→ 노출 게이트 75점 통과 불가).
   - 배지 등급(verified ≥80 / conditional ≥55 / unconfirmed)도 기존 루브릭과 동일한 이름을 쓴다.
+    노출 게이트(PASS_THRESHOLD)와 배지 경계(VERIFIED_THRESHOLD)는 별개다 — 2026-12-27 게이트를
+    80→75로 완화한 동안 75~79점 딜은 conditional(조건 확인 필요) 배지로 게재된다.
 
 배점 (총 100)
   A. 최저가 대비 할인 (price_drop)        0~40
@@ -37,14 +39,18 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Any, Mapping, Sequence
 
-from .config import KST
+from .config import DEFAULT_MIN_SCORE, KST
 from .history import PricePoint, to_date_str
 from .models import DealItem, clean_number
 
 RUBRIC_NAME = "TrueDeal Radar Score"
 RUBRIC_VERSION = "1.0"
 MAX_SCORE = 100
-PASS_THRESHOLD = 80
+#: 보드 노출 게이트 — config.DEFAULT_MIN_SCORE 와 같은 단일 출처.
+#: NOTE(2026-12-27): 80 → 75 완화(소스·딜이 충분히 쌓이면 80으로 되올린다).
+PASS_THRESHOLD = DEFAULT_MIN_SCORE
+#: 배지 '검증된 특가(verified)' 경계 — 게이트 완화와 무관하게 80 유지.
+VERIFIED_THRESHOLD = 80
 CONDITIONAL_THRESHOLD = 55
 
 WEIGHTS: dict[str, int] = {
@@ -57,7 +63,7 @@ WEIGHTS: dict[str, int] = {
 
 MIN_HISTORY_DAYS = 14
 MIN_HISTORY_POINTS = 7
-HISTORY_SHORT_CAP = 69   # 80점 게이트 미달로 고정
+HISTORY_SHORT_CAP = 69   # 노출 게이트(75) 미달로 고정
 
 # 기존 TrueDeal 스펙의 고전환 카테고리 가중점수(5점 만점)를 그대로 10점 만점으로 환산
 CATEGORY_WEIGHTS: dict[str, float] = {
@@ -427,7 +433,7 @@ def score_item(
     total = min(MAX_SCORE, max(0, round_half_up(raw_total)))
     if not enough:
         total = min(total, HISTORY_SHORT_CAP)
-    if total >= PASS_THRESHOLD:
+    if total >= VERIFIED_THRESHOLD:
         badge = "verified"
     elif total >= CONDITIONAL_THRESHOLD:
         badge = "conditional"

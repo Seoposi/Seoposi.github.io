@@ -1,4 +1,4 @@
-"""파이프라인 오케스트레이션: 수집 → 이력 기록·롤링 → 100점 채점 → 80점+ 필터 → JSON 저장."""
+"""파이프라인 오케스트레이션: 수집 → 이력 기록·롤링 → 100점 채점 → 노출 게이트(75점)+ 필터 → JSON 저장."""
 
 from __future__ import annotations
 
@@ -141,7 +141,7 @@ def run_pipeline(
     dry_run: bool = False,
     logger: logging.Logger | None = None,
 ) -> PipelineResult:
-    """수집 → 이력 누적 → 채점 → 80점 이상 필터 → `deals.json`·`history.json` 저장.
+    """수집 → 이력 누적 → 채점 → 노출 게이트(기본 75점) 이상 필터 → `deals.json`·`history.json` 저장.
 
     - 어댑터 하나가 실패해도 나머지로 계속 진행한다.
     - `history.json` 이 손상돼 있으면 HistoryFormatError 를 그대로 올려(파일 덮어쓰기 방지) 중단한다.
@@ -225,7 +225,7 @@ def run_pipeline(
         result = score_item(item, store.points(item.id), today=today, retention_days=config.retention_days)
         scored_pairs.append((item, result))
 
-    # 5) 80점 이상만 필터 (점수 내림차순 → 중앙값 대비 할인 큰 순 → id)
+    # 5) 노출 게이트(기본 75점) 이상만 필터 (점수 내림차순 → 중앙값 대비 할인 큰 순 → id)
     passed_pairs = [(it, res) for it, res in scored_pairs if passes_threshold(res, config.min_score)]
     passed_pairs.sort(key=lambda pair: (
         -pair[1].total,

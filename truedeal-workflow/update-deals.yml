@@ -1,7 +1,7 @@
 name: Update TrueDeal deals
 
 # TrueDeal Radar — 하루 3회(KST 09:10 / 15:10 / 21:10) 무료 공식 API·RSS 수집 → 90일 이력 누적 →
-# 100점 루브릭 채점 → 80점 이상만 data/deals.json 에 반영하고 변경 시 자동 커밋·푸시한다.
+# 100점 루브릭 채점 → 노출 게이트(2026-12-27 80→75 완화) 이상만 data/deals.json 에 반영하고 변경 시 자동 커밋·푸시한다.
 # 모든 키·식별자는 GitHub Secrets / Variables 로 주입한다 (저장소에 키 하드코딩 없음).
 on:
   schedule:

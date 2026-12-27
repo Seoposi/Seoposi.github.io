@@ -1,4 +1,4 @@
-"""100점 루브릭 자동 채점·80점 필터 테스트."""
+"""100점 루브릭 자동 채점·노출 게이트(75점)·배지 경계(80점) 테스트."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from truedeal_pipeline.rubric import (
     MIN_HISTORY_DAYS,
     MIN_HISTORY_POINTS,
     PASS_THRESHOLD,
+    VERIFIED_THRESHOLD,
     WEIGHTS,
     passes_threshold,
     round_half_up,
@@ -36,7 +37,10 @@ def _strong_history(points_factory, days=89, normal=25000):
 def test_weights_sum_to_100():
     assert sum(WEIGHTS.values()) == 100 == MAX_SCORE
     assert WEIGHTS == {"price_drop": 40, "trend_stability": 15, "trust": 15, "demand_category": 15, "honesty": 15}
-    assert PASS_THRESHOLD == 80
+    # 2026-12-27 노출 게이트 80 → 75 완화 (소스·딜이 쌓이면 80으로 되올린다)
+    assert PASS_THRESHOLD == 75
+    # 배지 '검증된 특가' 경계는 게이트 완화와 무관하게 80 유지
+    assert VERIFIED_THRESHOLD == 80
 
 
 def test_strong_deal_scores_90_plus_and_verified(item_factory, points_factory, ):
@@ -61,15 +65,17 @@ def test_strong_deal_scores_90_plus_and_verified(item_factory, points_factory, )
     assert "HISTORY_SHORT" not in res.flags
 
 
-def test_moderate_discount_scores_below_80(item_factory, points_factory):
-    # 평시 25,000 → 이미 며칠 21,000 특가였고 오늘은 22,000 (최저가보다 4.8% 비쌈)
+def test_moderate_discount_passes_75_gate_but_stays_conditional(item_factory, points_factory):
+    # 평시 25,000 → 이미 며칠 21,000 특가였고 오늘은 22,000 (최저가보다 4.8% 비쌈) → 77점
     item = item_factory(price_krw=22000, demand_signal=None)
     prices = [25000] * 83 + [21000] * 6
     res = score_item(item, _hist(points_factory, prices), today=TODAY)
-    assert 70 <= res.total < 80
+    assert 75 <= res.total < 80
     assert res.factors["price_drop"] == 28
-    assert res.badge == "conditional"
-    assert passes_threshold(res) is False
+    assert res.badge == "conditional"            # 배지 경계 80 은 그대로
+    assert res.badge_label_ko == "조건 확인 필요"
+    assert passes_threshold(res) is True         # 완화된 게이트 75 는 통과
+    assert res.total < VERIFIED_THRESHOLD
 
 
 def test_insufficient_history_is_capped_below_gate_and_flagged(item_factory, points_factory):
@@ -252,18 +258,22 @@ def test_score_is_bounded_and_deterministic(item_factory, points_factory):
     assert round_half_up(sum(a.factors.values())) == a.total
 
 
-def test_passes_threshold_accepts_exactly_80():
-    assert passes_threshold(80) is True
-    assert passes_threshold(79) is False
+def test_passes_threshold_accepts_exactly_75():
+    assert passes_threshold(75) is True
+    assert passes_threshold(74) is False
+    assert passes_threshold(79) is True            # 75~79점도 게이트 통과(배지는 conditional)
+    assert passes_threshold(75, 75) is True
+    assert passes_threshold(75, 76) is False
+    # 게이트를 80으로 되올리면 80 통과 / 79 탈락
     assert passes_threshold(80, 80) is True
-    assert passes_threshold(80, 81) is False
+    assert passes_threshold(79, 80) is False
 
 
 @pytest.mark.parametrize("price,expect_pass", [(15000, True), (16000, True), (24000, False), (25000, False)])
-def test_80_point_filter_examples(item_factory, points_factory, price, expect_pass):
+def test_75_point_gate_examples(item_factory, points_factory, price, expect_pass):
     hist = _hist(points_factory, [25000] * 84)
     res = score_item(item_factory(price_krw=price), hist, today=TODAY)
-    assert (res.total >= 80) is expect_pass
+    assert (res.total >= PASS_THRESHOLD) is expect_pass
     assert passes_threshold(res) is expect_pass
 
 

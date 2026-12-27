@@ -1,4 +1,4 @@
-"""전체 파이프라인 e2e 드라이런 — 4종 어댑터(모킹) → 이력 누적 → 채점 → 80점+ 필터 → JSON 저장."""
+"""전체 파이프라인 e2e 드라이런 — 4종 어댑터(모킹) → 이력 누적 → 채점 → 노출 게이트(75점)+ 필터 → JSON 저장."""
 
 from __future__ import annotations
 
@@ -142,13 +142,13 @@ def test_full_pipeline_dry_run_e2e(seeded_dir, cred):
     assert set(result.adapter_status) == {"kca", "naver", "coupang", "global"}
     assert result.adapter_status["kca"]["items"] == 1
 
-    # 2) deals.json — 80점 이상만, 점수 내림차순
+    # 2) deals.json — 노출 게이트(2026-12-27 80→75 완화) 이상만, 점수 내림차순
     deals_doc = json.loads((out / "deals.json").read_text(encoding="utf-8"))
     assert deals_doc["schema"] == DEALS_SCHEMA
     assert deals_doc["generated_at"] == "2026-12-25T12:30:00+09:00"
-    assert deals_doc["min_score"] == 80
+    assert deals_doc["min_score"] == 75
     assert deals_doc["history_window_days"] == 90
-    assert deals_doc["rubric"]["pass_threshold"] == 80
+    assert deals_doc["rubric"]["pass_threshold"] == 75
     assert sum(deals_doc["rubric"]["weights"].values()) == 100
     assert deals_doc["summary"]["passed"] == 5
     assert deals_doc["disclaimer"]
@@ -158,7 +158,7 @@ def test_full_pipeline_dry_run_e2e(seeded_dir, cred):
     assert set(ids) == PASSING_IDS
     assert not (set(ids) & NON_PASSING_IDS)
     totals = [d["score"]["total"] for d in deals]
-    assert all(t >= 80 for t in totals)
+    assert all(t >= 75 for t in totals)
     assert totals == sorted(totals, reverse=True)
     for d in deals:
         assert d["score"]["badge"] == "verified"

@@ -5,7 +5,7 @@
     "name": "TrueDeal Radar Score",
     "version": "1.0",
     "max_score": 100,
-    "pass_threshold": 80,
+    "pass_threshold": 75,
     "weights": {
       "price_drop": 40,
       "trend_stability": 15,
@@ -29,7 +29,7 @@
     }
   },
   "history_window_days": 90,
-  "min_score": 80,
+  "min_score": 75,
   "summary": {
     "collected": 200,
     "unique_items": 200,

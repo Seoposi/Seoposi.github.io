@@ -1,6 +1,8 @@
 # 💎 TrueDeal Radar — 자동 수집 파이프라인 (`truedeal-pipeline/`)
 
-무료 **공식 API 4종 + 공식 RSS 피드**에서만 상품 가격을 수집해 → 상품별 **90일 롤링 가격 이력**(`data/history.json`)을 쌓고 → **100점 루브릭**으로 자동 채점해 → **80점 이상만** `data/deals.json`에 출력하는 GitHub Actions 기반 파이프라인입니다.
+무료 **공식 API 4종 + 공식 RSS 피드**에서만 상품 가격을 수집해 → 상품별 **90일 롤링 가격 이력**(`data/history.json`)을 쌓고 → **100점 루브릭**으로 자동 채점해 → **노출 게이트(2026-12-27 현재 75점) 이상만** `data/deals.json`에 출력하는 GitHub Actions 기반 파이프라인입니다.
+
+> **메모(2026-12-27)**: 지금은 KCA 참가격 단일 소스라 80점 통과 딜이 0건이라 노출 게이트를 **80 → 75로 완화**했다. 수집 소스·딜이 충분히 쌓이면(네이버·쿠팡 등 추가 가동 후) `truedeal_pipeline/config.py` 의 `DEFAULT_MIN_SCORE` 를 **80으로 되올린다**(`rubric.PASS_THRESHOLD` 가 이 값을 그대로 쓴다). 75~79점 딜은 배지 경계(80)가 그대로라 `conditional`(조건 확인 필요) 배지로 게재된다.
 
 - 서버비 0원 · 무단 크롤링 0건 (공식 OpenAPI·공식 RSS 이외의 요청 없음)
 - 키/식별자 하드코딩 0건 — 전부 환경변수/GitHub Secrets 주입, 미설정 시 **안전 폴백**(경고 로그 + 빈 결과, 예외 없음)
@@ -19,7 +21,7 @@ truedeal-pipeline/                      ← GitHub 저장소 루트로 사용
 ├── .github/workflows/update-deals.yml  # 하루 3회 cron(KST 09:10/15:10/21:10) + workflow_dispatch
 ├── data/
 │   ├── history.json                    # 상품별 롤링 가격 이력 (기본 90일, 30~90 설정 가능)
-│   └── deals.json                      # 80점 이상 딜만 (스케줄 워크플로가 자동 커밋·푸시)
+│   └── deals.json                      # 노출 게이트(현재 75점) 이상 딜만 (스케줄 워크플로가 자동 커밋·푸시)
 ├── truedeal_pipeline/
 │   ├── __init__.py / __main__.py / cli.py
 │   ├── config.py                       # 환경변수 → 설정 (보관일 30~90 보정, 키워드·환율)
@@ -27,7 +29,7 @@ truedeal-pipeline/                      ← GitHub 저장소 루트로 사용
 │   ├── http_client.py                  # requests 래퍼 (+ 테스트용 FakeHttp)
 │   ├── history.py                      # HistoryStore: 기록·같은날 교체·롤링 prune·원자적 저장
 │   ├── rubric.py                       # 100점 루브릭 score_item()
-│   ├── pipeline.py                     # 수집 → 기록 → 채점 → 80점 필터 → JSON 저장
+│   ├── pipeline.py                     # 수집 → 기록 → 채점 → 노출 게이트(75점) 필터 → JSON 저장
 │   └── adapters/
 │       ├── base.py                     # 안전 폴백 공통 기반 (절대 예외를 던지지 않음)
 │       ├── kca_price.py                # ① 한국소비자원 참가격 오픈API (XML)
@@ -56,7 +58,7 @@ data/history.json — 상품ID(=`source:item_id`)별 하루 1포인트(배송비
         ▼
 rubric.score_item() — 100점 채점 (배송비 포함 실구매가 vs 롤링 중앙값·최저가)
         ▼
-total ≥ 80 인 딜만 점수 내림차순으로 data/deals.json 출력 (+전체 요약·어댑터 상태)
+total ≥ 75 (기본 노출 게이트) 인 딜만 점수 내림차순으로 data/deals.json 출력 (+전체 요약·어댑터 상태)
         ▼
 deals.json / history.json 이 바뀐 경우에만 bot 커밋 & push
 ```
@@ -67,7 +69,7 @@ deals.json / history.json 이 바뀐 경우에만 bot 커밋 & push
 # 로컬
 python -m truedeal_pipeline --output-dir data          # data/history.json · data/deals.json 갱신
 python -m truedeal_pipeline --output-dir data --dry-run  # 파일 쓰지 않고 요약 JSON만 출력
-python -m truedeal_pipeline --min-score 80 --retention-days 90 -v
+python -m truedeal_pipeline --min-score 75 --retention-days 90 -v    # 80으로 되올릴 때는 --min-score 80
 
 # 테스트 (저장소 루트에서)
 python -m pytest -q
@@ -90,7 +92,7 @@ python -m pytest -q
 - `TRUEDEAL_USD_KRW` — USD→KRW 환산 가정값(기본 1400, News: 실시간 환율 API 없이 **고정 가정**). USD 외 통화는 건너뜀.
 - `TRUEDEAL_MAX_KEYWORDS` — 어댑터별 최대 키워드 수 상한(기본 3)
 - `HISTORY_RETENTION_DAYS` — 롤링 보관 일수(기본 90, **30~90 범위로 자동 보정**)
-- `TRUEDEAL_MIN_SCORE` — 통과 점수(기본 80)
+- `TRUEDEAL_MIN_SCORE` — 노출 게이트 점수(기본 75, 2026-12-27 80→75 완화 · 소스·딜이 쌓이면 80으로 되올림)
 
 **쿠팡 서명 구조**: `message = signed-date + method + path + query` → `signature = hex(HMAC_SHA256(secret_key, message))` → 헤더
 `Authorization: CEA algorithm=HmacSHA256,access-key=…,signed-date=yyMMdd'T'HHmmss'Z',signature=…` (테스트 `tests/test_coupang_hmac.py`).
@@ -109,9 +111,9 @@ python -m pytest -q
 
 **게이트 규칙**
 
-- `total = round(A+B+C+D+E)` (0~100), **`total >= 80` 만 `data/deals.json` 에 출력** (`min_score` 로 조정 가능)
-- 배지: `verified`(≥80, 검증된 특가) / `conditional`(55~79, 조건 확인 필요) / `unconfirmed`(<55, 표시 할인 미확인)
-- **이력 부족 상한**: 이력이 14일 미만이거나 7포인트 미만이면 플래그 `HISTORY_SHORT` 를 붙이고 **total 을 69 이하로 상한** → 새 상품은 이력이 쌓이기 전까지 80점 게이트를 통과할 수 없음(첫날 1포인트만으로 '신저가'가 되는 착시 차단)
+- `total = round(A+B+C+D+E)` (0~100), **`total >= 75`(노출 게이트, `min_score`) 만 `data/deals.json` 에 출력** — 2026-12-27 80→75 완화, 소스·딜이 쌓이면 80으로 되올림
+- 배지: `verified`(≥80, 검증된 특가) / `conditional`(55~79, 조건 확인 필요) / `unconfirmed`(<55, 표시 할인 미확인) — 배지 경계는 게이트 완화와 무관하게 80 유지(게이트 75인 동안 75~79점 딜은 `conditional` 배지로 게재)
+- **이력 부족 상한**: 이력이 14일 미만이거나 7포인트 미만이면 플래그 `HISTORY_SHORT` 를 붙이고 **total 을 69 이하로 상한** → 새 상품은 이력이 쌓이기 전까지 노출 게이트(75점)를 통과할 수 없음(첫날 1포인트만으로 '신저가'가 되는 착시 차단)
 - 플래그(법적 안전 문구): `HISTORY_SHORT` · `LIST_PRICE_INFLATED` · `CONDITIONS_ATTACHED` · `CONDITIONS_HIDDEN` · `AT_OR_ABOVE_MEDIAN`
 - 어댑터가 주는 수요 신호: 쿠팡 검색 순위(1위 1.0 … 10위 0.1), AliExpress 누적 주문수(`log10(orders+1)/4`)
 
@@ -145,9 +147,9 @@ python -m pytest -q
 {
   "schema": "truedeal.deals.v1",
   "generated_at": "2026-12-25T12:30:00+09:00",
-  "rubric": {"name": "TrueDeal Radar Score", "version": "1.0", "max_score": 100, "pass_threshold": 80, "weights": {"...": "..."}},
+  "rubric": {"name": "TrueDeal Radar Score", "version": "1.0", "max_score": 100, "pass_threshold": 75, "weights": {"...": "..."}},
   "history_window_days": 90,
-  "min_score": 80,
+  "min_score": 75,
   "summary": {"collected": 8, "unique_items": 8, "scored": 8, "passed": 5, "history_items": 8, "history_points": 542},
   "adapters": {"kca": {"status": "ok", "reason": "", "items": 1}, "naver": {"status": "skipped", "reason": "missing env: NAVER_CLIENT_ID", "items": 0}},
   "deals": [
@@ -196,8 +198,8 @@ python -m truedeal_pipeline --output-dir data
 | `test_adapters_parsing.py` | 4종 어댑터의 모킹 응답 파싱(참가격 XML, 네이버 JSON, 쿠팡 JSON, eBay OAuth+검색, AliExpress 서명+파싱, RSS/Atom) |
 | `test_coupang_hmac.py` | CEA HMAC-SHA256 서명 메시지 구성·형식·민감도 |
 | `test_history.py` | 30~90일 롤링 누적·경계·같은 날 교체·보관일 보정·손상 파일 오류·왕복 저장 |
-| `test_rubric.py` | 100점 채점 각 항목·이력 부족 상한 69·80점 필터(80 통과 / 79 탈락)·결정성 |
-| `test_pipeline_e2e.py` | 4종 어댑터 모킹 e2e: 수집→이력→채점→80점+ 필터→파일 저장, 멱등성, dry-run, 키 없음, 손상 이력, CLI |
+| `test_rubric.py` | 100점 채점 각 항목·이력 부족 상한 69·75점 게이트(75 통과 / 74 탈락)·80점 배지 경계(77점은 conditional)·결정성 |
+| `test_pipeline_e2e.py` | 4종 어댑터 모킹 e2e: 수집→이력→채점→75점+ 게이트→파일 저장, 멱등성, dry-run, 키 없음, 손상 이력, CLI |
 | `test_workflow_and_hygiene.py` | 워크플로 스케줄(1~4회)·dispatch·Secrets 주입·커밋 단계, 하드코딩 키 0, README 5줄 체크리스트 |
 
 ## 7. 키 발급 · GitHub Secrets 등록 체크리스트 (5줄)

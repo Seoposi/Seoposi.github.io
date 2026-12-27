@@ -863,7 +863,7 @@
   function buildEmpty(state, S, lang) {
     var doc = state.dealsDoc || {};
     var minScore = numOrNull(doc.min_score);
-    minScore = minScore === null ? 80 : minScore;
+    minScore = minScore === null ? 75 : minScore;   // 폴백 = 현재 노출 게이트(2026-12-27 80→75 완화)
     var adInfo = adapterStateInfo(doc, lang);
     if (state.status === 'error') {
       return '<div class="tdr-empty" data-tdr-empty="error">' +
@@ -958,7 +958,7 @@
 
     var head = '<div class="tdr-head">' +
       '<div><h2 class="tdr-title" id="tdr-heading">' + esc(S.title) + (S.titleSub ? '<small>' + esc(S.titleSub) + '</small>' : '') + '</h2>' +
-      '<p class="tdr-lead">' + esc(tpl(S.lead, { min: fmtNum(minScore === null ? 80 : minScore, 0) })) + '</p></div>' +
+      '<p class="tdr-lead">' + esc(tpl(S.lead, { min: fmtNum(minScore === null ? 75 : minScore, 0) })) + '</p></div>' +
       '<div class="tdr-side"><div class="tdr-updated" data-tdr-updated="1">' + updatedHtml + '</div>' +
       '<button type="button" class="tdr-btn" data-tdr-refresh="1"' + (state.status === 'loading' ? ' disabled' : '') + '>' + esc(state.status === 'loading' ? S.refreshing : S.refresh) + '</button></div>' +
       '</div>';

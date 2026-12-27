@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TrueDeal Radar — 90-Day Price History &amp; 100-Point Rubric Deal Checker | Snack Test Club</title>
-<meta name="description" content="A free deal checker that compares the delivered price with the 90-day median and lowest price and scores each deal on a 100-point rubric. Only deals scoring 80 or higher are listed; updated three times a day.">
+<meta name="description" content="A free deal checker that compares the delivered price with the 90-day median and lowest price and scores each deal on a 100-point rubric. Only deals scoring 75 or higher are listed; updated three times a day.">
 <meta name="keywords" content="TrueDeal Radar, deal checker, 90-day price history, delivered price, 100-point rubric, unit price, Coupang Partners, discount check">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f3f6fa">
@@ -22,7 +22,7 @@
 </script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="TrueDeal Radar — 90-Day Price History &amp; 100-Point Rubric Deal Checker">
-<meta property="og:description" content="Compare the delivered price with the 90-day median and lowest price. Only deals scoring 80+ on a 100-point rubric are listed; updated three times a day.">
+<meta property="og:description" content="Compare the delivered price with the 90-day median and lowest price. Only deals scoring 75+ on a 100-point rubric are listed; updated three times a day.">
 <meta property="og:url" content="https://seoposi.github.io/en/truedeal-board.html">
 <meta property="og:site_name" content="Snack Test Club">
 <meta property="og:locale" content="en_US">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="Snack Test Club — TrueDeal Radar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TrueDeal Radar — 90-Day Price History &amp; 100-Point Rubric">
-<meta name="twitter:description" content="A free deal checker that scores deals on a 100-point rubric using 90-day price history. Only deals scoring 80+ are listed.">
+<meta name="twitter:description" content="A free deal checker that scores deals on a 100-point rubric using 90-day price history. Only deals scoring 75+ are listed.">
 <meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b6b5b'/%3E%3Cpath d='M17 33l10 10 20-22' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -42,7 +42,7 @@
   "name": "TrueDeal Radar — 90-Day Price History & 100-Point Rubric Deal Checker",
   "alternateName": "TrueDeal Radar",
   "url": "https://seoposi.github.io/en/truedeal-board.html",
-  "description": "A free board that compares the delivered price with the 90-day median and lowest price and scores each deal on a 100-point rubric. Only deals scoring 80 or higher are listed.",
+  "description": "A free board that compares the delivered price with the 90-day median and lowest price and scores each deal on a 100-point rubric. Only deals scoring 75 or higher are listed.",
   "applicationCategory": "ShoppingApplication",
   "applicationSubCategory": "Deal check · 90-day price history · 100-point rubric",
   "operatingSystem": "Modern web browser (iOS, Android, Windows, macOS)",
@@ -57,6 +57,7 @@
     "Delivered price compared with the 90-day median and lowest price",
     "100-point rubric: price drop 40 · trend stability 15 · seller trust 15 · demand/category 15 · honesty/conditions 15",
     "Three badges: Verified Deal (80–100) / Check Conditions (55–79) / Discount Not Confirmed (0–54)",
+    "Listing gate: 75 or higher (lowered from 80 to 75 on 2026-12-27; back to 80 once enough sources and deals accumulate) — 75–79 items are listed with the Check Conditions badge",
     "Updated three times a day (09:10, 15:10, 21:10 KST) by GitHub Actions"
   ]
 }
@@ -71,7 +72,7 @@
       "name": "What does TrueDeal Radar do?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Instead of the advertised discount, it compares the delivered price (shipping included) with the median and lowest price of the product's 90-day price history and scores whether the deal is real. Only items that score 80 or higher on the 100-point rubric are listed."
+        "text": "Instead of the advertised discount, it compares the delivered price (shipping included) with the median and lowest price of the product's 90-day price history and scores whether the deal is real. Only items that score 75 or higher on the 100-point rubric are listed (75–79 items carry the Check Conditions badge)."
       }
     },
     {
@@ -79,7 +80,7 @@
       "name": "How are the three badges (Verified Deal · Check Conditions · Discount Not Confirmed) decided?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On the 100-point scale, 80–100 is 🟢 Verified Deal, 55–79 is 🟡 Check Conditions, and 0–54 is 🔴 Discount Not Confirmed. When the price history is shorter than 14 days or 7 points, the score is capped at 69 to avoid a false all-time-low signal."
+        "text": "On the 100-point scale, 80–100 is 🟢 Verified Deal, 55–79 is 🟡 Check Conditions, and 0–54 is 🔴 Discount Not Confirmed. The listing gate is currently 75, so 75–79 items are also listed with the 🟡 Check Conditions badge. When the price history is shorter than 14 days or 7 points, the score is capped at 69 to avoid a false all-time-low signal."
       }
     },
     {
@@ -177,7 +178,7 @@ h3{margin:14px 0 4px;font-size:.98rem;font-weight:800}
 <main id="main" class="wrap">
   <p class="eyebrow">TrueDeal Radar · 90-day price history · 100-point rubric</p>
   <h1>TrueDeal Radar <small>Deal checker</small></h1>
-  <p class="lead">Not the advertised discount — we compare the <b>delivered price (shipping included)</b> with the <b>median and lowest price across a 90-day price history</b>. Updated three times a day (09:10, 15:10 and 21:10 KST) from official OpenAPIs and official feeds only, and only deals that score <b>80 or higher on the 100-point rubric</b> are listed.</p>
+  <p class="lead">Not the advertised discount — we compare the <b>delivered price (shipping included)</b> with the <b>median and lowest price across a 90-day price history</b>. Updated three times a day (09:10, 15:10 and 21:10 KST) from official OpenAPIs and official feeds only, and only deals that score <b>75 or higher on the 100-point rubric</b> are listed.</p>
 
   <aside class="affiliate-disclosure affiliate-disclosure--top" role="note" aria-label="Affiliate disclosure">This post is part of the Coupang Partners program, and we may receive a commission when you buy through links on this page — at no extra cost to you.<span class="disc-sub">Coupang Partners channel AF7062424 · Some store links are affiliate links, and we may receive a commission when you buy through them. · Prices and stock are as of collection time and may differ at checkout.</span></aside>
 
@@ -304,6 +305,7 @@ h3{margin:14px 0 4px;font-size:.98rem;font-weight:800}
       <li><b>🟡 Check Conditions (55–79)</b> — there is a discount, but history is short or card, membership or first-purchase conditions apply.</li>
       <li><b>🔴 Discount Not Confirmed (0–54)</b> — the advertised discount does not match the price history, or the list price is inflated.</li>
     </ul>
+    <p class="lead" style="font-size:.88rem"><b>The listing gate is currently 75 or higher</b> (lowered from 80 to 75 on 2026-12-27; it goes back to 80 once enough sources and deals accumulate). Items scoring 75–79 are listed with the 🟡 Check Conditions badge.</p>
     <h3>100-point rubric (TrueDeal Radar Score v1.0)</h3>
     <table class="rubric-table">
       <thead><tr><th>Factor</th><th>Points</th><th>What it checks</th></tr></thead>
@@ -321,8 +323,8 @@ h3{margin:14px 0 4px;font-size:.98rem;font-weight:800}
 
   <section class="faq" id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">Frequently asked questions</h2>
-      <details><summary>What does TrueDeal Radar do?</summary><p>Instead of the advertised discount, it compares the delivered price (shipping included) with the median and lowest price of the product's 90-day price history and scores whether the deal is real. Only items that score 80 or higher on the 100-point rubric are listed.</p></details>
-      <details><summary>How are the three badges (Verified Deal · Check Conditions · Discount Not Confirmed) decided?</summary><p>On the 100-point scale, 80–100 is 🟢 Verified Deal, 55–79 is 🟡 Check Conditions, and 0–54 is 🔴 Discount Not Confirmed. When the price history is shorter than 14 days or 7 points, the score is capped at 69 to avoid a false all-time-low signal.</p></details>
+      <details><summary>What does TrueDeal Radar do?</summary><p>Instead of the advertised discount, it compares the delivered price (shipping included) with the median and lowest price of the product's 90-day price history and scores whether the deal is real. Only items that score 75 or higher on the 100-point rubric are listed (75–79 items carry the Check Conditions badge).</p></details>
+      <details><summary>How are the three badges (Verified Deal · Check Conditions · Discount Not Confirmed) decided?</summary><p>On the 100-point scale, 80–100 is 🟢 Verified Deal, 55–79 is 🟡 Check Conditions, and 0–54 is 🔴 Discount Not Confirmed. The listing gate is currently 75, so 75–79 items are also listed with the 🟡 Check Conditions badge. When the price history is shorter than 14 days or 7 points, the score is capped at 69 to avoid a false all-time-low signal.</p></details>
       <details><summary>How does the 100-point rubric score a deal?</summary><p>A Price drop vs. lowest price (40), B Price trend and stability (15), C Official seller and trust (15), D Demand and category weight (15), and E List-price honesty and conditions (15). The same price history always produces the same score.</p></details>
       <details><summary>Where does the data come from and how often is it updated?</summary><p>Only official OpenAPIs and official feeds are used: Korea Consumer Agency Chamgagyeok, Naver Shopping, Coupang Partners, and eBay/AliExpress/official RSS. GitHub Actions collects and scores deals three times a day (09:10, 15:10 and 21:10 KST), and price history is kept for up to 90 days per product.</p></details>
       <details><summary>How are the affiliate disclosure and store links shown?</summary><p>This post is part of the Coupang Partners program, and we may receive a commission when you buy through links on this page — at no extra cost to you. (Coupang Partners channel AF7062424.) Store links open in a new tab and carry rel="sponsored nofollow noopener".</p></details>

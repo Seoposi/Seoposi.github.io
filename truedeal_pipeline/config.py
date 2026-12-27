@@ -17,7 +17,10 @@ DEFAULT_KEYWORDS: tuple[str, ...] = (
 DEFAULT_RETENTION_DAYS = 90
 MIN_RETENTION_DAYS = 30
 MAX_RETENTION_DAYS = 90
-DEFAULT_MIN_SCORE = 80
+#: 보드 노출 게이트(점수 ≥ 이 값). 2026-12-27 80 → 75 완화.
+#: NOTE(2026-12-27): 지금은 KCA 참가격 단일 소스라 80점 통과 딜이 0건이라 75로 낮춰 첫 딜을 노출한다.
+#: 수집 소스·딜이 충분히 쌓이면(네이버·쿠팡 등 가동 후) 80으로 되올린다.
+DEFAULT_MIN_SCORE = 75
 DEFAULT_USD_KRW = 1400.0
 DEFAULT_MAX_KEYWORDS = 3
 

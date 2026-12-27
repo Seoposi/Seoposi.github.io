@@ -15,10 +15,10 @@ from .pipeline import run_pipeline
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="truedeal_pipeline",
-        description="TrueDeal Radar — 공식 API/RSS 수집 → 90일 가격 이력 → 100점 루브릭 → 80점+ deals.json",
+        description="TrueDeal Radar — 공식 API/RSS 수집 → 90일 가격 이력 → 100점 루브릭 → 노출 게이트(기본 75점)+ deals.json",
     )
     parser.add_argument("--output-dir", default=None, help="data 폴더 (기본: env TRUEDEAL_OUTPUT_DIR 또는 'data')")
-    parser.add_argument("--min-score", type=int, default=None, help="deals.json 통과 점수 (기본 80)")
+    parser.add_argument("--min-score", type=int, default=None, help="deals.json 노출 게이트 점수 (기본 75, 2026-12-27 80→75 완화)")
     parser.add_argument("--retention-days", type=int, default=None, help="이력 롤링 보관 일수 30~90 (기본 90)")
     parser.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 요약만 출력")
     parser.add_argument("-v", "--verbose", action="store_true", help="상세 로그")
