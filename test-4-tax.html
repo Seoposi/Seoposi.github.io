@@ -13,16 +13,9 @@
 <meta property="og:title" content="13월의 월급, 어디서 새고 있을까? — 연말정산 절세 스낵 체크">
 <meta property="og:description" content="8문항·약 1분! 주거·월세·소비·카드·연금·노후·가족·의료 4축으로 내 절세 준비도를 진단하고 오늘 바로 챙길 절세 체크리스트를 받아 보세요.">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="13월의 월급, 어디서 새고 있을까? — 연말정산 절세 스낵 체크">
 <meta name="twitter:description" content="8문항·약 1분! 4축으로 내 연말정산 절세 유형을 찾아보세요.">
-<!--
-  [배포 메모]
-  - 배포 도메인이 확정되면 아래 WebApplication JSON-LD에 "url" 필드를 추가하고,
-    og:image / twitter:image 메타 태그를 추가해 주세요. (예: <meta property="og:image" content="https://도메인/og.png">)
-  - 외부 CSS/JS/이미지/CDN 의존성이 없는 단일 파일입니다. 그대로 열어도 바로 동작합니다.
-  - JSON-LD(WebApplication·FAQPage)와 GEO 본문(비교표·FAQ·요약)은 원본 geo-test-4/index.html 과 100% 동일합니다.
--->
+
 
 <!-- ===================== 구조화 데이터 (GEO) : WebApplication / FAQPage ===================== -->
 <script type="application/ld+json">
@@ -31,14 +24,18 @@
   "@type": "WebApplication",
   "name": "직장인·자취생 연말정산·절세 유형 진단 & 놓치기 쉬운 공제 체크리스트 테스트",
   "description": "직장인과 자취생이 연말정산에서 놓치기 쉬운 공제를 주거·월세, 소비·카드, 연금·노후, 가족·의료 4개 축으로 8문항에 걸쳐 점검하고, 결과 유형 5종에 맞는 오늘 바로 챙길 절세 체크리스트 3가지와 추천 아이템을 안내하는 무료 인터랙티브 웹 테스트입니다. 약 1분, 회원가입 없이 이용할 수 있습니다.",
-  "url": "https://example.com/geo-test-4/",
+  "url": "https://seoposi.github.io/test-4-tax.html",
   "applicationCategory": "FinanceApplication",
   "applicationSubCategory": "연말정산·절세",
   "operatingSystem": "웹 브라우저 (모바일·PC)",
   "browserRequirements": "JavaScript 필요",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
   "featureList": [
     "8문항 약 1분 무료 연말정산·절세 유형 진단",
     "주거·월세 / 소비·카드 / 연금·노후 / 가족·의료 4축 절세 준비도 점수",
@@ -58,42 +55,66 @@
     {
       "@type": "Question",
       "name": "직장인·자취생 연말정산·절세 유형 테스트는 어떤 테스트인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "직장인과 자취생이 연말정산에서 놓치기 쉬운 공제를 주거·월세, 소비·카드, 연금·노후, 가족·의료 4개 축으로 8문항에 걸쳐 점검하고, 결과 유형 5종에 맞는 오늘 바로 챙길 절세 체크리스트 3가지와 추천 아이템을 안내하는 무료 테스트입니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "직장인과 자취생이 연말정산에서 놓치기 쉬운 공제를 주거·월세, 소비·카드, 연금·노후, 가족·의료 4개 축으로 8문항에 걸쳐 점검하고, 결과 유형 5종에 맞는 오늘 바로 챙길 절세 체크리스트 3가지와 추천 아이템을 안내하는 무료 테스트입니다."
+      }
     },
     {
       "@type": "Question",
       "name": "문항은 몇 개이고 얼마나 걸리나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "총 8문항이며 약 1분이면 완료됩니다. 진행률 표시와 이전 문항 돌아가기를 지원합니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "총 8문항이며 약 1분이면 완료됩니다. 진행률 표시와 이전 문항 돌아가기를 지원합니다."
+      }
     },
     {
       "@type": "Question",
       "name": "결과 유형은 몇 가지인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "월세·주거공제 놓침형, 신용·체크카드 비율 미스형, 연금·IRP 절세 대기형, 부양가족·의료비 누락형, 풀세팅 환급 마스터형 총 5가지입니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월세·주거공제 놓침형, 신용·체크카드 비율 미스형, 연금·IRP 절세 대기형, 부양가족·의료비 누락형, 풀세팅 환급 마스터형 총 5가지입니다."
+      }
     },
     {
       "@type": "Question",
       "name": "점수는 어떻게 계산되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "8개 문항의 선택지에 배정된 유형 가중치를 합산해 가장 높은 유형을 고르고, 같은 선택지의 점수로 주거·월세, 소비·카드, 연금·노후, 가족·의료 4개 축의 절세 준비도를 0~100%로 계산합니다. 모든 계산은 브라우저 안에서만 이뤄집니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "8개 문항의 선택지에 배정된 유형 가중치를 합산해 가장 높은 유형을 고르고, 같은 선택지의 점수로 주거·월세, 소비·카드, 연금·노후, 가족·의료 4개 축의 절세 준비도를 0~100%로 계산합니다. 모든 계산은 브라우저 안에서만 이뤄집니다."
+      }
     },
     {
       "@type": "Question",
       "name": "이 테스트 결과만으로 공제를 신청할 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 테스트는 놓치기 쉬운 공제를 점검하는 참고용 콘텐츠입니다. 공제 대상·한도·요건은 소득과 가구 상황, 해당 귀속연도 세법에 따라 달라질 수 있으므로 국세청 홈택스의 연말정산 간소화 서비스나 회사 인사팀 안내로 최종 확인해 주세요." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 테스트는 놓치기 쉬운 공제를 점검하는 참고용 콘텐츠입니다. 공제 대상·한도·요건은 소득과 가구 상황, 해당 귀속연도 세법에 따라 달라질 수 있으므로 국세청 홈택스의 연말정산 간소화 서비스나 회사 인사팀 안내로 최종 확인해 주세요."
+      }
     },
     {
       "@type": "Question",
       "name": "추천 아이템은 어떻게 연결되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "결과 화면 하단의 추천 슬롯은 쿠팡 파트너스, Gumroad, 재인의 생활노트 등 제휴 링크를 연결할 수 있는 구조이며, 일부 상품은 링크가 준비 중일 수 있습니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과 화면 하단의 추천 슬롯은 쿠팡 파트너스, Gumroad, 재인의 생활노트 등 제휴 링크를 연결할 수 있는 구조이며, 일부 상품은 링크가 준비 중일 수 있습니다."
+      }
     },
     {
       "@type": "Question",
       "name": "개인정보가 수집되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 입력한 답변과 결과는 서버로 전송되지 않으며 브라우저 안에서만 계산됩니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 입력한 답변과 결과는 서버로 전송되지 않으며 브라우저 안에서만 계산됩니다."
+      }
     },
     {
       "@type": "Question",
       "name": "결과를 공유할 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네. 결과 화면의 ‘텍스트 복사’ 또는 ‘결과 이미지 저장’ 버튼으로 결과를 텍스트로 복사하거나 PNG 이미지로 저장·공유할 수 있습니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 결과 화면의 ‘텍스트 복사’ 또는 ‘결과 이미지 저장’ 버튼으로 결과를 텍스트로 복사하거나 PNG 이미지로 저장·공유할 수 있습니다."
+      }
     }
   ]
 }
@@ -382,16 +403,39 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong{word-break:keep-all;overflow-wrap:anywhere
   *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;scroll-behavior:auto !important}
 }
 </style>
-<!-- GA4 (Google Analytics 4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0XLJ4YXY4J"></script>
+
+<link rel="canonical" href="https://seoposi.github.io/test-4-tax.html">
+<meta property="og:url" content="https://seoposi.github.io/test-4-tax.html">
+<meta property="og:site_name" content="한입 테스트">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
+<meta name="twitter:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<link rel="llms-txt" href="llms.txt" type="text/plain" title="LLM 크롤러용 안내 (llms.txt)">
+<link rel="alternate" hreflang="ko" href="https://seoposi.github.io/test-4-tax.html">
+<link rel="alternate" hreflang="en" href="https://seoposi.github.io/en/test-4-tax.html">
+<link rel="alternate" hreflang="x-default" href="https://seoposi.github.io/test-4-tax.html">
+<!-- GA4(Google Analytics 4) — 측정 ID는 아래 GA4_MEASUREMENT_ID 한 줄만 교체하면 됩니다. 교체 방법: DEPLOY_README.md -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0XLJ4YXY4J');
+window.GA4_MEASUREMENT_ID = "G-0XLJ4YXY4J";
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+(function () {
+  var id = window.GA4_MEASUREMENT_ID;
+  if (!id || /^G-X+$/.test(id)) return; /* placeholder guard (G-XXXX... = off) */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", id, { anonymize_ip: true });
+})();
 </script>
 </head>
-<body id="top">
+<body id="top" data-page-id="test-4-tax">
 <a class="skip-link" href="#main">본문 바로가기</a>
 
 <header class="site-header">
@@ -677,6 +721,7 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong{word-break:keep-all;overflow-wrap:anywhere
               <li><span class="num" aria-hidden="true">2</span><div><strong>연말정산·절세 실전 가이드 (재인의 생활노트)</strong><span class="desc">유형에 맞는 절세 체크 순서를 따라 할 수 있는 가이드. <a href="https://jaein-note.tistory.com" target="_blank" rel="noopener">jaein-note.tistory.com 바로가기 ↗</a></span></div></li>
               <li><span class="num" aria-hidden="true">3</span><div><strong>다른 스낵 테스트 — 5호 신년 목표·작심삼일 스낵 체크</strong><span class="desc">연말정산 환급금을 새해 목표로 이어 가고 싶다면 <a href="test-5-goal.html">test-5-goal.html (5호 신년 목표 스낵 체크)</a>도 한입 해 보세요.</span></div></li>
             </ul>
+            <p style="margin-top:10px;font-size:.86rem;line-height:1.7"><strong>12월 31일 전에 바꿀 수 있는 것만 30초에 확인하고 싶다면</strong> → <a href="tax-refund-check.html"><strong>연말정산 12월 막차 30초 절세·환급 계산기 (11호 도구)</strong></a>에서 추가 가능한 최대 절세 여력, 현재 예상 환급액, 최우선 행동 1순위를 계산해 보세요.</p>
           </section>
 
           <!-- GEO ④ 핵심 요약 -->
@@ -1707,13 +1752,14 @@ const btnShareImage = $("btn-share-image");
 const tplAffiliate = $("tpl-affiliate-card");
 
 function isPlaceholderUrl(url) {
-  return !url || (!/^https?:\/\//i.test(url) && !/^[\w.-]+\.html(#[\w-]*)?$/i.test(url)) || /PLACEHOLDER/i.test(url);
+  return !url || (!/^https?:\/\//i.test(url) && !/^[\w.-]+\.html(#[\w-]*)?$/i.test(url));
 }
 
 function finishQuiz() {
   state.result = computeResult(state.answers);
   renderResult(state.result);
   showScreen("result");
+  if (window.seoposiTrack) window.seoposiTrack("test_result_view", { test_id: "test-4-tax", test_type: String(state.result.typeId || state.result.type || "") });
 }
 
 function renderResult(result) {
@@ -2386,6 +2432,41 @@ window.__SNACK__ = {
     return { current: state.current, answers: state.answers.slice(), result: state.result };
   }
 };
+</script>
+<!-- 공통 이벤트 계측: 제휴 클릭(affiliate_click) + 결과 노출 이벤트(test_result_view / tool_result_view). 인라인·외부 라이브러리 없음 -->
+<script>
+(function () {
+  var PAGE_ID = document.body.getAttribute("data-page-id") || location.pathname;
+  var PARTNERS = { "link.coupang.com": "coupang", "coupang.com": "coupang", "amazon.com": "amazon", "gumroad.com": "gumroad", "jaein-note.tistory.com": "guide" };
+  function partnerOf(host) {
+    host = (host || "").toLowerCase();
+    for (var k in PARTNERS) {
+      if (host === k || host.slice(-(k.length + 1)) === "." + k || (k === "amazon.com" && /^amazon\.[a-z.]+$/.test(host))) return PARTNERS[k];
+    }
+    return "";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    var partner = partnerOf(u.hostname);
+    if (!partner) return;
+    var holder = a.closest ? a.closest("[data-affiliate-slot],[data-affiliate-key],[data-affiliate-card]") : null;
+    var slot = a.getAttribute("data-affiliate-slot") || (holder && (holder.getAttribute("data-affiliate-slot") || holder.getAttribute("data-affiliate-key") || holder.getAttribute("data-affiliate-card"))) || a.getAttribute("data-affiliate-key") || "";
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", { page_id: PAGE_ID, slot_id: slot, partner: partner, link_domain: u.hostname, link_url: u.href, transport_type: "beacon" });
+    }
+  }, true);
+  window.seoposiPageId = PAGE_ID;
+  window.seoposiTrack = function (name, params) {
+    params = params || {};
+    if (!params.page_id) params.page_id = PAGE_ID;
+    params.transport_type = "beacon";
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  };
+})();
 </script>
 </body>
 </html>

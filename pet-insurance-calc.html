@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>반려동물 병원비 vs 펫보험 손익 30초 계산기 | 펫보험 vs 자가적립 손익분기</title>
+<meta name="description" content="강아지·고양이 반려동물을 위한 병원비 vs 펫보험 손익 30초 계산기. 종류·나이·월 보험료·자기부담금(만원/회)·보장비율(50/70/80/90%)·연간 통원 횟수·평균 진료비·수술 확률과 수술비를 넣으면 ① 연간 펫보험 vs 자가적립 순비용 차이 ② 손익분기 연간 병원비 ③ 3년·5년 누적 손익 차이와 가입 유리/자가적립 유리/조건부 판단을 무가입으로 바로 보여줍니다. 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다.">
+<meta name="keywords" content="펫보험 계산기, 반려동물 보험 계산기, 펫보험 손익분기, 펫보험 vs 자가적립, 강아지 보험료 계산, 고양이 보험료 계산, 자기부담금 3만원, 보장비율 70%, 반려동물 병원비, 슬개골 수술비, 고관절 수술비, 고양이 비뇨기, 노령견 보험, 3년 5년 누적 비교">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b2540">
+<meta name="format-detection" content="telephone=no">
+<!-- llms.txt 연계: 같은 폴더의 llms.txt 가 AI 크롤러용 안내 문서입니다. -->
+
+<meta property="og:title" content="반려동물 병원비 vs 펫보험 손익 30초 계산기 (펫보험 vs 자가적립)">
+<meta property="og:description" content="월 보험료·자기부담금·보장비율만 넣으면 연간 순비용 차이, 손익분기 연간 병원비, 3년·5년 누적 손익과 추천 판단을 30초에. 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+
+<!-- JSON-LD 구조화 데이터: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "반려동물 병원비 vs 펫보험 손익 30초 계산기",
+  "alternateName": "펫보험 vs 자가적립 손익분기 계산기",
+  "description": "강아지·고양이 반려동물을 위한 병원비 vs 펫보험 손익 30초 계산기입니다. 종류·나이·월 보험료·자기부담금(만원/회)·보장비율(50/70/80/90%)·연간 통원 횟수·평균 진료비·수술/고액 진료 확률·1회 수술비·보험료 연 인상률을 입력하면, 로드 즉시 ① 연간 펫보험 vs 자가적립 순비용 차이 ② 손익분기 연간 병원비 ③ 3년·5년 누적 손익 차이와 추천 판단(가입 유리/자가적립 유리/조건부)을 보여줍니다. 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다.",
+  "url": "https://seoposi.github.io/pet-insurance-calc.html",
+  "inLanguage": "ko-KR",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "PetInsuranceCalculator",
+  "operatingSystem": "Web (모바일·데스크톱 브라우저)",
+  "browserRequirements": "JavaScript",
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "로드 즉시 핵심 3숫자: ① 연간 펫보험 vs 자가적립 순비용 차이 ② 손익분기 연간 병원비 ③ 3년·5년 누적 손익 차이와 추천 판단",
+    "대표 프리셋 4종 원클릭(소형견 슬개골·피부형, 대형견 고관절형, 실내 고양이 비뇨기형, 노령견 8세+ 만성관리형)",
+    "강아지/고양이·나이·월 보험료·자기부담금(만원/회)·보장비율(50/70/80/90%) 입력",
+    "연간 통원 횟수·평균 진료비·수술/고액 진료 확률·1회 수술비 기대값 반영",
+    "회당 자기부담금 차감 후 보장비율을 적용한 기대 연간 보험금 계산",
+    "보험료 연 인상률을 반영한 3년·5년 누적 손익 비교와 가입 유리/자가적립 유리/조건부 판단",
+    "손익분기 연간 병원비와 현재 예상 연간 병원비 비교 게이지",
+    "모든 계산은 브라우저에서만 처리(입력값 서버 전송 없음)"
+  ],
+  "disclaimer": "보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다. 2026년 12월 시점 일반 안내를 바탕으로 한 예시 가정이며, 실제 보험료·보험금은 가입 상품의 약관과 견적으로 확인하세요. 보험 가입 권유나 보험 상품 추천이 아닙니다."
+}
+</script>
+<!-- JSON-LD 구조화 데이터: FAQPage (본문 FAQ와 100% 동일) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이 계산기는 어떤 기준으로 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "종류·나이·월 보험료·자기부담금·보장비율과 연간 통원 횟수·평균 진료비·수술 확률·수술비를 넣으면, 연간 보험료(월 보험료×12)와 기대 연간 병원비, 기대 연간 보험금(회당 보장비율 × max(0, 진료비−자기부담금))을 비교합니다. 펫보험 연간 순지출은 연간 보험료+기대 연간 병원비−기대 연간 보험금이고, 자가적립(무보험) 연간 순지출은 기대 연간 병원비 전액입니다. 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연간 펫보험과 자가적립의 순비용은 어떻게 비교하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "①의 숫자는 (펫보험 연간 순지출 − 자가적립 연간 순지출) = 연간 보험료 − 기대 연간 보험금입니다. 음수(−)이면 펫보험이 그만큼 유리(절약)하고, 양수(+)이면 무보험 자가적립이 유리합니다. 예를 들어 연간 보험료 36만원, 기대 연간 보험금 43만 5,750원이면 펫보험이 7만 5,750원 유리합니다. 자가적립은 보험료를 내지 않고 그 돈을 모아 두었다가 병원비를 전액 본인이 내는 경우와 같습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 연간 병원비는 어떻게 구하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현재 입력한 통원 횟수·평균 진료비·수술 확률·수술비의 구성을 유지한 채 모든 진료비가 같은 비율로 커진다고 볼 때, 기대 연간 보험금이 연간 보험료와 같아지는 연간 병원비입니다. 이 금액 이상 지출하면 펫보험 순지출이 자가적립보다 적어집니다(①이 펫보험 유리로 바뀌는 기준선). 기대 연간 병원비가 0원(통원 0회이거나 평균 진료비 0원, 그리고 수술 확률 0% 또는 수술비 0원)이면 손익분기를 계산할 수 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3년·5년 누적 차이는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매년의 기대 연간 병원비와 기대 연간 보험금은 지금과 같다고 보고, 보험료만 입력한 연 인상률로 매년 올라간다고 가정합니다. N년 누적 차이 = N년간 보험료 합계 − N × 기대 연간 보험금이며, 음수(−)이면 펫보험이 N년간 그만큼 유리(절약), 양수(+)이면 자가적립이 유리합니다. 1년 차이와 5년 누적 차이의 부호가 엇갈리면(예: 1년은 유리하지만 갱신 인상으로 5년은 불리) '조건부'로 판단합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "추천 판단(가입 유리·자가적립 유리·조건부)은 어떤 기준인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1년 차이와 5년 누적 차이가 모두 펫보험 유리(1년 차이 0 이하·5년 차이 0 미만)이고 노령 기준(강아지 8세·고양이 10세) 미만이면 '가입 유리', 1년 차이와 5년 누적 차이가 모두 자가적립 유리(1년 차이 0 이상·5년 차이 0 초과)이면 '자가적립 유리', 그 외에는 '조건부'입니다. 예를 들어 1년은 펫보험이 유리해도 보험료 인상으로 5년 누적이 불리하면 '조건부'이고, 노령 기준 이상은 갱신·재가입 리스크를 반영해 '가입 유리' 대신 '조건부'로 표시합니다. 판단은 입력한 기대값을 기준으로 한 참고용이며 실제 가입 권유나 보험 상품 추천이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "프리셋 4종과 입력값은 어떻게 쓰면 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소형견 슬개골·피부형, 대형견 고관절형, 실내 고양이 비뇨기형, 노령견 8세+ 만성관리형 프리셋은 흔히 접할 수 있는 대표 진료 시나리오를 단순화한 예시 가정입니다. 내 반려동물의 실제 나이·보험료·병원비 기록으로 바꿔 입력하면 더 정확해집니다. 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================== 기본 설정 ============================== */
+:root{
+  --bg:#eef2f7;
+  --card:#ffffff;
+  --ink:#0f2540;
+  --ink-2:#33475b;
+  --muted:#5a6b7d;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --brand:#0b3b5c;
+  --brand-deep:#0b2540;
+  --teal:#0e7c6b;
+  --teal-dark:#0a6155;
+  --teal-soft:#e6f6ef;
+  --profit:#046c4e;
+  --profit-soft:#e6f6ef;
+  --loss:#b42318;
+  --loss-soft:#fdecea;
+  --gold:#ffd35e;
+  --gold-ink:#7a5600;
+  --gold-soft:#fff7dd;
+  --radius:16px;
+  --shadow:0 2px 10px rgba(15,37,64,.06);
+  --sticky-h:52px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(var(--sticky-h) + 30px + env(safe-area-inset-bottom));
+}
+[hidden]{display:none !important;}
+button,input,select,textarea{font-family:inherit;color:inherit;}
+button{cursor:pointer;}
+a{color:var(--teal-dark);}
+h1,h2,h3,p,ul,ol,dl,dd,dt{margin:0;}
+ul,ol{padding:0;list-style:none;}
+b,strong{font-weight:800;}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px;border-radius:6px;}
+.skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:var(--ink);padding:8px 12px;border-radius:0 0 10px 0;z-index:100;font-weight:800;}
+.skip-link:focus{left:0;}
+
+/* ============================== 상단바 ============================== */
+.topbar{background:var(--brand-deep);color:#fff;padding:7px 12px;}
+.topbar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.brand{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:-.01em;white-space:nowrap;}
+.brand-dot{display:inline-flex;width:20px;height:20px;border-radius:7px;background:linear-gradient(135deg,#22b58f,#7fe3c4);align-items:center;justify-content:center;font-size:11px;color:#06231b;font-weight:900;}
+.top-links{display:flex;gap:6px;flex-wrap:nowrap;min-width:0;}
+.pill-link{
+  display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;color:#eaf6ff;text-decoration:none;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);padding:3px 8px;border-radius:999px;white-space:nowrap;
+}
+.pill-link:hover{background:rgba(255,255,255,.22);}
+
+/* ============================== 히어로 ============================== */
+.hero{
+  background:
+    radial-gradient(120% 95% at 100% 0%, rgba(35,190,150,.42) 0%, rgba(35,190,150,0) 58%),
+    radial-gradient(95% 85% at 0% 100%, rgba(78,148,230,.34) 0%, rgba(78,148,230,0) 60%),
+    linear-gradient(160deg,#0b2540 0%,#0e3556 55%,#0c4f58 100%);
+  color:#fff;
+  padding:10px 14px 22px;
+}
+.hero-in{max-width:560px;margin:0 auto;}
+.eyebrow{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:#9ce7cf;letter-spacing:.02em;}
+.eyebrow i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4fe0b8;}
+.hero h1{margin-top:3px;font-size:clamp(21px,5.8vw,28px);line-height:1.17;letter-spacing:-.025em;font-weight:900;}
+.hero h1 .hl{color:#ffe28a;}
+.hero-sub{margin-top:4px;font-size:11.5px;line-height:1.5;color:#cfe1f0;}
+.hero-sub b{color:#fff;}
+
+/* 기준·면책 고지 */
+.disclaimer{
+  margin-top:9px;padding:8px 10px;border-radius:11px;
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.28);
+  font-size:10.5px;line-height:1.55;color:#f2f9ff;
+}
+.disclaimer b{color:#ffe28a;}
+.disclaimer a{color:#ffe28a;text-decoration:underline;font-weight:800;}
+
+/* ============================== 핵심 3숫자 패널 ============================== */
+.kpi-outer{max-width:560px;margin:-12px auto 0;padding:0 12px;position:relative;}
+.kpi-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+  padding:9px 12px 9px 12px;min-width:0;position:relative;overflow:hidden;border-left:4px solid var(--teal);
+}
+.kpi-2{border-left-color:#2b6cb0;}
+.kpi-3{border-left-color:#b77900;}
+.kpi-label{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-.01em;}
+.kpi-no{display:inline-flex;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;background:var(--brand);color:#fff;font-size:10px;font-weight:800;flex:0 0 auto;}
+.kpi-2 .kpi-no{background:#2b6cb0;}
+.kpi-3 .kpi-no{background:#b77900;}
+.kpi-value{margin-top:1px;font-size:clamp(20px,5.8vw,26px);font-weight:900;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink);}
+.kpi-value.ins{color:var(--profit);}
+.kpi-value.self{color:#1f5fa8;}
+.kpi-value.cond{color:#a15c00;}
+.kpi-value.neutral{color:var(--ink);}
+.kpi-sub{margin-top:2px;font-size:10.5px;line-height:1.45;color:var(--muted);}
+.kpi-sub b{color:var(--ink-2);font-weight:800;}
+
+/* ============================== 레이아웃 ============================== */
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 12px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:13px 12px;margin:10px 0;min-width:0;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.sec-title{font-size:15px;font-weight:900;letter-spacing:-.015em;display:flex;align-items:center;gap:6px;line-height:1.3;}
+.sec-ico{font-size:15px;}
+.sec-tag{font-size:10.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);border-radius:999px;padding:2px 8px;white-space:nowrap;}
+.sec-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-top:5px;}
+.fine{font-size:11px;color:var(--muted);line-height:1.55;}
+.fine.strong{font-weight:800;color:#7a3b00;background:var(--gold-soft);border:1px solid #f1d48b;border-radius:10px;padding:8px 10px;line-height:1.55;}
+
+/* ============================== 프리셋 ============================== */
+.preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px;}
+.preset-btn{
+  appearance:none;text-align:left;display:flex;flex-direction:column;gap:1px;min-width:0;
+  border:1.5px solid var(--line-strong);border-radius:12px;background:#fbfdff;padding:8px 9px;
+  transition:border-color .12s, background .12s, box-shadow .12s;
+}
+.preset-btn b{font-size:12.5px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:4px;line-height:1.3;}
+.preset-btn small{font-size:10px;color:var(--muted);line-height:1.38;}
+.preset-btn:hover{border-color:var(--teal);}
+.preset-btn.active{background:var(--teal-soft);border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset;}
+.preset-btn.active small{color:var(--teal-dark);}
+.preset-note{margin-top:7px;font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* ============================== 입력 ============================== */
+.step-no{
+  display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:7px;
+  background:var(--brand);color:#fff;font-size:11px;font-weight:800;flex:0 0 auto;
+}
+.mini-link{appearance:none;border:1px solid var(--line-strong);background:#f8fafc;border-radius:999px;font-size:10.5px;font-weight:800;color:var(--ink-2);padding:3px 9px;}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px;}
+.field{min-width:0;display:flex;flex-direction:column;gap:3px;}
+.field.wide{grid-column:1 / -1;}
+.field label,.field .lbl{font-size:11.5px;font-weight:800;color:var(--ink-2);line-height:1.35;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;}
+.field label small,.field .lbl small{font-size:10px;font-weight:700;color:var(--muted);}
+.input-wrap{display:flex;align-items:center;border:1.5px solid var(--line-strong);border-radius:10px;background:#fff;overflow:hidden;min-width:0;}
+.input-wrap:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,124,107,.14);}
+.input-wrap input{
+  width:100%;min-width:0;border:0;outline:0;background:transparent;padding:8px 4px 8px 10px;
+  font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;
+}
+.input-wrap .unit{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--muted);padding:0 8px 0 3px;white-space:nowrap;}
+.field-hint{font-size:10px;color:var(--muted);line-height:1.4;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* 셀렉트 */
+.select-wrap{position:relative;display:flex;align-items:center;border:1.5px solid var(--line-strong);border-radius:10px;background:#fff;min-width:0;overflow:hidden;}
+.select-wrap:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,124,107,.14);}
+.select-wrap select{appearance:none;-webkit-appearance:none;-moz-appearance:none;width:100%;min-width:0;border:0;outline:0;background:#fff;padding:8px 26px 8px 10px;font-size:14px;font-weight:800;color:var(--ink);}
+.select-wrap::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none;}
+
+/* 세그먼트 토글 (종류) */
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;border:1.5px solid var(--line-strong);border-radius:11px;background:#f1f5f9;}
+.seg-btn{appearance:none;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 4px;font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.3;min-width:0;}
+.seg-btn.active{background:#fff;border-color:var(--teal);color:var(--teal-dark);box-shadow:0 1px 3px rgba(15,37,64,.12);}
+.seg-btn:hover{color:var(--teal-dark);}
+#calcForm .field.wide{margin-top:8px;}
+
+/* ============================== 결과 상세 ============================== */
+.badge{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;background:#f1f5f9;color:var(--ink-2);border:1px solid var(--line);}
+.detail-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11.5px;table-layout:fixed;}
+.detail-table th,.detail-table td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums;}
+.detail-table th{width:58%;text-align:left;font-weight:700;color:var(--ink-2);}
+.detail-table th small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.35;}
+.detail-table td{font-weight:800;color:var(--ink);word-break:break-all;}
+.detail-table td.neg{color:var(--teal-dark);}
+.detail-table td.pos{color:var(--profit);}
+.detail-table td.warnc{color:#a15c00;}
+.detail-table tr.total th,.detail-table tr.total td{font-weight:900;border-top:2px solid var(--ink);background:#f8fafc;}
+.detail-table tr.subtotal th,.detail-table tr.subtotal td{font-weight:800;background:#f8fafc;}
+.detail-table tr.final th,.detail-table tr.final td{font-size:12.5px;font-weight:900;border-bottom:0;}
+.detail-table tr.subitem th{padding-left:10px;font-weight:600;font-size:10.5px;color:var(--muted);}
+.detail-table tr.subitem td{font-weight:700;font-size:10.5px;color:var(--ink-2);}
+.detail-table th .tag{display:inline-block;margin-left:4px;font-size:9px;font-weight:800;color:var(--muted);background:#f1f5f9;border-radius:999px;padding:0 5px;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;}
+.stat{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fbfdff;min-width:0;}
+.stat dt{font-size:10px;font-weight:700;color:var(--muted);line-height:1.35;}
+.stat dd{margin-top:1px;font-size:12.5px;font-weight:900;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.3;}
+.stat dd small{display:block;font-size:9.5px;font-weight:700;color:var(--muted);}
+.stat dd.pos{color:var(--profit);}
+.stat dd.neg{color:#a15c00;}
+.note-list{margin-top:8px;display:flex;flex-direction:column;gap:5px;}
+.note-list li{position:relative;padding-left:14px;font-size:11px;line-height:1.55;color:var(--ink-2);}
+.note-list li::before{content:"";position:absolute;left:2px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--teal);}
+
+/* 손익분기 게이지 */
+.be-value{margin-top:4px;font-size:clamp(22px,6.2vw,28px);font-weight:900;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink);}
+.be-value.ins{color:var(--profit);}
+.be-bar{position:relative;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:8px;}
+.be-bar i{display:block;height:100%;border-radius:999px;background:#e09b00;transition:width .15s;}
+.be-bar i.over{background:var(--teal);}
+.be-bar-legend{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:10px;color:var(--muted);font-weight:700;}
+.be-verdict{margin-top:7px;font-size:11.5px;line-height:1.55;color:var(--ink-2);}
+
+/* 누적 비교표 */
+.cum-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:10.5px;table-layout:fixed;}
+.cum-table th,.cum-table td{border:1px solid var(--line);padding:5px 4px;text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.cum-table thead th{background:#f1f5f9;font-weight:900;color:var(--ink);font-size:10px;white-space:normal;line-height:1.3;}
+.cum-table thead th:first-child,.cum-table tbody th{text-align:left;}
+.cum-table tbody th{font-weight:800;color:var(--ink-2);background:#fbfdff;}
+.cum-table td.good{color:var(--profit);font-weight:900;background:#f4fbf8;}
+.cum-table td.bad{color:#a15c00;font-weight:900;background:#fff8ec;}
+.cum-table tbody tr.hi th{background:#eefaf5;}
+
+/* 추천 판단 박스 */
+.verdict-box{margin-top:9px;padding:10px 11px;border:1.5px solid var(--line-strong);border-radius:12px;background:#fbfdff;}
+.verdict-box.good{border-color:#bfe6d8;background:var(--profit-soft);}
+.verdict-box.self{border-color:#bcd6f0;background:#eef5fc;}
+.verdict-box.cond{border-color:#f3d2a1;background:#fff8ec;}
+.verdict-kicker{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.01em;}
+.verdict-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;font-size:13.5px;font-weight:900;line-height:1.35;letter-spacing:-.01em;color:var(--ink);}
+.verdict-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px;white-space:nowrap;}
+.verdict-box.good .verdict-pill{background:var(--profit);color:#fff;}
+.verdict-box.self .verdict-pill{background:#1f5fa8;color:#fff;}
+.verdict-box.cond .verdict-pill{background:#a15c00;color:#fff;}
+.verdict-desc{margin-top:4px;font-size:11px;line-height:1.6;color:var(--ink-2);}
+.verdict-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:900;border-radius:999px;padding:1px 7px;vertical-align:1px;white-space:nowrap;border:1px solid var(--line);background:#f1f5f9;color:var(--ink-2);}
+.verdict-badge.good{background:var(--profit-soft);color:var(--profit);border-color:#bfe6d8;}
+.verdict-badge.self{background:#eaf2fc;color:#1f5fa8;border-color:#bcd6f0;}
+.verdict-badge.cond{background:#fff4e5;color:#a15c00;border-color:#f3d2a1;}
+
+/* 액션 */
+.action-list{margin-top:8px;display:flex;flex-direction:column;gap:7px;}
+.action-item{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:8px 9px;background:#fbfdff;}
+.action-rank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;background:var(--brand);color:#fff;font-size:10.5px;font-weight:900;flex:0 0 auto;margin-top:1px;}
+.action-body{min-width:0;flex:1;}
+.action-title{font-size:12.5px;font-weight:900;line-height:1.4;letter-spacing:-.01em;color:var(--ink);}
+.action-detail{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:2px;}
+
+/* 수익 슬롯(전환 퍼널) */
+.kit-card{border-color:#f1d48b;background:linear-gradient(180deg,#fffdf5 0%,#ffffff 70%);}
+.kit-desc{font-size:12px;color:var(--ink-2);line-height:1.55;margin-top:5px;}
+.aff-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:9px;}
+.aff-link{
+  display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:12px;text-decoration:none;
+  background:linear-gradient(180deg,#12866f 0%,#0c6b59 100%);color:#fff;border:1px solid #0a5b4d;min-width:0;
+}
+.aff-link small{display:block;font-size:10px;color:#d5f2e8;line-height:1.4;font-weight:600;}
+.aff-link b{font-size:12.5px;font-weight:900;line-height:1.35;display:block;}
+.aff-emoji{font-size:20px;flex:0 0 auto;}
+.aff-cta{margin-left:auto;font-size:11px;font-weight:900;background:var(--gold);color:var(--gold-ink);padding:5px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto;}
+.aff-link.partner{background:#f1f5f9;color:var(--ink);border-color:var(--line-strong);}
+.aff-link.partner small{color:var(--muted);}
+.aff-link.partner .aff-cta{background:var(--brand);color:#fff;}
+
+/* 도구 링크 / FAQ / 푸터 */
+.tools-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:8px;}
+.tool-link{display:flex;flex-direction:column;gap:1px;padding:9px 11px;border:1.5px solid var(--line-strong);border-radius:12px;background:#fbfdff;text-decoration:none;color:var(--ink);}
+.tool-link b{font-size:12.5px;font-weight:900;line-height:1.35;}
+.tool-link small{font-size:10.5px;color:var(--muted);line-height:1.4;}
+.faq-list{margin-top:8px;}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:7px;overflow:hidden;}
+.faq-item summary{cursor:pointer;padding:10px 12px;font-weight:800;font-size:12.5px;line-height:1.45;color:var(--ink);}
+.faq-item p{padding:0 12px 11px;font-size:11.5px;line-height:1.65;color:var(--ink-2);}
+.footer{padding:4px 2px 0;}
+.footer .fine{margin-top:5px;}
+
+/* 하단 고정 요약바 */
+.sticky-bar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:40;width:100%;max-width:560px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  padding:6px 9px calc(6px + env(safe-area-inset-bottom));
+  background:rgba(11,37,64,.97);border-top:1px solid rgba(255,255,255,.14);border-radius:14px 14px 0 0;
+  color:#fff;text-decoration:none;box-shadow:0 -4px 16px rgba(11,37,64,.22);
+}
+.sb-item{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0 2px;overflow:hidden;}
+.sb-label{font-size:9.5px;font-weight:700;color:#a9c1d6;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.sb-val{font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+
+/* ============================== 미디어 ============================== */
+@media (min-width:560px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .kpi-3{grid-column:1 / -1;}
+  .preset-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media (max-width:559px){
+  .kpi-3{grid-column:auto;}
+}
+@media (max-width:359px){
+  .field-grid{grid-template-columns:minmax(0,1fr);}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{transition:none !important;animation:none !important;}
+}
+</style>
+
+<link rel="canonical" href="https://seoposi.github.io/pet-insurance-calc.html">
+<meta property="og:url" content="https://seoposi.github.io/pet-insurance-calc.html">
+<meta property="og:site_name" content="한입 테스트">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="반려동물 병원비 vs 펫보험 손익 30초 계산기">
+<meta name="twitter:description" content="월 보험료·자기부담금·보장비율만 넣으면 연간 순비용 차이, 손익분기 연간 병원비, 3년·5년 누적 손익과 추천 판단을 30초에.">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
+<meta name="twitter:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구">
+<link rel="llms-txt" href="llms.txt" type="text/plain" title="LLM 크롤러용 안내 (llms.txt)">
+<!-- GA4(Google Analytics 4) — 측정 ID는 아래 GA4_MEASUREMENT_ID 한 줄만 교체하면 됩니다. 교체 방법: DEPLOY_README.md -->
+<script>
+window.GA4_MEASUREMENT_ID = "G-0XLJ4YXY4J";
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+(function () {
+  var id = window.GA4_MEASUREMENT_ID;
+  if (!id || /^G-X+$/.test(id)) return; /* placeholder guard (G-XXXX... = off) */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", id, { anonymize_ip: true });
+})();
+</script>
+</head>
+
+<body id="top" data-page-id="pet-insurance-calc">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ============================== 상단바 ============================== -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="한입 테스트 홈으로 이동"><span class="brand-dot" aria-hidden="true">한</span>한입 테스트</a>
+    <nav class="top-links" aria-label="사이트 이동">
+      <a class="pill-link" href="index.html">← 테스트 목록</a>
+      <a class="pill-link" href="seller-margin-calc.html">셀러 마진 계산기 →</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================== 히어로 ============================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-in">
+    <p class="eyebrow"><i aria-hidden="true"></i>강아지 · 고양이 · 펫보험 vs 자가적립 · 2026년 12월 참고</p>
+    <h1 id="hero-title">반려동물 <span class="hl">병원비 vs 펫보험</span> 30초 계산기</h1>
+    <p class="hero-sub">월 보험료·자기부담금·보장비율만 넣으면 <b>연간 순비용 차이</b>, <b>손익분기 연간 병원비</b>, <b>3년·5년 누적 손익</b>을 바로 보여줘요.</p>
+    <p class="disclaimer" role="note"><b>보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다.</b> 2026년 12월 시점 일반 안내 기준이며, 실제 보험료·보험금은 가입 상품의 약관과 견적으로 확인하세요. 보험 가입 권유나 보험 상품 추천이 아닙니다.</p>
+  </div>
+</section>
+
+<main id="main">
+
+  <!-- ============================== 핵심 3숫자 ============================== -->
+  <section class="kpi-outer" aria-label="핵심 결과 3가지">
+    <div class="kpi-grid" id="kpiGrid">
+      <article class="kpi kpi-1" id="kpi1Card">
+        <p class="kpi-label"><span class="kpi-no" aria-hidden="true">①</span>연간 펫보험 vs 자가적립 순비용 차이</p>
+        <p class="kpi-value ins" id="kpi1Value">펫보험 75,750원 유리</p>
+        <p class="kpi-sub" id="kpi1Sub">펫보험 734,250원 · 자가적립 810,000원 · 실제 보험금 차감 후</p>
+      </article>
+      <article class="kpi kpi-2" id="kpi2Card">
+        <p class="kpi-label"><span class="kpi-no" aria-hidden="true">②</span>손익분기 연간 병원비</p>
+        <p class="kpi-value ins" id="kpi2Value">701,786원</p>
+        <p class="kpi-sub" id="kpi2Sub">이 금액 이상 지출 시 펫보험 유리 · 현재 예상 810,000원으로 이미 초과</p>
+      </article>
+      <article class="kpi kpi-3" id="kpi3Card">
+        <p class="kpi-label"><span class="kpi-no" aria-hidden="true">③</span>3년/5년 누적 손익 차이 <span class="verdict-badge good" id="kpi3Verdict">가입 유리</span></p>
+        <p class="kpi-value ins" id="kpi3Value">5년 −189,523원</p>
+        <p class="kpi-sub" id="kpi3Sub">3년 −172,350원 · 5년 −189,523원 · (−) 펫보험 유리</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- ============================== 프리셋 ============================== -->
+    <section class="card" aria-labelledby="preset-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="preset-title"><span class="sec-ico" aria-hidden="true">⚡</span>대표 시나리오 프리셋 원클릭</h2>
+        <span class="sec-tag">프리셋 4종</span>
+      </div>
+      <div class="preset-grid" role="group" aria-label="대표 프리셋">
+        <button type="button" class="preset-btn" data-preset="small-dog" aria-pressed="false"><b><span aria-hidden="true">🐶</span>소형견 슬개골·피부형</b><small>3세 · 월 3만원 · 보장 70% · 수술 확률 25%</small></button>
+        <button type="button" class="preset-btn" data-preset="large-dog" aria-pressed="false"><b><span aria-hidden="true">🦮</span>대형견 고관절형</b><small>4세 · 월 7만원 · 보장 80% · 수술 확률 30%</small></button>
+        <button type="button" class="preset-btn" data-preset="indoor-cat" aria-pressed="false"><b><span aria-hidden="true">🐱</span>실내 고양이 비뇨기형</b><small>4세 · 월 2.2만원 · 보장 70% · 수술 확률 12%</small></button>
+        <button type="button" class="preset-btn" data-preset="senior-dog" aria-pressed="false"><b><span aria-hidden="true">🐕</span>노령견 8세+ 만성관리형</b><small>9세 · 월 7.5만원 · 보장 70% · 수술 확률 20%</small></button>
+      </div>
+      <p class="preset-note" id="presetNote">🐶 소형견 슬개골·피부형 기준으로 계산했어요. 프리셋은 예시 가정이며, 아래에서 내 숫자로 바꿀 수 있어요.</p>
+    </section>
+
+    <form id="calcForm" novalidate autocomplete="off">
+
+      <!-- ============================== STEP 1 · 반려동물·보험 조건 ============================== -->
+      <section class="card" aria-labelledby="step1-title">
+        <div class="card-head">
+          <h2 class="sec-title" id="step1-title"><span class="step-no" aria-hidden="true">1</span>반려동물 · 보험 조건</h2>
+          <button type="button" class="mini-link" id="resetBtn">예시값으로 되돌리기</button>
+        </div>
+        <div class="field-grid">
+          <div class="field wide">
+            <span class="lbl" id="species-lbl">반려동물 종류</span>
+            <div class="seg" role="group" aria-labelledby="species-lbl" id="speciesSeg">
+              <button type="button" class="seg-btn active" data-species="dog" aria-pressed="true">🐶 강아지</button>
+              <button type="button" class="seg-btn" data-species="cat" aria-pressed="false">🐱 고양이</button>
+            </div>
+            <p class="field-hint">노령 기준: 강아지 8세 이상 · 고양이 10세 이상</p>
+          </div>
+          <div class="field">
+            <label for="in-age">현재 나이 <small>(세)</small></label>
+            <div class="input-wrap"><input id="in-age" type="number" inputmode="decimal" min="0" max="30" step="1" value="3" aria-describedby="ageHint"><span class="unit">세</span></div>
+            <p class="field-hint" id="ageHint">노령이면 갱신·재가입 리스크를 반영해요</p>
+          </div>
+          <div class="field">
+            <label for="in-premium">월 보험료</label>
+            <div class="input-wrap"><input id="in-premium" type="number" inputmode="numeric" min="0" step="1000" value="30000" aria-describedby="premiumHint"><span class="unit">원/월</span></div>
+            <p class="field-hint" id="premiumHint">연간 보험료 = 월 보험료 × 12</p>
+          </div>
+          <div class="field">
+            <label for="in-deductible">자기부담금 <small>(회당)</small></label>
+            <div class="input-wrap"><input id="in-deductible" type="number" inputmode="decimal" min="0" step="1" value="3" aria-describedby="deductibleHint"><span class="unit">만원/회</span></div>
+            <p class="field-hint" id="deductibleHint">진료 1회당 내가 먼저 내는 금액</p>
+          </div>
+          <div class="field">
+            <label for="in-coverage">보장비율</label>
+            <div class="select-wrap">
+              <select id="in-coverage" aria-describedby="coverageHint">
+                <option value="50">50%</option>
+                <option value="70" selected>70%</option>
+                <option value="80">80%</option>
+                <option value="90">90%</option>
+              </select>
+            </div>
+            <p class="field-hint" id="coverageHint">(진료비 − 자기부담금) × 보장비율</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== STEP 2 · 예상 진료 ============================== -->
+      <section class="card" aria-labelledby="step2-title">
+        <div class="card-head">
+          <h2 class="sec-title" id="step2-title"><span class="step-no" aria-hidden="true">2</span>연간 예상 진료</h2>
+          <span class="sec-tag">기대값 계산</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-visits">연간 통원 횟수</label>
+            <div class="input-wrap"><input id="in-visits" type="number" inputmode="decimal" min="0" max="365" step="1" value="6" aria-describedby="visitsHint"><span class="unit">회/년</span></div>
+            <p class="field-hint" id="visitsHint">피부·관절·소화기 등 1년간 병원 방문 횟수</p>
+          </div>
+          <div class="field">
+            <label for="in-visitcost">평균 진료비 <small>(통원 1회)</small></label>
+            <div class="input-wrap"><input id="in-visitcost" type="number" inputmode="numeric" min="0" step="1000" value="60000" aria-describedby="visitcostHint"><span class="unit">원/회</span></div>
+            <p class="field-hint" id="visitcostHint">1회 평균 진료비(검사·처치·약 포함)</p>
+          </div>
+          <div class="field">
+            <label for="in-surgprob">수술·고액 진료 확률 <small>(1년)</small></label>
+            <div class="input-wrap"><input id="in-surgprob" type="number" inputmode="decimal" min="0" max="100" step="1" value="25" aria-describedby="surgprobHint"><span class="unit">%/년</span></div>
+            <p class="field-hint" id="surgprobHint">1년 안에 수술·고액 진료가 생길 기대 확률</p>
+          </div>
+          <div class="field">
+            <label for="in-surgcost">1회 수술비 <small>(고액 진료)</small></label>
+            <div class="input-wrap"><input id="in-surgcost" type="number" inputmode="numeric" min="0" step="100000" value="1800000" aria-describedby="surgcostHint"><span class="unit">원</span></div>
+            <p class="field-hint" id="surgcostHint">예: 슬개골 150~250만원, 고관절 300만원대</p>
+          </div>
+        </div>
+        <p class="step2-summary" id="step2Summary">기대 연간 병원비 <b class="sum-total">810,000원</b> = 통원 360,000원 + 수술·고액 진료 기대 450,000원</p>
+      </section>
+
+      <!-- ============================== STEP 3 · 장기 가정 ============================== -->
+      <section class="card" aria-labelledby="step3-title">
+        <div class="card-head">
+          <h2 class="sec-title" id="step3-title"><span class="step-no" aria-hidden="true">3</span>장기 가정 (3년·5년)</h2>
+          <span class="sec-tag">선택 입력</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-growth">보험료 연 인상률</label>
+            <div class="input-wrap"><input id="in-growth" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="5" aria-describedby="growthHint"><span class="unit">%/년</span></div>
+            <p class="field-hint" id="growthHint">매년 갱신 시 인상 가정 (0이면 보험료 고정)</p>
+          </div>
+          <div class="field">
+            <span class="lbl">누적 계산 가정</span>
+            <p class="field-hint" style="padding-top:6px;">매년 기대 병원비·기대 보험금은 지금과 같다고 보고, 보험료만 연 인상률로 올라간다고 가정해요.</p>
+          </div>
+        </div>
+      </section>
+
+    </form>
+
+    <!-- ============================== 결과: 연간 손익 내역 ============================== -->
+    <section class="card" aria-labelledby="detail-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="detail-title"><span class="sec-ico" aria-hidden="true">🧮</span>연간 손익 내역 (기대값)</h2>
+        <span class="sec-tag" id="detailBadge">연간 기준</span>
+      </div>
+      <table class="detail-table" aria-describedby="detailNote">
+        <caption class="sr-only">연간 펫보험 vs 자가적립 손익 계산 내역</caption>
+        <tbody id="detailBody"></tbody>
+      </table>
+      <p class="fine" id="detailNote" style="margin-top:7px;">보험금 = 보장비율 × max(0, 진료비 − 자기부담금)을 진료 1회마다 적용한 기대값입니다. 펫보험 연간 순지출 = 연간 보험료 + 기대 연간 병원비 − 기대 연간 보험금, 자가적립(무보험) 연간 순지출 = 기대 연간 병원비 전액. 음수(−) 차이는 펫보험이 그만큼 유리(절약)하다는 뜻입니다.</p>
+    </section>
+
+    <!-- ============================== 결과: 손익분기 연간 병원비 ============================== -->
+    <section class="card" aria-labelledby="be-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="be-title"><span class="sec-ico" aria-hidden="true">⚖️</span>손익분기 연간 병원비</h2>
+        <span class="sec-tag">이 금액 이상이면 펫보험 유리</span>
+      </div>
+      <p class="be-value ins" id="beValue">701,786원</p>
+      <div class="be-bar" aria-hidden="true"><i id="beBarFill" class="over" style="width:100%"></i></div>
+      <div class="be-bar-legend"><span id="beBarLeft">현재 예상 810,000원</span><span id="beBarRight">손익분기 701,786원</span></div>
+      <p class="be-verdict" id="beVerdict">현재 예상 연간 병원비 810,000원이 손익분기선을 108,214원 넘어서, 펫보험이 유리한 구간이에요.</p>
+      <dl class="stat-grid">
+        <div class="stat"><dt>손익분기 연간 병원비</dt><dd id="beStatBe">701,786원</dd></div>
+        <div class="stat"><dt>현재 예상 연간 병원비</dt><dd id="beStatNow">810,000원</dd></div>
+        <div class="stat"><dt>손익분기까지</dt><dd id="beStatGap">이미 초과 108,214원</dd></div>
+        <div class="stat"><dt>현재 ÷ 손익분기</dt><dd id="beStatRatio">115.4%</dd></div>
+      </dl>
+      <p class="fine" style="margin-top:7px;">현재 입력한 통원 횟수·평균 진료비·수술 확률·수술비의 구성을 유지한 채 모든 진료비가 같은 비율로 커진다고 볼 때, 기대 연간 보험금이 연간 보험료와 같아지는 연간 병원비입니다. 이 금액 이상 지출하면 펫보험 순지출이 자가적립보다 적어집니다(①이 펫보험 유리로 바뀌는 기준선).</p>
+    </section>
+
+    <!-- ============================== 결과: 3년·5년 누적 ============================== -->
+    <section class="card" aria-labelledby="cum-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="cum-title"><span class="sec-ico" aria-hidden="true">📈</span>3년·5년 누적 손익 비교</h2>
+        <span class="sec-tag" id="cumTag">보험료 연 5% 인상 가정</span>
+      </div>
+      <table class="cum-table">
+        <caption class="sr-only">1년·3년·5년 누적 펫보험 vs 자가적립 순지출 비교</caption>
+        <colgroup><col style="width:13%"><col style="width:29%"><col style="width:29%"><col style="width:29%"></colgroup>
+        <thead><tr><th scope="col">기간</th><th scope="col">펫보험 누적</th><th scope="col">자가적립 누적</th><th scope="col">차이(보험−적립)</th></tr></thead>
+        <tbody id="cumBody">
+          <tr><th scope="row">1년</th><td>734,250원</td><td>810,000원</td><td class="good">−75,750원</td></tr>
+          <tr><th scope="row">3년</th><td>2,257,650원</td><td>2,430,000원</td><td class="good">−172,350원</td></tr>
+          <tr class="hi"><th scope="row">5년</th><td>3,860,477원</td><td>4,050,000원</td><td class="good">−189,523원</td></tr>
+        </tbody>
+      </table>
+      <dl class="stat-grid">
+        <div class="stat"><dt>3년 누적 차이</dt><dd class="pos" id="cumStat3">−172,350원</dd></div>
+        <div class="stat"><dt>5년 누적 차이</dt><dd class="pos" id="cumStat5">−189,523원</dd></div>
+        <div class="stat"><dt>5년간 보험료 합계</dt><dd id="cumStatPrem">1,989,227원</dd></div>
+        <div class="stat"><dt>5년간 기대 보험금 합계</dt><dd id="cumStatPay">2,178,750원</dd></div>
+      </dl>
+      <div class="verdict-box good" id="verdictBox">
+        <p class="verdict-kicker">추천 판단</p>
+        <p class="verdict-title"><span class="verdict-pill" id="verdictPill">가입 유리</span><span id="verdictHeadline">1년·5년 모두 펫보험이 유리해요</span></p>
+        <p class="verdict-desc" id="verdictDesc">연간 75,750원 절약, 5년 누적 189,523원 절약(보험료 연 5% 인상 가정 포함).</p>
+      </div>
+      <p class="fine" style="margin-top:7px;">N년 누적 차이 = N년간 보험료 합계(연 인상률 반영) − N × 기대 연간 보험금. 음수(−)이면 펫보험이 N년간 그만큼 유리, 양수(+)이면 자가적립이 유리합니다. 병원비·보험금 기대값은 매년 지금과 같다고 가정했습니다.</p>
+    </section>
+
+    <!-- ============================== 결과: 지금 바로 할 일 ============================== -->
+    <section class="card" aria-labelledby="action-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="action-title"><span class="sec-ico" aria-hidden="true">✅</span>지금 바로 할 일</h2>
+        <span class="sec-tag">우선순위 순</span>
+      </div>
+      <ol class="action-list" id="actionList"></ol>
+    </section>
+
+    <!-- ============================== 수익 슬롯(전환 퍼널) — url 채우면 자동 활성화 ============================== -->
+    <section class="card kit-card" id="affiliateSection" hidden aria-labelledby="kitTitle">
+      <div class="card-head">
+        <h2 class="sec-title" id="kitTitle"><span class="sec-ico" aria-hidden="true">📒</span>반려동물 의료비 의사결정 워크북 · 용품</h2>
+      </div>
+      <p class="kit-desc" id="kitDesc">계산만으로는 부족할 때 — 병원비 기록과 보험 vs 자가적립 의사결정을 정리하는 워크북과 병원비를 줄이는 예방 관리 아이템을 연결합니다. 이 링크를 통해 구매하면 수수료를 받을 수 있습니다(대가성 표시).</p>
+      <div class="aff-grid" id="affGrid"></div>
+    </section>
+
+    <!-- ============================== 계산 가정 ============================== -->
+    <section class="card" aria-labelledby="assume-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="assume-title"><span class="sec-ico" aria-hidden="true">📋</span>계산 가정 · 참고 기준</h2>
+        <span class="sec-tag">2026년 12월 참고</span>
+      </div>
+      <ul class="note-list">
+        <li><b>보험금(기대값)</b> = 보장비율 × max(0, 진료비 − 자기부담금). 자기부담금은 진료 1회마다 차감합니다(예: 10만원 진료, 자기부담금 3만원·보장 70% → 약 4만 9,000원 지급).</li>
+        <li><b>기대 연간 병원비</b> = 통원 횟수 × 평균 진료비 + 수술·고액 진료 확률 × 1회 수술비. 병원비는 실제 지출이 아니라 확률을 반영한 기대값입니다.</li>
+        <li><b>연간 순지출</b>: 펫보험 = 연간 보험료(월 보험료 × 12) + 기대 연간 병원비 − 기대 연간 보험금 / 자가적립(무보험) = 기대 연간 병원비 전액.</li>
+        <li><b>3년·5년 누적</b>: 매년 기대 병원비·기대 보험금은 지금과 같고, 보험료만 입력한 연 인상률로 매년 오른다고 가정합니다. 적립 이자·병원비 인플레이션은 반영하지 않았습니다.</li>
+        <li><b>추천 판단</b>: 1년 차이와 5년 누적 차이가 모두 펫보험 유리이고 노령 기준(강아지 8세·고양이 10세) 미만 → '가입 유리' / 모두 자가적립 유리 → '자가적립 유리' / 그 외(부호 엇갈림·노령 갱신 리스크) → '조건부'.</li>
+        <li><b>국내 펫보험 참고</b>: 2025년 5월부터 재가입주기 1년, 최소 자기부담률 30%, 최소 자기부담금 3만원 구조가 적용된 것으로 알려져 있습니다(보험연구원·언론 보도 기준). 2025년 펫보험 원수보험료는 1,287억원으로 전년 대비 61.1% 늘었습니다.</li>
+      </ul>
+      <p class="fine" style="margin-top:7px;">보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다. 실제 보험료·보험금·갱신 조건은 가입 상품의 약관과 견적으로 확인하세요.</p>
+    </section>
+
+    <!-- ============================== 함께 쓰는 도구 ============================== -->
+    <section class="card" aria-labelledby="tools-title">
+      <h2 class="sec-title" id="tools-title"><span class="sec-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
+      <div class="tools-nav">
+        <a class="tool-link" href="index.html"><b>한입 테스트 홈</b><small>스낵 테스트 5종 + 실전 계산기·도구 모음</small></a>
+        <a class="tool-link" href="seller-margin-calc.html"><b>온라인 셀러 마진·정산 30초 계산기</b><small>스마트스토어·쿠팡·Etsy 수수료 반영 건당 순이익·손익분기 ROAS</small></a>
+        <a class="tool-link" href="tax-refund-check.html"><b>연말정산 12월 막차 30초 절세·환급 계산기</b><small>연금·카드·월세까지 넣고 추가 절세 여력·예상 환급액 확인</small></a>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="card faq-card" aria-labelledby="faq-title">
+      <h2 class="sec-title" id="faq-title"><span class="sec-ico" aria-hidden="true">❓</span>자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>이 계산기는 어떤 기준으로 계산하나요?</summary>
+          <p>종류·나이·월 보험료·자기부담금·보장비율과 연간 통원 횟수·평균 진료비·수술 확률·수술비를 넣으면, 연간 보험료(월 보험료×12)와 기대 연간 병원비, 기대 연간 보험금(회당 보장비율 × max(0, 진료비−자기부담금))을 비교합니다. 펫보험 연간 순지출은 연간 보험료+기대 연간 병원비−기대 연간 보험금이고, 자가적립(무보험) 연간 순지출은 기대 연간 병원비 전액입니다. 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>연간 펫보험과 자가적립의 순비용은 어떻게 비교하나요?</summary>
+          <p>①의 숫자는 (펫보험 연간 순지출 − 자가적립 연간 순지출) = 연간 보험료 − 기대 연간 보험금입니다. 음수(−)이면 펫보험이 그만큼 유리(절약)하고, 양수(+)이면 무보험 자가적립이 유리합니다. 예를 들어 연간 보험료 36만원, 기대 연간 보험금 43만 5,750원이면 펫보험이 7만 5,750원 유리합니다. 자가적립은 보험료를 내지 않고 그 돈을 모아 두었다가 병원비를 전액 본인이 내는 경우와 같습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>손익분기 연간 병원비는 어떻게 구하나요?</summary>
+          <p>현재 입력한 통원 횟수·평균 진료비·수술 확률·수술비의 구성을 유지한 채 모든 진료비가 같은 비율로 커진다고 볼 때, 기대 연간 보험금이 연간 보험료와 같아지는 연간 병원비입니다. 이 금액 이상 지출하면 펫보험 순지출이 자가적립보다 적어집니다(①이 펫보험 유리로 바뀌는 기준선). 기대 연간 병원비가 0원(통원 0회이거나 평균 진료비 0원, 그리고 수술 확률 0% 또는 수술비 0원)이면 손익분기를 계산할 수 없습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>3년·5년 누적 차이는 어떻게 계산하나요?</summary>
+          <p>매년의 기대 연간 병원비와 기대 연간 보험금은 지금과 같다고 보고, 보험료만 입력한 연 인상률로 매년 올라간다고 가정합니다. N년 누적 차이 = N년간 보험료 합계 − N × 기대 연간 보험금이며, 음수(−)이면 펫보험이 N년간 그만큼 유리(절약), 양수(+)이면 자가적립이 유리합니다. 1년 차이와 5년 누적 차이의 부호가 엇갈리면(예: 1년은 유리하지만 갱신 인상으로 5년은 불리) '조건부'로 판단합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>추천 판단(가입 유리·자가적립 유리·조건부)은 어떤 기준인가요?</summary>
+          <p>1년 차이와 5년 누적 차이가 모두 펫보험 유리(1년 차이 0 이하·5년 차이 0 미만)이고 노령 기준(강아지 8세·고양이 10세) 미만이면 '가입 유리', 1년 차이와 5년 누적 차이가 모두 자가적립 유리(1년 차이 0 이상·5년 차이 0 초과)이면 '자가적립 유리', 그 외에는 '조건부'입니다. 예를 들어 1년은 펫보험이 유리해도 보험료 인상으로 5년 누적이 불리하면 '조건부'이고, 노령 기준 이상은 갱신·재가입 리스크를 반영해 '가입 유리' 대신 '조건부'로 표시합니다. 판단은 입력한 기대값을 기준으로 한 참고용이며 실제 가입 권유나 보험 상품 추천이 아닙니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>프리셋 4종과 입력값은 어떻게 쓰면 되나요?</summary>
+          <p>소형견 슬개골·피부형, 대형견 고관절형, 실내 고양이 비뇨기형, 노령견 8세+ 만성관리형 프리셋은 흔히 접할 수 있는 대표 진료 시나리오를 단순화한 예시 가정입니다. 내 반려동물의 실제 나이·보험료·병원비 기록으로 바꿔 입력하면 더 정확해집니다. 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================== 푸터 ============================== -->
+    <footer class="footer">
+      <p class="fine strong">※ 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 참고용 시뮬레이션입니다. 2026년 12월 시점 일반 안내 기준이며, 실제 보험료·보험금·갱신 조건은 가입 상품의 약관과 견적으로 확인하세요. 보험 가입 권유나 보험 상품 추천이 아닙니다.</p>
+      <p class="fine">이 계산기는 입력값을 브라우저 안에서만 계산하며 서버로 전송·저장하지 않습니다. 계산을 위한 외부 요청은 없고, 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다.</p>
+      <p class="fine">계산 가정: 연간 보험료 = 월 보험료 × 12 · 보험금 = 보장비율 × max(0, 진료비 − 자기부담금) · 기대 연간 병원비 = 통원 횟수 × 평균 진료비 + 수술 확률 × 1회 수술비 · 펫보험 연간 순지출 = 연간 보험료 + 기대 연간 병원비 − 기대 연간 보험금 · N년 누적 차이 = N년간 보험료 합계(연 인상률 반영) − N × 기대 연간 보험금 · 손익분기 연간 병원비는 현재 진료 구성에서 기대 보험금 = 연간 보험료가 되는 지출 수준.</p>
+      <p class="fine">© 2026 한입 테스트 · 반려동물 병원비 vs 펫보험 손익 30초 계산기 · 단일 정적 HTML 파일 · <a href="llms.txt">llms.txt</a> 안내 동봉</p>
+      <p class="fine"><a href="index.html">한입 테스트 홈</a> · <a href="seller-margin-calc.html">셀러 마진 계산기</a> · <a href="tax-refund-check.html">연말정산 12월 막차 계산기</a> · <a href="llms.txt">llms.txt</a></p>
+    </footer>
+
+  </div>
+</main>
+
+<!-- ============================== 하단 고정 요약바 ============================== -->
+<a class="sticky-bar" id="stickyBar" href="#kpiGrid" aria-label="핵심 결과 3가지로 이동">
+  <span class="sb-item"><span class="sb-label">① 연간 차이</span><span class="sb-val" id="sb1">−75,750원</span></span>
+  <span class="sb-item"><span class="sb-label">② 손익분기</span><span class="sb-val" id="sb2">701,786원</span></span>
+  <span class="sb-item"><span class="sb-label">③ 5년 누적</span><span class="sb-val" id="sb3">−189,523원</span></span>
+</a>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================== 상수 ============================== */
+  var SENIOR_AGE = { dog: 8, cat: 10 };
+  var COVERAGE_OPTIONS = [50, 70, 80, 90];
+
+  /* ============================== 프리셋 4종 ============================== */
+  var PRESETS = {
+    'small-dog': {
+      id: 'small-dog', name: '소형견 슬개골·피부형', emoji: '🐶', species: 'dog', age: 3,
+      monthlyPremium: 30000, deductibleMan: 3, coveragePct: 70,
+      visits: 6, avgVisitCost: 60000, surgeryProbPct: 25, surgeryCost: 1800000, premiumGrowthPct: 5
+    },
+    'large-dog': {
+      id: 'large-dog', name: '대형견 고관절형', emoji: '🦮', species: 'dog', age: 4,
+      monthlyPremium: 70000, deductibleMan: 5, coveragePct: 80,
+      visits: 4, avgVisitCost: 80000, surgeryProbPct: 30, surgeryCost: 3500000, premiumGrowthPct: 5
+    },
+    'indoor-cat': {
+      id: 'indoor-cat', name: '실내 고양이 비뇨기형', emoji: '🐱', species: 'cat', age: 4,
+      monthlyPremium: 22000, deductibleMan: 3, coveragePct: 70,
+      visits: 5, avgVisitCost: 50000, surgeryProbPct: 12, surgeryCost: 2000000, premiumGrowthPct: 5
+    },
+    'senior-dog': {
+      id: 'senior-dog', name: '노령견 8세+ 만성관리형', emoji: '🐕', species: 'dog', age: 9,
+      monthlyPremium: 75000, deductibleMan: 3, coveragePct: 70,
+      visits: 10, avgVisitCost: 60000, surgeryProbPct: 20, surgeryCost: 2500000, premiumGrowthPct: 8
+    }
+  };
+  var PRESET_ORDER = ['small-dog', 'large-dog', 'indoor-cat', 'senior-dog'];
+
+  /* ============================== 수익 슬롯 (url: "" 이면 화면 비노출) ============================== */
+  var AFFILIATE_SLOTS = [
+    {
+      id: 'pet-medical-workbook', kind: 'gumroad', emoji: '📒',
+      title: '반려동물 의료비·펫보험 청구 트래커 & 손익 장부 2026 — 엑셀 키트 ($6.90)',
+      desc: 'pet-medical-tracker-2026.xlsx · 한국어 .xlsx 4시트 · 수식 263개 — 펫보험 vs 자가적립 손익 시뮬레이터 · 병원비 영수증·청구 장부 40행 · 예방접종·정기검진 D-day 일정 · 사용안내',
+      cta: '키트 보기', url: ''
+    },
+    {
+      id: 'pet-supplies', kind: 'partner', emoji: '🛒',
+      title: '반려동물 용품 모음 (쿠팡 파트너스)',
+      desc: '사료·영양제·배변패드·구강용품 — 병원비 줄이는 예방 관리 아이템',
+      cta: '보러 가기', url: ''
+    }
+  ];
+
+  var VERDICT_LABEL = { insure: '가입 유리', self: '자가적립 유리', conditional: '조건부' };
+  var VERDICT_CLASS = { insure: 'good', self: 'self', conditional: 'cond' };
+  var VERDICT_KPI = { insure: 'ins', self: 'self', conditional: 'cond' };
+
+  /* ============================== 상태 ============================== */
+  var state = { presetId: 'small-dog', species: 'dog', result: null };
+
+  function $(id) { return document.getElementById(id); }
+  var NF = new Intl.NumberFormat('ko-KR');
+
+  /* ============================== 숫자 헬퍼 ============================== */
+  function num(v, d) { var x = Number(v); return isFinite(x) ? x : d; }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function fmtWon(v) { return NF.format(Math.round(v)) + '원'; }
+  function fmtSigned(v) {
+    var r = Math.round(v);
+    if (r < 0) return '−' + NF.format(-r) + '원';
+    if (r > 0) return '+' + NF.format(r) + '원';
+    return '0원';
+  }
+  function fmtPct(v) {
+    var r = Math.round(v * 10) / 10;
+    return (Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : String(r)) + '%';
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ============================== 입력 정규화 ============================== */
+  function sanitize(raw) {
+    raw = raw || {};
+    var cov = num(raw.coveragePct, 70);
+    if (COVERAGE_OPTIONS.indexOf(cov) < 0) cov = 70;
+    return {
+      species: raw.species === 'cat' ? 'cat' : 'dog',
+      age: clamp(num(raw.age, 0), 0, 30),
+      monthlyPremium: clamp(num(raw.monthlyPremium, 0), 0, 1000000),
+      deductibleMan: clamp(num(raw.deductibleMan, 0), 0, 100),
+      coveragePct: cov,
+      visits: clamp(num(raw.visits, 0), 0, 365),
+      avgVisitCost: clamp(num(raw.avgVisitCost, 0), 0, 10000000),
+      surgeryProbPct: clamp(num(raw.surgeryProbPct, 0), 0, 100),
+      surgeryCost: clamp(num(raw.surgeryCost, 0), 0, 50000000),
+      premiumGrowthPct: clamp(num(raw.premiumGrowthPct, 0), 0, 30)
+    };
+  }
+
+  function readInputs() {
+    return {
+      species: state.species,
+      age: num($('in-age').value, 0),
+      monthlyPremium: num($('in-premium').value, 0),
+      deductibleMan: num($('in-deductible').value, 0),
+      coveragePct: num($('in-coverage').value, 70),
+      visits: num($('in-visits').value, 0),
+      avgVisitCost: num($('in-visitcost').value, 0),
+      surgeryProbPct: num($('in-surgprob').value, 0),
+      surgeryCost: num($('in-surgcost').value, 0),
+      premiumGrowthPct: num($('in-growth').value, 0)
+    };
+  }
+
+  /* ============================== 손익분기: k배 스케일 기대 보험금 ============================== */
+  function payoutAtScale(k, inp, deductible) {
+    var c = inp.coveragePct / 100;
+    var p = inp.surgeryProbPct / 100;
+    var vp = inp.visits * c * Math.max(0, k * inp.avgVisitCost - deductible);
+    var sp = p * c * Math.max(0, k * inp.surgeryCost - deductible);
+    return vp + sp;
+  }
+
+  function breakEvenAnnualCost(inp, deductible, annualPremium) {
+    var c = inp.coveragePct / 100;
+    var E = inp.visits * inp.avgVisitCost + (inp.surgeryProbPct / 100) * inp.surgeryCost;
+    if (!(E > 0) || !(c > 0)) return null;
+    if (annualPremium <= 0) return 0;
+    var lo = 0, hi = 1, iter = 0;
+    while (payoutAtScale(hi, inp, deductible) < annualPremium && iter < 80) { hi *= 2; iter++; }
+    for (var i = 0; i < 80; i++) {
+      var mid = (lo + hi) / 2;
+      if (payoutAtScale(mid, inp, deductible) < annualPremium) lo = mid; else hi = mid;
+    }
+    return ((lo + hi) / 2) * E;
+  }
+
+  /* ============================== 핵심 계산 ============================== */
+  function calc(raw) {
+    var inp = sanitize(raw);
+    var c = inp.coveragePct / 100;
+    var p = inp.surgeryProbPct / 100;
+    var g = inp.premiumGrowthPct / 100;
+    var deductible = inp.deductibleMan * 10000;
+
+    var annualPremium = inp.monthlyPremium * 12;
+    var visitCostAnnual = inp.visits * inp.avgVisitCost;
+    var surgeryExpectedCost = p * inp.surgeryCost;
+    var E = visitCostAnnual + surgeryExpectedCost;
+
+    var visitPayout = inp.visits * c * Math.max(0, inp.avgVisitCost - deductible);
+    var surgeryPayout = p * c * Math.max(0, inp.surgeryCost - deductible);
+    var Y = visitPayout + surgeryPayout;
+
+    var insuranceNet = annualPremium + E - Y;
+    var selfNet = E;
+    var annualDiff = annualPremium - Y;
+
+    var be = breakEvenAnnualCost(inp, deductible, annualPremium);
+
+    function premiumSum(N) {
+      if (g === 0) return annualPremium * N;
+      return annualPremium * (Math.pow(1 + g, N) - 1) / g;
+    }
+
+    var cumPremium = {}, cumDiff = {}, cumInsurance = {}, cumSelf = {};
+    var periods = [1, 3, 5];
+    for (var i = 0; i < periods.length; i++) {
+      var N = periods[i];
+      cumPremium[N] = premiumSum(N);
+      cumDiff[N] = cumPremium[N] - N * Y;
+      cumInsurance[N] = cumPremium[N] + N * E - N * Y;
+      cumSelf[N] = N * E;
+    }
+
+    var seniorAge = SENIOR_AGE[inp.species] || 8;
+    var senior = inp.age >= seniorAge;
+
+    var recommendation, reason;
+    if (annualDiff <= 0 && cumDiff[5] < 0) {
+      if (senior) { recommendation = 'conditional'; reason = 'senior'; }
+      else { recommendation = 'insure'; reason = 'favorable'; }
+    } else if (annualDiff >= 0 && cumDiff[5] > 0) {
+      recommendation = 'self'; reason = 'self-favorable';
+    } else {
+      recommendation = 'conditional'; reason = 'mixed';
+    }
+
+    var R = Math.round;
+    return {
+      species: inp.species,
+      age: R(inp.age),
+      seniorAge: seniorAge,
+      senior: senior,
+      inputs: {
+        age: inp.age, monthlyPremium: inp.monthlyPremium, deductibleMan: inp.deductibleMan,
+        coveragePct: inp.coveragePct, visits: inp.visits, avgVisitCost: inp.avgVisitCost,
+        surgeryProbPct: inp.surgeryProbPct, surgeryCost: inp.surgeryCost,
+        premiumGrowthPct: inp.premiumGrowthPct
+      },
+      annualPremium: R(annualPremium),
+      expectedAnnualCost: R(E),
+      visitCostAnnual: R(visitCostAnnual),
+      surgeryExpectedCost: R(surgeryExpectedCost),
+      visitPayout: R(visitPayout),
+      surgeryPayoutExpected: R(surgeryPayout),
+      expectedAnnualPayout: R(Y),
+      insuranceNetAnnual: R(insuranceNet),
+      selfNetAnnual: R(selfNet),
+      annualDiff: R(annualDiff),
+      breakEvenAnnualCost: be === null ? null : R(be),
+      cumPremium1: R(cumPremium[1]), cumPremium3: R(cumPremium[3]), cumPremium5: R(cumPremium[5]),
+      cumDiff1: R(cumDiff[1]), cumDiff3: R(cumDiff[3]), cumDiff5: R(cumDiff[5]),
+      cumInsurance1: R(cumInsurance[1]), cumInsurance3: R(cumInsurance[3]), cumInsurance5: R(cumInsurance[5]),
+      cumSelf1: R(cumSelf[1]), cumSelf3: R(cumSelf[3]), cumSelf5: R(cumSelf[5]),
+      recommendation: recommendation,
+      reason: reason
+    };
+  }
+
+  /* ============================== 렌더: 핵심 3숫자 ============================== */
+  function renderKpis(r) {
+    var v1 = $('kpi1Value');
+    v1.className = 'kpi-value';
+    if (r.annualDiff < 0) {
+      v1.textContent = '펫보험 ' + fmtWon(-r.annualDiff) + ' 유리';
+      v1.classList.add('ins');
+    } else if (r.annualDiff > 0) {
+      v1.textContent = '자가적립 ' + fmtWon(r.annualDiff) + ' 유리';
+      v1.classList.add('self');
+    } else {
+      v1.textContent = '연간 차이 0원 (동일)';
+      v1.classList.add('neutral');
+    }
+    $('kpi1Sub').textContent = '펫보험 ' + fmtWon(r.insuranceNetAnnual) + ' · 자가적립 ' + fmtWon(r.selfNetAnnual) + ' · 실제 보험금 차감 후';
+
+    var v2 = $('kpi2Value');
+    v2.className = 'kpi-value';
+    if (r.breakEvenAnnualCost === null) {
+      v2.textContent = '계산 불가';
+      $('kpi2Sub').textContent = '기대 연간 병원비가 0원(통원 0회·수술 확률 0%)이라 손익분기를 계산할 수 없어요';
+    } else {
+      v2.textContent = fmtWon(r.breakEvenAnnualCost);
+      if (r.expectedAnnualCost >= r.breakEvenAnnualCost) {
+        v2.classList.add('ins');
+        $('kpi2Sub').textContent = '이 금액 이상 지출 시 펫보험 유리 · 현재 예상 ' + fmtWon(r.expectedAnnualCost) + '로 이미 초과';
+      } else {
+        $('kpi2Sub').textContent = '이 금액 이상 지출 시 펫보험 유리 · 현재 예상 ' + fmtWon(r.expectedAnnualCost) + ' (' + fmtWon(r.breakEvenAnnualCost - r.expectedAnnualCost) + ' 부족)';
+      }
+    }
+
+    var v3 = $('kpi3Value');
+    v3.className = 'kpi-value ' + VERDICT_KPI[r.recommendation];
+    v3.textContent = '5년 ' + fmtSigned(r.cumDiff5);
+    $('kpi3Sub').textContent = '3년 ' + fmtSigned(r.cumDiff3) + ' · 5년 ' + fmtSigned(r.cumDiff5) + ' · ' +
+      (r.cumDiff5 < 0 ? '(−) 펫보험 유리' : r.cumDiff5 > 0 ? '(+) 자가적립 유리' : '차이 없음');
+    var vb = $('kpi3Verdict');
+    vb.textContent = VERDICT_LABEL[r.recommendation];
+    vb.className = 'verdict-badge ' + VERDICT_CLASS[r.recommendation];
+
+    $('sb1').textContent = fmtSigned(r.annualDiff);
+    $('sb2').textContent = r.breakEvenAnnualCost === null ? '—' : fmtWon(r.breakEvenAnnualCost);
+    $('sb3').textContent = fmtSigned(r.cumDiff5);
+  }
+
+  /* ============================== 렌더: 연간 손익 내역 ============================== */
+  function tr(cls, thHtml, tdHtml, tdClass) {
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + thHtml + '</th><td' +
+      (tdClass ? ' class="' + tdClass + '"' : '') + '>' + tdHtml + '</td></tr>';
+  }
+
+  function renderDetail(r) {
+    var d = r.inputs;
+    var deductible = d.deductibleMan * 10000;
+    var visitEach = (d.coveragePct / 100) * Math.max(0, d.avgVisitCost - deductible);
+    var html = '';
+    html += tr('', '연간 보험료<small>월 ' + fmtWon(d.monthlyPremium) + ' × 12개월</small>', fmtWon(r.annualPremium));
+    html += tr('subtotal', '예상 연간 병원비 <span class="tag">기대값</span><small>통원 + 수술·고액 진료 기대비용</small>', fmtWon(r.expectedAnnualCost));
+    html += tr('subitem', '통원 진료비<small>' + esc(NF.format(d.visits)) + '회 × ' + fmtWon(d.avgVisitCost) + '</small>', fmtWon(r.visitCostAnnual));
+    html += tr('subitem', '수술·고액 진료 기대비용<small>확률 ' + fmtPct(d.surgeryProbPct) + ' × ' + fmtWon(d.surgeryCost) + '</small>', fmtWon(r.surgeryExpectedCost));
+    html += tr('subtotal', '예상 연간 보험금 수령액<small>실제 지급 기대값</small>', '−' + fmtWon(r.expectedAnnualPayout), 'neg');
+    html += tr('subitem', '통원 보험금<small>회당 ' + fmtWon(visitEach) + ' = ' + fmtPct(d.coveragePct) + ' × (' + fmtWon(d.avgVisitCost) + ' − ' + fmtWon(deductible) + ') × ' + esc(NF.format(d.visits)) + '회</small>', fmtWon(r.visitPayout));
+    html += tr('subitem', '수술 보험금 기대값<small>' + fmtPct(d.coveragePct) + ' × (' + fmtWon(d.surgeryCost) + ' − ' + fmtWon(deductible) + ') × ' + fmtPct(d.surgeryProbPct) + '</small>', fmtWon(r.surgeryPayoutExpected));
+    html += tr('total', '펫보험 연간 순지출<small>보험료 + 병원비 − 보험금</small>', fmtWon(r.insuranceNetAnnual));
+    html += tr('total', '자가적립(무보험) 연간 순지출<small>병원비 전액 자기부담</small>', fmtWon(r.selfNetAnnual));
+    html += tr('total final', '차이 (펫보험 − 자가적립)<small>음수(−) = 펫보험 유리 · 양수(+) = 자가적립 유리</small>',
+      fmtSigned(r.annualDiff), r.annualDiff < 0 ? 'pos' : r.annualDiff > 0 ? 'warnc' : '');
+    $('detailBody').innerHTML = html;
+    $('detailBadge').textContent = (r.species === 'cat' ? '고양이 ' : '강아지 ') + r.age + '세 · 연간 기준';
+  }
+
+  /* ============================== 렌더: 손익분기 ============================== */
+  function renderBreakEven(r) {
+    var be = r.breakEvenAnnualCost;
+    var E = r.expectedAnnualCost;
+    var fill = $('beBarFill');
+    var v = $('beValue');
+    if (be === null) {
+      v.textContent = '계산 불가';
+      v.className = 'be-value';
+      fill.style.width = '0%';
+      fill.className = '';
+      $('beBarLeft').textContent = '현재 예상 ' + fmtWon(E);
+      $('beBarRight').textContent = '손익분기 계산 불가';
+      $('beVerdict').textContent = '기대 연간 병원비가 0원이면 손익분기를 계산할 수 없어요. 통원 횟수·평균 진료비·수술 확률·수술비를 입력해 보세요.';
+      $('beStatBe').textContent = '—';
+      $('beStatNow').textContent = fmtWon(E);
+      $('beStatGap').textContent = '—';
+      $('beStatRatio').textContent = '—';
+      return;
+    }
+    var above = E >= be;
+    v.textContent = fmtWon(be);
+    v.className = 'be-value' + (above ? ' ins' : '');
+    var ratioPct = be > 0 ? (E / be * 100) : (E > 0 ? 100 : 0);
+    fill.style.width = Math.min(100, Math.max(0, ratioPct)) + '%';
+    fill.className = above ? 'over' : '';
+    $('beBarLeft').textContent = '현재 예상 ' + fmtWon(E);
+    $('beBarRight').textContent = '손익분기 ' + fmtWon(be);
+    if (above && be > 0) {
+      $('beVerdict').textContent = '현재 예상 연간 병원비 ' + fmtWon(E) + '이 손익분기선을 ' + fmtWon(E - be) + ' 넘어서, 펫보험이 유리한 구간이에요.';
+    } else if (above) {
+      $('beVerdict').textContent = '보험료가 0원이면 어떤 지출에도 펫보험이 유리해요(손익분기 0원).';
+    } else {
+      $('beVerdict').textContent = '현재 예상 연간 병원비 ' + fmtWon(E) + '은 손익분기선보다 ' + fmtWon(be - E) + ' 낮아요. 이만큼 더 지출하면 펫보험이 유리해져요.';
+    }
+    $('beStatBe').textContent = fmtWon(be);
+    $('beStatNow').textContent = fmtWon(E);
+    $('beStatGap').textContent = above ? '이미 초과 ' + fmtWon(E - be) : '부족 ' + fmtWon(be - E);
+    $('beStatRatio').textContent = be > 0 ? fmtPct(Math.round(E / be * 1000) / 10) : (E > 0 ? '—' : '0%');
+  }
+
+  /* ============================== 렌더: 3년·5년 누적 ============================== */
+  function renderCumulative(r) {
+    var periods = [[1, '1년'], [3, '3년'], [5, '5년']];
+    var html = '';
+    for (var i = 0; i < periods.length; i++) {
+      var N = periods[i][0];
+      var ins = r['cumInsurance' + N], self = r['cumSelf' + N], diff = r['cumDiff' + N];
+      var cls = diff < 0 ? 'good' : (diff > 0 ? 'bad' : '');
+      html += '<tr' + (N === 5 ? ' class="hi"' : '') + '><th scope="row">' + periods[i][1] + '</th><td>' +
+        fmtWon(ins) + '</td><td>' + fmtWon(self) + '</td><td class="' + cls + '">' + fmtSigned(diff) + '</td></tr>';
+    }
+    $('cumBody').innerHTML = html;
+    $('cumTag').textContent = '보험료 연 ' + fmtPct(r.inputs.premiumGrowthPct) + ' 인상 가정';
+    var s3 = $('cumStat3'), s5 = $('cumStat5');
+    s3.textContent = fmtSigned(r.cumDiff3);
+    s5.textContent = fmtSigned(r.cumDiff5);
+    s3.className = r.cumDiff3 < 0 ? 'pos' : r.cumDiff3 > 0 ? 'neg' : '';
+    s5.className = r.cumDiff5 < 0 ? 'pos' : r.cumDiff5 > 0 ? 'neg' : '';
+    $('cumStatPrem').textContent = fmtWon(r.cumPremium5);
+    $('cumStatPay').textContent = fmtWon(r.expectedAnnualPayout * 5);
+  }
+
+  /* ============================== 렌더: 추천 판단 ============================== */
+  function renderVerdict(r) {
+    var box = $('verdictBox');
+    box.className = 'verdict-box ' + VERDICT_CLASS[r.recommendation];
+    $('verdictPill').textContent = VERDICT_LABEL[r.recommendation];
+    var headline, desc;
+    var speciesKo = r.species === 'cat' ? '고양이' : '강아지';
+    if (r.reason === 'favorable') {
+      headline = '1년·5년 모두 펫보험이 유리해요';
+      desc = '연간 ' + fmtWon(-r.annualDiff) + ' 절약, 5년 누적 ' + fmtWon(-r.cumDiff5) +
+        ' 절약(보험료 연 ' + fmtPct(r.inputs.premiumGrowthPct) + ' 인상 가정 포함). 자기부담금·보장비율이 입력값과 같은 상품 기준이에요.';
+    } else if (r.reason === 'self-favorable') {
+      headline = '1년·5년 모두 자가적립(무보험)이 유리해요';
+      desc = '펫보험이 연간 ' + fmtWon(r.annualDiff) + ', 5년 누적 ' + fmtWon(r.cumDiff5) +
+        ' 더 지출돼요. 보험료를 그만큼 따로 모으는 자가적립이 유리한 구간이에요.';
+    } else if (r.reason === 'senior') {
+      headline = '숫자는 펫보험이 유리하지만 노령이라 조건부예요';
+      desc = speciesKo + ' ' + r.seniorAge + '세 이상은 갱신 거절·보험료 인상 가능성이 커서, 갱신 조건을 확인하기 전에는 ‘가입 유리’로 단정하지 않았어요. 1년 ' +
+        fmtSigned(r.annualDiff) + ' · 5년 누적 ' + fmtSigned(r.cumDiff5) + '.';
+    } else {
+      if (r.annualDiff <= 0 && r.cumDiff5 > 0) {
+        headline = '1년은 펫보험 유리, 5년 누적은 자가적립 유리예요';
+        desc = '보험료 연 ' + fmtPct(r.inputs.premiumGrowthPct) + ' 인상 가정에서 1년 차이 ' + fmtSigned(r.annualDiff) +
+          ', 5년 누적 차이 ' + fmtSigned(r.cumDiff5) + '로 방향이 엇갈려 조건부로 판단했어요.';
+      } else if (r.annualDiff >= 0 && r.cumDiff5 < 0) {
+        headline = '1년은 자가적립 유리, 5년 누적은 펫보험 유리예요';
+        desc = '1년 차이 ' + fmtSigned(r.annualDiff) + ', 5년 누적 차이 ' + fmtSigned(r.cumDiff5) + '로 방향이 엇갈려 조건부로 판단했어요.';
+      } else {
+        headline = '차이가 0원에 가까워 조건부로 판단했어요';
+        desc = '1년 차이 ' + fmtSigned(r.annualDiff) + ', 5년 누적 차이 ' + fmtSigned(r.cumDiff5) + '. 입력값을 조정해 다시 확인해 보세요.';
+      }
+    }
+    $('verdictHeadline').textContent = headline;
+    $('verdictDesc').textContent = desc;
+  }
+
+  /* ============================== 렌더: 지금 바로 할 일 ============================== */
+  function buildActions(r) {
+    var out = [];
+    var d = r.inputs;
+    var deductible = d.deductibleMan * 10000;
+    if (d.visits > 0 && r.visitPayout === 0) {
+      out.push({
+        t: '자기부담금 점검',
+        d: '평균 진료비 ' + fmtWon(d.avgVisitCost) + '이 자기부담금 ' + fmtWon(deductible) + ' 이하라 통원만으로는 보험금이 0원이에요. 자기부담금이 낮은 상품·특약을 비교해 보세요.'
+      });
+    }
+    if (r.recommendation === 'insure') {
+      out.push({
+        t: '가입 전 약관 확인',
+        d: '자기부담금·보장비율·면책기간(대기기간)·갱신 조건을 약관과 견적으로 확인하세요. 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 달라요.'
+      });
+    } else if (r.recommendation === 'self') {
+      out.push({
+        t: '자가적립 플랜',
+        d: '5년간 보험료로 낼 ' + fmtWon(r.cumPremium5) + '(연 ' + fmtPct(d.premiumGrowthPct) + ' 인상 가정)을 따로 적립하면 그대로 병원비 준비금이 돼요. 매월 ' + fmtWon(d.monthlyPremium) + ' 자동이체를 추천해요.'
+      });
+    } else if (r.reason === 'senior') {
+      out.push({
+        t: '갱신·재가입 조건 확인',
+        d: '노령(' + (r.species === 'cat' ? '고양이 ' : '강아지 ') + r.seniorAge + '세 이상)은 재가입주기·갱신 거절·보험료 인상 조건을 가입 전에 서면으로 확인하세요.'
+      });
+    } else {
+      out.push({
+        t: '인상률 민감도 확인',
+        d: '보험료 연 인상률(%)을 바꿔 보며 5년 누적 차이가 어느 시점에 뒤집히는지 확인해 보세요.'
+      });
+    }
+    out.push({
+      t: '같은 조건 2곳 이상 견적 비교',
+      d: '월 보험료·자기부담금·보장비율·면책기간은 상품마다 달라요. 같은 입력값으로 실제 견적 2개 이상을 비교해 보세요.'
+    });
+    out.push({
+      t: '병원비 기록 시작',
+      d: '올해 실제 통원 횟수와 평균 진료비를 기록해 두면 1년 뒤 이 계산기를 실제 값으로 다시 계산할 수 있어요.'
+    });
+    return out.slice(0, 4);
+  }
+
+  function renderActions(r) {
+    var list = buildActions(r);
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      html += '<li class="action-item"><span class="action-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<div class="action-body"><p class="action-title">' + esc(list[i].t) + '</p><p class="action-detail">' + esc(list[i].d) + '</p></div></li>';
+    }
+    $('actionList').innerHTML = html;
+  }
+
+  function renderStep2Summary(r) {
+    var d = r.inputs;
+    $('step2Summary').innerHTML = '기대 연간 병원비 <b class="sum-total">' + fmtWon(r.expectedAnnualCost) + '</b> = 통원 ' +
+      fmtWon(r.visitCostAnnual) + ' + 수술·고액 진료 기대 ' + fmtWon(r.surgeryExpectedCost) +
+      (r.breakEvenAnnualCost === null ? '' : ' · 손익분기 ' + fmtWon(r.breakEvenAnnualCost));
+    void d;
+  }
+
+  /* ============================== 렌더 통합 ============================== */
+  function render(r) {
+    renderKpis(r);
+    renderDetail(r);
+    renderBreakEven(r);
+    renderCumulative(r);
+    renderVerdict(r);
+    renderActions(r);
+    renderStep2Summary(r);
+  }
+
+  function recalc() {
+    state.result = calc(readInputs());
+    render(state.result);
+  }
+
+  /* ============================== 프리셋·종류 ============================== */
+  function markPresetActive(pid) {
+    var btns = document.querySelectorAll('.preset-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-preset') === pid;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function setSpecies(sp) {
+    state.species = sp === 'cat' ? 'cat' : 'dog';
+    var btns = document.querySelectorAll('.seg-btn[data-species]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-species') === state.species;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function applyPreset(pid, opts) {
+    opts = opts || {};
+    var p = PRESETS[pid] || PRESETS['small-dog'];
+    setSpecies(p.species);
+    $('in-age').value = p.age;
+    $('in-premium').value = p.monthlyPremium;
+    $('in-deductible').value = p.deductibleMan;
+    $('in-coverage').value = String(p.coveragePct);
+    $('in-visits').value = p.visits;
+    $('in-visitcost').value = p.avgVisitCost;
+    $('in-surgprob').value = p.surgeryProbPct;
+    $('in-surgcost').value = p.surgeryCost;
+    $('in-growth').value = p.premiumGrowthPct;
+    state.presetId = p.id;
+    markPresetActive(p.id);
+    $('presetNote').textContent = p.emoji + ' ' + p.name + ' 기준으로 계산했어요. 프리셋은 예시 가정이며, 아래에서 내 숫자로 바꿀 수 있어요.';
+    recalc();
+    if (opts.track && window.seoposiTrack) {
+      window.seoposiTrack('pet_preset_select', { preset_id: p.id, preset_name: p.name, species: p.species });
+    }
+  }
+
+  /* ============================== 수익 슬롯 렌더 ============================== */
+  function renderAffiliateSlots() {
+    var section = $('affiliateSection');
+    var grid = $('affGrid');
+    if (!section || !grid) return;
+    grid.innerHTML = '';
+    AFFILIATE_SLOTS.forEach(function (slot) {
+      if (!slot.url || !/^https?:\/\//i.test(slot.url)) return;
+      var a = document.createElement('a');
+      a.className = 'aff-link' + (slot.kind === 'partner' ? ' partner' : '');
+      a.href = slot.url;
+      a.target = '_blank';
+      a.rel = 'noopener sponsored nofollow';
+      a.setAttribute('data-affiliate-slot', slot.id);
+      var emoji = document.createElement('span');
+      emoji.className = 'aff-emoji';
+      emoji.setAttribute('aria-hidden', 'true');
+      emoji.textContent = slot.emoji;
+      var body = document.createElement('span');
+      body.style.minWidth = '0';
+      var b = document.createElement('b');
+      b.textContent = slot.title;
+      var small = document.createElement('small');
+      small.textContent = slot.desc;
+      body.appendChild(b);
+      body.appendChild(small);
+      var cta = document.createElement('span');
+      cta.className = 'aff-cta';
+      cta.textContent = slot.cta || '보러 가기';
+      a.appendChild(emoji);
+      a.appendChild(body);
+      a.appendChild(cta);
+      grid.appendChild(a);
+    });
+    section.hidden = grid.children.length === 0;
+  }
+
+  /* ============================== 이벤트 ============================== */
+  function onManualInput(e) {
+    var t = e.target;
+    if (!t || !t.id || t.id.indexOf('in-') !== 0) return;
+    state.presetId = null;
+    markPresetActive(null);
+    $('presetNote').textContent = '✏️ 직접 입력한 값으로 계산 중이에요. 프리셋을 누르면 예시값으로 되돌아갑니다.';
+    recalc();
+  }
+
+  function bind() {
+    var btns = document.querySelectorAll('.preset-btn');
+    for (var i = 0; i < btns.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          applyPreset(btn.getAttribute('data-preset'), { track: true });
+        });
+      })(btns[i]);
+    }
+    var segs = document.querySelectorAll('.seg-btn[data-species]');
+    for (var j = 0; j < segs.length; j++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          setSpecies(btn.getAttribute('data-species'));
+          state.presetId = null;
+          markPresetActive(null);
+          $('presetNote').textContent = '✏️ 직접 입력한 값으로 계산 중이에요. 프리셋을 누르면 예시값으로 되돌아갑니다.';
+          recalc();
+        });
+      })(segs[j]);
+    }
+    var form = $('calcForm');
+    form.addEventListener('input', onManualInput);
+    form.addEventListener('change', onManualInput);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    $('resetBtn').addEventListener('click', function () {
+      applyPreset('small-dog', { track: true });
+    });
+  }
+
+  /* ============================== QA·디버그용 공개 (읽기 전용) ============================== */
+  window.__PET_INSURANCE__ = {
+    getState: function () { return { presetId: state.presetId, species: state.species, inputs: readInputs() }; },
+    snapshot: function () { return JSON.parse(JSON.stringify(state.result)); },
+    calc: calc,
+    SENIOR_AGE: SENIOR_AGE,
+    PRESETS: PRESETS,
+    PRESET_ORDER: PRESET_ORDER,
+    AFFILIATE_SLOTS: AFFILIATE_SLOTS,
+    renderAffiliateSlots: renderAffiliateSlots,
+    applyPreset: function (pid) { applyPreset(pid); },
+    setSpecies: function (sp) { setSpecies(sp); recalc(); }
+  };
+  window.__calcSnapshot = function () { return JSON.parse(JSON.stringify(state.result)); };
+
+  /* ============================== 시작 ============================== */
+  bind();
+  renderAffiliateSlots();
+  applyPreset('small-dog');
+
+  function fireToolResultView() {
+    if (window.seoposiTrack) window.seoposiTrack('tool_result_view', { tool_id: 'pet-insurance-calc' });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fireToolResultView);
+  else setTimeout(fireToolResultView, 0);
+
+})();
+</script>
+<!-- 공통 이벤트 계측: 제휴 클릭(affiliate_click) + 결과 노출 이벤트(test_result_view / tool_result_view). 인라인·외부 라이브러리 없음 -->
+<script>
+(function () {
+  var PAGE_ID = document.body.getAttribute("data-page-id") || location.pathname;
+  var PARTNERS = { "link.coupang.com": "coupang", "coupang.com": "coupang", "amazon.com": "amazon", "gumroad.com": "gumroad", "jaein-note.tistory.com": "guide" };
+  function partnerOf(host) {
+    host = (host || "").toLowerCase();
+    for (var k in PARTNERS) {
+      if (host === k || host.slice(-(k.length + 1)) === "." + k || (k === "amazon.com" && /^amazon\.[a-z.]+$/.test(host))) return PARTNERS[k];
+    }
+    return "";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    var partner = partnerOf(u.hostname);
+    if (!partner) return;
+    var holder = a.closest ? a.closest("[data-affiliate-slot],[data-affiliate-key],[data-affiliate-card]") : null;
+    var slot = a.getAttribute("data-affiliate-slot") || (holder && (holder.getAttribute("data-affiliate-slot") || holder.getAttribute("data-affiliate-key") || holder.getAttribute("data-affiliate-card"))) || a.getAttribute("data-affiliate-key") || "";
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", { page_id: PAGE_ID, slot_id: slot, partner: partner, link_domain: u.hostname, link_url: u.href, transport_type: "beacon" });
+    }
+  }, true);
+  window.seoposiPageId = PAGE_ID;
+  window.seoposiTrack = function (name, params) {
+    params = params || {};
+    if (!params.page_id) params.page_id = PAGE_ID;
+    params.transport_type = "beacon";
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  };
+})();
+</script>
+</body>
+</html>

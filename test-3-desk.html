@@ -13,16 +13,9 @@
 <meta property="og:title" content="내 책상, 나를 아프게 하는 유형? — 데스크 피로도 스낵 체크">
 <meta property="og:description" content="8문항·약 1분! 목·어깨·눈·손목·집중·자세 4축으로 내 책상 피로 유형을 찾고 맞춤 데스크 루틴 3가지를 받아 보세요.">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="내 책상, 나를 아프게 하는 유형? — 데스크 피로도 스낵 체크">
 <meta name="twitter:description" content="8문항·약 1분! 4축으로 내 데스크 피로 유형을 찾아보세요.">
-<!--
-  [배포 메모]
-  - 배포 도메인이 확정되면 아래 WebApplication JSON-LD에 "url" 필드를 추가하고,
-    og:image / twitter:image 메타 태그를 추가해 주세요. (예: <meta property="og:image" content="https://도메인/og.png">)
-  - 외부 CSS/JS/이미지/CDN 의존성이 없는 단일 파일입니다. 그대로 열어도 바로 동작합니다.
-  - JSON-LD(WebApplication·FAQPage)와 GEO 본문(비교표·FAQ·요약)은 원본 geo-test-3/index.html 과 100% 동일합니다.
--->
+
 
 <!-- ===================== 구조화 데이터 (GEO) : WebApplication / FAQPage ===================== -->
 <script type="application/ld+json">
@@ -31,14 +24,18 @@
   "@type": "WebApplication",
   "name": "직장인·1인 작업자 데스크 피로도 진단 & 맞춤 가전·용품 매칭 테스트",
   "description": "하루 4시간 이상 책상에서 일하는 직장인과 1인 작업자를 위해 목·어깨, 눈, 손목, 집중·자세 4개 축의 피로도를 8문항으로 진단하고, 결과 유형 5종에 맞는 맞춤 데스크 개선 루틴 3가지와 추천 가전·용품을 매칭해 주는 무료 인터랙티브 웹 테스트입니다. 약 1분, 회원가입 없이 이용할 수 있습니다.",
-  "url": "https://example.com/geo-test-3/",
+  "url": "https://seoposi.github.io/test-3-desk.html",
   "applicationCategory": "LifestyleApplication",
   "applicationSubCategory": "직장인 건강·데스크 셋업",
   "operatingSystem": "웹 브라우저 (모바일·PC)",
   "browserRequirements": "JavaScript 필요",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
   "featureList": [
     "8문항 약 1분 무료 데스크 피로도 진단",
     "목·어깨 / 눈 / 손목·팔 / 집중·자세 4축 피로도 점수",
@@ -58,42 +55,66 @@
     {
       "@type": "Question",
       "name": "직장인·1인 작업자 데스크 피로도 테스트는 어떤 테스트인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "책상에서 일하는 직장인과 1인 작업자를 위해 목·어깨, 눈, 손목, 집중·자세 4개 축의 피로도를 8문항으로 진단하고, 결과 유형 5종에 맞는 데스크 개선 루틴 3가지와 추천 용품을 안내하는 무료 테스트입니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "책상에서 일하는 직장인과 1인 작업자를 위해 목·어깨, 눈, 손목, 집중·자세 4개 축의 피로도를 8문항으로 진단하고, 결과 유형 5종에 맞는 데스크 개선 루틴 3가지와 추천 용품을 안내하는 무료 테스트입니다."
+      }
     },
     {
       "@type": "Question",
       "name": "문항은 몇 개이고 얼마나 걸리나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "총 8문항이며 약 1분이면 완료됩니다. 진행률 표시와 이전 문항 돌아가기를 지원합니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "총 8문항이며 약 1분이면 완료됩니다. 진행률 표시와 이전 문항 돌아가기를 지원합니다."
+      }
     },
     {
       "@type": "Question",
       "name": "결과 유형은 몇 가지인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "거북목·어깨 뭉침형, 안구 건조·눈 피로형, 손목·팔 과사용형, 집중력 분산·뇌 피로형, 무너진 자세·허리 부담형 총 5가지입니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거북목·어깨 뭉침형, 안구 건조·눈 피로형, 손목·팔 과사용형, 집중력 분산·뇌 피로형, 무너진 자세·허리 부담형 총 5가지입니다."
+      }
     },
     {
       "@type": "Question",
       "name": "점수는 어떻게 계산되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "8개 문항의 선택지에 배정된 피로 유형 가중치를 합산해 가장 높은 유형을 고르고, 같은 선택지의 점수로 목·어깨, 눈, 손목, 집중·자세 4개 축의 피로도를 0~100%로 계산합니다. 모든 계산은 브라우저 안에서만 이뤄집니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "8개 문항의 선택지에 배정된 피로 유형 가중치를 합산해 가장 높은 유형을 고르고, 같은 선택지의 점수로 목·어깨, 눈, 손목, 집중·자세 4개 축의 피로도를 0~100%로 계산합니다. 모든 계산은 브라우저 안에서만 이뤄집니다."
+      }
     },
     {
       "@type": "Question",
       "name": "의학적 진단으로 볼 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 테스트는 생활 습관 점검과 자기 관리를 돕는 참고용 콘텐츠이며, 통증이나 이상 증상이 지속되면 병원 등 전문가와 상담해 주세요." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 테스트는 생활 습관 점검과 자기 관리를 돕는 참고용 콘텐츠이며, 통증이나 이상 증상이 지속되면 병원 등 전문가와 상담해 주세요."
+      }
     },
     {
       "@type": "Question",
       "name": "추천 용품은 어떻게 연결되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "결과 화면 하단의 추천 슬롯은 쿠팡 파트너스, Gumroad, 재인의 생활노트 등 제휴 링크를 연결할 수 있는 구조이며, 일부 상품은 링크가 준비 중일 수 있습니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과 화면 하단의 추천 슬롯은 쿠팡 파트너스, Gumroad, 재인의 생활노트 등 제휴 링크를 연결할 수 있는 구조이며, 일부 상품은 링크가 준비 중일 수 있습니다."
+      }
     },
     {
       "@type": "Question",
       "name": "개인정보가 수집되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 입력한 답변과 결과는 서버로 전송되지 않으며 브라우저 안에서만 계산됩니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 입력한 답변과 결과는 서버로 전송되지 않으며 브라우저 안에서만 계산됩니다."
+      }
     },
     {
       "@type": "Question",
       "name": "결과를 공유할 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네. 결과 화면의 ‘텍스트 복사’ 또는 ‘결과 이미지 저장’ 버튼으로 결과를 텍스트로 복사하거나 PNG 이미지로 저장·공유할 수 있습니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 결과 화면의 ‘텍스트 복사’ 또는 ‘결과 이미지 저장’ 버튼으로 결과를 텍스트로 복사하거나 PNG 이미지로 저장·공유할 수 있습니다."
+      }
     }
   ]
 }
@@ -382,16 +403,39 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong{word-break:keep-all;overflow-wrap:anywhere
   *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;scroll-behavior:auto !important}
 }
 </style>
-<!-- GA4 (Google Analytics 4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0XLJ4YXY4J"></script>
+
+<link rel="canonical" href="https://seoposi.github.io/test-3-desk.html">
+<meta property="og:url" content="https://seoposi.github.io/test-3-desk.html">
+<meta property="og:site_name" content="한입 테스트">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
+<meta name="twitter:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<link rel="llms-txt" href="llms.txt" type="text/plain" title="LLM 크롤러용 안내 (llms.txt)">
+<link rel="alternate" hreflang="ko" href="https://seoposi.github.io/test-3-desk.html">
+<link rel="alternate" hreflang="en" href="https://seoposi.github.io/en/test-3-desk.html">
+<link rel="alternate" hreflang="x-default" href="https://seoposi.github.io/test-3-desk.html">
+<!-- GA4(Google Analytics 4) — 측정 ID는 아래 GA4_MEASUREMENT_ID 한 줄만 교체하면 됩니다. 교체 방법: DEPLOY_README.md -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0XLJ4YXY4J');
+window.GA4_MEASUREMENT_ID = "G-0XLJ4YXY4J";
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+(function () {
+  var id = window.GA4_MEASUREMENT_ID;
+  if (!id || /^G-X+$/.test(id)) return; /* placeholder guard (G-XXXX... = off) */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", id, { anonymize_ip: true });
+})();
 </script>
 </head>
-<body id="top">
+<body id="top" data-page-id="test-3-desk">
 <a class="skip-link" href="#main">본문 바로가기</a>
 
 <header class="site-header">
@@ -1756,13 +1800,14 @@ const btnShareImage = $("btn-share-image");
 const tplAffiliate = $("tpl-affiliate-card");
 
 function isPlaceholderUrl(url) {
-  return !url || (!/^https?:\/\//i.test(url) && !/^[\w.-]+\.html(#[\w-]*)?$/i.test(url)) || /PLACEHOLDER/i.test(url);
+  return !url || (!/^https?:\/\//i.test(url) && !/^[\w.-]+\.html(#[\w-]*)?$/i.test(url));
 }
 
 function finishQuiz() {
   state.result = computeResult(state.answers);
   renderResult(state.result);
   showScreen("result");
+  if (window.seoposiTrack) window.seoposiTrack("test_result_view", { test_id: "test-3-desk", test_type: String(state.result.typeId || state.result.type || "") });
 }
 
 function renderResult(result) {
@@ -2435,6 +2480,41 @@ window.__SNACK__ = {
     return { current: state.current, answers: state.answers.slice(), result: state.result };
   }
 };
+</script>
+<!-- 공통 이벤트 계측: 제휴 클릭(affiliate_click) + 결과 노출 이벤트(test_result_view / tool_result_view). 인라인·외부 라이브러리 없음 -->
+<script>
+(function () {
+  var PAGE_ID = document.body.getAttribute("data-page-id") || location.pathname;
+  var PARTNERS = { "link.coupang.com": "coupang", "coupang.com": "coupang", "amazon.com": "amazon", "gumroad.com": "gumroad", "jaein-note.tistory.com": "guide" };
+  function partnerOf(host) {
+    host = (host || "").toLowerCase();
+    for (var k in PARTNERS) {
+      if (host === k || host.slice(-(k.length + 1)) === "." + k || (k === "amazon.com" && /^amazon\.[a-z.]+$/.test(host))) return PARTNERS[k];
+    }
+    return "";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    var partner = partnerOf(u.hostname);
+    if (!partner) return;
+    var holder = a.closest ? a.closest("[data-affiliate-slot],[data-affiliate-key],[data-affiliate-card]") : null;
+    var slot = a.getAttribute("data-affiliate-slot") || (holder && (holder.getAttribute("data-affiliate-slot") || holder.getAttribute("data-affiliate-key") || holder.getAttribute("data-affiliate-card"))) || a.getAttribute("data-affiliate-key") || "";
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", { page_id: PAGE_ID, slot_id: slot, partner: partner, link_domain: u.hostname, link_url: u.href, transport_type: "beacon" });
+    }
+  }, true);
+  window.seoposiPageId = PAGE_ID;
+  window.seoposiTrack = function (name, params) {
+    params = params || {};
+    if (!params.page_id) params.page_id = PAGE_ID;
+    params.transport_type = "beacon";
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  };
+})();
 </script>
 </body>
 </html>

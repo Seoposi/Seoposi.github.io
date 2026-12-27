@@ -5,30 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>부천 재건축 입주권·분담금 손익 계산기 | 부천 1기신도시 간이 시뮬레이터</title>
 
-<!-- ============================================================
-  부천 1기신도시 재건축 입주권·분담금 손익 계산기 (단일 정적 HTML)
-  - 외부 CDN / 외부 폰트 / 외부 서버 / 유료 API 없음 (100% 로컬·오프라인 동작)
-  - 이미지 파일 0개 (아이콘은 이모지·CSS)
-  - 배포: GitHub Pages 등에 이 파일과 같은 폴더의 llms.txt 를 함께 올리세요.
-  - 배포 시 아래 canonical / og:url 의 placeholder 를 실제 주소로 교체하세요.
-============================================================ -->
+
 <meta name="description" content="부천 1기신도시(중동·상동·은하마을 등) 재건축 입주권·분담금 손익 간이 계산기. 기존 매수가·현재 시세·감정가 추정·비례율·일반분양가로 추가분담금, 총 투입 예상액, 예상 순손익(수익률), 손익분기 입주 시세를 3단 시나리오로 바로 계산하세요.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b2540">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://seoposi.github.io/bucheon-reconstruction-calc.html">
 <!-- llms.txt 연계: 같은 폴더의 llms.txt 가 AI 크롤러용 안내 문서입니다. -->
-<link rel="llms-txt" href="llms.txt" type="text/plain" title="LLM 크롤러용 안내 (llms.txt)">
 
-<!-- Open Graph (og:url 은 배포 도메인으로 교체하는 placeholder 입니다) -->
+
 <meta property="og:title" content="부천 재건축 입주권·분담금 손익 계산기">
 <meta property="og:description" content="중동·상동·은하마을 84㎡… 추정 분담금·총 투입·예상 순손익·손익분기 입주 시세를 3단 시나리오로 3초 만에. 참고용 간이 시뮬레이터.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://seoposi.github.io/bucheon-reconstruction-calc.html">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="부천 1기신도시 재건축 계산기">
-<meta name="twitter:card" content="summary">
-<!-- og:image 는 이미지 제작 후 추가 예정 (이미지 생성 0회 제약으로 현재 미포함) -->
+
 
 <!-- JSON-LD 구조화 데이터: WebApplication -->
 <script type="application/ld+json">
@@ -60,6 +49,55 @@
     "카톡 단톡방 공유용 요약 문구 복사"
   ],
   "disclaimer": "※ 참고용 간이 시뮬레이션이며 실제 감정가·비례율·세액은 정비계획·세무사 확인 필요"
+}
+</script>
+<!-- JSON-LD 구조화 데이터: FAQPage (본문 FAQ와 100% 동일) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "비례율이란 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비례율은 재건축 사업 completion 후 종전자산(내 집)의 감정가가 총사업비를 감안해 얼마의 가치로 인정되는지를 나타내는 비율입니다. 이 계산기에서는 권리가액 = 감정가 추정 × 비례율로 계산하고, 예상 추가분담금 = 조합원 분양가 − 권리가액으로 구합니다. 권리가액을 직접 입력하면 비례율을 자동으로 역산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "취득세는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1주택 간이 세율(지방교육세 10% 포함)로 계산합니다. 과세표준 6억 원 이하는 1.1%, 6억~9억 원은 1~3% 누진(×1.1), 9억 원 초과는 3.3%입니다. 원시취득은 조합원 분양가 기준, 매수 취득은 매수가 기준으로 과세표준을 잡습니다. 실제 세액은 지자체 과세 기준과 보유 주택 수에 따라 달라질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "프리셋 숫자는 실제 시세인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 프리셋의 단지명·매수가·감정가·비례율·분양가·시세는 부천 1기신도시 재건축 관련 온라인 담론(2026년)을 참고한 예시 가정치이며 실제 조합·정비계획 공고나 실시간 실거래가가 아닙니다. 실제 수치는 조합 자료·정비계획 공고·실거래가와 세무사 상담으로 확인해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 데이터가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 입력값과 계산 결과는 모두 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 외부 CDN은 사용하지 않고, 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "재초환 부담금·양도세도 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 계산기는 참고용 간이 시뮬레이션으로 재초환(재건축초과이익환수) 부담금, 양도세, 매도 비용, 대출 원금 상환은 포함하지 않습니다. 총 투입 예상액은 매수가 + 추가분담금 + 취득세 + 중개보수 + 이주비 대출이자(단리) 기준입니다."
+      }
+    }
+  ]
 }
 </script>
 
@@ -466,20 +504,55 @@ input[type="range"]:focus-visible{outline:2.5px solid var(--teal);outline-offset
   html{scroll-behavior:auto;}
   *,*::before,*::after{transition:none !important;animation:none !important;}
 }
+
+/* ============================== FAQ / 홈 링크 ============================== */
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:480px;margin:0 auto 14px;}
+.home-link{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:#eaf6ff;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:5px 11px;border-radius:999px;white-space:nowrap;}
+.home-link:hover{background:rgba(255,255,255,.2);}
+.faq-card{margin-top:12px;}
+.faq-list{margin-top:10px;}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px;overflow:hidden;}
+.faq-item summary{cursor:pointer;padding:11px 13px;font-weight:800;font-size:13.5px;line-height:1.45;color:var(--ink);}
+.faq-item p{padding:0 13px 13px;margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2);}
+.aff-card[hidden]{display:none !important;}
 </style>
-<!-- GA4 (Google Analytics 4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0XLJ4YXY4J"></script>
+
+<link rel="canonical" href="https://seoposi.github.io/bucheon-reconstruction-calc.html">
+<meta property="og:url" content="https://seoposi.github.io/bucheon-reconstruction-calc.html">
+<meta property="og:site_name" content="한입 테스트">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
+<meta name="twitter:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<link rel="llms-txt" href="llms.txt" type="text/plain" title="LLM 크롤러용 안내 (llms.txt)">
+<!-- GA4(Google Analytics 4) — 측정 ID는 아래 GA4_MEASUREMENT_ID 한 줄만 교체하면 됩니다. 교체 방법: DEPLOY_README.md -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0XLJ4YXY4J');
+window.GA4_MEASUREMENT_ID = "G-0XLJ4YXY4J";
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+(function () {
+  var id = window.GA4_MEASUREMENT_ID;
+  if (!id || /^G-X+$/.test(id)) return; /* placeholder guard (G-XXXX... = off) */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", id, { anonymize_ip: true });
+})();
 </script>
 </head>
-<body>
+<body data-page-id="bucheon-reconstruction-calc">
 
 <header class="hero">
   <div class="hero-inner">
+    <div class="hero-top">
+      <a class="home-link" href="index.html" aria-label="한입 테스트 홈으로 이동">← 한입 테스트 홈</a>
+      <a class="home-link" href="bucheon-apt-compare.html" aria-label="부천 아파트 A vs B 비교 카드로 이동">A vs B 비교 카드 →</a>
+    </div>
     <span class="eyebrow">부천 1기신도시 · 선도지구 재건축</span>
     <h1>재건축 입주권·분담금<br>손익 계산기</h1>
     <p class="hero-sub">중동·상동·은하마을 등 부천 1기신도시 실거주·투자자를 위한 간이 시뮬레이터<br>입력하는 즉시 결과가 실시간으로 바뀝니다.</p>
@@ -530,7 +603,6 @@ input[type="range"]:focus-visible{outline:2.5px solid var(--teal);outline-offset
       <h2 class="sec-title" id="resultTitle"><span class="sec-ico" aria-hidden="true">📊</span> 계산 결과</h2>
       <span class="live-tag"><span class="live-dot" aria-hidden="true"></span>실시간 반영</span>
     </div>
-    <!-- AdSense Slot Placeholder (결과 상단): 애드센스 승인 후 이 위치에 <ins class="adsbygoogle"> 광고 단위 코드를 삽입하세요. 현재 외부 스크립트는 포함하지 않았습니다. -->
     <div class="kpi-list">
       <article class="kpi kpi-total" aria-label="총 투입 예상액">
         <div class="kpi-top">
@@ -808,41 +880,55 @@ input[type="range"]:focus-visible{outline:2.5px solid var(--teal);outline-offset
     <p class="fine">※ 공유 문구에는 현재 선택한 시나리오(<span id="shareScenarioName">기본</span>) 기준 결과가 담겨요. 자동 복사가 막힌 브라우저에서는 선택창이 열려요.</p>
   </section>
 
-  <!-- AdSense Slot Placeholder (본문 하단): 애드센스 승인 후 이 위치에 <ins class="adsbygoogle"> 광고 단위 코드를 삽입하세요. 현재 외부 스크립트는 포함하지 않았습니다. -->
 
   <!-- ============================== 제휴 슬롯 ============================== -->
-  <section class="card aff-card" aria-labelledby="affTitle">
+  <section class="card aff-card" id="affiliateSection" aria-labelledby="affTitle" hidden>
     <div class="card-head">
       <h2 class="sec-title" id="affTitle"><span class="sec-ico" aria-hidden="true">🏦</span> 대출 · 이사 · 인테리어 비교</h2>
-      <span class="sec-tag">제휴 링크 자리 · 준비 중</span>
+      <span class="sec-tag">제휴 링크</span>
     </div>
-    <p class="sec-desc">아래 카드들은 제휴(어필리에이트) 링크가 들어갈 자리예요. 실제 제휴 계약과 광고 표기(“제휴 수수료를 받을 수 있음”)를 붙인 뒤 링크를 연결하세요.</p>
-    <div class="aff-grid">
-      <a class="aff-link" href="#placeholder-loan" data-placeholder="true">
-        <span class="aff-emoji" aria-hidden="true">🏠</span>
-        <span><b>이주비 · 주담대 금리 비교</b><small>제휴 링크 자리 (placeholder-loan)</small></span>
-      </a>
-      <a class="aff-link" href="#placeholder-moving" data-placeholder="true">
-        <span class="aff-emoji" aria-hidden="true">🚚</span>
-        <span><b>포장이사 · 용달 견적 비교</b><small>제휴 링크 자리 (placeholder-moving)</small></span>
-      </a>
-      <a class="aff-link" href="#placeholder-interior" data-placeholder="true">
-        <span class="aff-emoji" aria-hidden="true">🛠️</span>
-        <span><b>입주 인테리어 · 도배 견적</b><small>제휴 링크 자리 (placeholder-interior)</small></span>
-      </a>
-      <a class="aff-link" href="#placeholder-tax" data-placeholder="true">
-        <span class="aff-emoji" aria-hidden="true">🧾</span>
-        <span><b>세무 · 정비사 상담 연결</b><small>제휴 링크 자리 (placeholder-tax)</small></span>
-      </a>
+    <p class="sec-desc">아래 카드에는 제휴(어필리에이트) 링크가 연결된 항목만 표시됩니다. 링크가 준비되면 자동으로 나타나며, 표시될 때는 제휴 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>
+    <div class="aff-grid" id="affGrid"></div>
+  </section>
+
+
+  <!-- ============================== FAQ ============================== -->
+  <section class="card faq-card" id="faq" aria-labelledby="faqTitle">
+    <div class="card-head">
+      <h2 class="sec-title" id="faqTitle"><span class="sec-ico" aria-hidden="true">❓</span> 자주 묻는 질문 (FAQ)</h2>
+      <span class="sec-tag">간이 계산 참고</span>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>비례율이란 무엇인가요?</summary>
+        <p>비례율은 재건축 사업 completion 후 종전자산(내 집)의 감정가가 총사업비를 감안해 얼마의 가치로 인정되는지를 나타내는 비율입니다. 이 계산기에서는 권리가액 = 감정가 추정 × 비례율로 계산하고, 예상 추가분담금 = 조합원 분양가 − 권리가액으로 구합니다. 권리가액을 직접 입력하면 비례율을 자동으로 역산합니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>취득세는 어떻게 계산되나요?</summary>
+        <p>1주택 간이 세율(지방교육세 10% 포함)로 계산합니다. 과세표준 6억 원 이하는 1.1%, 6억~9억 원은 1~3% 누진(×1.1), 9억 원 초과는 3.3%입니다. 원시취득은 조합원 분양가 기준, 매수 취득은 매수가 기준으로 과세표준을 잡습니다. 실제 세액은 지자체 과세 기준과 보유 주택 수에 따라 달라질 수 있습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>프리셋 숫자는 실제 시세인가요?</summary>
+        <p>아니요. 프리셋의 단지명·매수가·감정가·비례율·분양가·시세는 부천 1기신도시 재건축 관련 온라인 담론(2026년)을 참고한 예시 가정치이며 실제 조합·정비계획 공고나 실시간 실거래가가 아닙니다. 실제 수치는 조합 자료·정비계획 공고·실거래가와 세무사 상담으로 확인해 주세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary>입력한 데이터가 서버로 전송되나요?</summary>
+        <p>아니요. 입력값과 계산 결과는 모두 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 외부 CDN은 사용하지 않고, 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>재초환 부담금·양도세도 포함되나요?</summary>
+        <p>아니요. 이 계산기는 참고용 간이 시뮬레이션으로 재초환(재건축초과이익환수) 부담금, 양도세, 매도 비용, 대출 원금 상환은 포함하지 않습니다. 총 투입 예상액은 매수가 + 추가분담금 + 취득세 + 중개보수 + 이주비 대출이자(단리) 기준입니다.</p>
+      </details>
     </div>
   </section>
 
   <!-- ============================== 푸터 ============================== -->
   <footer class="footer">
     <p class="fine strong">※ 참고용 간이 시뮬레이션이며 실제 감정가·비례율·세액은 정비계획·세무사 확인 필요</p>
-    <p class="fine">이 계산기는 입력값을 브라우저 안에서만 계산하며 서버로 전송·저장하지 않습니다. 외부 요청·추적 스크립트가 없습니다.</p>
+    <p class="fine">이 계산기는 입력값을 브라우저 안에서만 계산하며 서버로 전송·저장하지 않습니다. 계산을 위한 외부 요청은 없고, 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다.</p>
     <p class="fine">계산 가정: 추가분담금 = 조합원 분양가 − 권리가액 · 권리가액 = 감정가 추정 × 비례율 · 취득세는 1주택 간이 세율(원시취득/매수취득 구분) · 중개보수는 매매 상한요율(부가세 제외) · 이주비 이자는 단리·원금 만기일시. 재초환 부담금, 양도세, 매도 비용, 대출 원금 상환은 포함하지 않았습니다.</p>
-    <p class="fine">© 2026 부천 1기신도시 재건축 계산기 · 단일 정적 HTML 파일 · <a href="llms.txt">llms.txt</a> 안내 동봉</p>
+    <p class="fine">© 2026 한입 테스트 · 부천 1기신도시 재건축 계산기 · 단일 정적 HTML 파일 · <a href="llms.txt">llms.txt</a> 안내 동봉</p>
+    <p class="fine"><a href="index.html">한입 테스트 홈</a> · <a href="price-check.html">가격 판단 계산기</a> · <a href="bucheon-apt-compare.html">부천 아파트 A vs B 비교 카드</a></p>
   </footer>
 
 </main>
@@ -1462,25 +1548,92 @@ input[type="range"]:focus-visible{outline:2.5px solid var(--teal);outline-offset
       if (e.key === 'Escape' && !$('fallbackModal').hidden) closeFallback();
     });
 
-    var placeholders = document.querySelectorAll('[data-placeholder="true"]');
-    for (var k = 0; k < placeholders.length; k++) {
-      (function (a) {
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          showToast('제휴 링크 자리는 아직 준비 중이에요. 곧 실제 비교 페이지가 연결돼요.');
-        });
-      })(placeholders[k]);
-    }
+    renderAffiliateSlots();
   }
 
   /* ============================== QA·디버그용 공개 (읽기 전용) ============================== */
   window.__calcSnapshot = function () { return JSON.parse(JSON.stringify(state.calc)); };
   window.__shareText = function () { return state.shareText; };
 
+  /* ============================== 제휴 슬롯(URL을 채운 항목만 표시) ============================== */
+  var AFFILIATE_SLOTS = [
+    { id: 'loan', emoji: '🏠', title: '이주비 · 주담대 금리 비교', url: '' },
+    { id: 'moving', emoji: '🚚', title: '포장이사 · 용달 견적 비교', url: '' },
+    { id: 'interior', emoji: '🛠️', title: '입주 인테리어 · 도배 견적', url: '' },
+    { id: 'tax', emoji: '🧾', title: '세무 · 정비사 상담 연결', url: '' }
+  ];
+  function renderAffiliateSlots() {
+    var section = document.getElementById('affiliateSection');
+    var grid = document.getElementById('affGrid');
+    if (!section || !grid) return;
+    grid.innerHTML = '';
+    AFFILIATE_SLOTS.forEach(function (slot) {
+      if (!slot.url || !/^https?:\/\//i.test(slot.url)) return;
+      var a = document.createElement('a');
+      a.className = 'aff-link';
+      a.href = slot.url;
+      a.target = '_blank';
+      a.rel = 'noopener sponsored nofollow';
+      a.setAttribute('data-affiliate-slot', slot.id);
+      var emoji = document.createElement('span');
+      emoji.className = 'aff-emoji';
+      emoji.setAttribute('aria-hidden', 'true');
+      emoji.textContent = slot.emoji;
+      var label = document.createElement('span');
+      var b = document.createElement('b');
+      b.textContent = slot.title;
+      var small = document.createElement('small');
+      small.textContent = '제휴 링크';
+      label.appendChild(b);
+      label.appendChild(small);
+      a.appendChild(emoji);
+      a.appendChild(label);
+      grid.appendChild(a);
+    });
+    section.hidden = grid.children.length === 0;
+  }
+
   /* ============================== 시작 ============================== */
   bind();
   applyPreset('eunha84');
+  renderAffiliateSlots();
+  document.addEventListener("DOMContentLoaded", function () { if (window.seoposiTrack) window.seoposiTrack("tool_result_view", { tool_id: "bucheon-reconstruction-calc" }); });
 
+})();
+</script>
+<!-- 공통 이벤트 계측: 제휴 클릭(affiliate_click) + 결과 노출 이벤트(test_result_view / tool_result_view). 인라인·외부 라이브러리 없음 -->
+<script>
+(function () {
+  var PAGE_ID = document.body.getAttribute("data-page-id") || location.pathname;
+  var PARTNERS = { "link.coupang.com": "coupang", "coupang.com": "coupang", "amazon.com": "amazon", "gumroad.com": "gumroad", "jaein-note.tistory.com": "guide" };
+  function partnerOf(host) {
+    host = (host || "").toLowerCase();
+    for (var k in PARTNERS) {
+      if (host === k || host.slice(-(k.length + 1)) === "." + k || (k === "amazon.com" && /^amazon\.[a-z.]+$/.test(host))) return PARTNERS[k];
+    }
+    return "";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    var partner = partnerOf(u.hostname);
+    if (!partner) return;
+    var holder = a.closest ? a.closest("[data-affiliate-slot],[data-affiliate-key],[data-affiliate-card]") : null;
+    var slot = a.getAttribute("data-affiliate-slot") || (holder && (holder.getAttribute("data-affiliate-slot") || holder.getAttribute("data-affiliate-key") || holder.getAttribute("data-affiliate-card"))) || a.getAttribute("data-affiliate-key") || "";
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", { page_id: PAGE_ID, slot_id: slot, partner: partner, link_domain: u.hostname, link_url: u.href, transport_type: "beacon" });
+    }
+  }, true);
+  window.seoposiPageId = PAGE_ID;
+  window.seoposiTrack = function (name, params) {
+    params = params || {};
+    if (!params.page_id) params.page_id = PAGE_ID;
+    params.transport_type = "beacon";
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  };
 })();
 </script>
 </body>

@@ -13,15 +13,9 @@
 <meta property="og:title" content="내 방 공기·수면·집중력 컨디션 진단 &amp; 찰떡 루틴 유형 테스트">
 <meta property="og:description" content="8문항 · 약 1분 무료 진단. 공기·수면·집중력 3축 점수와 5가지 찰떡 루틴 유형, 오늘의 루틴 3가지를 알려드려요.">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="내 방 공기·수면·집중력 컨디션 진단 &amp; 찰떡 루틴 유형 테스트">
 <meta name="twitter:description" content="8문항 · 약 1분 무료 진단. 3축 점수와 찰떡 루틴 유형을 바로 확인해 보세요.">
-<!--
-  [배포 메모]
-  - 배포 도메인이 확정되면 아래 WebApplication JSON-LD에 "url" 필드를 추가하고,
-    og:image / twitter:image 메타 태그를 추가해 주세요. (예: <meta property="og:image" content="https://도메인/og.png">)
-  - 외부 CSS/JS/이미지/CDN 의존성이 없는 단일 파일입니다. 그대로 열어도 바로 동작합니다.
--->
+
 
 <!-- ===================== 구조화 데이터 (GEO) : WebApplication ===================== -->
 <script type="application/ld+json">
@@ -57,15 +51,25 @@
     "audienceType": "자취·1인 가구, 재택근무자, 수면과 집중력 관리에 관심 있는 사람"
   },
   "about": [
-    { "@type": "Thing", "name": "실내 공기 관리" },
-    { "@type": "Thing", "name": "수면 습관" },
-    { "@type": "Thing", "name": "집중력 관리" }
+    {
+      "@type": "Thing",
+      "name": "실내 공기 관리"
+    },
+    {
+      "@type": "Thing",
+      "name": "수면 습관"
+    },
+    {
+      "@type": "Thing",
+      "name": "집중력 관리"
+    }
   ],
   "publisher": {
     "@type": "Organization",
     "name": "재인의 생활노트",
     "url": "https://jaein-note.tistory.com"
-  }
+  },
+  "url": "https://seoposi.github.io/test-1-condition.html"
 }
 </script>
 
@@ -431,16 +435,39 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong{word-break:keep-all;overflow-wrap:anywhere
   *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;scroll-behavior:auto !important}
 }
 </style>
-<!-- GA4 (Google Analytics 4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0XLJ4YXY4J"></script>
+
+<link rel="canonical" href="https://seoposi.github.io/test-1-condition.html">
+<meta property="og:url" content="https://seoposi.github.io/test-1-condition.html">
+<meta property="og:site_name" content="한입 테스트">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
+<meta name="twitter:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<link rel="llms-txt" href="llms.txt" type="text/plain" title="LLM 크롤러용 안내 (llms.txt)">
+<link rel="alternate" hreflang="ko" href="https://seoposi.github.io/test-1-condition.html">
+<link rel="alternate" hreflang="en" href="https://seoposi.github.io/en/test-1-condition.html">
+<link rel="alternate" hreflang="x-default" href="https://seoposi.github.io/test-1-condition.html">
+<!-- GA4(Google Analytics 4) — 측정 ID는 아래 GA4_MEASUREMENT_ID 한 줄만 교체하면 됩니다. 교체 방법: DEPLOY_README.md -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0XLJ4YXY4J');
+window.GA4_MEASUREMENT_ID = "G-0XLJ4YXY4J";
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+(function () {
+  var id = window.GA4_MEASUREMENT_ID;
+  if (!id || /^G-X+$/.test(id)) return; /* placeholder guard (G-XXXX... = off) */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", id, { anonymize_ip: true });
+})();
 </script>
 </head>
-<body id="top">
+<body id="top" data-page-id="test-1-condition">
 <a class="skip-link" href="#main">본문 바로가기</a>
 
 <header class="site-header">
@@ -1375,13 +1402,14 @@ const btnShareImage = $("btn-share-image");
 const tplAffiliate = $("tpl-affiliate-card");
 
 function isPlaceholderUrl(url) {
-  return !url || !/^https?:\/\//i.test(url) || /PLACEHOLDER/i.test(url);
+  return !url || !/^https?:\/\//i.test(url);
 }
 
 function finishQuiz() {
   state.result = computeResult(state.answers);
   renderResult(state.result);
   showScreen("result");
+  if (window.seoposiTrack) window.seoposiTrack("test_result_view", { test_id: "test-1-condition", test_type: String(state.result.typeId || state.result.type || "") });
 }
 
 function renderResult(result) {
@@ -2069,6 +2097,41 @@ window.__SNACK__ = {
     return { current: state.current, answers: state.answers.slice(), result: state.result };
   }
 };
+</script>
+<!-- 공통 이벤트 계측: 제휴 클릭(affiliate_click) + 결과 노출 이벤트(test_result_view / tool_result_view). 인라인·외부 라이브러리 없음 -->
+<script>
+(function () {
+  var PAGE_ID = document.body.getAttribute("data-page-id") || location.pathname;
+  var PARTNERS = { "link.coupang.com": "coupang", "coupang.com": "coupang", "amazon.com": "amazon", "gumroad.com": "gumroad", "jaein-note.tistory.com": "guide" };
+  function partnerOf(host) {
+    host = (host || "").toLowerCase();
+    for (var k in PARTNERS) {
+      if (host === k || host.slice(-(k.length + 1)) === "." + k || (k === "amazon.com" && /^amazon\.[a-z.]+$/.test(host))) return PARTNERS[k];
+    }
+    return "";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    var partner = partnerOf(u.hostname);
+    if (!partner) return;
+    var holder = a.closest ? a.closest("[data-affiliate-slot],[data-affiliate-key],[data-affiliate-card]") : null;
+    var slot = a.getAttribute("data-affiliate-slot") || (holder && (holder.getAttribute("data-affiliate-slot") || holder.getAttribute("data-affiliate-key") || holder.getAttribute("data-affiliate-card"))) || a.getAttribute("data-affiliate-key") || "";
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", { page_id: PAGE_ID, slot_id: slot, partner: partner, link_domain: u.hostname, link_url: u.href, transport_type: "beacon" });
+    }
+  }, true);
+  window.seoposiPageId = PAGE_ID;
+  window.seoposiTrack = function (name, params) {
+    params = params || {};
+    if (!params.page_id) params.page_id = PAGE_ID;
+    params.transport_type = "beacon";
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  };
+})();
 </script>
 </body>
 </html>

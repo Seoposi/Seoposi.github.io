@@ -1,3 +1,5 @@
+# 한입 테스트 (seoposi.github.io) robots.txt
+# 검색엔진 및 AI 검색·크롤러 전체 허용. 사이트맵은 27개 정규 URL만 수록합니다.
 User-agent: *
 Allow: /
 

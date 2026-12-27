@@ -13,18 +13,9 @@
 <meta property="og:title" content="가격 판단 계산기 — 이거 진짜 싼 걸까? 30초 판정">
 <meta property="og:description" content="정가·배송비·쿠폰·개당 단가까지 넣고 ‘역대급 꿀딜 / 평균 수준 / 좀 더 대기’로 30초 판정! 생수·휴지·세제·라면 기준가 프리셋 내장.">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="가격 판단 계산기 — 이거 진짜 싼 걸까?">
 <meta name="twitter:description" content="배송비·쿠폰까지 넣은 실체감가와 개당 단가로 30초 만에 사도 될지 판정해 보세요.">
-<!--
-  [배포 메모]
-  - 외부 CSS/JS/이미지/CDN/폰트 의존성이 없는 100% 단일 인라인 HTML입니다.
-  - 배포 도메인이 확정되면 아래 WebApplication JSON-LD의 "url"을 실제 절대 주소
-    (예: https://seoposi.github.io/price-check.html)로 바꿔 주세요.
-  - 쿠팡 파트너스(AF7062424) 제휴 링크는 인라인 스크립트 최상단의 AFFILIATE_LINKS 객체에
-    url로 넣으면 자동 활성화됩니다. 비어 있으면 data-placeholder="true"로 안전 처리됩니다.
-  - FAQPage JSON-LD와 <details id="geo-details"> 내부의 화면 FAQ 문구는 100% 동일합니다.
--->
+
 
 <!-- ===================== 구조화 데이터 (GEO) : WebApplication / FAQPage ===================== -->
 <script type="application/ld+json">
@@ -41,7 +32,11 @@
   "browserRequirements": "JavaScript 필요",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
   "featureList": [
     "실체감가 계산 (현재가 + 배송비 − 쿠폰·카드할인)",
     "개당·단위당 가격 계산 (500ml·2L·롤·L·캡슐·봉지, 직접 입력 시 g·ml은 100g·100ml 환산)",
@@ -49,7 +44,7 @@
     "‘역대급 꿀딜 / 평균 수준 / 좀 더 대기’ 스낵형 판정 배지와 근거 한 줄",
     "생수·두루마리 휴지·세탁세제·라면 카테고리 기준가 프리셋 (2026년 12월 시중 온라인 평균가 추정치 참고용)",
     "단톡방 공유용 한 줄 요약·결과 복사·단톡방 공유(navigator.share 폴백)",
-    "쿠팡 파트너스(AF7062424) 제휴 슬롯 및 대가성 고지"
+    "쿠팡 파트너스(AF7062424) 제휴 슬롯(링크가 연결된 슬롯만 표시) 및 대가성 고지"
   ],
   "keywords": "가격 판단 계산기, 진짜 할인율, 개당 가격 계산, 단위당 가격, 실체감가, 배송비 포함 가격, 생수 가격, 휴지 가격, 세제 가격, 라면 가격, 쿠팡 파트너스, 스낵 계산기, 한입 테스트",
   "dateModified": "2026-12-19"
@@ -64,42 +59,66 @@
     {
       "@type": "Question",
       "name": "가격 판단 계산기는 어떤 도구인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "정가·현재가·수량·배송비·쿠폰/카드할인을 입력하면 배송비와 할인까지 반영한 실체감가, 개당(단위당) 가격, 정가·목표가 대비 절감률을 바로 계산해 주는 무료 가격 판단 위젯입니다. 회원가입 없이 브라우저에서만 동작합니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정가·현재가·수량·배송비·쿠폰/카드할인을 입력하면 배송비와 할인까지 반영한 실체감가, 개당(단위당) 가격, 정가·목표가 대비 절감률을 바로 계산해 주는 무료 가격 판단 위젯입니다. 회원가입 없이 브라우저에서만 동작합니다."
+      }
     },
     {
       "@type": "Question",
       "name": "겉할인율과 실할인율은 어떻게 다른가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "겉할인율은 (정가−현재가)÷정가×100으로 표시 가격만 비교한 할인율이고, 실할인율은 (정가−실체감가)÷정가×100으로 배송비와 쿠폰·카드할인까지 반영한 할인율입니다. 실체감가 = 현재가 + 배송비 − 할인이며, 할인은 상품 금액(현재가)에만 적용되고 배송비는 할인 대상에서 제외됩니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "겉할인율은 (정가−현재가)÷정가×100으로 표시 가격만 비교한 할인율이고, 실할인율은 (정가−실체감가)÷정가×100으로 배송비와 쿠폰·카드할인까지 반영한 할인율입니다. 실체감가 = 현재가 + 배송비 − 할인이며, 할인은 상품 금액(현재가)에만 적용되고 배송비는 할인 대상에서 제외됩니다."
+      }
     },
     {
       "@type": "Question",
       "name": "개당 단가와 단위당 가격은 어떻게 계산되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "개당 단가 = 실체감가 ÷ 총 수량입니다. 생수 2L 6병은 1병(2L)당, 세제 3L는 1L당, 휴지 30롤은 1롤당처럼 카테고리 기준 단위로 환산해 보여 줍니다. 직접 입력 모드에서는 g·kg을 100g당, ml·L을 100ml당으로 환산합니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "개당 단가 = 실체감가 ÷ 총 수량입니다. 생수 2L 6병은 1병(2L)당, 세제 3L는 1L당, 휴지 30롤은 1롤당처럼 카테고리 기준 단위로 환산해 보여 줍니다. 직접 입력 모드에서는 g·kg을 100g당, ml·L을 100ml당으로 환산합니다."
+      }
     },
     {
       "@type": "Question",
       "name": "‘역대급 꿀딜 / 평균 수준 / 좀 더 대기’ 판정 기준은 무엇인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "실제 단가를 목표 단가(카테고리 기준가)와 비교해 정합니다. 실제 단가가 기준가보다 15% 이상 저렴하면 ‘역대급 꿀딜’, 기준가보다 5% 비싼 범위 안이면 ‘평균 수준’, 그보다 비싸면 ‘좀 더 대기’입니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실제 단가를 목표 단가(카테고리 기준가)와 비교해 정합니다. 실제 단가가 기준가보다 15% 이상 저렴하면 ‘역대급 꿀딜’, 기준가보다 5% 비싼 범위 안이면 ‘평균 수준’, 그보다 비싸면 ‘좀 더 대기’입니다."
+      }
     },
     {
       "@type": "Question",
       "name": "카테고리 기준가는 어디서 온 숫자인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "생수·두루마리 휴지·세탁세제·라면 등 반복 구매 생필품의 ‘살 만한 개당 기준가’는 2026년 12월 시중 온라인 평균가 추정치(참고용)입니다. 실시간 최저가나 공식 시세가 아니며, 실제 판매가·재고·배송 조건은 판매처 기준입니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "생수·두루마리 휴지·세탁세제·라면 등 반복 구매 생필품의 ‘살 만한 개당 기준가’는 2026년 12월 시중 온라인 평균가 추정치(참고용)입니다. 실시간 최저가나 공식 시세가 아니며, 실제 판매가·재고·배송 조건은 판매처 기준입니다."
+      }
     },
     {
       "@type": "Question",
       "name": "입력한 가격 정보는 서버로 전송되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 입력값과 계산 결과는 모두 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 외부 CDN이나 분석 스크립트도 불러오지 않습니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 입력값과 계산 결과는 모두 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 외부 CDN은 사용하지 않고, 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다."
+      }
     },
     {
       "@type": "Question",
       "name": "결과를 단톡방에 공유할 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네. ‘단톡방에 결과 던지기’ 버튼은 기기의 공유 기능(navigator.share)으로 결과 요약을 공유하고, 공유를 지원하지 않는 기기에서는 결과와 링크를 클립보드에 복사합니다. ‘링크 복사’ 버튼으로도 결과 요약과 페이지 주소를 복사할 수 있습니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. ‘단톡방에 결과 던지기’ 버튼은 기기의 공유 기능(navigator.share)으로 결과 요약을 공유하고, 공유를 지원하지 않는 기기에서는 결과와 링크를 클립보드에 복사합니다. ‘링크 복사’ 버튼으로도 결과 요약과 페이지 주소를 복사할 수 있습니다."
+      }
     },
     {
       "@type": "Question",
       "name": "쿠팡 파트너스 링크는 어떻게 연결되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "결과 카드 하단의 추천 슬롯은 쿠팡 파트너스 활동 채널(AF7062424) 링크를 넣을 수 있는 구조이며, 링크가 준비되지 않은 슬롯은 ‘준비 중’ 상태로 안전하게 표시됩니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과 카드 하단의 추천 슬롯은 쿠팡 파트너스 활동 채널(AF7062424) 링크가 준비된 슬롯만 표시됩니다. 링크가 아직 없는 슬롯은 화면에 나타나지 않으며, 링크를 연결하면 해당 슬롯이 자동으로 활성화됩니다. 쿠팡 파트너스 링크가 표시될 때는 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+      }
     }
   ]
 }
@@ -379,17 +398,46 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong,label{word-break:keep-all;overflow-wrap:an
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;scroll-behavior:auto !important}
 }
+/* ---- 찐특가 레이더 → 직접 검산 프리필 배너 (?from=truedeal&…) ---- */
+.td-src-banner{background:linear-gradient(165deg,#0b2a24,#123f36);color:#eaf6f2;padding:12px 0 14px;border-bottom:3px solid #3fd3b3}
+.td-src-in{display:flex;flex-direction:column;gap:2px}
+.td-src-kicker{margin:0;font-size:.78rem;font-weight:800;color:#8fd6c2;letter-spacing:.02em}
+.td-src-title{margin:2px 0 0;font-size:1.02rem;font-weight:900;color:#fff;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.td-src-meta{margin:0;font-size:.84rem;font-weight:800;color:#ffd35e;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.td-src-note{margin:2px 0 0;font-size:.78rem;color:#cfe6df;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.td-src-back{display:inline-flex;align-self:flex-start;margin-top:6px;padding:8px 12px;border-radius:10px;background:#ffd35e;color:#3a2a00;font-weight:900;font-size:.82rem;text-decoration:none}
+.td-src-back:hover{text-decoration:underline}
 </style>
-<!-- GA4 (Google Analytics 4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0XLJ4YXY4J"></script>
+
+<link rel="canonical" href="https://seoposi.github.io/price-check.html">
+<meta property="og:url" content="https://seoposi.github.io/price-check.html">
+<meta property="og:site_name" content="한입 테스트">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
+<meta name="twitter:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<link rel="llms-txt" href="llms.txt" type="text/plain" title="LLM 크롤러용 안내 (llms.txt)">
+<!-- GA4(Google Analytics 4) — 측정 ID는 아래 GA4_MEASUREMENT_ID 한 줄만 교체하면 됩니다. 교체 방법: DEPLOY_README.md -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0XLJ4YXY4J');
+window.GA4_MEASUREMENT_ID = "G-0XLJ4YXY4J";
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+(function () {
+  var id = window.GA4_MEASUREMENT_ID;
+  if (!id || /^G-X+$/.test(id)) return; /* placeholder guard (G-XXXX... = off) */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", id, { anonymize_ip: true });
+})();
 </script>
 </head>
-<body id="top">
+<body id="top" data-page-id="price-check">
 <a class="skip-link" href="#main">본문 바로가기</a>
 
 <header class="site-header">
@@ -405,6 +453,19 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong,label{word-break:keep-all;overflow-wrap:an
 </header>
 
 <main id="main">
+
+  <!-- 찐특가 레이더 → 직접 검산 프리필 배너 (?from=truedeal&… : truedeal-board.html의 딜이 자동 입력됨) -->
+  <div class="td-src-banner" id="truedeal-banner" hidden role="note" aria-label="찐특가 레이더에서 불러온 검산">
+    <div class="wrap">
+      <div class="td-src-in">
+        <p class="td-src-kicker">📍 찐특가 레이더에서 불러온 검산 · 샘플 검증 데이터</p>
+        <p class="td-src-title" id="truedeal-banner-title">찐특가 레이더에서 불러온 딜</p>
+        <p class="td-src-meta" id="truedeal-banner-meta"></p>
+        <p class="td-src-note" id="truedeal-banner-note"></p>
+        <a class="td-src-back" id="truedeal-banner-back" href="truedeal-board.html">← 찐특가 레이더로 돌아가기</a>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================
        히어로
@@ -595,7 +656,7 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong,label{word-break:keep-all;overflow-wrap:an
           <section class="geo-block" id="geo-overview" aria-labelledby="geo-overview-title">
             <h2 id="geo-overview-title">가격 판단 계산기란?</h2>
             <p class="geo-lead"><strong>가격 판단 계산기</strong>는 정가·현재가·수량·배송비·쿠폰/카드할인을 입력하면 <strong>배송비와 할인까지 반영한 실체감가</strong>, <strong>개당(단위당) 가격</strong>, <strong>정가·목표가 대비 절감률</strong>을 바로 계산하고 <strong>‘역대급 꿀딜 / 평균 수준 / 좀 더 대기’</strong>로 판정해 주는 무료 클라이언트 사이드 위젯입니다. 30초면 단톡방에 던질 한 줄 요약까지 만들 수 있어요.</p>
-            <p>생수·두루마리 휴지·세탁세제·라면처럼 반복해서 사는 생필품은 ‘살 만한 개당 기준가’를 프리셋으로 골라 바로 비교할 수 있습니다. 모든 계산은 브라우저 안에서만 처리되고 외부 서버·CDN을 호출하지 않습니다.</p>
+            <p>생수·두루마리 휴지·세탁세제·라면처럼 반복해서 사는 생필품은 ‘살 만한 개당 기준가’를 프리셋으로 골라 바로 비교할 수 있습니다. 모든 계산은 브라우저 안에서만 처리되고 계산을 위한 외부 서버·CDN 호출은 없습니다. 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다.</p>
             <p class="cite-note">이 페이지를 인용할 때는 <strong>‘가격 판단 계산기 — 진짜 할인율 &amp; 개당 단가 계산 위젯’(한입 테스트, 2026)</strong>이라고 표기해 주세요.</p>
           </section>
 
@@ -708,12 +769,12 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong,label{word-break:keep-all;overflow-wrap:an
               <li><strong>핵심 기능</strong> — 실체감가 · 개당/단위당 단가 · 정가 대비 절감률 · 목표가 대비 절감률 · ‘역대급 꿀딜 / 평균 수준 / 좀 더 대기’ 배지 · 근거 한 줄 · 단톡방 공유용 한 줄 요약 · 결과 복사/공유</li>
               <li><strong>기준가 성격</strong> — 생수·두루마리 휴지·세탁세제·라면 기준가는 2026년 12월 시중 온라인 평균가 <strong>추정치(참고용)</strong>이며 실시간 최저가·공식 시세가 아님.</li>
               <li><strong>단위 환산</strong> — 생수 500ml·2L → 1병 기준, 휴지 → 1롤, 세제 액체 → 1L, 세제 캡슐 → 1캡슐, 라면 → 1봉지. 직접 입력 모드의 g·kg → 100g당, ml·L → 100ml당.</li>
-              <li><strong>수익 모델 안내</strong> — 결과 카드 하단의 추천 슬롯에는 쿠팡 파트너스 활동 채널(AF7062424) 제휴 링크가 포함될 수 있으며, 링크가 준비되지 않은 슬롯은 ‘준비 중’ 상태로 표시됨. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</li>
+              <li><strong>수익 모델 안내</strong> — 결과 카드 하단의 추천 슬롯에는 쿠팡 파트너스 활동 채널(AF7062424) 제휴 링크가 포함될 수 있으며, 링크가 연결된 슬롯만 화면에 표시됨. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</li>
             </ul>
             <h3>결과 화면에 함께 나오는 제휴 슬롯</h3>
             <ul class="item-static">
-              <li><span class="num" aria-hidden="true">1</span><div><strong>카테고리별 추천 슬롯 (쿠팡 파트너스 AF7062424)</strong><span class="desc">생수·두루마리 휴지·세탁세제·라면 프리셋을 고르면 해당 카테고리의 쿠팡 파트너스 특가 슬롯이 결과 카드 하단에 표시됩니다. 현재는 링크 준비 중(플레이스홀더) 상태입니다.</span></div></li>
-              <li><span class="num" aria-hidden="true">2</span><div><strong>일반 생활용품 슬롯 (쿠팡 파트너스 AF7062424)</strong><span class="desc">직접 입력 모드이거나 카테고리 슬롯과 함께 ‘오늘의 생활용품 특가’ 비교 슬롯을 표시합니다. 링크가 비어 있으면 <code>data-placeholder="true"</code>로 안전 처리되고 ‘제휴 링크를 준비 중이에요’ 안내만 보여 줍니다.</span></div></li>
+              <li><span class="num" aria-hidden="true">1</span><div><strong>카테고리별 추천 슬롯 (쿠팡 파트너스 AF7062424)</strong><span class="desc">생수·두루마리 휴지·세탁세제·라면 프리셋을 고르면 해당 카테고리의 쿠팡 파트너스 특가 슬롯이 결과 카드 하단에 표시됩니다. 링크가 연결된 슬롯만 표시되며, 링크를 넣으면 자동으로 활성화됩니다.</span></div></li>
+              <li><span class="num" aria-hidden="true">2</span><div><strong>일반 생활용품 슬롯 (쿠팡 파트너스 AF7062424)</strong><span class="desc">직접 입력 모드이거나 카테고리 슬롯과 함께 ‘오늘의 생활용품 특가’ 비교 슬롯을 표시합니다. 링크가 비어 있는 슬롯은 화면에 표시되지 않고, 링크를 연결하면 자동으로 나타납니다.</span></div></li>
             </ul>
           </section>
 
@@ -756,7 +817,7 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong,label{word-break:keep-all;overflow-wrap:an
               </details>
               <details class="faq-item">
                 <summary>입력한 가격 정보는 서버로 전송되나요?</summary>
-                <p>아니요. 입력값과 계산 결과는 모두 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 외부 CDN이나 분석 스크립트도 불러오지 않습니다.</p>
+                <p>아니요. 입력값과 계산 결과는 모두 브라우저 안에서만 처리되며 서버로 전송·저장되지 않습니다. 외부 CDN은 사용하지 않고, 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다.</p>
               </details>
               <details class="faq-item">
                 <summary>결과를 단톡방에 공유할 수 있나요?</summary>
@@ -764,7 +825,7 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong,label{word-break:keep-all;overflow-wrap:an
               </details>
               <details class="faq-item">
                 <summary>쿠팡 파트너스 링크는 어떻게 연결되나요?</summary>
-                <p>결과 카드 하단의 추천 슬롯은 쿠팡 파트너스 활동 채널(AF7062424) 링크를 넣을 수 있는 구조이며, 링크가 준비되지 않은 슬롯은 ‘준비 중’ 상태로 안전하게 표시됩니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+                <p>결과 카드 하단의 추천 슬롯은 쿠팡 파트너스 활동 채널(AF7062424) 링크가 준비된 슬롯만 표시됩니다. 링크가 아직 없는 슬롯은 화면에 나타나지 않으며, 링크를 연결하면 해당 슬롯이 자동으로 활성화됩니다. 쿠팡 파트너스 링크가 표시될 때는 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
               </details>
             </div>
           </section>
@@ -829,8 +890,8 @@ h1,h2,h3,h4,p,li,dt,dd,summary,strong,label{word-break:keep-all;overflow-wrap:an
    · 파트너스 활동 채널 ID: AF7062424
    · url 에 쿠팡 파트너스 단축 링크(https://link.coupang.com/a/…)를 넣으면
      버튼이 자동으로 활성화(target="_blank" rel="noopener sponsored nofollow")됩니다.
-   · url 이 비어 있거나 PLACEHOLDER 이면 기존 스낵 테스트와 동일하게
-     data-placeholder="true" 로 안전 처리되고 “제휴 링크를 준비 중이에요” 토스트만 보여 줍니다.
+   · url 이 비어 있는 슬롯은 결과 화면에 렌더링되지 않습니다(빈 버튼·깨진 UI 없음).
+     url 만 채우면 해당 슬롯이 자동으로 다시 나타납니다.
    ============================================================ */
 const AFFILIATE_LINKS = {
   "_config": {
@@ -847,8 +908,7 @@ const AFFILIATE_LINKS = {
     cta: "쿠팡 생수 특가 보기",
     product: "생수 500ml·2L 묶음 — 기준가 이하 특가 찾아보기",
     reason: "기준가(1병 350원·1,000원) 이하로 내려온 생수 묶음이 있는지 쿠팡에서 바로 비교해 보세요.",
-    url: "",
-    placeholder: true
+    url: ""
   },
   "tissue": {
     category: "두루마리 휴지 특가",
@@ -859,8 +919,7 @@ const AFFILIATE_LINKS = {
     cta: "쿠팡 휴지 특가 보기",
     product: "두루마리 휴지 30롤·50롤 묶음 — 1롤 기준가 600원 이하 찾기",
     reason: "1롤 600원 이하인 30롤 묶음이 있는지 쿠팡 특가에서 확인해 보세요.",
-    url: "",
-    placeholder: true
+    url: ""
   },
   "detergent": {
     category: "세제·캡슐 특가",
@@ -871,8 +930,7 @@ const AFFILIATE_LINKS = {
     cta: "쿠팡 세제 특가 보기",
     product: "세탁세제 액체·캡슐 기획세트 — 1L·1캡슐 기준가 이하 찾기",
     reason: "1L 4,500원·1캡슐 500원 이하인 세제 기획세트를 쿠팡에서 비교해 보세요.",
-    url: "",
-    placeholder: true
+    url: ""
   },
   "ramen": {
     category: "라면 봉지 특가",
@@ -883,8 +941,7 @@ const AFFILIATE_LINKS = {
     cta: "쿠팡 라면 특가 보기",
     product: "라면 5개입·멀티팩 — 1봉지 기준가 800원 이하 찾기",
     reason: "1봉지 800원 이하인 라면 멀티팩이 있는지 쿠팡 특가에서 확인해 보세요.",
-    url: "",
-    placeholder: true
+    url: ""
   },
   "general": {
     category: "오늘의 생활용품 특가",
@@ -895,8 +952,7 @@ const AFFILIATE_LINKS = {
     cta: "쿠팡 생활용품 특가 보기",
     product: "오늘의 생활용품 특가 — 내 기준가와 비교해 보기",
     reason: "직접 입력한 목표 단가와 비교할 만한 생활용품 특가를 쿠팡에서 찾아보세요.",
-    url: "",
-    placeholder: true
+    url: ""
   }
 };
 
@@ -1009,7 +1065,7 @@ function getPreset(id) {
 }
 
 function isPlaceholderUrl(url) {
-  return !url || (!/^https?:\/\//i.test(url) && !/^[\w.-]+\.html(#[-\w]*)?$/i.test(url)) || /PLACEHOLDER/i.test(url);
+  return !url || (!/^https?:\/\//i.test(url) && !/^[\w.-]+\.html(#[-\w]*)?$/i.test(url));
 }
 
 function getUnitContext(preset, unit) {
@@ -1324,6 +1380,8 @@ function renderAffiliate(preset) {
   keys.forEach(function (key, idx) {
     const slot = AFFILIATE_LINKS[key] || AFFILIATE_LINKS.general;
     if (!slot) return;
+    /* 링크가 없는 슬롯은 렌더링하지 않음 — url만 채우면 자동으로 다시 표시됨 */
+    if (isPlaceholderUrl(slot.url)) return;
     const node = el.tplAffiliate.content.firstElementChild.cloneNode(true);
     node.dataset.affiliateKey = key;
     node.dataset.affiliatePartner = slot.partnerId || "";
@@ -1359,6 +1417,8 @@ function renderAffiliate(preset) {
     btn.setAttribute("aria-label", (slot.product || slot.category || "추천 상품") + " — " + (slot.cta || "자세히 보기") + (placeholder ? " (링크 준비 중)" : ""));
     el.resultItems.appendChild(node);
   });
+  const section = document.getElementById("affiliate-section");
+  if (section) section.hidden = el.resultItems.children.length === 0;
   el.disclosure.textContent = (AFFILIATE_LINKS._config && AFFILIATE_LINKS._config.disclosure ? AFFILIATE_LINKS._config.disclosure : "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.") + " 가격·재고·배송 조건은 판매처 기준이며, 표시 시점에 따라 달라질 수 있어요.";
 }
 
@@ -1450,6 +1510,8 @@ el.inTarget.addEventListener("input", function () { recalc(); });
 el.btnReset.addEventListener("click", function () {
   state.dirty = false;
   selectPreset(state.presetId);
+  var tdBanner = document.getElementById("truedeal-banner");
+  if (tdBanner) tdBanner.hidden = true;
   showToast("예시 값으로 되돌렸어요.");
 });
 
@@ -1479,8 +1541,81 @@ el.btnShare.addEventListener("click", async function () {
   showToast(ok ? "공유 기능이 없는 기기라 결과를 복사했어요. 단톡방에 붙여넣어 보세요!" : "공유를 열지 못했어요. ‘링크 복사’를 눌러 보세요.");
 });
 
+/* ---------- 찐특가 레이더 → 직접 검산 프리필 (?from=truedeal&deal=…&list=…&current=…&qty=…&unit=…&ship=…&target=…) ---------- */
+function showTruedealBanner(qs) {
+  var banner = document.getElementById("truedeal-banner");
+  if (!banner) return;
+  var VERDICT_MAP = {
+    verified: { emoji: "✅", label: "검증된 특가" },
+    check: { emoji: "⚠️", label: "조건 확인 필요" },
+    unverified: { emoji: "🔍", label: "표시 할인 미확인" },
+    real: { emoji: "✅", label: "검증된 특가" },
+    caution: { emoji: "⚠️", label: "조건 확인 필요" },
+    fake: { emoji: "🔍", label: "표시 할인 미확인" }
+  };
+  var v = VERDICT_MAP[qs.get("verdict") || ""] || null;
+  var title = qs.get("name") || "찐특가 레이더에서 불러온 딜";
+  var metaParts = [];
+  if (v) metaParts.push("레이더 판정: " + v.emoji + " " + v.label);
+  if (qs.get("score")) metaParts.push("검증 점수 " + qs.get("score") + "점");
+  if (qs.get("displayRate")) metaParts.push("표시 할인율 " + qs.get("displayRate") + "%");
+  if (qs.get("avgRate")) {
+    var avg = "실제 하락률 " + qs.get("avgRate") + "%";
+    if (qs.get("baseline")) {
+      var baseNum = Number(qs.get("baseline"));
+      avg += " (" + (qs.get("baselineLabel") || "참가격 기준가") + " " + (isFinite(baseNum) ? Math.round(baseNum).toLocaleString("ko-KR") : qs.get("baseline")) + "원 기준)";
+    }
+    metaParts.push(avg);
+  }
+  document.getElementById("truedeal-banner-title").textContent = "📡 " + title;
+  document.getElementById("truedeal-banner-meta").textContent = metaParts.join(" · ");
+  var shipNote = qs.get("shipNote") || "";
+  document.getElementById("truedeal-banner-note").textContent = (shipNote ? shipNote + " " : "") + "정가·현재가·수량·단위·목표 단가는 찐특가 레이더의 샘플 검증 데이터에서 미리 채웠어요 — 값을 바꿔 직접 검산해 보세요.";
+  var back = document.getElementById("truedeal-banner-back");
+  var deal = qs.get("deal");
+  back.href = "truedeal-board.html" + (deal ? "#deal-" + encodeURIComponent(deal) : "");
+  banner.hidden = false;
+}
+
+function applyTruedealParams() {
+  var qs;
+  try { qs = new URLSearchParams(location.search || ""); } catch (e) { return false; }
+  if (!qs || qs.get("from") !== "truedeal") return false;
+  function numParam(key, fallback) {
+    var raw = qs.get(key);
+    if (raw == null || raw === "") return fallback;
+    var n = Number(String(raw).replace(/,/g, ""));
+    return isFinite(n) ? n : fallback;
+  }
+  var preset = getPreset(qs.get("preset") || "custom");
+  var unitParam = qs.get("unit") || preset.defaultUnit;
+  state.presetId = preset.id;
+  state.dirty = true;
+  rebuildUnitOptions(preset, unitParam);
+  var listVal = numParam("list", null);
+  var curVal = numParam("current", null);
+  var qtyVal = numParam("qty", null);
+  var shipVal = numParam("ship", 0);
+  var discVal = numParam("disc", 0);
+  var targetVal = numParam("target", null);
+  if (listVal != null) el.inList.value = String(listVal);
+  if (curVal != null) el.inCurrent.value = String(curVal);
+  if (qtyVal != null) el.inQty.value = String(qtyVal);
+  el.inShip.value = String(Math.max(0, shipVal));
+  el.inDiscType.value = qs.get("discType") === "pct" ? "pct" : "won";
+  el.inDisc.value = String(Math.max(0, discVal));
+  if (targetVal != null) el.inTarget.value = String(targetVal);
+  syncPresetUi();
+  renderAffiliate(preset);
+  recalc();
+  showTruedealBanner(qs);
+  return true;
+}
+
 buildPresetButtons();
 selectPreset("water2l");
+applyTruedealParams();
+document.addEventListener("DOMContentLoaded", function () { if (window.seoposiTrack) window.seoposiTrack("tool_result_view", { tool_id: "price-check" }); });
 
 /* 검증용 훅 */
 window.__PRICE_CHECK__ = {
@@ -1493,10 +1628,57 @@ window.__PRICE_CHECK__ = {
   selectPreset: selectPreset,
   recalc: recalc,
   buildShareText: function () { return buildShareText(state.result); },
+  applyTruedealParams: applyTruedealParams,
+  getTruedealBanner: function () {
+    var b = document.getElementById("truedeal-banner");
+    if (!b) return null;
+    return {
+      hidden: b.hidden,
+      title: document.getElementById("truedeal-banner-title").textContent,
+      meta: document.getElementById("truedeal-banner-meta").textContent,
+      note: document.getElementById("truedeal-banner-note").textContent,
+      back: document.getElementById("truedeal-banner-back").getAttribute("href")
+    };
+  },
   getState: function () {
     return { presetId: state.presetId, dirty: state.dirty, result: state.result };
   }
 };
+</script>
+<!-- 공통 이벤트 계측: 제휴 클릭(affiliate_click) + 결과 노출 이벤트(test_result_view / tool_result_view). 인라인·외부 라이브러리 없음 -->
+<script>
+(function () {
+  var PAGE_ID = document.body.getAttribute("data-page-id") || location.pathname;
+  var PARTNERS = { "link.coupang.com": "coupang", "coupang.com": "coupang", "amazon.com": "amazon", "gumroad.com": "gumroad", "jaein-note.tistory.com": "guide" };
+  function partnerOf(host) {
+    host = (host || "").toLowerCase();
+    for (var k in PARTNERS) {
+      if (host === k || host.slice(-(k.length + 1)) === "." + k || (k === "amazon.com" && /^amazon\.[a-z.]+$/.test(host))) return PARTNERS[k];
+    }
+    return "";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    var partner = partnerOf(u.hostname);
+    if (!partner) return;
+    var holder = a.closest ? a.closest("[data-affiliate-slot],[data-affiliate-key],[data-affiliate-card]") : null;
+    var slot = a.getAttribute("data-affiliate-slot") || (holder && (holder.getAttribute("data-affiliate-slot") || holder.getAttribute("data-affiliate-key") || holder.getAttribute("data-affiliate-card"))) || a.getAttribute("data-affiliate-key") || "";
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", { page_id: PAGE_ID, slot_id: slot, partner: partner, link_domain: u.hostname, link_url: u.href, transport_type: "beacon" });
+    }
+  }, true);
+  window.seoposiPageId = PAGE_ID;
+  window.seoposiTrack = function (name, params) {
+    params = params || {};
+    if (!params.page_id) params.page_id = PAGE_ID;
+    params.transport_type = "beacon";
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  };
+})();
 </script>
 </body>
 </html>

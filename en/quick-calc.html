@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rent vs Buy &amp; Renovation ROI Calculator — 30-Second Check</title>
+<meta name="description" content="Free 30-second rent vs buy calculator with HOA and special assessments, plus condo renovation ROI using 2025 Zonda/JLC averages. No sign-up, no email.">
+<meta name="keywords" content="rent vs buy calculator, rent or buy, break-even year, HOA dues, special assessment, PMI, property tax by state, renovation ROI, cost recouped, Zonda Cost vs Value 2025, condo calculator">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fffaf3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rent vs Buy &amp; Renovation ROI Calculator — Three numbers, 30 seconds">
+<meta property="og:description" content="Break-even year, year-1 monthly cost of owning vs renting (with HOA + special assessments), and your horizon net-worth gap. Plus condo renovation ROI. No sign-up.">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Snack Test Club">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rent vs Buy &amp; Renovation ROI Calculator — 30-Second Check">
+<meta name="twitter:description" content="Three numbers in 30 seconds: break-even year, year-1 monthly cost (own vs rent), net-worth gap — with HOA and special assessments.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231fa392'/%3E%3Crect x='14' y='12' width='36' height='40' rx='9' fill='%23fff'/%3E%3Crect x='20' y='18' width='24' height='9' rx='3' fill='%23ffd35e'/%3E%3Cg fill='%231fa392'%3E%3Ccircle cx='24' cy='35' r='2.6'/%3E%3Ccircle cx='32' cy='35' r='2.6'/%3E%3Ccircle cx='40' cy='35' r='2.6'/%3E%3Ccircle cx='24' cy='43' r='2.6'/%3E%3Ccircle cx='32' cy='43' r='2.6'/%3E%3Ccircle cx='40' cy='43' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rent vs Buy & Renovation ROI 30-Second Calculator",
+  "alternateName": "Quick Calc — Snack Test Club",
+  "description": "A free browser-only calculator that shows three numbers in 30 seconds: the year buying gets ahead of renting (break-even), the first-year monthly cost of owning versus renting including HOA dues, property tax, insurance, maintenance and PMI, and the net-worth difference at your horizon. A second mode estimates condo renovation ROI from 2025 Zonda/JLC Cost vs. Value national averages. No sign-up, no email, no lead form.",
+  "url": "https://seoposi.github.io/en/quick-calc.html",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Rent vs buy · Home renovation ROI",
+  "operatingSystem": "Web browser (mobile · desktop)",
+  "browserRequirements": "JavaScript required",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Break-even year (first year the buyer's net worth after selling costs passes the renter's) within a 30-year window",
+    "Year-1 monthly cost of owning vs renting: principal and interest, property tax, insurance, HOA, maintenance reserve and PMI",
+    "Net-worth difference at the chosen horizon (default 7 years)",
+    "HOA dues on by default and rising 3% a year, plus a one-time special assessment field with its year",
+    "Property-tax presets for all 50 states and DC (Tax Foundation 2026, 2024 ACS effective rates)",
+    "PMI applied only under 20% down and released automatically when the loan balance reaches 80% of the price",
+    "30-year fixed rate default 7.15% (Freddie Mac PMMS, Dec 17, 2026) with 15-year option",
+    "Condo renovation ROI mode with 2025 Zonda/JLC Cost vs. Value national-average presets (minor kitchen 112.9%, bath, roofing and more)",
+    "3-number share card: 1200x630 PNG download, text copy and a URL that reproduces the same numbers"
+  ],
+  "keywords": "rent vs buy calculator, rent or buy, break-even year, HOA dues, special assessment, PMI, property tax by state, renovation ROI, cost recouped, Zonda Cost vs Value 2025, condo calculator",
+  "dateModified": "2026-12-19"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this calculator free, and do I need to sign up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is free and there is no sign-up, email or lead form. Every calculation runs in your browser, and nothing you type is sent to a server. The only data collected is anonymous visit statistics through Google Analytics (GA4)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it include HOA dues and special assessments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. HOA dues are a main field, default to $380 a month and are assumed to rise 3% a year. You can also add a one-time special assessment and the year it hits, for example $12,000 in year 4, which is subtracted from the buyer's net worth at the horizon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the break-even year calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We simulate every month for up to 30 years. The buyer pays mortgage principal and interest, property tax, insurance, HOA dues, maintenance and PMI, then sells at the horizon price minus selling costs, the remaining loan balance and any special assessment. The renter invests the down payment, closing costs and any monthly savings at your investment return. The break-even year is the first year the buyer's net worth is at least the renter's. If that never happens within 30 years, we say so."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the 7.15% mortgage rate come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The default is Freddie Mac's Primary Mortgage Market Survey 30-year fixed average for the week of December 17, 2026; the 15-year average that week was 6.55%. It is a national average, so edit the field to the rate you were actually quoted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the renovation ROI numbers come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The presets use 2025 national averages from the Cost vs. Value Report by Zonda and JLC, 38th edition, published September 18, 2025. They cover houses rather than condos specifically, so treat them as a starting point and replace the cost and recoup figures with your own estimates or your agent's comps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I decide whether to buy or apply for a loan based on this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This calculator is an educational estimate and not financial, tax, legal, lending or real estate advice. Defaults are national averages, and rates, taxes, insurance, HOA terms and resale values differ by place and change over time. Talk to a licensed lender, tax professional or real estate advisor before you decide."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Snack Test Club",
+      "item": "https://seoposi.github.io/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Quick Calc — Rent vs Buy & Renovation ROI",
+      "item": "https://seoposi.github.io/en/quick-calc.html"
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   Quick Calc (EN) · inline CSS · no external requests
+   ============================================================ */
+:root{
+  --bg:#fffaf3;--ink:#25222f;--ink-2:#55506a;--ink-3:#6f6a85;--line:#efe5d9;--surface:#fff;
+  --mint:#1fa392;--mint-ink:#0b675d;--mint-soft:#e0f6f1;
+  --coral:#c8472f;--coral-soft:#fdeae5;
+  --lemon:#ffd35e;--lilac:#6a58d8;--lilac-soft:#ece9ff;
+  --radius:24px;
+  --shadow:0 14px 34px rgba(90,70,40,.10),0 2px 6px rgba(90,70,40,.05);
+  --font:"Inter","Segoe UI","Noto Sans","Liberation Sans",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;letter-spacing:-.005em;
+  background:
+    radial-gradient(900px 520px at 102% -6%,#ffe6d2 0%,rgba(255,230,210,0) 60%),
+    radial-gradient(820px 540px at -12% 6%,#d6f5ee 0%,rgba(214,245,238,0) 58%),
+    radial-gradient(760px 500px at 50% 104%,#eae2ff 0%,rgba(234,226,255,0) 60%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+img,svg,canvas{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,p,li,dt,dd,summary{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #25222f;outline-offset:2px;border-radius:10px}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 16px}
+.narrow{max-width:820px}
+.skip-link{position:absolute;left:-999px;top:0;background:#25222f;color:#fff;padding:10px 14px;border-radius:0 0 12px 0;z-index:10}
+.skip-link:focus{left:0}
+
+/* Header */
+.site-header{padding-top:env(safe-area-inset-top)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:6px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:.94rem;letter-spacing:-.02em;white-space:nowrap}
+.brand-mark{width:32px;height:32px;border-radius:11px;background:linear-gradient(140deg,#1fa392,#7fd9c4);color:#fff;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 5px 12px rgba(31,163,146,.28)}
+.brand-mark svg{width:18px;height:18px}
+.home-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:4px;font-size:.76rem;font-weight:800;color:var(--ink-2);text-decoration:none;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--line);white-space:nowrap}
+.home-link:hover{background:#fff}
+
+/* Hero */
+.hero{padding:8px 0 2px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid var(--line);font-size:.7rem;font-weight:850;color:var(--mint-ink);letter-spacing:.01em}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(31,163,146,.2)}
+.hero h1{margin:0;font-size:clamp(1.42rem,6vw,2.2rem);line-height:1.15;font-weight:900;letter-spacing:-.028em}
+.hero h1 .hl{position:relative;display:inline-block;z-index:0}
+.hero h1 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.05em;height:.34em;border-radius:7px;background:linear-gradient(90deg,#ffe08a,#a8eee0);z-index:-1;transform:rotate(-1.1deg)}
+.hero .lead{margin:7px auto 0;max-width:560px;color:var(--ink-2);font-size:.86rem;line-height:1.5}
+.hero .lead b{color:var(--ink);font-weight:850}
+
+/* Mode toggle */
+.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin:12px 0 12px}
+.mode-btn{min-height:46px;border:0;border-radius:13px;background:transparent;font-weight:850;font-size:.93rem;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.mode-btn[aria-pressed="true"]{background:linear-gradient(120deg,#1fa392,#63cfba);color:#fff;box-shadow:0 6px 14px rgba(31,163,146,.3)}
+.mode-btn .tag{font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.28)}
+.mode-btn[aria-pressed="false"] .tag{background:#f3eee7;color:var(--ink-3)}
+
+/* Calculator layout: mobile = results first (30-second rule), desktop = inputs left / results right */
+.calc-layout{display:flex;flex-direction:column;gap:14px}
+.inputs-col{order:2;min-width:0}
+.results-col{order:1;min-width:0}
+@media (min-width:900px){
+  .calc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:16px;align-items:start}
+  .inputs-col{order:1}
+  .results-col{order:2}
+}
+/* Mobile live summary bar (appears after scrolling past the result panel) */
+.mini-bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:16px;background:#25222f;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:15}
+.mini-text{flex:1;min-width:0;font-size:.74rem;font-weight:700;line-height:1.35}
+.mini-text b{color:#ffe08a;font-weight:850}
+.mini-btn{flex:0 0 auto;min-height:44px;padding:8px 12px;border-radius:11px;border:0;background:#5fd2bf;color:#0a3d36;font-weight:850;font-size:.76rem;cursor:pointer}
+@media (min-width:900px){.mini-bar{display:none !important}}
+
+/* Calculator card */
+.calc-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 16px}
+.field + .field{margin-top:12px}
+.field > label,.fld > label{display:block;font-weight:850;font-size:.84rem;margin-bottom:4px}
+.control{display:flex;align-items:center;gap:6px;border:1.5px solid #e3d8cb;border-radius:14px;background:#fffdf9;padding:0 7px 0 12px;min-height:50px;transition:border-color .15s,box-shadow .15s}
+.control:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px rgba(31,163,146,.18)}
+.control input.num{flex:1;min-width:0;width:100%;border:0;background:transparent;font:inherit;font-weight:850;font-size:1.3rem;letter-spacing:-.01em;padding:8px 0;outline:none;font-variant-numeric:tabular-nums}
+.control input.num:disabled{opacity:.45}
+.unit{font-weight:800;color:var(--ink-3);font-size:.92rem;flex:0 0 auto}
+.unit.pre{padding-right:2px}
+.steps{display:flex;gap:4px;flex:0 0 auto}
+.step{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:1.2rem;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent}
+.step:active{transform:scale(.96)}
+.help{margin:4px 0 0;font-size:.72rem;line-height:1.45;color:var(--ink-3)}
+.help b{color:var(--ink-2)}
+.err{margin:4px 0 0;font-size:.76rem;font-weight:750;color:#b3261e}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:44px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.79rem;font-weight:800;color:var(--ink-2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chip[aria-pressed="true"]{background:var(--mint-soft);border-color:#94dbce;color:var(--mint-ink)}
+.chip.alt{background:#fbf7f1}
+input[type="range"]{width:100%;margin:8px 0 0;accent-color:var(--mint);height:28px}
+.two-col{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media (min-width:560px){.two-col{grid-template-columns:1fr 1fr}}
+
+/* Fine-tune */
+.fine{margin-top:14px;border:1px dashed #e0d4c5;border-radius:16px;background:#fffcf7;overflow:hidden}
+.fine > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;font-weight:850;font-size:.85rem;color:var(--ink-2)}
+.fine > summary::-webkit-details-marker{display:none}
+.fine > summary::after{content:"+";font-size:1.3rem;font-weight:500;line-height:1;color:var(--ink-3);transition:transform .2s ease;flex:0 0 auto}
+.fine[open] > summary::after{transform:rotate(45deg)}
+.fine-title{flex:1;min-width:0}
+.fine-count{font-size:.66rem;font-weight:800;color:var(--mint-ink);background:var(--mint-soft);padding:2px 7px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+.fine-grid{display:grid;grid-template-columns:1fr;gap:11px;padding:6px 14px 14px;border-top:1px dashed #eadfd2}
+@media (min-width:600px){.fine-grid{grid-template-columns:1fr 1fr}}
+.fld > label{font-size:.77rem}
+.fld .control{min-height:44px;padding:0 6px 0 10px}
+.fld .control input.num{font-size:1.02rem;padding:6px 0}
+.field select,.fld select{width:100%;min-height:50px;border:1.5px solid #e3d8cb;border-radius:14px;background:#fffdf9;font:inherit;font-weight:750;font-size:.9rem;padding:8px 10px;color:var(--ink)}
+.fld select{min-height:44px;font-size:.86rem}
+.check-label{display:flex;align-items:center;gap:8px;font-weight:750;font-size:.82rem;color:var(--ink-2);cursor:pointer}
+.check-label input{width:20px;height:20px;accent-color:var(--mint);flex:0 0 auto}
+.fld .help{margin-top:3px}
+.fine-foot{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.fine-note{margin:10px 14px 0;font-size:.72rem;color:var(--ink-3)}
+
+/* Result panel */
+.result{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 16px}
+.result-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.result-kicker{font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--mint-ink)}
+.result-date{font-size:.68rem;font-weight:700;color:var(--ink-3)}
+.tiles{display:grid;grid-template-columns:1fr;gap:9px}
+@media (min-width:900px){.tile-val{font-size:1.72rem}.tile-val.long{font-size:1.36rem}}
+.tile{border-radius:18px;padding:11px 13px 12px;border:1px solid var(--line);overflow:hidden}
+.tile-1{background:linear-gradient(140deg,#dff6f0,#f8fffd);border-color:#bfe9df}
+.tile-2{background:linear-gradient(140deg,#fff2c4,#fffdf3);border-color:#f0dfa2}
+.tile-3{background:linear-gradient(140deg,#e9e6ff,#f8f7ff);border-color:#d2ccf5}
+.tile-label{display:block;font-size:.67rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.tile-1 .tile-label{color:var(--mint-ink)}
+.tile-2 .tile-label{color:#7a5603}
+.tile-3 .tile-label{color:#42309f}
+.tile-val{display:block;margin-top:3px;font-size:clamp(1.5rem,6.4vw,2.1rem);line-height:1.12;font-weight:900;letter-spacing:-.022em;font-variant-numeric:tabular-nums}
+.tile-val.long{font-size:clamp(1.28rem,5.4vw,1.72rem)}
+.tile-val .per{font-size:.52em;font-weight:800;color:var(--ink-2);letter-spacing:0}
+.tile-sub{display:block;margin-top:3px;font-size:.79rem;font-weight:650;color:var(--ink-2);line-height:1.4}
+.tile-sub b{font-weight:850;color:var(--ink)}
+.verdict{margin:11px 0 0;padding:11px 13px;border-radius:14px;background:#25222f;color:#fff;font-weight:700;font-size:.87rem;line-height:1.5}
+.verdict b{font-weight:900;color:#ffe08a}
+.chart-wrap{margin-top:11px}
+#gapChart{width:100%;height:auto;border-radius:14px;background:#fbf8f3;border:1px solid var(--line)}
+.chart-note{margin:5px 0 0;font-size:.7rem;color:var(--ink-3);line-height:1.45}
+.breakdown{margin-top:9px;font-size:.8rem}
+.breakdown > summary{cursor:pointer;font-weight:800;color:var(--ink-2);padding:5px 0}
+.bd-list{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 0;padding:0}
+.bd-list li{font-size:.73rem;font-weight:750;padding:4px 8px;border-radius:999px;background:#fbf7f1;border:1px solid var(--line);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bd-list li.total{background:#eefaf6;border-color:#bfe9df;color:var(--mint-ink)}
+.result-disclaimer{margin:10px 0 0;font-size:.72rem;color:var(--ink-3);line-height:1.45}
+.share-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:10px 12px;border-radius:14px;border:1.5px solid #e4d9cc;background:#fff;font-weight:850;font-size:.84rem;cursor:pointer;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.985)}
+.btn-primary{grid-column:1/-1;border-color:transparent;background:linear-gradient(120deg,#1fa392,#49c7b2);color:#fff;box-shadow:0 10px 20px rgba(31,163,146,.26);font-size:.92rem;min-height:52px}
+.card-preview{margin-top:10px;padding:9px;border:1px solid var(--line);border-radius:16px;background:#fbf8f3}
+.card-preview img{width:100%;height:auto;border-radius:11px;border:1px solid #2a3147}
+.card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.card-actions .btn{min-height:44px;font-size:.8rem;flex:1 1 auto}
+
+/* Revenue slot (hidden while empty) */
+.affiliate{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.affiliate h2{margin:0 0 8px;font-size:.95rem;font-weight:900}
+.aff-card{display:block;padding:11px 12px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:#fbf8f3;margin-top:7px}
+.aff-card b{display:block;font-size:.88rem}
+.aff-card span{font-size:.76rem;color:var(--ink-2)}
+.aff-disclosure{margin:9px 0 0;font-size:.7rem;color:var(--ink-3);line-height:1.5}
+
+/* Explainer */
+.explainer{margin-top:26px}
+.explainer h2{margin:26px 0 8px;font-size:1.18rem;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.explainer h2:first-child{margin-top:0}
+.explainer h3{margin:16px 0 6px;font-size:.95rem;font-weight:850}
+.explainer p{margin:8px 0 0;font-size:.9rem;color:var(--ink-2);line-height:1.7}
+.explainer p b,.explainer li b{color:var(--ink);font-weight:850}
+.explainer a{color:#175c9c;font-weight:700;text-underline-offset:3px}
+.explainer ul,.explainer ol{margin:8px 0 0;padding-left:20px;font-size:.89rem;color:var(--ink-2);line-height:1.65}
+.explainer li + li{margin-top:4px}
+.wtab{width:100%;border-collapse:collapse;margin-top:9px;font-size:.8rem;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.wtab th,.wtab td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.wtab th{background:#fbf7f1;font-size:.7rem;font-weight:850;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3)}
+.wtab td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:750;white-space:nowrap}
+.wtab tr:last-child td{border-bottom:0}
+.wtab tr.hl td{background:#eefaf6;font-weight:850}
+.table-scroll{overflow-x:auto}
+.note-box{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fbf7f1;border:1px solid var(--line);font-size:.82rem;color:var(--ink-2);line-height:1.6}
+.faq-list{display:grid;gap:8px;margin-top:8px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.faq-item summary{cursor:pointer;padding:12px 14px;font-weight:850;font-size:.87rem;line-height:1.45}
+.faq-item p{padding:0 14px 13px;margin:0;font-size:.85rem;line-height:1.62}
+.disclosure{margin-top:12px;padding:13px 14px;border-radius:16px;background:#fff4ef;border:1px solid #f5d7ca;font-size:.82rem;line-height:1.62;color:#5b392c}
+.disclosure b{color:#3c2118}
+.sources{margin:8px 0 0;padding-left:18px;font-size:.8rem;line-height:1.6;color:var(--ink-2)}
+.meta-line{margin-top:14px;font-size:.74rem;color:var(--ink-3)}
+.about-box{margin-top:14px;padding:13px 14px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:.83rem;line-height:1.62;color:var(--ink-2)}
+.about-box b{color:var(--ink)}
+
+/* Toast + footer */
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(92vw,420px);padding:11px 16px;border-radius:999px;background:#25222f;color:#fff;font-size:.82rem;font-weight:750;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:20;text-align:center}
+@media (min-width:900px){.toast{bottom:18px}}
+.site-footer{margin-top:34px;padding:22px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--ink-3);font-size:.76rem;line-height:1.65}
+.site-footer strong{color:var(--ink-2);font-weight:800}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.footer-links a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:900px){
+  .hero{padding:16px 0 6px}
+  .calc-card{padding:18px}
+  .result{padding:18px}
+  .explainer p{font-size:.93rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important;scroll-behavior:auto !important}
+}
+</style>
+
+<link rel="canonical" href="https://seoposi.github.io/en/quick-calc.html">
+<meta property="og:url" content="https://seoposi.github.io/en/quick-calc.html">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Snack Test Club — 1-minute snack tests and quick calculators">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
+<meta name="twitter:image:alt" content="Snack Test Club — 1-minute snack tests and quick calculators">
+<link rel="llms-txt" href="../llms.txt" type="text/plain" title="LLM crawler guide (llms.txt)">
+<!-- GA4(Google Analytics 4) — measurement ID is replaced in this one line. See DEPLOY_README.md -->
+<script>
+window.GA4_MEASUREMENT_ID = "G-0XLJ4YXY4J";
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+(function () {
+  var id = window.GA4_MEASUREMENT_ID;
+  if (!id || /^G-X+$/.test(id)) return; /* placeholder guard (G-XXXX... = off) */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", id, { anonymize_ip: true });
+})();
+</script>
+</head>
+<body id="top" data-page-id="en-quick-calc">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Snack Test Club home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7h7"/><path d="M8.5 12h1M12 12h1M15.5 12h.01M8.5 16h1M12 16h1M15.5 16h.01"/></svg></span>
+      Quick Calc
+    </a>
+    <a class="home-link" href="index.html">← Snack Test Club</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap narrow">
+      <p class="eyebrow"><i aria-hidden="true"></i>30-second money check · No sign-up</p>
+      <h1 id="hero-title">Rent vs Buy — or will a <span class="hl">$30k renovation</span> pay off? <span class="hl">Three numbers, 30 seconds.</span></h1>
+      <p class="lead">No sign-up. No email. No lead form. Everything runs in your browser. <b>HOA and special assessments included.</b></p>
+    </div>
+  </section>
+
+  <!-- ============================ CALCULATOR ============================ -->
+  <section class="calc" aria-label="Calculator">
+    <div class="wrap narrow">
+
+      <div class="mode-toggle" role="group" aria-label="Choose a calculator mode">
+        <button type="button" class="mode-btn" id="modeRb" data-mode="rb" aria-pressed="true">Rent vs Buy <span class="tag">A</span></button>
+        <button type="button" class="mode-btn" id="modeRn" data-mode="rn" aria-pressed="false">Renovation ROI <span class="tag">B</span></button>
+      </div>
+
+      <noscript>
+        <div class="note-box" style="margin:0 0 14px">
+          <b>This calculator needs JavaScript.</b> The numbers are computed in your browser, so they cannot appear without it. The method: break-even is the first year when the buyer's net worth (home value after selling costs, minus the remaining loan balance and any special assessment) is at least the renter's, where the renter invests the down payment, closing costs and monthly savings. Year-1 monthly cost to own is principal and interest plus property tax, insurance, HOA dues, maintenance and PMI. Section 3 below walks through a full worked example with every number.
+        </div>
+      </noscript>
+
+      <div class="calc-layout">
+      <div class="inputs-col">
+
+      <!-- ---------- MODE A : RENT VS BUY ---------- -->
+      <form class="calc-card" id="formRb" novalidate autocomplete="off" aria-label="Rent vs buy inputs">
+        <div class="field">
+          <label for="a-hp">Home price</label>
+          <div class="control">
+            <span class="unit pre" aria-hidden="true">$</span>
+            <input id="a-hp" data-rb="hp" class="num" type="text" inputmode="decimal" autocomplete="off" value="420,000" aria-describedby="a-hp-help a-hp-err">
+            <span class="steps">
+              <button type="button" class="step" data-step="hp" data-dir="-1" aria-label="Decrease home price">−</button>
+              <button type="button" class="step" data-step="hp" data-dir="1" aria-label="Increase home price">+</button>
+            </span>
+          </div>
+          <p class="help" id="a-hp-help">Purchase price of the condo or home</p>
+          <p class="err" id="a-hp-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="a-rent">Monthly rent</label>
+          <div class="control">
+            <span class="unit pre" aria-hidden="true">$</span>
+            <input id="a-rent" data-rb="rent" class="num" type="text" inputmode="decimal" autocomplete="off" value="2,400" aria-describedby="a-rent-help a-rent-err">
+            <span class="unit" aria-hidden="true">/mo</span>
+            <span class="steps">
+              <button type="button" class="step" data-step="rent" data-dir="-1" aria-label="Decrease monthly rent">−</button>
+              <button type="button" class="step" data-step="rent" data-dir="1" aria-label="Increase monthly rent">+</button>
+            </span>
+          </div>
+          <p class="help" id="a-rent-help">What you would pay to rent a similar place today</p>
+          <p class="err" id="a-rent-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="a-dp">Down payment</label>
+          <div class="control">
+            <input id="a-dp" data-rb="dp" class="num" type="text" inputmode="decimal" autocomplete="off" value="20" aria-describedby="a-dp-help a-dp-err">
+            <span class="unit" aria-hidden="true">%</span>
+          </div>
+          <input type="range" id="a-dp-range" min="0" max="100" step="0.5" value="20" aria-label="Down payment percent slider">
+          <div class="chips" id="dpChips" role="group" aria-label="Down payment shortcuts">
+            <button type="button" class="chip" data-dp="3">3%</button>
+            <button type="button" class="chip" data-dp="5">5%</button>
+            <button type="button" class="chip" data-dp="10">10%</button>
+            <button type="button" class="chip" data-dp="20">20%</button>
+          </div>
+          <p class="help" id="a-dp-help">Most first-time buyers put down less than 20%. PMI applies below 20%.</p>
+          <p class="err" id="a-dp-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="a-apr">Mortgage rate (30-yr fixed)</label>
+          <div class="control">
+            <input id="a-apr" data-rb="apr" class="num" type="text" inputmode="decimal" autocomplete="off" value="7.15" aria-describedby="a-apr-help a-apr-err">
+            <span class="unit" aria-hidden="true">% APR</span>
+          </div>
+          <p class="help" id="a-apr-help">Freddie Mac PMMS average, Dec 17, 2026 — edit to your quoted rate</p>
+          <p class="err" id="a-apr-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="a-hoa">HOA fee</label>
+          <div class="control">
+            <span class="unit pre" aria-hidden="true">$</span>
+            <input id="a-hoa" data-rb="hoa" class="num" type="text" inputmode="decimal" autocomplete="off" value="380" aria-describedby="a-hoa-help a-hoa-err">
+            <span class="unit" aria-hidden="true">/mo</span>
+            <span class="steps">
+              <button type="button" class="step" data-step="hoa" data-dir="-1" aria-label="Decrease HOA fee">−</button>
+              <button type="button" class="step" data-step="hoa" data-dir="1" aria-label="Increase HOA fee">+</button>
+            </span>
+          </div>
+          <p class="help" id="a-hoa-help">Monthly association dues (condos). The big cost most calculators skip.</p>
+          <p class="err" id="a-hoa-err" role="alert" hidden></p>
+        </div>
+
+        <details class="fine" id="fineRb">
+          <summary><span class="fine-title">Fine-tune: property tax, insurance, PMI, special assessment…</span><span class="fine-count">14 settings</span></summary>
+          <div class="fine-grid">
+            <div class="fld">
+              <label for="a-state">Property tax — state preset</label>
+              <select id="a-state"></select>
+              <p class="help" id="a-state-help">2024 effective rate · Tax Foundation (TF-2026)</p>
+            </div>
+            <div class="fld">
+              <label for="a-tax">Property tax (% of price / yr)</label>
+              <div class="control">
+                <input id="a-tax" data-rb="tax" class="num" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="a-tax-err">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="err" id="a-tax-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-ins">Homeowners insurance ($ / yr)</label>
+              <div class="control">
+                <span class="unit pre" aria-hidden="true">$</span>
+                <input id="a-ins" data-rb="ins" class="num" type="text" inputmode="decimal" autocomplete="off" value="1,800" aria-describedby="a-ins-err">
+              </div>
+              <p class="err" id="a-ins-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-maint">Maintenance reserve (% / yr)</label>
+              <div class="control">
+                <input id="a-maint" data-rb="maint" class="num" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="a-maint-err">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="err" id="a-maint-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-closing">Closing costs when buying (%)</label>
+              <div class="control">
+                <input id="a-closing" data-rb="closing" class="num" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="a-closing-err">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="err" id="a-closing-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-selling">Selling costs at resale (%)</label>
+              <div class="control">
+                <input id="a-selling" data-rb="selling" class="num" type="text" inputmode="decimal" autocomplete="off" value="6" aria-describedby="a-selling-err">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="err" id="a-selling-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-appr">Home appreciation (% / yr)</label>
+              <div class="control">
+                <input id="a-appr" data-rb="appr" class="num" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="a-appr-err">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="err" id="a-appr-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-rentg">Rent increase (% / yr)</label>
+              <div class="control">
+                <input id="a-rentg" data-rb="rentg" class="num" type="text" inputmode="decimal" autocomplete="off" value="3" aria-describedby="a-rentg-err">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="err" id="a-rentg-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-ret">Investment return for the renter (% / yr)</label>
+              <div class="control">
+                <input id="a-ret" data-rb="ret" class="num" type="text" inputmode="decimal" autocomplete="off" value="6" aria-describedby="a-ret-err a-ret-help">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="help" id="a-ret-help">What your down payment would earn if invested instead</p>
+              <p class="err" id="a-ret-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-pmi">PMI (% of loan / yr, under 20% down)</label>
+              <div class="control">
+                <input id="a-pmi" data-rb="pmi" class="num" type="text" inputmode="decimal" autocomplete="off" value="0.6" aria-describedby="a-pmi-err a-pmi-help">
+                <span class="unit" aria-hidden="true">%</span>
+              </div>
+              <p class="help" id="a-pmi-help">No PMI at 20% or more down</p>
+              <p class="err" id="a-pmi-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-assess">Special assessment — one-time ($)</label>
+              <div class="control">
+                <span class="unit pre" aria-hidden="true">$</span>
+                <input id="a-assess" data-rb="assess" class="num" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="a-assess-err">
+              </div>
+              <p class="err" id="a-assess-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-ay">…in which year? (1–30)</label>
+              <div class="control">
+                <input id="a-ay" data-rb="ay" class="num" type="text" inputmode="numeric" autocomplete="off" value="4" aria-describedby="a-ay-err">
+                <span class="unit" aria-hidden="true">yr</span>
+              </div>
+              <p class="err" id="a-ay-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-years">How long will you stay? (years)</label>
+              <div class="control">
+                <input id="a-years" data-rb="years" class="num" type="text" inputmode="numeric" autocomplete="off" value="7" aria-describedby="a-years-err">
+                <span class="unit" aria-hidden="true">yr</span>
+              </div>
+              <div class="chips" id="yearChips" role="group" aria-label="Years to stay shortcuts">
+                <button type="button" class="chip" data-years="3">3</button>
+                <button type="button" class="chip" data-years="5">5</button>
+                <button type="button" class="chip" data-years="7">7</button>
+                <button type="button" class="chip" data-years="10">10</button>
+              </div>
+              <p class="err" id="a-years-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="a-term">Loan term</label>
+              <select id="a-term">
+                <option value="30" selected>30 years (fixed)</option>
+                <option value="15">15 years (fixed)</option>
+              </select>
+            </div>
+          </div>
+          <div class="fine-foot">
+            <button type="button" class="chip alt" id="a-maint3" aria-pressed="false">Conservative 3% maintenance</button>
+            <button type="button" class="chip alt" id="a-assesschip">Add $12,000 in year 4</button>
+          </div>
+          <p class="fine-note">Tax, insurance, maintenance and HOA are assumed to rise 3% a year. PMI ends automatically once the loan balance reaches 80% of the price.</p>
+        </details>
+
+        <div class="chips">
+          <button type="button" class="chip alt" id="exBuy">Try a $420k condo (buying wins)</button>
+          <button type="button" class="chip alt" id="exRent">Try a $350k condo (renting wins)</button>
+          <button type="button" class="chip alt" id="resetRb">Reset to defaults</button>
+        </div>
+      </form>
+
+      <!-- ---------- MODE B : RENOVATION ROI ---------- -->
+      <form class="calc-card" id="formRn" hidden novalidate autocomplete="off" aria-label="Condo renovation ROI inputs">
+        <div class="field">
+          <label for="b-proj">Project type</label>
+          <select id="b-proj">
+            <option value="minor-kitchen" selected>Minor kitchen remodel — midrange (112.9%)</option>
+            <option value="major-kitchen-mid">Major kitchen remodel — midrange (50.9%)</option>
+            <option value="major-kitchen-up">Major kitchen remodel — upscale (35.7%)</option>
+            <option value="bath-mid">Bath remodel — midrange (80.0%)</option>
+            <option value="bath-up">Bath remodel — upscale (41.7%)</option>
+            <option value="bath-ud">Bath remodel — universal design (61.2%)</option>
+            <option value="basement">Basement remodel (71.0%)</option>
+            <option value="roof">Roofing replacement — asphalt shingles (67.5%)</option>
+          </select>
+          <p class="help">2025 national averages — Zonda/JLC Cost vs. Value (38th ed., Sep 2025). National housing averages; condo outcomes vary by building, market and scope.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="b-cost">Project cost</label>
+            <div class="control">
+              <span class="unit pre" aria-hidden="true">$</span>
+              <input id="b-cost" data-rn="cost" class="num" type="text" inputmode="decimal" autocomplete="off" value="28,458" aria-describedby="b-cost-err">
+            </div>
+            <p class="err" id="b-cost-err" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="b-rc">Expected value recouped</label>
+            <div class="control">
+              <input id="b-rc" data-rn="rc" class="num" type="text" inputmode="decimal" autocomplete="off" value="112.9" aria-describedby="b-rc-err b-rc-help">
+              <span class="unit" aria-hidden="true">%</span>
+            </div>
+            <p class="help" id="b-rc-help">Edit to your agent's comps</p>
+            <p class="err" id="b-rc-err" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="b-sell">Selling costs at resale</label>
+          <div class="control">
+            <input id="b-sell" data-rn="sell" class="num" type="text" inputmode="decimal" autocomplete="off" value="6" aria-describedby="b-sell-err">
+            <span class="unit" aria-hidden="true">%</span>
+          </div>
+          <p class="err" id="b-sell-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="check-label"><input type="checkbox" id="b-cust"> Use my own numbers (value added $ instead of recoup %)</label>
+          <div class="control" id="b-va-wrap" hidden style="margin-top:6px">
+            <span class="unit pre" aria-hidden="true">$</span>
+            <input id="b-va" data-rn="va" class="num" type="text" inputmode="decimal" autocomplete="off" value="32,141" aria-label="Value added at resale, your estimate" aria-describedby="b-va-err">
+          </div>
+          <p class="err" id="b-va-err" role="alert" hidden></p>
+        </div>
+
+        <details class="fine" id="fineRn">
+          <summary><span class="fine-title">Fine-tune: years to sell, home value, rent uplift, $/sq ft…</span><span class="fine-count">5 settings</span></summary>
+          <div class="fine-grid">
+            <div class="fld">
+              <label for="b-hor">Years until you sell</label>
+              <div class="control">
+                <input id="b-hor" data-rn="hor" class="num" type="text" inputmode="numeric" autocomplete="off" value="5" aria-describedby="b-hor-err">
+                <span class="unit" aria-hidden="true">yr</span>
+              </div>
+              <p class="err" id="b-hor-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="b-hv">Current home value (optional)</label>
+              <div class="control">
+                <span class="unit pre" aria-hidden="true">$</span>
+                <input id="b-hv" data-rn="hv" class="num" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="b-hv-err b-hv-help">
+              </div>
+              <p class="help" id="b-hv-help">Shows the value added as % of home value</p>
+              <p class="err" id="b-hv-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="b-ru">Rent uplift if you rent it out ($ / mo, optional)</label>
+              <div class="control">
+                <span class="unit pre" aria-hidden="true">$</span>
+                <input id="b-ru" data-rn="ru" class="num" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="b-ru-err">
+              </div>
+              <p class="err" id="b-ru-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="b-sqft">Area estimate — area (sq ft)</label>
+              <div class="control">
+                <input id="b-sqft" data-rn="sqft" class="num" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="b-sqft-err">
+                <span class="unit" aria-hidden="true">sq ft</span>
+              </div>
+              <p class="err" id="b-sqft-err" role="alert" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="b-psf">Area estimate — price per sq ft ($)</label>
+              <div class="control">
+                <span class="unit pre" aria-hidden="true">$</span>
+                <input id="b-psf" data-rn="psf" class="num" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="b-psf-err">
+              </div>
+              <p class="err" id="b-psf-err" role="alert" hidden></p>
+            </div>
+          </div>
+          <div class="fine-foot">
+            <button type="button" class="chip alt" id="b-applyarea">Use area × $/sq ft as project cost</button>
+          </div>
+          <p class="fine-note">Example: 900 sq ft at $85/sq ft = $76,500. Renovation ROI here is a resale-value estimate, not a promise.</p>
+        </details>
+
+        <div class="chips">
+          <button type="button" class="chip alt" id="exBath">Try: Bath remodel — midrange ($26,138 → 80.0%)</button>
+          <button type="button" class="chip alt" id="resetRn">Reset to defaults</button>
+        </div>
+      </form>
+
+      </div><!-- /inputs-col -->
+
+      <div class="results-col">
+      <!-- ---------- RESULT PANEL ---------- -->
+      <section class="result" id="resultPanel" aria-live="polite" aria-label="Your three numbers">
+        <div class="result-top">
+          <span class="result-kicker" id="resultKicker">Rent vs Buy · your 3 numbers</span>
+          <span class="result-date">Updated Dec 19, 2026 · Estimates</span>
+        </div>
+
+        <div class="tiles" id="tilesRb">
+          <div class="tile tile-1">
+            <span class="tile-label">① Break-even</span>
+            <strong class="tile-val" id="rb-be">No break-even</strong>
+            <span class="tile-sub" id="rb-be-sub">within 30 years at these numbers</span>
+          </div>
+          <div class="tile tile-2">
+            <span class="tile-label">② Year 1 monthly cost</span>
+            <strong class="tile-val" id="rb-own">Own $3,499<span class="per">/mo</span></strong>
+            <span class="tile-sub" id="rb-rent">vs rent <b>$2,400/mo</b></span>
+          </div>
+          <div class="tile tile-3">
+            <span class="tile-label" id="rb-gap-label">③ At year 7 · net worth difference</span>
+            <strong class="tile-val" id="rb-gap">Renting ahead $72,107</strong>
+            <span class="tile-sub" id="rb-gap-sub">After 6% selling costs · excludes tax deductions</span>
+          </div>
+        </div>
+
+        <div class="tiles" id="tilesRn" hidden>
+          <div class="tile tile-1">
+            <span class="tile-label">① Cost recouped</span>
+            <strong class="tile-val" id="rn-rc">112.9%</strong>
+            <span class="tile-sub" id="rn-rc-sub">of project cost, estimated at resale</span>
+          </div>
+          <div class="tile tile-2">
+            <span class="tile-label">② Value added at resale</span>
+            <strong class="tile-val" id="rn-va">$32,141</strong>
+            <span class="tile-sub" id="rn-va-sub">estimated resale value added</span>
+          </div>
+          <div class="tile tile-3">
+            <span class="tile-label" id="rn-net-label">③ Net after 6% selling costs</span>
+            <strong class="tile-val" id="rn-net">+$1,755</strong>
+            <span class="tile-sub" id="rn-net-sub">Value added × (1 − selling costs) − cost</span>
+          </div>
+        </div>
+
+        <p class="verdict" id="verdictText">If you stay 7 years, renting comes out ahead by about $72,107. Buying does not break even within 30 years at these numbers.</p>
+
+        <div class="chart-wrap" id="chartWrap">
+          <canvas id="gapChart" width="1000" height="300" role="img" aria-label="Year-by-year net worth gap chart"></canvas>
+          <p class="chart-note" id="chartNote">Bars show the net-worth gap (buying minus renting) after selling costs, years 1–30. Below zero means renting is ahead.</p>
+        </div>
+
+        <details class="breakdown" id="breakdownRb">
+          <summary>Year-1 monthly cost breakdown</summary>
+          <ul class="bd-list" id="bdList"></ul>
+        </details>
+
+        <p class="result-disclaimer">Estimates only — not financial advice. Excludes tax deductions and capital-gains rules. Nothing you type leaves your browser. <a href="#how-it-works">How we calculate this (and what we leave out) ↓</a></p>
+
+        <div class="share-row">
+          <button type="button" class="btn btn-primary" id="btnCard">Share result card</button>
+          <button type="button" class="btn" id="btnCopyText">Copy text</button>
+          <button type="button" class="btn" id="btnCopyLink">Copy link with my numbers</button>
+        </div>
+
+        <section class="card-preview" id="cardPreview" hidden aria-label="Result card preview">
+          <img id="cardImg" alt="Your 3-number result card (1200 by 630 pixels)">
+          <div class="card-actions">
+            <button type="button" class="btn" id="btnCardShare" hidden>Share…</button>
+            <a class="btn" id="btnCardDownload" href="data:," download="rent-vs-buy-card.png">Download PNG</a>
+            <button type="button" class="btn" id="btnCardClose">Close</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- Revenue slot: renders only when a live partner URL exists (empty = hidden) -->
+      <aside class="affiliate" id="affiliateSection" hidden aria-label="Partner offers"></aside>
+      </div><!-- /results-col -->
+      </div><!-- /calc-layout -->
+    </div>
+  </section>
+
+  <!-- ============================ EXPLAINER ============================ -->
+  <section class="explainer" id="how">
+    <div class="wrap narrow">
+
+      <h2>Rent vs. buy is a how-long question</h2>
+      <p>Rent vs. buy is rarely a yes-or-no question. It is a <em>how-long</em> question: how long you'll stay, how fast rent rises, and what ownership really costs each month — including HOA dues, property tax and the chance of a special assessment. This 30-second check gives you three numbers: your break-even year, your first-year monthly cost of owning versus renting, and which path is ahead at your horizon. Everything runs in your browser — no sign-up, no email, no lead form.</p>
+
+      <h2 id="how-it-works">1. How this calculator works</h2>
+      <p>The three numbers answer three different questions, and all three come from one monthly simulation of up to 30 years:</p>
+      <ul>
+        <li><b>① Break-even</b> — the first year when the buyer's net worth (home value after selling costs, minus the remaining mortgage balance and any special assessment) is at least the renter's. If that never happens within 30 years, the calculator says so instead of inventing a year.</li>
+        <li><b>② Year 1 monthly cost</b> — what owning really costs each month in the first year: principal and interest on the mortgage, property tax, homeowners insurance, HOA dues, a maintenance reserve and PMI if your down payment is under 20%. Compare that with your rent.</li>
+        <li><b>③ Net-worth difference at your horizon</b> — at the year you choose (7 by default), how far ahead the buyer or the renter is in dollars.</li>
+      </ul>
+      <p>The key idea is that we compare <b>net worth after selling costs</b>, not monthly payments alone. A mortgage payment is part savings and part interest; rent is all cost, but a renter keeps the down payment and can invest the monthly difference. So the model follows both sides month by month. The buyer starts with the down payment and pays closing costs, builds equity as the loan is paid down and the home appreciates, then sells at the horizon price minus selling costs. The renter starts with the same cash (down payment plus closing costs) invested at your "investment return" rate and adds (or withdraws) the difference between the monthly cost of owning and the rent every month. The gap is simply buyer's net worth minus renter's net worth.</p>
+
+      <h2 id="what-we-include">2. What we include that most calculators skip</h2>
+      <p>Big calculators tend to default the awkward costs to zero. Here they are on from the first second:</p>
+      <ul>
+        <li><b>HOA dues, on by default</b> — $380 a month in the default example, rising 3% a year. Many calculators assume $0 unless you go looking for the field, which quietly makes buying look cheaper than it is.</li>
+        <li><b>Special assessments</b> — the surprise bill a condo association sends when the roof, elevator or pipes need work. The Community Associations Institute's surveys have found that roughly one in five associations used a special assessment within the previous four to five years (2013), 29% named it a funding source for major repairs in 2024, and 16% in 2025. Enter an amount and the year it hits; the calculator subtracts it from the buyer's side.</li>
+        <li><b>PMI that switches itself off</b> — private mortgage insurance is charged only while your down payment is under 20% and the loan balance is still above 80% of the purchase price, then drops to zero.</li>
+        <li><b>Both sides of closing</b> — 3% to buy and 6% to sell. Selling costs alone can wipe out a year or two of appreciation.</li>
+        <li><b>A real maintenance reserve</b> — the "1% rule" (1% of the home's value per year for upkeep) instead of $0, with a one-tap Conservative 3% option.</li>
+        <li><b>The renter's opportunity cost</b> — the down payment and the monthly savings are invested at 6% a year by default, because that money is not free just because you did not buy a house.</li>
+        <li><b>State property-tax presets</b> — effective rates for all 50 states and DC from the Tax Foundation (2024 ACS data, published 2026), from Hawaii's 0.29% to New Jersey's and Illinois's 1.88%.</li>
+      </ul>
+
+      <h2 id="worked-example">3. A worked example, with every number</h2>
+      <p>Here is the "buying wins" example built into the page (click <b>Try a $420k condo</b> in Rent vs Buy to load it). A $420,000 condo, $2,900 monthly rent, 20% down ($84,000), a 6.5% 30-year fixed mortgage ($336,000 loan), $200/mo HOA, 0.9% property tax, $1,800/yr insurance, 1% maintenance, 3% closing costs, 6% selling costs, 3% home appreciation, 3% rent increases, a 6% investment return and a 7-year horizon.</p>
+      <div class="table-scroll">
+      <table class="wtab">
+        <caption class="sr-only" style="position:absolute;left:-999px">Year-1 monthly cost and net-worth gap for the worked example</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col" style="text-align:right">Monthly</th></tr></thead>
+        <tbody>
+          <tr><td>Principal &amp; interest</td><td class="num">$2,124</td></tr>
+          <tr><td>Property tax (0.9%/yr)</td><td class="num">$315</td></tr>
+          <tr><td>Homeowners insurance</td><td class="num">$150</td></tr>
+          <tr><td>HOA dues</td><td class="num">$200</td></tr>
+          <tr><td>Maintenance reserve (1%/yr)</td><td class="num">$350</td></tr>
+          <tr><td>PMI (20% down)</td><td class="num">$0</td></tr>
+          <tr class="hl"><td>Year-1 cost to own</td><td class="num">$3,139</td></tr>
+          <tr><td>Monthly rent</td><td class="num">$2,900</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="table-scroll">
+      <table class="wtab">
+        <thead><tr><th scope="col">Year</th><th scope="col" style="text-align:right">Gap (buying − renting)</th><th scope="col">Which side is ahead</th></tr></thead>
+        <tbody>
+          <tr><td>Year 1</td><td class="num">−$31,104</td><td>Renting</td></tr>
+          <tr><td>Year 3</td><td class="num">−$15,387</td><td>Renting</td></tr>
+          <tr class="hl"><td>Year 5</td><td class="num">+$3,831</td><td>Buying — first positive year</td></tr>
+          <tr><td>Year 7</td><td class="num">+$27,094</td><td>Buying</td></tr>
+          <tr><td>Year 10</td><td class="num">+$70,956</td><td>Buying</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>So the three numbers are: <b>break-even in year 5</b>, <b>year-1 monthly $3,139 to own vs $2,900 to rent</b>, and <b>buying ahead $27,094 at year 7</b>. Now the other direction: a $350,000 condo with $2,100 rent, 10% down and a 7.15% rate (load it with <b>Try a $350k condo</b>) costs <b>$3,368 a month</b> to own in year 1, never breaks even within 30 years, and leaves renting ahead by <b>$75,132 at year 7</b>. Add the "$12,000 in year 4" special assessment and renting is ahead by $87,132.</p>
+
+      <h2 id="renovation-roi">4. Renovation ROI: what "cost recouped" really means</h2>
+      <p>The second mode uses the 2025 Cost vs. Value Report from Zonda and JLC (38th edition, published September 18, 2025; 28 projects across 119 markets). "Cost recouped" is the estimated <b>resale value added divided by the project cost</b> — it is not a 113% increase in your home's price. The headline project in the 2025 national averages is the midrange minor kitchen remodel: $28,458 spent, $32,141 of resale value added, 112.9% recouped. After a 6% selling cost, the net is $32,141 × 0.94 − $28,458 = <b>+$1,755</b>. A midrange bath remodel ($26,138, 80.0% recouped) adds $20,915 of resale value and nets about <b>−$6,478</b> once selling costs are counted. A big upscale kitchen ($164,104, 35.7%) is mostly a lifestyle purchase, not an investment.</p>
+      <p>Two cautions. First, the report surveys houses, not condos specifically; condo outcomes vary by building, market and scope, so the presets are a starting point — edit the cost and recoup figures to your contractor's quote and your agent's comps. Second, recoup rates move from year to year: the midrange minor kitchen was around 96% in the 2024 edition and 112.9% in 2025, so do not treat last year's number as a rule. Use the "Use my own numbers" switch to enter a dollar value instead of a percentage, and the $/sq ft estimator if you prefer to build the cost from your condo's floor area.</p>
+
+      <h2 id="assumptions">5. Assumptions and limits</h2>
+      <p>To keep the check honest, here is what the model leaves out: income-tax itemizing (mortgage interest and property-tax deductions), capital-gains exclusions such as Section 121, state transfer taxes, utilities, renter's insurance, moving costs and HOA rules about rentals or special assessments. Property tax, insurance, maintenance and HOA dues are assumed to rise 3% a year; rent and home values rise at the rates you enter (home values can also fall — try a negative appreciation rate to stress-test). Investment return is compounded monthly at your rate divided by 12. The 30-year break-even search always looks at a full 30 years even if your horizon is shorter. Defaults are national averages, snapshot-dated: mortgage rate from Freddie Mac's December 17, 2026 survey, state tax rates from the Tax Foundation's 2026 release (2024 ACS), renovation presets from the 2025 Zonda/JLC report. Update the fields to your own quote and your own tax bill.</p>
+
+      <h2 id="faq">6. Frequently asked questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Is this calculator free, and do I need to sign up?</summary>
+          <p>Yes, it is free and there is no sign-up, email or lead form. Every calculation runs in your browser, and nothing you type is sent to a server. The only data collected is anonymous visit statistics through Google Analytics (GA4).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it include HOA dues and special assessments?</summary>
+          <p>Yes. HOA dues are a main field, default to $380 a month and are assumed to rise 3% a year. You can also add a one-time special assessment and the year it hits, for example $12,000 in year 4, which is subtracted from the buyer's net worth at the horizon.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is the break-even year calculated?</summary>
+          <p>We simulate every month for up to 30 years. The buyer pays mortgage principal and interest, property tax, insurance, HOA dues, maintenance and PMI, then sells at the horizon price minus selling costs, the remaining loan balance and any special assessment. The renter invests the down payment, closing costs and any monthly savings at your investment return. The break-even year is the first year the buyer's net worth is at least the renter's. If that never happens within 30 years, we say so.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where does the 7.15% mortgage rate come from?</summary>
+          <p>The default is Freddie Mac's Primary Mortgage Market Survey 30-year fixed average for the week of December 17, 2026; the 15-year average that week was 6.55%. It is a national average, so edit the field to the rate you were actually quoted.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where do the renovation ROI numbers come from?</summary>
+          <p>The presets use 2025 national averages from the Cost vs. Value Report by Zonda and JLC, 38th edition, published September 18, 2025. They cover houses rather than condos specifically, so treat them as a starting point and replace the cost and recoup figures with your own estimates or your agent's comps.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I decide whether to buy or apply for a loan based on this?</summary>
+          <p>No. This calculator is an educational estimate and not financial, tax, legal, lending or real estate advice. Defaults are national averages, and rates, taxes, insurance, HOA terms and resale values differ by place and change over time. Talk to a licensed lender, tax professional or real estate advisor before you decide.</p>
+        </details>
+      </div>
+
+      <h2 id="sources">7. Sources, privacy and about</h2>
+      <p><b>Data sources (checked December 19, 2026):</b></p>
+      <ul class="sources">
+        <li>Freddie Mac — Primary Mortgage Market Survey (PMMS), week of December 17, 2026: <a href="https://www.freddiemac.com/pmms" rel="noopener" target="_blank">freddiemac.com/pmms</a></li>
+        <li>Tax Foundation — Property Taxes by State and County, 2026 (2024 ACS effective rates, published March 16, 2026): <a href="https://taxfoundation.org/data/all/state/property-taxes-by-state-county/" rel="noopener" target="_blank">taxfoundation.org</a></li>
+        <li>Zonda — 2025 Cost vs. Value Report (September 18, 2025): <a href="https://zondahome.com/2025-cost-vs-value-report/" rel="noopener" target="_blank">zondahome.com</a> · JLC — 2025 Cost vs. Value national averages: <a href="https://www.jlconline.com/cost-vs-value/2025/national/" rel="noopener" target="_blank">jlconline.com</a></li>
+        <li>Community Associations Institute Foundation — special assessment surveys (2013, 2024, 2025): <a href="https://foundation.caionline.org/wp-content/uploads/2017/06/snapsurvey_sept2013.pdf" rel="noopener" target="_blank">CAI Foundation</a></li>
+        <li>Consumer Financial Protection Bureau — owning a home and mortgage guides: <a href="https://www.consumerfinance.gov/owning-a-home/" rel="noopener" target="_blank">consumerfinance.gov</a></li>
+      </ul>
+      <p id="privacy"><b>Privacy:</b> nothing you type leaves your browser — inputs are used only for a local calculation, are not sent to a server and are not stored. If you press "Copy link with my numbers", the numbers you entered are placed in the page address purely so the link reproduces the same result; the link contains no name, email or account information. Visit statistics are collected anonymously with Google Analytics (GA4) when a measurement ID is configured.</p>
+      <div class="about-box" id="about">
+        <b>Who builds this.</b> Quick Calc is a free browser-only tool from Snack Test Club (seoposi.github.io), made by an independent developer based in Korea. The operator is not a licensed financial advisor, mortgage lender, tax professional or real estate agent in the United States. Questions, corrections or a state tax rate that looks off? Use the <a href="index.html">Snack Test Club hub</a> to get back to the rest of the tools.
+      </div>
+      <div class="disclosure" id="disclaimer">
+        <b>Estimates only — not financial advice.</b> This calculator is for education and general planning. It is not financial, tax, legal, lending or real estate advice, not an offer of credit, and not a solicitation by any lender, agent or contractor. Defaults are national averages; rates, taxes, insurance, HOA terms and resale values differ by place and change over time. Home values can fall. Figures ignore itemized tax deductions and capital-gains rules unless stated. Talk to a licensed lender, tax professional or real estate advisor before you decide.
+      </div>
+      <p class="meta-line">Last updated: 2026-12-19 · Mortgage rate: Freddie Mac PMMS, Dec 17, 2026 (30-yr 7.15%, 15-yr 6.55%) · Property tax data: Tax Foundation TF-2026 (2024 ACS) · Renovation data: Zonda/JLC Cost vs. Value 2025 (38th ed.).</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap narrow">
+    <div><strong>Quick Calc</strong> · Snack Test Club · Updated December 19, 2026</div>
+    <div>Estimates only — not financial, tax, legal, lending or real estate advice. Nothing you type leaves your browser.</div>
+    <div class="footer-links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#assumptions">Assumptions</a>
+      <a href="#privacy">Privacy</a>
+      <a href="index.html">All tools</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mini-bar" id="miniBar" hidden>
+  <div class="mini-text" id="miniText"></div>
+  <button type="button" class="mini-btn" id="miniTop">View result ↑</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* ============================================================
+   Quick Calc (EN) — Rent vs Buy & Renovation ROI
+   All logic is local. No network calls.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var CANONICAL_BASE = "https://seoposi.github.io/en/quick-calc.html";
+  var CANONICAL_DISPLAY = "seoposi.github.io/en/quick-calc.html";
+
+  /* ---------- Data: state property-tax presets (Tax Foundation TF-2026, 2024 ACS) ---------- */
+  var STATE_PRESETS = [
+    ["al","Alabama",0.37],["ak","Alaska",0.94],["az","Arizona",0.48],["ar","Arkansas",0.56],["ca","California",0.70],
+    ["co","Colorado",0.50],["ct","Connecticut",1.54],["de","Delaware",0.54],["dc","District of Columbia",0.60],["fl","Florida",0.78],
+    ["ga","Georgia",0.79],["hi","Hawaii",0.29],["id","Idaho",0.50],["il","Illinois",1.88],["in","Indiana",0.76],
+    ["ia","Iowa",1.33],["ks","Kansas",1.21],["ky","Kentucky",0.74],["la","Louisiana",0.55],["me","Maine",0.98],
+    ["md","Maryland",0.92],["ma","Massachusetts",1.00],["mi","Michigan",1.19],["mn","Minnesota",1.00],["ms","Mississippi",0.58],
+    ["mo","Missouri",0.89],["mt","Montana",0.61],["ne","Nebraska",1.44],["nv","Nevada",0.50],["nh","New Hampshire",1.50],
+    ["nj","New Jersey",1.88],["nm","New Mexico",0.63],["ny","New York",1.30],["nc","North Carolina",0.66],["nd","North Dakota",0.92],
+    ["oh","Ohio",1.36],["ok","Oklahoma",0.79],["or","Oregon",0.81],["pa","Pennsylvania",1.26],["ri","Rhode Island",1.12],
+    ["sc","South Carolina",0.49],["sd","South Dakota",1.00],["tn","Tennessee",0.52],["tx","Texas",1.40],["ut","Utah",0.48],
+    ["vt","Vermont",1.51],["va","Virginia",0.78],["wa","Washington",0.75],["wv","West Virginia",0.51],["wi","Wisconsin",1.32],["wy","Wyoming",0.53]
+  ];
+  var STATE_BY_CODE = {};
+  STATE_PRESETS.forEach(function (s) { STATE_BY_CODE[s[0]] = { name: s[1], rate: s[2] }; });
+
+  /* ---------- Data: Zonda/JLC 2025 Cost vs. Value national averages (38th ed., Sep 18 2025) ---------- */
+  var RENO = {
+    "minor-kitchen": { name: "Minor kitchen remodel — midrange", cost: 28458, value: 32141, recoup: 112.9 },
+    "major-kitchen-mid": { name: "Major kitchen remodel — midrange", cost: 82793, value: 42130, recoup: 50.9 },
+    "major-kitchen-up": { name: "Major kitchen remodel — upscale", cost: 164104, value: 58561, recoup: 35.7 },
+    "bath-mid": { name: "Bath remodel — midrange", cost: 26138, value: 20915, recoup: 80.0 },
+    "bath-up": { name: "Bath remodel — upscale", cost: 81612, value: 34000, recoup: 41.7 },
+    "bath-ud": { name: "Bath remodel — universal design", cost: 42183, value: 25812, recoup: 61.2 },
+    "basement": { name: "Basement remodel", cost: 52012, value: 36905, recoup: 71.0 },
+    "roof": { name: "Roofing replacement — asphalt shingles", cost: 31871, value: 21501, recoup: 67.5 }
+  };
+
+  /* ---------- Defaults ---------- */
+  var DEFAULTS_RB = { hp: 420000, rent: 2400, dp: 20, apr: 7.15, hoa: 380, st: "", tax: 1.0, ins: 1800, maint: 1.0,
+    closing: 3, selling: 6, appr: 3, rentg: 3, ret: 6, pmi: 0.6, assess: 0, ay: 4, years: 7, term: 30 };
+  var DEFAULTS_RN = { p: "minor-kitchen", cost: 28458, rc: 112.9, sell: 6, hor: 5, hv: 0, ru: 0, cust: false, va: 32141, sqft: 0, psf: 0 };
+
+  var RB_RULES = {
+    hp: { min: 25000, max: 5000000, fmt: "money", msg: "Enter a price between $25,000 and $5,000,000." },
+    rent: { min: 200, max: 30000, fmt: "money", msg: "Enter monthly rent between $200 and $30,000." },
+    dp: { min: 0, max: 100, fmt: "num", msg: "Enter a down payment between 0% and 100%." },
+    apr: { min: 0.5, max: 15, fmt: "num", msg: "Enter a rate between 0.5% and 15%." },
+    hoa: { min: 0, max: 5000, fmt: "money", msg: "Enter an HOA fee between $0 and $5,000." },
+    tax: { min: 0, max: 5, fmt: "num", msg: "Enter a property tax rate between 0% and 5%." },
+    ins: { min: 0, max: 20000, fmt: "money", msg: "Enter insurance between $0 and $20,000 a year." },
+    maint: { min: 0, max: 10, fmt: "num", msg: "Enter a maintenance rate between 0% and 10%." },
+    closing: { min: 0, max: 10, fmt: "num", msg: "Enter closing costs between 0% and 10%." },
+    selling: { min: 0, max: 15, fmt: "num", msg: "Enter selling costs between 0% and 15%." },
+    appr: { min: -5, max: 15, fmt: "num", msg: "Enter appreciation between -5% and 15% a year." },
+    rentg: { min: -5, max: 15, fmt: "num", msg: "Enter a rent change between -5% and 15% a year." },
+    ret: { min: 0, max: 15, fmt: "num", msg: "Enter an investment return between 0% and 15%." },
+    pmi: { min: 0, max: 2, fmt: "num", msg: "Enter a PMI rate between 0% and 2%." },
+    assess: { min: 0, max: 500000, fmt: "money", msg: "Enter an assessment between $0 and $500,000." },
+    ay: { min: 1, max: 30, fmt: "int", msg: "Enter a year between 1 and 30." },
+    years: { min: 1, max: 30, fmt: "int", msg: "Enter a horizon between 1 and 30 years." }
+  };
+  var RN_RULES = {
+    cost: { min: 100, max: 1000000, fmt: "money", msg: "Enter a project cost between $100 and $1,000,000." },
+    rc: { min: 0, max: 500, fmt: "num", msg: "Enter a recoup rate between 0% and 500%." },
+    sell: { min: 0, max: 15, fmt: "num", msg: "Enter selling costs between 0% and 15%." },
+    hor: { min: 1, max: 30, fmt: "int", msg: "Enter years between 1 and 30." },
+    hv: { min: 0, max: 50000000, fmt: "money", msg: "Enter a home value between $0 and $50,000,000." },
+    ru: { min: 0, max: 50000, fmt: "money", msg: "Enter rent uplift between $0 and $50,000 a month." },
+    va: { min: 0, max: 5000000, fmt: "money", msg: "Enter a value added between $0 and $5,000,000." },
+    sqft: { min: 0, max: 50000, fmt: "num", msg: "Enter an area between 0 and 50,000 sq ft." },
+    psf: { min: 0, max: 2000, fmt: "money", msg: "Enter a price per sq ft between $0 and $2,000." }
+  };
+
+  /* ---------- State ---------- */
+  var state = { mode: "rb", rb: assign({}, DEFAULTS_RB), rn: assign({}, DEFAULTS_RN) };
+  var lastResult = null;
+  var renderTimer = null;
+  var editTimer = null;
+  var lastEditField = "";
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var resizeTimer = null;
+
+  /* ---------- Small helpers ---------- */
+  function assign(target) {
+    for (var i = 1; i < arguments.length; i++) {
+      var src = arguments[i];
+      for (var k in src) if (Object.prototype.hasOwnProperty.call(src, k)) target[k] = src[k];
+    }
+    return target;
+  }
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function round2(v) { return Math.round(v * 100) / 100; }
+  function money(n) { return "$" + Math.round(Math.abs(n)).toLocaleString("en-US"); }
+  function signedMoney(n) { return (n >= 0 ? "+" : "-") + money(n); }
+  function fmtInt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function fmtInput(key, v) {
+    var rule = RB_RULES[key] || RN_RULES[key];
+    if (rule && rule.fmt === "money") {
+      return v === 0 ? "0" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    }
+    if (rule && rule.fmt === "int") return String(Math.round(v));
+    return String(round2(Number(v)));
+  }
+  function parseNum(str) {
+    var cleaned = String(str).replace(/[,\s$%]/g, "");
+    if (cleaned === "" || !/^-?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return NaN;
+    return parseFloat(cleaned);
+  }
+  function trimNum(v) { return String(Math.round(v * 1000) / 1000); }
+
+  /* ---------- Core math: Rent vs Buy ---------- */
+  function computeRB(s) {
+    var P = s.hp, dpPct = s.dp, L = P * (1 - dpPct / 100), term = s.term, n = term * 12, apr = s.apr;
+    var i = apr / 1200;
+    var powi = Math.pow(1 + i, n);
+    var pi = i === 0 ? L / n : (L * i * powi) / (powi - 1);
+    var rm = s.ret / 1200;
+    var taxM = (P * s.tax / 100) / 12;
+    var insM = s.ins / 12;
+    var maintM = (P * s.maint / 100) / 12;
+    var hoaM = s.hoa;
+    var pmiRateM = (L * s.pmi / 100) / 12;
+    var bal = L;
+    var port = P * (dpPct / 100) + P * (s.closing / 100);
+    var gaps = [0], ownByYear = [0], rentByYear = [0];
+    var m1 = null, own1 = 0, rent1 = s.rent;
+    for (var m = 1; m <= 360; m++) {
+      var t = Math.floor((m - 1) / 12) + 1;
+      var g = Math.pow(1.03, t - 1);
+      var pmiM = (dpPct < 20 && bal > 0.8 * P) ? pmiRateM : 0;
+      var piPay = (m <= n) ? pi : 0;
+      var own = piPay + (taxM + insM + maintM + hoaM) * g + pmiM;
+      var rent = s.rent * Math.pow(1 + s.rentg / 100, t - 1);
+      if (m === 1) {
+        own1 = own; rent1 = rent;
+        m1 = { pi: piPay, tax: taxM * g, ins: insM * g, hoa: hoaM * g, maint: maintM * g, pmi: pmiM, total: own, rent: rent };
+      }
+      if (m % 12 === 1) { ownByYear[t] = own; rentByYear[t] = rent; }
+      port = port * (1 + rm) + (own - rent);
+      if (m <= n) {
+        var interest = bal * i;
+        bal = Math.max(0, bal - (pi - interest));
+      }
+      if (m % 12 === 0) {
+        var t2 = m / 12;
+        var assessHit = (s.assess > 0 && t2 >= s.ay) ? s.assess : 0;
+        var buy = P * Math.pow(1 + s.appr / 100, t2) * (1 - s.selling / 100) - bal - assessHit;
+        gaps[t2] = buy - port;
+      }
+    }
+    var be = null;
+    for (var y = 1; y <= 30; y++) { if (gaps[y] >= 0) { be = y; break; } }
+    var yrs = Math.round(s.years);
+    return {
+      pi: pi, loan: L, own1: own1, rent1: rent1, m1: m1,
+      gaps: gaps, ownByYear: ownByYear, rentByYear: rentByYear,
+      be: be, years: yrs, gapAtHorizon: gaps[yrs],
+      pmiActive: dpPct < 20, assessment: s.assess, assessmentYear: s.ay
+    };
+  }
+
+  /* ---------- Core math: Renovation ROI ---------- */
+  function presetExact(s) {
+    var p = RENO[s.p];
+    return !!(p && !s.cust && s.cost === p.cost && s.rc === p.recoup);
+  }
+  function computeRN(s) {
+    var cost = s.cost;
+    var exact = presetExact(s);
+    var valueAdded = s.cust ? s.va : (exact ? RENO[s.p].value : cost * s.rc / 100);
+    var recoup = s.cust ? (cost > 0 ? (valueAdded / cost) * 100 : 0) : (exact ? RENO[s.p].recoup : s.rc);
+    var net = valueAdded * (1 - s.sell / 100) - cost;
+    var rentTot = s.ru * 12 * s.hor;
+    var pctHome = s.hv > 0 ? (valueAdded / s.hv) * 100 : null;
+    var preset = RENO[s.p] || RENO["minor-kitchen"];
+    return { cost: cost, valueAdded: valueAdded, recoup: recoup, net: net, rentTot: rentTot, pctHome: pctHome,
+      sell: s.sell, hor: s.hor, hv: s.hv, ru: s.ru, presetName: preset.name, cust: s.cust };
+  }
+
+  /* ---------- Renderers ---------- */
+  function rbVerdict(r, s) {
+    var gap = r.gapAtHorizon, yrs = r.years;
+    var txt;
+    if (r.be === null) {
+      txt = "At your " + yrs + "-year horizon, renting comes out ahead by about " + money(gap) +
+        ". Buying does not break even within 30 years at these numbers.";
+    } else if (gap >= 0) {
+      txt = "If you stay " + yrs + " years, buying comes out ahead by about " + money(gap) +
+        ". Buying breaks even in year " + r.be + ".";
+    } else {
+      txt = "Buying only pays off after year " + r.be + "; at your " + yrs + "-year horizon, renting is ahead by about " +
+        money(gap) + ".";
+    }
+    if (s.assess > 0 && s.ay <= yrs) {
+      txt += " Includes your " + money(s.assess) + " special assessment in year " + s.ay + ".";
+    }
+    return txt;
+  }
+
+  function renderRB(r, s) {
+    var beEl = $("rb-be"), beSub = $("rb-be-sub");
+    if (r.be === null) {
+      beEl.textContent = "No break-even";
+      beEl.className = "tile-val long";
+      beSub.textContent = "within 30 years at these numbers";
+    } else {
+      beEl.textContent = "Year " + r.be;
+      beEl.className = "tile-val";
+      beSub.textContent = r.be === 1 ? "Buying gets ahead in year 1" : "Buying gets ahead in year " + r.be + " (" + (r.be - 1) * 12 + "–" + r.be * 12 + " months)";
+    }
+    $("rb-own").innerHTML = "Own " + money(r.own1) + '<span class="per">/mo</span>';
+    $("rb-rent").innerHTML = "vs rent <b>" + money(r.rent1) + "/mo</b>" + (r.pmiActive ? " · incl. PMI" : "");
+    $("rb-gap-label").textContent = "③ At year " + r.years + " · net worth difference";
+    var gapEl = $("rb-gap");
+    gapEl.textContent = (r.gapAtHorizon >= 0 ? "Buying ahead " : "Renting ahead ") + money(r.gapAtHorizon);
+    gapEl.className = "tile-val" + (Math.abs(r.gapAtHorizon) >= 1000000 ? " long" : "");
+    $("rb-gap-sub").textContent = "After " + trimNum(s.selling) + "% selling costs · excludes tax deductions";
+    $("verdictText").textContent = rbVerdict(r, s);
+
+    var bd = $("bdList");
+    bd.innerHTML = "";
+    var parts = [
+      ["P&I", r.m1.pi], ["Property tax", r.m1.tax], ["Insurance", r.m1.ins], ["HOA", r.m1.hoa],
+      ["Maintenance", r.m1.maint], ["PMI", r.m1.pmi]
+    ];
+    parts.forEach(function (p) {
+      var li = document.createElement("li");
+      li.textContent = p[0] + " " + money(p[1]);
+      bd.appendChild(li);
+    });
+    var tot = document.createElement("li");
+    tot.className = "total";
+    tot.textContent = "Total " + money(r.own1) + "/mo";
+    bd.appendChild(tot);
+
+    drawGapChart(r);
+    $("chartWrap").hidden = false;
+    $("breakdownRb").hidden = false;
+  }
+
+  function rnVerdict(r) {
+    if (r.recoup >= 100) return "This project is estimated to add more than it costs.";
+    if (r.recoup >= 80) return "You'd recoup most of it — worth it if you'll enjoy it too.";
+    return "Think of this as a lifestyle cost, not an investment.";
+  }
+
+  function renderRN(r) {
+    $("rn-rc").textContent = (Math.round(r.recoup * 10) / 10) + "%";
+    $("rn-rc-sub").textContent = r.cust ? "your value added ÷ project cost" : "of project cost, estimated at resale";
+    $("rn-va").textContent = money(r.valueAdded);
+    $("rn-va-sub").textContent = r.pctHome !== null
+      ? "≈ " + (Math.round(r.pctHome * 10) / 10) + "% of your " + money(r.hv) + " home value"
+      : "estimated resale value added";
+    $("rn-net-label").textContent = "③ Net after " + trimNum(r.sell) + "% selling costs";
+    var netEl = $("rn-net");
+    netEl.textContent = signedMoney(r.net);
+    netEl.className = "tile-val" + (Math.abs(r.net) >= 1000000 ? " long" : "");
+    $("rn-net-sub").textContent = "Value added × (1 − selling costs) − cost";
+    var v = rnVerdict(r);
+    if (r.ru > 0) {
+      v += " If you rent it out at +" + money(r.ru) + "/mo, that is +" + money(r.rentTot) + " rent over " + r.hor + " years.";
+    }
+    $("verdictText").textContent = v;
+    $("chartWrap").hidden = true;
+    $("breakdownRb").hidden = true;
+  }
+
+  /* ---------- Gap chart (canvas, no libraries) ---------- */
+  function shortMoney(n) {
+    n = Math.abs(n);
+    if (n >= 1000000) return "$" + (Math.round(n / 100000) / 10) + "M";
+    if (n >= 1000) return "$" + Math.round(n / 1000) + "k";
+    return "$" + Math.round(n);
+  }
+  function drawGapChart(r) {
+    var cv = $("gapChart");
+    if (!cv || !cv.getContext) return;
+    var cssW = cv.clientWidth || 320;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var DW = 720, DH = 262;
+    var W = Math.max(300, Math.round(cssW * dpr));
+    var H = Math.round(W * DH / DW);
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    var k = W / DW;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.clearRect(0, 0, DW, DH);
+    var padL = 84, padR = 16, padT = 30, padB = 30;
+    var plotW = DW - padL - padR, plotH = DH - padT - padB;
+    var maxAbs = 1;
+    for (var y = 1; y <= 30; y++) maxAbs = Math.max(maxAbs, Math.abs(r.gaps[y]));
+    var zeroY = padT + plotH / 2;
+    var scale = (plotH / 2) / maxAbs;
+    var FONT = "'Segoe UI','Liberation Sans','Noto Sans',Arial,sans-serif";
+    // zero line
+    ctx.strokeStyle = "#d8cfc2";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(padL, zeroY); ctx.lineTo(DW - padR, zeroY); ctx.stroke();
+    // bars
+    var bw = plotW / 30;
+    for (var t = 1; t <= 30; t++) {
+      var v = r.gaps[t];
+      var bh = Math.max(1.5, Math.abs(v) * scale);
+      var x = padL + (t - 1) * bw + bw * 0.16;
+      var w = bw * 0.68;
+      ctx.fillStyle = v >= 0 ? "#1fa392" : "#d4684f";
+      if (t === r.years) ctx.fillStyle = v >= 0 ? "#0b675d" : "#8c2f1c";
+      if (v >= 0) ctx.fillRect(x, zeroY - bh, w, bh);
+      else ctx.fillRect(x, zeroY, w, bh);
+      if (t === r.years) {
+        ctx.strokeStyle = "#25222f"; ctx.lineWidth = 2;
+        ctx.strokeRect(x - 1, (v >= 0 ? zeroY - bh : zeroY) - 1, w + 2, bh + 2);
+      }
+    }
+    // axis labels
+    ctx.fillStyle = "#6f6a85";
+    ctx.font = "700 24px " + FONT;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("+" + shortMoney(maxAbs), 4, padT + 18);
+    ctx.fillText("$0", 4, zeroY + 8);
+    ctx.fillText("-" + shortMoney(maxAbs), 4, padT + plotH - 2);
+    ctx.textAlign = "center";
+    ctx.fillText("Year 1", padL + bw * 0.5 + 18, DH - 6);
+    ctx.fillText("Year 10", padL + bw * 9.5, DH - 6);
+    ctx.fillText("Year 20", padL + bw * 19.5, DH - 6);
+    ctx.textAlign = "right";
+    ctx.fillText("Year 30", DW - padR, DH - 6);
+    // horizon marker
+    ctx.fillStyle = "#25222f";
+    ctx.font = "800 25px " + FONT;
+    var hx = clamp(padL + (r.years - 0.5) * bw, padL + 36, DW - padR - 40);
+    ctx.textAlign = ctx.textAlign = "center";
+    ctx.fillText("Your yr " + r.years, hx, 23);
+    ctx.strokeStyle = "#25222f"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(hx, 28); ctx.lineTo(hx, zeroY + plotH); ctx.stroke();
+
+    // accessible summary
+    var aheadBuy = 0, aheadRent = 0;
+    for (var j = 1; j <= 30; j++) { if (r.gaps[j] >= 0) aheadBuy++; else aheadRent++; }
+    var horizonWord = r.gapAtHorizon >= 0 ? "buying is ahead by " + money(r.gapAtHorizon) : "renting is ahead by " + money(r.gapAtHorizon);
+    var beWord = r.be === null ? "Buying does not break even within 30 years." : "Buying breaks even in year " + r.be + ".";
+    cv.setAttribute("aria-label", "Year-by-year net worth gap (buying minus renting). At year " + r.years + ", " + horizonWord +
+      ". Buying is ahead in " + aheadBuy + " of 30 years and renting in " + aheadRent + ". " + beWord);
+    $("chartNote").textContent = "Bars show the net-worth gap (buying minus renting) after selling costs, years 1\u201330. The outlined bar is your year " +
+      r.years + " horizon. Below zero means renting is ahead.";
+  }
+
+  /* ---------- Render dispatcher ---------- */
+  function render() {
+    if (state.mode === "rb") {
+      var rr = computeRB(state.rb);
+      lastResult = { mode: "rb", result: rr };
+      renderRB(rr, state.rb);
+    } else {
+      var rn = computeRN(state.rn);
+      lastResult = { mode: "rn", result: rn };
+      renderRN(rn);
+    }
+    updateMiniBar();
+    return lastResult;
+  }
+  function updateMiniBar() {
+    var el = $("miniText");
+    if (!el || !lastResult) return;
+    if (lastResult.mode === "rb") {
+      var r = lastResult.result;
+      el.innerHTML = "<b>" + (r.be === null ? "No break-even (30 yrs)" : "Break-even: Year " + r.be) + "</b> · Own " + money(r.own1) +
+        " vs rent " + money(r.rent1) + "/mo · <b>" + (r.gapAtHorizon >= 0 ? "Buying" : "Renting") + " ahead " + money(r.gapAtHorizon) + " at yr " + r.years + "</b>";
+    } else {
+      var q = lastResult.result;
+      el.innerHTML = "<b>" + (Math.round(q.recoup * 10) / 10) + "% recouped</b> · Value added " + money(q.valueAdded) + " · <b>Net " + signedMoney(q.net) + "</b>";
+    }
+  }
+  function updateMiniVisibility() {
+    var bar = $("miniBar"), panel = $("resultPanel");
+    if (!bar || !panel) return;
+    if (window.innerWidth >= 900) { bar.hidden = true; return; }
+    var rect = panel.getBoundingClientRect();
+    bar.hidden = !(rect.bottom < 24);
+  }
+  function scheduleRender() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(render, 80);
+  }
+  function trackEdit(field) {
+    lastEditField = field;
+    clearTimeout(editTimer);
+    editTimer = setTimeout(function () {
+      if (window.seoposiTrack) window.seoposiTrack("calc_edit", { mode: state.mode, field: field });
+    }, 500);
+  }
+
+  /* ---------- UI sync ---------- */
+  function setError(id, msg) {
+    var el = $(id);
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.hidden = false; }
+    else { el.textContent = ""; el.hidden = true; }
+  }
+
+  function syncRB(forceInputs) {
+    var s = state.rb;
+    var fields = ["hp", "rent", "dp", "apr", "hoa", "tax", "ins", "maint", "closing", "selling", "appr", "rentg", "ret", "pmi", "assess", "ay", "years"];
+    fields.forEach(function (key) {
+      var el = document.querySelector('[data-rb="' + key + '"]');
+      if (!el) return;
+      if (forceInputs !== false) el.value = fmtInput(key, s[key]);
+      setError(el.id + "-err", "");
+    });
+    $("a-dp-range").value = s.dp;
+    var chips = document.querySelectorAll("#dpChips .chip");
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", Number(c.getAttribute("data-dp")) === s.dp ? "true" : "false"); });
+    var ychips = document.querySelectorAll("#yearChips .chip");
+    ychips.forEach(function (c) { c.setAttribute("aria-pressed", Number(c.getAttribute("data-years")) === s.years ? "true" : "false"); });
+    $("a-term").value = String(s.term);
+    $("a-state").value = s.st || "";
+    $("a-maint3").setAttribute("aria-pressed", s.maint === 3 ? "true" : "false");
+    // PMI caption and disabled state
+    var pmiEl = $("a-pmi");
+    if (s.dp >= 20) {
+      pmiEl.disabled = true;
+      $("a-pmi-help").textContent = "No PMI at 20% or more down — this field is paused";
+    } else {
+      pmiEl.disabled = false;
+      $("a-pmi-help").textContent = "Charged while the loan balance is above 80% of the price";
+    }
+    // state preset caption
+    if (s.st && STATE_BY_CODE[s.st]) {
+      $("a-state-help").textContent = STATE_BY_CODE[s.st].name + " · " + STATE_BY_CODE[s.st].rate + "% effective rate (2024) · Tax Foundation TF-2026";
+    } else {
+      $("a-state-help").textContent = "2024 effective rate · Tax Foundation (TF-2026) — pick a state or type your tax bill";
+    }
+    // years shortcut visible state
+    $("a-dp-range").setAttribute("aria-valuetext", s.dp + "% down");
+  }
+
+  function syncRN(forceInputs) {
+    var s = state.rn;
+    ["cost", "rc", "sell", "hor", "hv", "ru", "va", "sqft", "psf"].forEach(function (key) {
+      var el = document.querySelector('[data-rn="' + key + '"]');
+      if (!el) return;
+      if (forceInputs !== false) el.value = fmtInput(key, s[key]);
+      setError(el.id + "-err", "");
+    });
+    $("b-proj").value = s.p;
+    $("b-cust").checked = !!s.cust;
+    $("b-rc").disabled = !!s.cust;
+    $("b-va-wrap").hidden = !s.cust;
+    if (s.cust) $("b-va").value = fmtInput("va", s.va);
+    $("b-rc-help").textContent = s.cust ? "Recoup % is calculated from your value added" : "Edit to your agent's comps";
+  }
+
+  function setMode(mode, silent) {
+    if (mode !== "rb" && mode !== "rn") return;
+    state.mode = mode;
+    $("formRb").hidden = mode !== "rb";
+    $("formRn").hidden = mode !== "rn";
+    $("tilesRb").hidden = mode !== "rb";
+    $("tilesRn").hidden = mode !== "rn";
+    $("modeRb").setAttribute("aria-pressed", mode === "rb" ? "true" : "false");
+    $("modeRn").setAttribute("aria-pressed", mode === "rn" ? "true" : "false");
+    $("resultKicker").textContent = mode === "rb" ? "Rent vs Buy · your 3 numbers" : "Renovation ROI · your 3 numbers";
+    render();
+    if (!silent && window.seoposiTrack) window.seoposiTrack("mode_switch", { to: mode });
+  }
+
+  /* ---------- Field binding ---------- */
+  function applyValue(mode, key, num, inputEl) {
+    var rules = mode === "rb" ? RB_RULES : RN_RULES;
+    var rule = rules[key];
+    if (!rule) return false;
+    var errId = (inputEl && inputEl.id ? inputEl.id : key) + "-err";
+    if (isNaN(num) || num < rule.min || num > rule.max) {
+      setError(errId, rule.msg);
+      return false;
+    }
+    if (rule.fmt === "int" && Math.floor(num) !== num) num = Math.round(num);
+    setError(errId, "");
+    state[mode][key] = num;
+    return true;
+  }
+
+  function bindField(mode, inputEl, afterChange) {
+    var key = inputEl.getAttribute("data-" + mode);
+    if (!key) return;
+    inputEl.addEventListener("input", function () {
+      var num = parseNum(inputEl.value);
+      if (applyValue(mode, key, num, inputEl)) {
+        afterChange(key, num, true);
+        scheduleRender();
+        trackEdit(key);
+      }
+    });
+    inputEl.addEventListener("blur", function () {
+      var num = parseNum(inputEl.value);
+      if (isNaN(num) || num < (mode === "rb" ? RB_RULES : RN_RULES)[key].min || num > (mode === "rb" ? RB_RULES : RN_RULES)[key].max) return;
+      inputEl.value = fmtInput(key, state[mode][key]);
+    });
+    inputEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); inputEl.blur(); }
+    });
+  }
+
+  /* ---------- Mode A specific UI wiring ---------- */
+  function afterRBChange(key, num, fromTyping) {
+    var s = state.rb;
+    if (key === "dp") {
+      $("a-dp-range").value = num;
+      document.querySelectorAll("#dpChips .chip").forEach(function (c) {
+        c.setAttribute("aria-pressed", Number(c.getAttribute("data-dp")) === num ? "true" : "false");
+      });
+      if (num >= 20) { $("a-pmi").disabled = true; $("a-pmi-help").textContent = "No PMI at 20% or more down — this field is paused"; }
+      else { $("a-pmi").disabled = false; $("a-pmi-help").textContent = "Charged while the loan balance is above 80% of the price"; }
+    }
+    if (key === "tax") {
+      // typing a custom rate clears the state preset
+      if (s.st) { s.st = ""; $("a-state").value = ""; }
+      $("a-state-help").textContent = "Custom rate · edit to match your tax bill (pick a state to reset)";
+    }
+    if (key === "years") {
+      document.querySelectorAll("#yearChips .chip").forEach(function (c) {
+        c.setAttribute("aria-pressed", Number(c.getAttribute("data-years")) === num ? "true" : "false");
+      });
+    }
+    if (key === "maint") $("a-maint3").setAttribute("aria-pressed", num === 3 ? "true" : "false");
+  }
+
+  function setRBDp(val) {
+    state.rb.dp = clamp(val, 0, 100);
+    $("a-dp").value = fmtInput("dp", state.rb.dp);
+    setError("a-dp-err", "");
+    afterRBChange("dp", state.rb.dp, false);
+    render();
+  }
+
+  function wireModeA() {
+    document.querySelectorAll('[data-rb]').forEach(function (el) { bindField("rb", el, afterRBChange); });
+
+    $("a-dp-range").addEventListener("input", function () { setRBDp(parseFloat(this.value)); trackEdit("dp"); });
+
+    document.querySelectorAll("#dpChips .chip").forEach(function (c) {
+      c.addEventListener("click", function () { setRBDp(parseFloat(c.getAttribute("data-dp"))); trackEdit("dp"); });
+    });
+    document.querySelectorAll("#yearChips .chip").forEach(function (c) {
+      c.addEventListener("click", function () {
+        state.rb.years = parseInt(c.getAttribute("data-years"), 10);
+        $("a-years").value = String(state.rb.years);
+        afterRBChange("years", state.rb.years, false);
+        render(); trackEdit("years");
+      });
+    });
+
+    // steppers
+    var STEPS = { hp: 5000, rent: 100, hoa: 25 };
+    document.querySelectorAll(".step[data-step]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-step");
+        var dir = parseInt(btn.getAttribute("data-dir"), 10);
+        var next = clamp(state.rb[key] + dir * STEPS[key], RB_RULES[key].min, RB_RULES[key].max);
+        state.rb[key] = next;
+        var el = document.querySelector('[data-rb="' + key + '"]');
+        el.value = fmtInput(key, next);
+        setError(el.id + "-err", "");
+        render(); trackEdit(key);
+      });
+    });
+
+    // state preset
+    var sel = $("a-state");
+    var opt = document.createElement("option");
+    opt.value = ""; opt.textContent = "Custom / national average (1.0%)";
+    sel.appendChild(opt);
+    STATE_PRESETS.forEach(function (sp) {
+      var o = document.createElement("option");
+      o.value = sp[0];
+      o.textContent = sp[1] + " — " + sp[2].toFixed(2) + "%";
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", function () {
+      var code = sel.value;
+      if (code && STATE_BY_CODE[code]) {
+        state.rb.st = code;
+        state.rb.tax = STATE_BY_CODE[code].rate;
+        $("a-tax").value = fmtInput("tax", state.rb.tax);
+        $("a-state-help").textContent = STATE_BY_CODE[code].name + " · " + STATE_BY_CODE[code].rate + "% effective rate (2024) · Tax Foundation TF-2026";
+      } else {
+        state.rb.st = "";
+        $("a-state-help").textContent = "2024 effective rate · Tax Foundation (TF-2026) — pick a state or type your tax bill";
+      }
+      setError("a-tax-err", "");
+      render(); trackEdit("state");
+    });
+
+    $("a-term").addEventListener("change", function () {
+      state.rb.term = parseInt(this.value, 10) === 15 ? 15 : 30;
+      render(); trackEdit("term");
+    });
+
+    $("a-maint3").addEventListener("click", function () {
+      state.rb.maint = state.rb.maint === 3 ? 1 : 3;
+      $("a-maint").value = fmtInput("maint", state.rb.maint);
+      this.setAttribute("aria-pressed", state.rb.maint === 3 ? "true" : "false");
+      render(); trackEdit("maint");
+    });
+
+    $("a-assesschip").addEventListener("click", function () {
+      state.rb.assess = 12000; state.rb.ay = 4;
+      $("a-assess").value = fmtInput("assess", 12000);
+      $("a-ay").value = fmtInput("ay", 4);
+      setError("a-assess-err", ""); setError("a-ay-err", "");
+      $("fineRb").open = true;
+      render(); trackEdit("assess");
+    });
+
+    // examples
+    $("exBuy").addEventListener("click", function () {
+      assign(state.rb, DEFAULTS_RB, { hp: 420000, rent: 2900, dp: 20, apr: 6.5, hoa: 200, st: "", tax: 0.9, years: 7 });
+      syncRB(); render(); trackEdit("example_buy");
+    });
+    $("exRent").addEventListener("click", function () {
+      assign(state.rb, DEFAULTS_RB, { hp: 350000, rent: 2100, dp: 10, apr: 7.15, hoa: 350, st: "", tax: 1.0, years: 7 });
+      syncRB(); render(); trackEdit("example_rent");
+    });
+    $("resetRb").addEventListener("click", function () {
+      assign(state.rb, DEFAULTS_RB);
+      syncRB(); render(); trackEdit("reset");
+    });
+  }
+
+  /* ---------- Mode B specific UI wiring ---------- */
+  function afterRNChange(key, num) {
+    if (key === "sqft" || key === "psf") { /* nothing live */ }
+  }
+
+  function wireModeB() {
+    document.querySelectorAll('[data-rn]').forEach(function (el) { bindField("rn", el, afterRNChange); });
+
+    $("b-proj").addEventListener("change", function () {
+      var id = this.value;
+      if (!RENO[id]) return;
+      state.rn.p = id;
+      state.rn.cost = RENO[id].cost;
+      state.rn.rc = RENO[id].recoup;
+      $("b-cost").value = fmtInput("cost", state.rn.cost);
+      $("b-rc").value = fmtInput("rc", state.rn.rc);
+      if (state.rn.cust) { state.rn.va = RENO[id].value; $("b-va").value = fmtInput("va", state.rn.va); }
+      setError("b-cost-err", ""); setError("b-rc-err", "");
+      render(); trackEdit("proj");
+    });
+
+    $("b-cust").addEventListener("change", function () {
+      state.rn.cust = this.checked;
+      if (this.checked) {
+        state.rn.va = Math.round(computeRN(assign({}, state.rn, { cust: false })).valueAdded);
+        $("b-va").value = fmtInput("va", state.rn.va);
+      }
+      syncRN(); render(); trackEdit("cust");
+    });
+
+    $("b-applyarea").addEventListener("click", function () {
+      var s = state.rn;
+      if (s.sqft > 0 && s.psf > 0) {
+        s.cost = Math.round(s.sqft * s.psf);
+        $("b-cost").value = fmtInput("cost", s.cost);
+        setError("b-cost-err", "");
+        if (s.cust) { s.va = Math.round(s.cost * s.rc / 100); $("b-va").value = fmtInput("va", s.va); }
+        render(); trackEdit("cost");
+        toast("Project cost set to " + money(s.cost) + " (" + fmtInt(s.sqft) + " sq ft × $" + trimNum(s.psf) + ").");
+      } else {
+        toast("Enter an area in sq ft and a price per sq ft first.");
+      }
+    });
+
+    $("exBath").addEventListener("click", function () {
+      assign(state.rn, DEFAULTS_RN, { p: "bath-mid", cost: 26138, rc: 80.0, cust: false, va: 20915 });
+      syncRN(); render(); trackEdit("example_bath");
+    });
+    $("resetRn").addEventListener("click", function () {
+      assign(state.rn, DEFAULTS_RN);
+      syncRN(); render(); trackEdit("reset");
+    });
+  }
+
+  /* ---------- URL params ---------- */
+  function buildParams() {
+    var p = new URLSearchParams();
+    p.set("m", state.mode);
+    if (state.mode === "rb") {
+      var s = state.rb;
+      p.set("hp", trimNum(s.hp)); p.set("rent", trimNum(s.rent)); p.set("dp", trimNum(s.dp));
+      p.set("apr", trimNum(s.apr)); p.set("hoa", trimNum(s.hoa)); p.set("yrs", trimNum(s.years));
+      if (s.tax !== DEFAULTS_RB.tax || s.st) p.set("tax", trimNum(s.tax));
+      if (s.st) p.set("t", s.st);
+      if (s.ins !== DEFAULTS_RB.ins) p.set("ins", trimNum(s.ins));
+      if (s.maint !== DEFAULTS_RB.maint) p.set("maint", trimNum(s.maint));
+      if (s.closing !== DEFAULTS_RB.closing) p.set("closing", trimNum(s.closing));
+      if (s.selling !== DEFAULTS_RB.selling) p.set("selling", trimNum(s.selling));
+      if (s.appr !== DEFAULTS_RB.appr) p.set("appr", trimNum(s.appr));
+      if (s.rentg !== DEFAULTS_RB.rentg) p.set("rentg", trimNum(s.rentg));
+      if (s.ret !== DEFAULTS_RB.ret) p.set("ret", trimNum(s.ret));
+      if (s.pmi !== DEFAULTS_RB.pmi) p.set("pmi", trimNum(s.pmi));
+      if (s.assess !== DEFAULTS_RB.assess) p.set("a", trimNum(s.assess));
+      if (s.assess !== DEFAULTS_RB.assess || s.ay !== DEFAULTS_RB.ay) p.set("ay", trimNum(s.ay));
+      if (s.term !== DEFAULTS_RB.term) p.set("term", trimNum(s.term));
+    } else {
+      var r = state.rn;
+      p.set("p", r.p);
+      p.set("cost", trimNum(r.cost));
+      p.set("rc", trimNum(r.rc));
+      p.set("sell", trimNum(r.sell));
+      if (r.hor !== DEFAULTS_RN.hor) p.set("hor", trimNum(r.hor));
+      if (r.hv !== DEFAULTS_RN.hv) p.set("hv", trimNum(r.hv));
+      if (r.ru !== DEFAULTS_RN.ru) p.set("ru", trimNum(r.ru));
+      if (r.cust) { p.set("cust", "1"); p.set("va", trimNum(r.va)); }
+      if (r.sqft !== DEFAULTS_RN.sqft) p.set("sqft", trimNum(r.sqft));
+      if (r.psf !== DEFAULTS_RN.psf) p.set("psf", trimNum(r.psf));
+    }
+    return p;
+  }
+
+  function buildShareUrl() {
+    return CANONICAL_BASE + "?" + buildParams().toString() +
+      "&utm_source=share&utm_medium=card&utm_campaign=quickcalc_launch";
+  }
+
+  function applyParams(search) {
+    if (!search) return;
+    var p = new URLSearchParams(search.charAt(0) === "?" ? search.slice(1) : search);
+    var m = p.get("m");
+    state.mode = (m === "rn") ? "rn" : "rb";
+    // Mode A (accepts the short share-link names yrs -> years and a -> assess)
+    if (p.has("yrs") && !p.has("years")) p.set("years", p.get("yrs"));
+    if (p.has("a") && !p.has("assess")) p.set("assess", p.get("a"));
+    ["hp", "rent", "dp", "apr", "hoa", "tax", "ins", "maint", "closing", "selling", "appr", "rentg", "ret", "pmi", "assess", "ay", "years"].forEach(function (key) {
+      if (!p.has(key)) return;
+      var v = parseNum(p.get(key));
+      var rule = RB_RULES[key];
+      if (!isNaN(v) && v >= rule.min && v <= rule.max) state.rb[key] = v;
+    });
+    if (p.has("t")) {
+      var code = String(p.get("t")).toLowerCase();
+      if (STATE_BY_CODE[code]) { state.rb.st = code; state.rb.tax = STATE_BY_CODE[code].rate; }
+    }
+    if (p.has("tax")) {
+      var tv = parseNum(p.get("tax"));
+      if (!isNaN(tv) && tv >= 0 && tv <= 5) { state.rb.tax = tv; if (!p.has("t")) state.rb.st = ""; }
+    }
+    if (p.has("term")) { var tm = parseNum(p.get("term")); state.rb.term = tm === 15 ? 15 : 30; }
+    // Mode B
+    if (p.has("p") && RENO[p.get("p")]) state.rn.p = p.get("p");
+    ["cost", "rc", "sell", "hor", "hv", "ru", "va", "sqft", "psf"].forEach(function (key) {
+      if (!p.has(key)) return;
+      var v = parseNum(p.get(key));
+      var rule = RN_RULES[key];
+      if (!isNaN(v) && v >= rule.min && v <= rule.max) state.rn[key] = v;
+    });
+    if (p.get("cust") === "1") state.rn.cust = true;
+  }
+
+  /* ---------- Toast + clipboard ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- Share text ---------- */
+  function buildShareText() {
+    var lines = [];
+    if (state.mode === "rb") {
+      var s = state.rb, r = lastResult && lastResult.mode === "rb" ? lastResult.result : computeRB(s);
+      lines.push("Rent vs Buy — my 30-second check");
+      lines.push("1) Break-even: " + (r.be === null ? "no break-even within 30 years" : "Year " + r.be));
+      lines.push("2) Year 1 monthly: own " + money(r.own1) + "/mo vs rent " + money(r.rent1) + "/mo");
+      lines.push("3) At year " + r.years + ": " + (r.gapAtHorizon >= 0 ? "buying ahead " : "renting ahead ") + money(r.gapAtHorizon));
+      lines.push(money(s.hp) + " · " + trimNum(s.dp) + "% down · " + trimNum(s.apr) + "% APR · " + money(s.hoa) + " HOA · " + trimNum(s.tax) + "% tax · " + money(s.rent) + " rent" +
+        (s.assess > 0 ? " · " + money(s.assess) + " assessment in yr " + s.ay : ""));
+    } else {
+      var b = state.rn, q = lastResult && lastResult.mode === "rn" ? lastResult.result : computeRN(b);
+      lines.push("Renovation ROI — my 30-second check");
+      lines.push("1) Cost recouped: " + (Math.round(q.recoup * 10) / 10) + "%");
+      lines.push("2) Resale value added: " + money(q.valueAdded));
+      lines.push("3) Net after " + trimNum(b.sell) + "% selling cost: " + signedMoney(q.net) + (q.ru > 0 ? " (or +" + money(q.rentTot) + " rent over " + q.hor + " yrs)" : ""));
+      lines.push(q.presetName + " · " + money(b.cost) + " · 2025 national avg (Zonda/JLC)");
+    }
+    lines.push(buildShareUrl());
+    lines.push("Estimates only — not financial advice.");
+    return lines.join("\n");
+  }
+
+  /* ---------- Share card (canvas 1200×630) ---------- */
+  var CARD_FONT = "'Segoe UI','Helvetica Neue','Liberation Sans','Noto Sans',Arial,sans-serif";
+  function cardRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function fitFontSize(ctx, text, maxW, startPx, minPx, weight) {
+    var px = startPx;
+    for (;;) {
+      ctx.font = weight + " " + px + "px " + CARD_FONT;
+      if (ctx.measureText(text).width <= maxW || px <= minPx) return px;
+      px -= 2;
+    }
+  }
+  function drawFitText(ctx, text, x, y, maxW, startPx, minPx, weight, color, align) {
+    var px = fitFontSize(ctx, text, maxW, startPx, minPx, weight);
+    ctx.font = weight + " " + px + "px " + CARD_FONT;
+    ctx.fillStyle = color;
+    ctx.textAlign = align || "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(text, x, y);
+    return px;
+  }
+
+  function buildCardCanvas() {
+    var W = 1200, H = 630;
+    var canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var accent = "#5fd2bf", accent2 = "#ffe08a", ink = "#ffffff", soft = "#aeb8d4", muted = "#7f88a6";
+    // one-color background
+    ctx.fillStyle = "#1c2233";
+    ctx.fillRect(0, 0, W, H);
+    // top accent bar
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, 0, W, 10);
+    // header
+    drawFitText(ctx, state.mode === "rb" ? "RENT vs BUY — my 30-second check" : "RENOVATION ROI — my 30-second check",
+      56, 74, 760, 34, 22, "800", accent, "left");
+    drawFitText(ctx, "SNACK TEST CLUB · QUICK CALC", W - 56, 72, 330, 22, 16, "700", muted, "right");
+
+    var cards = [];
+    if (state.mode === "rb") {
+      var s = state.rb, r = lastResult && lastResult.mode === "rb" ? lastResult.result : computeRB(s);
+      cards = [
+        { no: "1", label: "BREAK-EVEN", big: r.be === null ? "No break-even" : "Year " + r.be,
+          sub: r.be === null ? "within 30 years at these numbers" : "buying gets ahead in year " + r.be },
+        { no: "2", label: "YEAR 1 MONTHLY", big: "Own " + money(r.own1) + "/mo", sub: "vs rent " + money(r.rent1) + "/mo" },
+        { no: "3", label: "AT YEAR " + r.years, big: (r.gapAtHorizon >= 0 ? "Buying ahead " : "Renting ahead ") + money(r.gapAtHorizon),
+          sub: "net worth gap after " + trimNum(s.selling) + "% selling costs" }
+      ];
+      var verdict = rbVerdict(r, s);
+      var summary = money(s.hp) + " · " + trimNum(s.dp) + "% down · " + trimNum(s.apr) + "% · " + money(s.hoa) + " HOA · " + trimNum(s.tax) + "% tax · " + money(s.rent) + " rent · " + r.years + "-yr horizon";
+    } else {
+      var b = state.rn, q = lastResult && lastResult.mode === "rn" ? lastResult.result : computeRN(b);
+      cards = [
+        { no: "1", label: "COST RECOUPED", big: (Math.round(q.recoup * 10) / 10) + "%", sub: "estimated at resale" },
+        { no: "2", label: "VALUE ADDED AT RESALE", big: money(q.valueAdded),
+          sub: q.pctHome !== null ? "≈ " + (Math.round(q.pctHome * 10) / 10) + "% of home value" : "estimated resale value added" },
+        { no: "3", label: "NET AFTER " + trimNum(b.sell) + "% SELLING", big: signedMoney(q.net),
+          sub: q.ru > 0 ? "or +" + money(q.rentTot) + " rent over " + q.hor + " yrs" : "after selling costs" }
+      ];
+      var verdict = rnVerdict(q);
+      var summary = q.presetName + " · " + money(b.cost) + " · 2025 national avg (Zonda/JLC)";
+    }
+
+    // 3 cards
+    var gap = 22, cw = (W - 56 * 2 - gap * 2) / 3, cy = 118, ch = 288;
+    for (var c = 0; c < 3; c++) {
+      var x = 56 + c * (cw + gap);
+      ctx.fillStyle = c === 0 ? "#233a44" : (c === 1 ? "#3a3320" : "#2b2a4e");
+      cardRoundRect(ctx, x, cy, cw, ch, 26); ctx.fill();
+      ctx.strokeStyle = c === 0 ? "#3f7c72" : (c === 1 ? "#7a6831" : "#58549c");
+      ctx.lineWidth = 2; cardRoundRect(ctx, x, cy, cw, ch, 26); ctx.stroke();
+      // number badge + label
+      ctx.fillStyle = c === 0 ? accent : (c === 1 ? accent2 : "#b8b2ff");
+      ctx.beginPath(); ctx.arc(x + 36, cy + 38, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#1c2233"; ctx.font = "800 20px " + CARD_FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(cards[c].no, x + 36, cy + 39);
+      drawFitText(ctx, cards[c].label, x + 62, cy + 46, cw - 82, 21, 15, "800", soft, "left");
+      // big number (fit inside card)
+      var bigText = cards[c].big;
+      var bigSize = fitFontSize(ctx, bigText, cw - 44, 58, 26, "900");
+      ctx.font = "900 " + bigSize + "px " + CARD_FONT;
+      ctx.fillStyle = ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      // wrap at word boundary if still too long at min size (e.g. "Renting ahead $1,234,567")
+      if (ctx.measureText(bigText).width > cw - 44) {
+        var words = bigText.split(" ");
+        var l1 = words.slice(0, Math.ceil(words.length / 2)).join(" ");
+        var l2 = words.slice(Math.ceil(words.length / 2)).join(" ");
+        ctx.font = "900 40px " + CARD_FONT;
+        ctx.fillText(l1, x + 22, cy + 150);
+        ctx.fillText(l2, x + 22, cy + 198);
+      } else {
+        ctx.fillText(bigText, x + 22, cy + 172);
+      }
+      // sub
+      drawFitText(ctx, cards[c].sub, x + 22, cy + ch - 30, cw - 44, 21, 15, "600", soft, "left");
+    }
+
+    // verdict
+    drawFitText(ctx, verdict, 56, 462, W - 112, 28, 17, "800", ink, "left");
+    // input summary
+    drawFitText(ctx, summary, 56, 502, W - 112, 22, 15, "600", soft, "left");
+    // divider
+    ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(56, 528); ctx.lineTo(W - 56, 528); ctx.stroke();
+    // footer
+    drawFitText(ctx, CANONICAL_DISPLAY, 56, 574, 520, 24, 16, "800", accent, "left");
+    drawFitText(ctx, "Estimates only — not financial advice", W - 56, 574, 480, 20, 14, "600", muted, "right");
+    ctx.fillStyle = accent; ctx.fillRect(0, H - 8, W, 8);
+
+    canvas.__meta = { width: W, height: H };
+    return canvas;
+  }
+
+  function cardFileName() {
+    return state.mode === "rb" ? "rent-vs-buy-card.png" : "renovation-roi-card.png";
+  }
+
+  var lastCardUrl = null;
+  function prepareCard() {
+    var canvas = buildCardCanvas();
+    var dataUrl = canvas.toDataURL("image/png");
+    $("cardImg").src = dataUrl;
+    $("cardPreview").hidden = false;
+    $("btnCardDownload").setAttribute("download", cardFileName());
+    $("btnCardDownload").href = dataUrl;
+    // enable native share button when the browser supports sharing files
+    var canFileShare = false;
+    try {
+      if (typeof navigator.canShare === "function" && typeof File === "function") {
+        var blob = dataUrlToBlob(dataUrl);
+        var f = new File([blob], cardFileName(), { type: "image/png" });
+        canFileShare = navigator.canShare({ files: [f] });
+      }
+    } catch (e) { canFileShare = false; }
+    $("btnCardShare").hidden = !canFileShare;
+    return { canvas: canvas, dataUrl: dataUrl };
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    var parts = dataUrl.split(",");
+    var mime = parts[0].match(/:(.*?);/)[1];
+    var bin = atob(parts[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  function downloadCard() {
+    var canvas = buildCardCanvas();
+    var name = cardFileName();
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (!blob) return;
+        if (lastCardUrl) URL.revokeObjectURL(lastCardUrl);
+        lastCardUrl = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = lastCardUrl;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }, "image/png");
+    }
+  }
+
+  function wireShare() {
+    $("btnCard").addEventListener("click", function () {
+      if (window.seoposiTrack) window.seoposiTrack("share_open", { kind: "image" });
+      prepareCard();
+      var name = cardFileName();
+      var canvas = buildCardCanvas();
+      var shared = false;
+      if (canvas.toBlob && typeof navigator.share === "function" && typeof File === "function" && typeof navigator.canShare === "function") {
+        canvas.toBlob(function (blob) {
+          try {
+            var file = new File([blob], name, { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: "My 3-number check — Quick Calc", text: buildShareText() })
+                .then(function () { if (window.seoposiTrack) window.seoposiTrack("share_done", { kind: "image" }); })
+                .catch(function () {});
+            }
+          } catch (e) { /* fall back to download */ }
+        }, "image/png");
+      }
+      if (shared) return;
+      // no file-share support: save the PNG
+      downloadCard();
+      toast("Result card saved as a PNG (1200×630).");
+    });
+
+    $("btnCardDownload").addEventListener("click", function (e) {
+      // anchor href is already the data URL; also keep the PNG filename in sync
+      var a = this;
+      a.setAttribute("download", cardFileName());
+      if (window.seoposiTrack) window.seoposiTrack("share_done", { kind: "image" });
+    });
+
+    $("btnCardShare").addEventListener("click", function () {
+      var canvas = buildCardCanvas();
+      canvas.toBlob(function (blob) {
+        try {
+          var file = new File([blob], cardFileName(), { type: "image/png" });
+          navigator.share({ files: [file], title: "My 3-number check — Quick Calc", text: buildShareText() })
+            .then(function () { if (window.seoposiTrack) window.seoposiTrack("share_done", { kind: "image" }); })
+            .catch(function () {});
+        } catch (e) {}
+      }, "image/png");
+    });
+
+    $("btnCardClose").addEventListener("click", function () { $("cardPreview").hidden = true; });
+
+    $("btnCopyText").addEventListener("click", function () {
+      if (window.seoposiTrack) window.seoposiTrack("share_open", { kind: "text" });
+      var text = buildShareText();
+      copyToClipboard(text).then(function (ok) {
+        toast(ok ? "Copied your result text — paste it in Discord, Slack or a text." : "Could not copy automatically. Long-press the result to copy.");
+        if (ok && window.seoposiTrack) window.seoposiTrack("share_done", { kind: "text" });
+      });
+    });
+
+    $("btnCopyLink").addEventListener("click", function () {
+      if (window.seoposiTrack) window.seoposiTrack("share_open", { kind: "link" });
+      var url = buildShareUrl();
+      copyToClipboard(url).then(function (ok) {
+        toast(ok ? "Copied a link that reproduces these exact numbers." : "Could not copy the link.");
+        if (ok && window.seoposiTrack) window.seoposiTrack("share_done", { kind: "link" });
+      });
+    });
+  }
+
+  /* ---------- Revenue slots: only render cards that have a live URL ---------- */
+  var AFFILIATE_SLOTS = [
+    { key: "lender", url: "", label: "Compare mortgage rates from several lenders", note: "Refinance or purchase quotes — check APR and fees." },
+    { key: "renovation", url: "", label: "Get local renovation quotes", note: "Free estimates from contractors near you." },
+    { key: "property-roi-workbook", url: "", label: "US Rent vs Buy & Condo Renovation ROI Workbook — 2026 Excel Edition ($9.90)", note: "us-rent-vs-buy-renovation-2026.xlsx · 3 sheets · 5,057 live formulas — 30-year monthly engine, 50-state + DC property-tax presets, 28 Zonda/JLC renovation benchmarks." }
+  ];
+  function renderAffiliate() {
+    var sec = $("affiliateSection");
+    if (!sec) return;
+    var active = AFFILIATE_SLOTS.filter(function (s) { return s.url && /^https:\/\//.test(s.url); });
+    sec.innerHTML = "";
+    if (!active.length) { sec.hidden = true; return; }
+    var h = document.createElement("h2");
+    var quoteSlots = active.some(function (s) { return s.key === "lender" || s.key === "renovation"; });
+    h.textContent = quoteSlots ? ((state.mode === "rb") ? "Before you decide" : "Get a real quote") : "Go deeper with the full Excel workbook";
+    sec.appendChild(h);
+    active.forEach(function (s) {
+      var a = document.createElement("a");
+      a.className = "aff-card";
+      a.href = s.url;
+      a.target = "_blank";
+      a.rel = "noopener sponsored nofollow";
+      a.setAttribute("data-affiliate-slot", s.key);
+      a.innerHTML = "<b></b><span></span>";
+      a.querySelector("b").textContent = s.label;
+      a.querySelector("span").textContent = s.note;
+      sec.appendChild(a);
+    });
+    var disc = document.createElement("p");
+    disc.className = "aff-disclosure";
+    disc.textContent = "Some links on this page may be affiliate links. If you apply through them, we may earn a commission at no extra cost to you. Our calculator results are not affected by which partners we work with.";
+    sec.appendChild(disc);
+    sec.hidden = false;
+  }
+
+  /* ---------- Misc tracking ---------- */
+  function wireTracking() {
+    // FAQ open
+    document.querySelectorAll("details.faq-item").forEach(function (d, i) {
+      d.addEventListener("toggle", function () {
+        if (d.open && window.seoposiTrack) window.seoposiTrack("faq_open", { q: "faq-" + (i + 1) });
+      });
+    });
+    // outbound links
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (!/^https?:\/\//i.test(href)) return;
+      var u; try { u = new URL(href, location.href); } catch (err) { return; }
+      if (u.hostname === location.hostname) return;
+      if (window.seoposiTrack) window.seoposiTrack("outbound_click", { target: u.hostname });
+    }, true);
+    // 75% scroll + mobile mini bar
+    var sent = false;
+    window.addEventListener("scroll", function () {
+      updateMiniVisibility();
+      if (sent) return;
+      var doc = document.documentElement;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight * 0.75) {
+        sent = true;
+        if (window.seoposiTrack) window.seoposiTrack("scroll_75", {});
+      }
+    }, { passive: true });
+    window.addEventListener("resize", function () {
+      updateMiniVisibility();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { if (state.mode === "rb") render(); }, 150);
+    });
+    var topBtn = $("miniTop");
+    if (topBtn) topBtn.addEventListener("click", function () {
+      var panel = $("resultPanel");
+      if (panel) panel.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    });
+  }
+
+  /* ---------- Init ---------- */
+  function init() {
+    $("modeRb").addEventListener("click", function () { setMode("rb"); });
+    $("modeRn").addEventListener("click", function () { setMode("rn"); });
+    applyParams(location.search);
+    wireModeA();
+    wireModeB();
+    wireShare();
+    wireTracking();
+    syncRB();
+    syncRN();
+    renderAffiliate();
+    setMode(state.mode, true);
+    render();
+    updateMiniVisibility();
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.seoposiTrack) {
+        window.seoposiTrack("tool_result_view", { tool_id: "en-quick-calc" });
+        window.seoposiTrack("calc_ready", { mode: state.mode, ms_since_load: Math.round(performance.now()) });
+      }
+    });
+  }
+
+  /* ---------- Test / verification hooks ---------- */
+  window.__QUICK_CALC__ = {
+    DEFAULTS_RB: DEFAULTS_RB,
+    DEFAULTS_RN: DEFAULTS_RN,
+    RENO: RENO,
+    STATE_PRESETS: STATE_PRESETS,
+    AFFILIATE_SLOTS: AFFILIATE_SLOTS,
+    computeRB: function (overrides) { return computeRB(assign({}, state.rb, overrides || {})); },
+    computeRN: function (overrides) { return computeRN(assign({}, state.rn, overrides || {})); },
+    computeRBRaw: computeRB,
+    getState: function () { return { mode: state.mode, rb: assign({}, state.rb), rn: assign({}, state.rn) }; },
+    getResult: function () { return lastResult; },
+    setMode: setMode,
+    buildShareText: buildShareText,
+    buildShareUrl: buildShareUrl,
+    buildParams: function () { return buildParams().toString(); },
+    buildCardCanvas: buildCardCanvas,
+    renderAffiliate: renderAffiliate,
+    render: render
+  };
+
+  init();
+})();
+</script>
+<!-- Common event tracking: affiliate_click delegation + seoposiTrack helper. Inline, no external libraries. -->
+<script>
+(function () {
+  var PAGE_ID = document.body.getAttribute("data-page-id") || location.pathname;
+  var PARTNERS = { "link.coupang.com": "coupang", "coupang.com": "coupang", "amazon.com": "amazon", "gumroad.com": "gumroad", "jaein-note.tistory.com": "guide", "lendingtree.com": "lendingtree", "angi.com": "angi", "homeadvisor.com": "homeadvisor", "thumbtack.com": "thumbtack" };
+  function partnerOf(host) {
+    host = (host || "").toLowerCase();
+    for (var k in PARTNERS) {
+      if (host === k || host.slice(-(k.length + 1)) === "." + k || (k === "amazon.com" && /^amazon\.[a-z.]+$/.test(host))) return PARTNERS[k];
+    }
+    return "";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    var partner = partnerOf(u.hostname);
+    if (!partner) return;
+    var holder = a.closest ? a.closest("[data-affiliate-slot],[data-affiliate-key],[data-affiliate-card]") : null;
+    var slot = a.getAttribute("data-affiliate-slot") || (holder && (holder.getAttribute("data-affiliate-slot") || holder.getAttribute("data-affiliate-key") || holder.getAttribute("data-affiliate-card"))) || a.getAttribute("data-affiliate-key") || "";
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", { page_id: PAGE_ID, slot_id: slot, partner: partner, link_domain: u.hostname, link_url: u.href, transport_type: "beacon" });
+    }
+  }, true);
+  window.seoposiPageId = PAGE_ID;
+  window.seoposiTrack = function (name, params) {
+    params = params || {};
+    if (!params.page_id) params.page_id = PAGE_ID;
+    params.transport_type = "beacon";
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  };
+})();
+</script>
+</body>
+</html>
