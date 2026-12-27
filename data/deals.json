@@ -1,6 +1,6 @@
 {
   "schema": "truedeal.deals.v1",
-  "generated_at": "2026-12-27T02:39:02+09:00",
+  "generated_at": "2026-12-27T12:18:51+09:00",
   "rubric": {
     "name": "TrueDeal Radar Score",
     "version": "1.0",
@@ -40,8 +40,8 @@
   },
   "adapters": {
     "kca": {
-      "status": "skipped",
-      "reason": "missing env: DATA_GO_KR_API_KEY",
+      "status": "error",
+      "reason": "RuntimeError: KCA price info (35) HTTP 400: <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<OpenAPI_ServiceResponse>\n<cmmMsgHeader>\n  <errMsg>NO_OPENAPI_SERVICE_ERROR</errMsg>\n  <returnAuthMsg>해당 오픈API 서비스가 없거나 폐기됨</returnAuthMsg>\n  <returnReasonCode>1",
       "items": 0
     },
     "naver": {
