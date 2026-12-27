@@ -1,6 +1,427 @@
 {
   "schema": "truedeal.history.v1",
   "retention_days": 90,
-  "updated_at": "2026-12-27T12:22:34+09:00",
-  "items": {}
+  "updated_at": "2026-12-27T12:23:20+09:00",
+  "items": {
+    "kca:104:12": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 8900,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:135": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 6500,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:1520": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 6090,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:1944": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 7410,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:20": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 7410,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:5499990000": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 8900,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:681": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 7410,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:700": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 8900,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:708": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 8900,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:9": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 8900,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:904": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 8900,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:911": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 8900,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:945": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 8900,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:104:951": {
+      "title": "도브 센서티브 뷰티바(4개)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 8900,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:103": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 2180,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:114": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1850,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:136": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1800,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:153": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1850,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:164": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 2180,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:1943": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1800,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:1945": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1800,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:2221": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1850,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:33": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1850,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:34": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1850,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:415": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1850,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:417": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1850,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:418": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1850,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:681": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1800,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:82": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 1850,
+          "shipping": 0
+        }
+      ]
+    },
+    "kca:35:83": {
+      "title": "해표 꽃소금(1kg)",
+      "source": "kca",
+      "category": "OTHER",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "points": [
+        {
+          "date": "2026-12-27",
+          "price": 2180,
+          "shipping": 0
+        }
+      ]
+    }
+  }
 }
