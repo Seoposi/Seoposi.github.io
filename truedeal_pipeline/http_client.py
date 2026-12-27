@@ -6,15 +6,33 @@ from typing import Any, Mapping
 
 
 class RequestsHttpClient:
-    """requests 기반 기본 HTTP 클라이언트 (타임아웃 필수)."""
+    """requests 기반 기본 HTTP 클라이언트 (타임아웃 필수).
 
-    def __init__(self, timeout: float = 10.0):
+    공공데이터포털(apis.data.go.kr)이 해외 러너에서 간헐적으로 ConnectTimeout 을 내므로
+    연결 타임아웃·일시 오류는 세션 어댑터 수준에서 짧은 백오프로 재시도한다.
+    """
+
+    def __init__(self, timeout: float = 10.0, *, retries: int = 3):
         import requests  # 지연 import — 테스트에서 requests 없이도 주입 가능
+        from requests.adapters import HTTPAdapter
+        from urllib3.util.retry import Retry
 
         self._requests = requests
         self.timeout = timeout
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": "TrueDealRadar/1.0 (official-api-collector)"})
+        retry = Retry(
+            total=retries,
+            connect=retries,
+            read=retries,
+            status=0,
+            backoff_factor=1.0,
+            allowed_methods=frozenset(["GET", "POST"]),
+            raise_on_status=False,
+        )
+        adapter = HTTPAdapter(max_retries=retry)
+        self.session.mount("https://", adapter)
+        self.session.mount("http://", adapter)
 
     def get(self, url: str, *, params: Mapping[str, Any] | None = None,
             headers: Mapping[str, str] | None = None, timeout: float | None = None):
