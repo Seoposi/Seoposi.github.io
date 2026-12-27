@@ -278,3 +278,16 @@ def test_score_details_are_json_safe(item_factory, points_factory):
     assert set(d["factors"]) == set(WEIGHTS)
     for v in d["factors"].values():
         assert not (isinstance(v, float) and math.isnan(v))
+
+
+def test_classify_category_covers_high_conversion_six_goods():
+    """고전환 생필품 6종 상품명이 올바른 카테고리(C3·C2)로 분류된다."""
+    from truedeal_pipeline.models import classify_category
+
+    for title in ("테크 실내건조 액체세제(2.7L)", "때가 쏙 비트 분말세제(6kg)", "크리넥스 수프림소프트 3겹 화장지(30롤)"):
+        assert classify_category(title) == "C3", title
+    for title in (
+        "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)", "바세린 데일리 선크림(50ml)",
+        "메디안 치석 치약 오리지널(3개)", "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
+    ):
+        assert classify_category(title) == "C2", title

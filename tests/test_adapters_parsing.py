@@ -240,11 +240,15 @@ def test_kca_auto_backfill_skips_dates_already_in_history(cred):
         ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc", price_route),
     ])
     adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": cred(), "KCA_GOOD_IDS": "G100"}, http=http, now=now)
-    adapter.history_index = {"2026-12-04": {"kca:G100:10"}}        # 최신 조사일 우주(kca:G100:10)가 이미 들어 있음
+    adapter.history_index = {
+        "2026-12-04": {"kca:G100:10"},        # 최신 조사일 우주가 이미 다 들어 있음 → 건너뜀
+        "2026-11-20": {"kca:G999:1"},         # 다른 상품만 있어 커버리지 부족 → 다시 받음
+    }
     items = adapter.collect()
 
     assert len(items) == 1
     assert "20261204" not in requested_days                                   # 이미 다 받아 둔 날짜는 건너뜀
+    assert "20261120" in requested_days                                       # 커버리지가 모자란 날은 다시 받음
     assert [o.observed_at for o in adapter.history_observations] == ["2026-11-20T12:00:00+09:00"]
 
 
