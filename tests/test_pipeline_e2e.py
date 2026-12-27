@@ -10,6 +10,7 @@ import pytest
 from truedeal_pipeline.cli import main as cli_main
 from truedeal_pipeline.history import HistoryFormatError, HistoryStore, PricePoint
 from truedeal_pipeline.http_client import FakeHttp, FakeResponse
+from truedeal_pipeline.models import DealItem
 from truedeal_pipeline.pipeline import DEALS_SCHEMA, run_pipeline
 
 NOW = datetime(2026, 12, 25, 3, 30, tzinfo=timezone.utc)   # KST 2026-12-25 12:30
@@ -90,6 +91,7 @@ def _env(cred) -> dict[str, str]:
     return {
         "DATA_GO_KR_API_KEY": cred(),
         "KCA_GOOD_IDS": "G100",
+        "KCA_BACKFILL_SURVEYS": "0",
         "NAVER_CLIENT_ID": cred(),
         "NAVER_CLIENT_SECRET": cred(),
         "COUPANG_ACCESS_KEY": cred(),
@@ -280,3 +282,70 @@ def test_cli_main_returns_2_on_corrupt_history(tmp_path, capsys):
     (tmp_path / "history.json").write_text("[]", encoding="utf-8")
     code = cli_main(["--output-dir", str(tmp_path), "--dry-run"])
     assert code == 2
+
+
+def test_pipeline_passes_existing_history_dates_to_adapters(tmp_path):
+    """파이프라인은 소스별로 이력에 이미 있는 날짜를 어댑터.known_dates 로 넘긴다(auto 백필 건넌뜀용)."""
+    store = HistoryStore(retention_days=90)
+    store.record(
+        DealItem(source="kca", source_item_id="1", title="t", url="https://www.price.go.kr", price_krw=1000,
+                 observed_at="2026-12-04T12:00:00+09:00"),
+        "2026-12-04",
+    )
+    store.save(tmp_path / "history.json")
+
+    class ProbeAdapter:
+        name = "kca"
+        known_dates = None
+        history_observations: list = []
+        status = {"status": "ok", "reason": "", "items": 0}
+
+        def collect(self):
+            return []
+
+    adapter = ProbeAdapter()
+    run_pipeline(tmp_path, env={}, adapters=[adapter], now=datetime(2026, 12, 27, 3, 0, tzinfo=timezone.utc))
+    assert adapter.known_dates == {"2026-12-04"}
+
+
+def test_backfilled_survey_history_merges_by_date_and_unlocks_80_score(tmp_path):
+    """과거 조사일 관측치가 날짜별로 history.json에 병합되고, 포인트가 7개가 되면 80점+ 특가가 뜬다."""
+    class BackfillAdapter:
+        name = "kca"
+
+        def __init__(self):
+            self.status = {"status": "ok", "reason": "", "items": 1}
+            self.history_observations = [
+                DealItem(source="kca", source_item_id="1308:10", title="미쟝센 샴푸", url="https://www.price.go.kr",
+                         price_krw=20000, category="C2", seller="가상마트",
+                         observed_at=f"{d}T12:00:00+09:00")
+                for d in ("2026-10-09", "2026-10-23", "2026-11-06", "2026-11-20", "2026-12-04")
+            ]
+            self.current = [
+                DealItem(source="kca", source_item_id="1308:10", title="미쟝센 샴푸", url="https://www.price.go.kr",
+                         price_krw=15000, category="C2", seller="가상마트",
+                         observed_at="2026-12-18T12:00:00+09:00")
+            ]
+
+        def collect(self):
+            return self.current
+
+    res = run_pipeline(
+        tmp_path, env={}, adapters=[BackfillAdapter()],
+        now=datetime(2026, 12, 27, 3, 0, tzinfo=timezone.utc),
+    )
+
+    hist = json.loads((tmp_path / "history.json").read_text(encoding="utf-8"))
+    pts = hist["items"]["kca:1308:10"]["points"]
+    assert [p["date"] for p in pts] == [
+        "2026-10-09", "2026-10-23", "2026-11-06", "2026-11-20", "2026-12-04", "2026-12-18",
+    ]
+    assert res.collected == 1
+
+    deals = json.loads((tmp_path / "deals.json").read_text(encoding="utf-8"))["deals"]
+    assert [d["id"] for d in deals] == ["kca:1308:10"]
+    score = deals[0]["score"]
+    assert score["total"] >= 80
+    assert score["enough_history"] is True
+    assert score["details"]["history_points"] == 7          # 과거 6포인트 + 오늘 관측치
+    assert score["details"]["history_days"] == 80

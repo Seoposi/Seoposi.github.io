@@ -71,7 +71,7 @@ def test_workflow_injects_all_keys_via_secrets_and_vars_only():
     for key, value in env.items():
         value = str(value).strip()
         assert value.startswith("${{") and value.endswith("}}"), f"{key} must come from GitHub expressions"
-        assert ("secrets." in value) or ("vars." in value), f"{key} must use secrets/vars"
+        assert any(src in value for src in ("secrets.", "vars.", "inputs.")), f"{key} must use secrets/vars/inputs"
 
     # 민감 자격증명은 반드시 secrets.
     secret_keys = {

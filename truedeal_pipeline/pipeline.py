@@ -6,7 +6,7 @@ import json
 import logging
 import os
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -177,18 +177,45 @@ def run_pipeline(
 
     collected = 0
     items_by_id: dict[str, DealItem] = {}
+    history_observations: list[DealItem] = []
     adapter_status: dict[str, dict[str, Any]] = {}
+
+    # 소스별로 이력에 이미 있는 날짜(YYYY-MM-DD) — 어댑터가 주면(auto 백필) 그 날짜는 다시 받지 않는다.
+    known_by_source: dict[str, set[str]] = {}
+    for item_id, entry in store.items.items():
+        if not isinstance(entry, dict):
+            continue
+        src = str(entry.get("source") or str(item_id).split(":", 1)[0])
+        dates = known_by_source.setdefault(src, set())
+        for pt in entry.get("points") or []:
+            if isinstance(pt, dict) and pt.get("date"):
+                dates.add(str(pt["date"])[:10])
+
     for adapter in adapters:
+        name = getattr(adapter, "name", type(adapter).__name__)
+        setattr(adapter, "known_dates", set(known_by_source.get(name, set())))
         items = adapter.collect() or []
         collected += len(items)
         for item in items:
             items_by_id[item.id] = item
-        name = getattr(adapter, "name", type(adapter).__name__)
+        # 어댑터가 과거 조사일 백필 관측치를 따로 내주면(예: KCA goodInspectDay) 날짜별로 이력에 기록한다
+        for obs in getattr(adapter, "history_observations", None) or ():
+            if isinstance(obs, DealItem) and obs.is_valid():
+                history_observations.append(obs)
         adapter_status[name] = dict(getattr(adapter, "status", {"status": "unknown", "reason": "", "items": len(items)}))
 
-    # 3) 이력 기록 + 롤링 정리
+    # 3) 이력 기록 + 롤링 정리 — 관측일(observed_at)이 있으면 그 날짜 포인트로 병합한다(없으면 오늘).
+    def _observed_date(item: DealItem) -> Any:
+        raw = str(getattr(item, "observed_at", "") or "")[:10]
+        try:
+            return date.fromisoformat(raw) if len(raw) == 10 else today
+        except ValueError:
+            return today
+
+    for item in history_observations:
+        store.record(item, _observed_date(item))
     for item in items_by_id.values():
-        store.record(item, today)
+        store.record(item, _observed_date(item))
     pruned = store.prune(today)
 
     # 4) 100점 채점

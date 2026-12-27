@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import urllib.parse
+from datetime import datetime, timezone
 
 from truedeal_pipeline.adapters import (
     CoupangPartnersAdapter,
@@ -54,10 +55,12 @@ def _kca_http():
     ])
 
 
-def test_kca_parses_product_list_then_prices(cred):
+def test_kca_parses_price_records_for_given_good_ids(cred):
     key = cred()
     http = _kca_http()
-    adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": key, "TRUEDEAL_KEYWORDS": "유산균"}, http=http)
+    adapter = KcaPriceAdapter(
+        env={"DATA_GO_KR_API_KEY": key, "KCA_GOOD_IDS": "G100,G200", "KCA_BACKFILL_SURVEYS": "0", "TRUEDEAL_KEYWORDS": "유산균"}, http=http
+    )
     items = adapter.collect()
 
     assert adapter.status == {"status": "ok", "reason": "", "items": 3}
@@ -87,7 +90,7 @@ def test_kca_parses_product_list_then_prices(cred):
 
 def test_kca_uses_good_ids_env_and_skips_product_list(cred):
     http = _kca_http()
-    adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": cred(), "KCA_GOOD_IDS": "G200"}, http=http)
+    adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": cred(), "KCA_GOOD_IDS": "G200", "KCA_BACKFILL_SURVEYS": "0"}, http=http)
     items = adapter.collect()
     assert [it.id for it in items] == ["kca:G200:가상마트"]
     assert not any("getProductInfoSvc.do" in c["url"] for c in http.calls)
@@ -127,7 +130,7 @@ def test_kca_real_gw_shape_uses_goodInspectDay_and_store_list(cred):
         ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getStoreInfoSvc.do", FakeResponse(200, text=store_xml)),
         ("GET", price_url, price_route),
     ])
-    adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": cred()}, http=http)
+    adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": cred(), "KCA_GOOD_IDS": "G100", "KCA_BACKFILL_SURVEYS": "0"}, http=http)
     items = adapter.collect()
 
     assert len(probe_days) == 2                     # 최신 금요일 → 한 주 전 금요일로 후퇴
@@ -140,6 +143,109 @@ def test_kca_real_gw_shape_uses_goodInspectDay_and_store_list(cred):
     assert by_id["kca:G100:10"].list_price_krw is None     # GW 응답에는 정가가 없다
     price_calls = [c for c in http.calls if c["url"].endswith("getProductPriceInfoSvc")]
     assert all(c["params"].get("goodInspectDay") for c in price_calls)
+
+
+def test_kca_default_good_ids_and_max_items_are_high_conversion_defaults(cred):
+    """KCA_GOOD_IDS 미설정 시 고전환 생필품 6종 12개 goodId를 쓰고, 상한은 200이다."""
+    from truedeal_pipeline.adapters.kca_price import DEFAULT_GOOD_IDS, DEFAULT_MAX_ITEMS
+
+    assert list(DEFAULT_GOOD_IDS) == [
+        "1308", "1309", "1311", "1660", "1276", "1274", "1286", "1563", "1317", "1557", "1297", "1298",
+    ]
+    assert DEFAULT_MAX_ITEMS == 200
+
+    now = datetime(2026, 12, 27, 3, 0, tzinfo=timezone.utc)   # KST 2026-12-27 12:00
+    info_items = "".join(f"<item><goodId>{g}</goodId><goodName>상품{g}</goodName></item>" for g in DEFAULT_GOOD_IDS)
+    info_xml = f"<response><body><items>{info_items}</items></body></response>"
+
+    def price_route(url, params=None, headers=None, data=None):
+        day = (params or {}).get("goodInspectDay")
+        gid = (params or {}).get("goodId")
+        if day != "20261218":
+            return FakeResponse(200, text="<response><body><items/></body></response>")
+        return FakeResponse(200, text=(
+            "<response><body><items>"
+            f"<item><goodId>{gid}</goodId><entpId>10</entpId><goodInspectDay>20261218</goodInspectDay>"
+            "<goodPrice>5,000</goodPrice><goodDcYn>N</goodDcYn></item>"
+            "</items></body></response>"
+        ))
+
+    http = FakeHttp(routes=[
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductInfoSvc.do", FakeResponse(200, text=info_xml)),
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getStoreInfoSvc.do", FakeResponse(200, text="<response><body><items/></body></response>")),
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc", price_route),
+    ])
+    adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": cred(), "KCA_BACKFILL_SURVEYS": "0"}, http=http, now=now)
+    items = adapter.collect()
+
+    assert len(items) == len(DEFAULT_GOOD_IDS)
+    assert {it.source_item_id.split(":")[0] for it in items} == set(DEFAULT_GOOD_IDS)
+    assert all(it.title.startswith("상품") for it in items)     # 상품명은 상품 목록에서 보충
+    assert all(it.observed_at == "2026-12-18T12:00:00+09:00" for it in items)
+    assert adapter.history_observations == []
+    assert sum(1 for c in http.calls if "getProductInfoSvc.do" in c["url"]) == 1
+
+
+def test_kca_backfill_surveys_returns_earlier_survey_days_as_history_observations(cred):
+    now = datetime(2026, 12, 27, 3, 0, tzinfo=timezone.utc)   # KST 2026-12-27 12:00 → 최신 조사일 20261218
+    published = {"20261218", "20261204", "20261120"}
+
+    def price_route(url, params=None, headers=None, data=None):
+        day = (params or {}).get("goodInspectDay")
+        if day not in published:
+            return FakeResponse(200, text="<response><body><items/></body></response>")
+        return FakeResponse(200, text=(
+            "<response><body><items>"
+            "<item><goodId>G100</goodId><goodName>미쟝센 샴푸</goodName><entpId>10</entpId>"
+            f"<goodInspectDay>{day}</goodInspectDay><goodPrice>8,900</goodPrice><goodDcYn>N</goodDcYn></item>"
+            "</items></body></response>"
+        ))
+
+    http = FakeHttp(routes=[
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc", price_route),
+    ])
+    adapter = KcaPriceAdapter(
+        env={"DATA_GO_KR_API_KEY": cred(), "KCA_GOOD_IDS": "G100", "KCA_BACKFILL_SURVEYS": "2"},
+        http=http, now=now,
+    )
+    items = adapter.collect()
+
+    assert len(items) == 1
+    assert items[0].observed_at == "2026-12-18T12:00:00+09:00"          # 현재 스냅샷 = 최신 조사일
+    assert [o.observed_at for o in adapter.history_observations] == [
+        "2026-12-04T12:00:00+09:00", "2026-11-20T12:00:00+09:00",
+    ]
+    assert all(o.id == "kca:G100:10" for o in adapter.history_observations)
+
+
+def test_kca_auto_backfill_skips_dates_already_in_history(cred):
+    """기본(auto) 백필은 보관 창 안 과거 조사일을 받되, 이력에 이미 있는 날짜는 조회하지 않고 건선뛴다."""
+    now = datetime(2026, 12, 27, 3, 0, tzinfo=timezone.utc)   # KST 2026-12-27 12:00 → 최신 조사일 20261218
+    published = {"20261218", "20261204", "20261120"}
+    requested_days: list[str] = []
+
+    def price_route(url, params=None, headers=None, data=None):
+        day = (params or {}).get("goodInspectDay")
+        requested_days.append(day)
+        if day not in published:
+            return FakeResponse(200, text="<response><body><items/></body></response>")
+        return FakeResponse(200, text=(
+            "<response><body><items>"
+            "<item><goodId>G100</goodId><goodName>미쟝센 샴푸</goodName><entpId>10</entpId>"
+            f"<goodInspectDay>{day}</goodInspectDay><goodPrice>8,900</goodPrice><goodDcYn>N</goodDcYn></item>"
+            "</items></body></response>"
+        ))
+
+    http = FakeHttp(routes=[
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc", price_route),
+    ])
+    adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": cred(), "KCA_GOOD_IDS": "G100"}, http=http, now=now)
+    adapter.known_dates = {"2026-12-04"}
+    items = adapter.collect()
+
+    assert len(items) == 1
+    assert "20261204" not in requested_days                                   # 이미 이력에 있는 날짜는 건너뜀
+    assert [o.observed_at for o in adapter.history_observations] == ["2026-11-20T12:00:00+09:00"]
 
 
 # ---------------------------------------------------------------------------

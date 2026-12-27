@@ -15,6 +15,16 @@ on:
         required: false
         type: boolean
         default: false
+      kca_inspect_day:
+        description: "KCA 조사일 지정 (YYYYMMDD, 비우면 최신 공개 조사일 자동 탐색)"
+        required: false
+        type: string
+        default: ""
+      kca_backfill_surveys:
+        description: "KCA 과거 조사일 백필 횟수 (최신 제외·격주. 비우거나 auto=90일 창 자동 백필, 0=최신만, N=강제 N회)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -47,6 +57,8 @@ jobs:
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           KCA_GOOD_IDS: ${{ vars.KCA_GOOD_IDS }}
+          KCA_INSPECT_DAY: ${{ inputs.kca_inspect_day }}
+          KCA_BACKFILL_SURVEYS: ${{ inputs.kca_backfill_surveys }}
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}

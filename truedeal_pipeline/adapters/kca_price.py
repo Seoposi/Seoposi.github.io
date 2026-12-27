@@ -4,15 +4,20 @@
 - 인증: `DATA_GO_KR_API_KEY` (일반 인증키). 미설정 시 경고 로그 + 빈 결과(안전 폴백).
 - 흐름: (선택) 상품 목록 `getProductInfoSvc.do` → (선택) 판매점 목록 `getStoreInfoSvc.do`
   → 상품별 가격 `getProductPriceInfoSvc`(이 오퍼레이션만 `.do` 확장자가 없다).
-  `KCA_GOOD_IDS`(쉼표 구분)를 주면 상품 목록 호출을 건너뛴다(가격 레코드에 상품명이 없을 때만 한 번 보충 조회).
+  `KCA_GOOD_IDS`(쉼표 구분)가 비어 있으면 기본 고전환 생필품 6종(`DEFAULT_GOOD_IDS`)을 쓴다.
+  가격 레코드에 상품명이 없으면 상품 목록에서 이름을 보충한다.
 - 가격은 조사일(`goodInspectDay`, YYYYMMDD · 2주 간격 금요일) 단위로 공개된다.
   `KCA_INSPECT_DAY` 가 없으면 최근 금요일부터 거꾸로 최대 8주 짚어 자료가 있는 조사일을 고른다.
+- `KCA_BACKFILL_SURVEYS`: 비우거나 `auto`(기본)면 90일 보관 창 안의 격주 과거 조사일 중 `history.json` 에
+  아직 없는 날짜만 자동으로 받아 `history_observations` 에 담는다(관측일 = 각 조사일). 숫자 N 이면 그 날짜가
+  이미 있어도 강제로 N회 받는다. `0` 이면 최신 조사일만 받는다. 파이프라인은 `history_observations` 를
+  `data/history.json` 에 날짜별로 병합한다.
 """
 
 from __future__ import annotations
 
-from datetime import date, timedelta
-from typing import Any
+from datetime import date, datetime, timedelta
+from typing import Any, Callable
 
 from ..config import KST
 from ..models import DealItem, classify_category, to_float
@@ -23,10 +28,37 @@ _KCA_REFERENCE_URL = "https://www.price.go.kr"
 _PRICE_OP = "getProductPriceInfoSvc"   # GW API 에서 유일하게 .do 가 없는 오퍼레이션
 _PRICE_FIELDS = ("salePrice", "price", "goodPrice")
 
+#: 고전환 생필품 6종 — 참가격 상품 ID(goodId)
+#: 샴푸·세탁세제·화장지·치약·선크림·로션
+DEFAULT_GOOD_IDS: tuple[str, ...] = (
+    "1308", "1309", "1311", "1660",   # 샴푸
+    "1276", "1274", "1286",           # 세탁세제
+    "1563",                           # 화장지
+    "1317",                           # 치약
+    "1557",                           # 선크림
+    "1297", "1298",                   # 로션
+)
+DEFAULT_MAX_GOODS = 20
+DEFAULT_MAX_ITEMS = 200
+_SURVEY_INTERVAL_DAYS = 14            # 참가격 조사 주기(2주 간격 금요일)
+
+
+def _survey_observed_at(stamp: str) -> str:
+    """YYYYMMDD 조사일 → 그날 정오(KST) ISO-8601. 이력 포인트 날짜(goodInspectDay)로 쓴다."""
+    day = datetime.strptime(stamp, "%Y%m%d").date()
+    return f"{day.isoformat()}T12:00:00+09:00"
+
 
 class KcaPriceAdapter(BaseAdapter):
     name = "kca"
     DEFAULT_BASE_URL = "https://apis.data.go.kr/B551919/ProductPriceInfoService"
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        #: 과거 조사일 백필 관측치(현재 스냅샷 제외). 파이프라인이 날짜별 이력 포인트로 기록한다.
+        self.history_observations: list[DealItem] = []
+        #: 이 소스로 이미 이력에 있는 날짜(YYYY-MM-DD). 파이프라인이 주면 auto 백필은 그 날짜를 건너뛴다.
+        self.known_dates: set[str] | None = None
 
     def required_env(self) -> tuple[str, ...]:
         return ("DATA_GO_KR_API_KEY",)
@@ -79,19 +111,76 @@ class KcaPriceAdapter(BaseAdapter):
             raise last_error
         raise RuntimeError(f"KCA price info: no published survey day in the last {lookback} Fridays")
 
-    def _load_goods_names(self, base: str, key_param: str, key: str) -> dict[str, str]:
-        """상품 목록(getProductInfoSvc.do) → {goodId: goodName} (응답 순서 유지)."""
-        resp = self.http.get(
-            f"{base}/getProductInfoSvc.do",
-            params={key_param: key, "pageNo": 1, "numOfRows": 100, "returnType": "XML"},
-            timeout=self.timeout,
-        )
-        require_ok(resp, "KCA product info")
+    def _earlier_survey_days(
+        self,
+        base: str,
+        key_param: str,
+        key: str,
+        gid: str,
+        num_rows: int,
+        latest_stamp: str,
+        count: int | None = None,
+        known_dates: set[str] | None = None,
+    ) -> list[tuple[str, list[dict[str, str]] | None]]:
+        """최신 조사일에서 거꾸로 격주 과거 조사일을 찾는다 (보관 기간 안에서만).
+
+        `count=None` 이면 보관 창의 모든 과거 조사일이 대상이고, `known_dates` 에 이미 있는 날짜는
+        조회 없이 `None`(건너뜀)으로 표시한다. 숫자 `count` 를 주면 이미 있어도 그 횟수만큼 강제로 받는다.
+        """
+        window_days = self._env_int("KCA_BACKFILL_WINDOW_DAYS", 89, lo=14, hi=365)
+        oldest = self.now.astimezone(KST).date() - timedelta(days=window_days)
+        day = datetime.strptime(latest_stamp, "%Y%m%d").date() - timedelta(days=7)
+        found: list[tuple[str, list[dict[str, str]] | None]] = []
+        while (count is None or len(found) < count) and day >= oldest:
+            stamp = day.strftime("%Y%m%d")
+            iso = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}"
+            if known_dates and iso in known_dates:
+                found.append((stamp, None))                     # 이미 이력에 있는 조사일 → 다시 받지 않는다
+                day -= timedelta(days=_SURVEY_INTERVAL_DAYS)
+                continue
+            try:
+                records = self._fetch_price_records(
+                    base, self._price_params(key_param, key, gid, stamp, num_rows), f"KCA price info ({gid}, {stamp})"
+                )
+            except Exception:  # noqa: BLE001 — 과거일 일시 오류는 건너뛴다
+                records = []
+            if records:
+                found.append((stamp, records))
+                day -= timedelta(days=_SURVEY_INTERVAL_DAYS)   # 격주 조사 간격
+            else:
+                day -= timedelta(days=7)
+        return found
+
+    def _load_goods_names(
+        self, base: str, key_param: str, key: str, wanted: set[str] | None = None
+    ) -> dict[str, str]:
+        """상품 목록(getProductInfoSvc.do) → {goodId: goodName} (응답 순서 유지).
+
+        `wanted` 가 주어지면 그 ID 들을 다 찾거나 더 진행해도 새 ID 가 없을 때까지 페이지를 넘긴다.
+        """
         names: dict[str, str] = {}
-        for rec in extract_records(resp.text, require_any_of=("goodId", "goodCd", "goodName", "goodNm")):
-            gid = first_value(rec, ("goodId", "goodCd", "goodCode"))
-            if gid and gid not in names:
-                names[gid] = first_value(rec, ("goodName", "goodNm", "productName")) or ""
+        page_size = self._env_int("KCA_GOODS_LIST_PAGE_SIZE", 1000, lo=1, hi=1000)
+        max_pages = self._env_int("KCA_GOODS_LIST_MAX_PAGES", 10, lo=1, hi=50)
+        for page in range(1, max_pages + 1):
+            resp = self.http.get(
+                f"{base}/getProductInfoSvc.do",
+                params={key_param: key, "pageNo": page, "numOfRows": page_size, "returnType": "XML"},
+                timeout=self.timeout,
+            )
+            require_ok(resp, "KCA product info")
+            records = extract_records(resp.text, require_any_of=("goodId", "goodCd", "goodName", "goodNm"))
+            if not records:
+                break
+            added = 0
+            for rec in records:
+                gid = first_value(rec, ("goodId", "goodCd", "goodCode"))
+                if gid and gid not in names:
+                    names[gid] = first_value(rec, ("goodName", "goodNm", "productName")) or ""
+                    added += 1
+            if wanted and wanted.issubset(names.keys()):
+                break
+            if added == 0:
+                break
         return names
 
     def _store_names(self, base: str, key_param: str, key: str) -> dict[str, str]:
@@ -113,84 +202,153 @@ class KcaPriceAdapter(BaseAdapter):
         except Exception:  # noqa: BLE001
             return {}
 
+    @staticmethod
+    def _interleave(records_by_good: list[list[dict[str, str]]], max_items: int) -> list[tuple[int, dict[str, str]]]:
+        """상품별 레코드를 돌아가며 꺼내 상한까지 채운다 → 상한에 걸려도 모든 품목이 고루 들어간다."""
+        out: list[tuple[int, dict[str, str]]] = []
+        cursors = [0] * len(records_by_good)
+        while len(out) < max_items:
+            progressed = False
+            for idx, queue in enumerate(records_by_good):
+                if cursors[idx] < len(queue):
+                    out.append((idx, queue[cursors[idx]]))
+                    cursors[idx] += 1
+                    progressed = True
+                    if len(out) >= max_items:
+                        break
+            if not progressed:
+                break
+        return out
+
+    def _build_day_items(
+        self,
+        good_ids: list[str],
+        records_by_good: list[list[dict[str, str]]],
+        stamp: str,
+        store_names: dict[str, str],
+        name_lookup: Callable[[str, dict[str, str]], str],
+        max_items: int,
+    ) -> list[DealItem]:
+        items: list[DealItem] = []
+        observed_at = _survey_observed_at(stamp)
+        for good_idx, rec in self._interleave(records_by_good, max_items):
+            gid = good_ids[good_idx]
+            price = to_float(first_value(rec, _PRICE_FIELDS))
+            if price is None or price <= 0:
+                continue
+            entp_id = first_value(rec, ("entpId", "storeId")) or ""
+            store = (
+                first_value(rec, ("storeName", "storeNm", "entpName", "store"))
+                or store_names.get(entp_id, "")
+                or entp_id
+            )
+            name = name_lookup(gid, rec)
+            if not name:
+                continue  # 상품명이 비어 있으면 표준 스키마를 채울 수 없어 버린다
+            sale_yn = (first_value(rec, ("goodDcYn", "saleYn", "saleFlag", "discountYn")) or "").upper()
+            normal = to_float(first_value(rec, ("normalPrice", "originalPrice", "regularPrice")))
+            list_price = normal if (sale_yn == "Y" and normal is not None and normal > price) else None
+            items.append(
+                DealItem(
+                    source="kca",
+                    source_item_id=f"{gid}:{entp_id or store or 'unknown'}",
+                    title=name,
+                    url=_KCA_REFERENCE_URL,
+                    price_krw=price,
+                    shipping_fee_krw=0.0,
+                    list_price_krw=list_price,
+                    currency="KRW",
+                    category=classify_category(name),
+                    seller=store,
+                    seller_official=False,
+                    seller_rating=None,
+                    review_count=None,
+                    demand_signal=None,
+                    conditions={},
+                    observed_at=observed_at,
+                )
+            )
+        return items
+
     # ---- 수집 --------------------------------------------------------------
     def _collect(self) -> list[DealItem]:
         key = self.env["DATA_GO_KR_API_KEY"].strip()
         base = (self.env.get("KCA_BASE_URL") or self.DEFAULT_BASE_URL).rstrip("/")
         key_param = self.env.get("KCA_SERVICE_KEY_PARAM") or "serviceKey"
-        max_goods = self._env_int("KCA_MAX_GOODS", 5, lo=1, hi=50)
-        max_items = self._env_int("KCA_MAX_ITEMS", 30, lo=1, hi=200)
+        max_goods = self._env_int("KCA_MAX_GOODS", DEFAULT_MAX_GOODS, lo=1, hi=50)
+        max_items = self._env_int("KCA_MAX_ITEMS", DEFAULT_MAX_ITEMS, lo=1, hi=200)
         num_rows = self._env_int("KCA_NUM_ROWS", 50, lo=1, hi=1000)
+        backfill_raw = (self.env.get("KCA_BACKFILL_SURVEYS") or "").strip().lower()
+        auto_backfill = backfill_raw in ("", "auto")
+        backfill_count = 0 if auto_backfill else self._env_int("KCA_BACKFILL_SURVEYS", 0, lo=0, hi=24)
 
-        good_ids = [g.strip() for g in (self.env.get("KCA_GOOD_IDS") or "").split(",") if g.strip()]
-        goods_names: dict[str, str] = {}
-        goods_list_loaded = False
-
-        if not good_ids:
-            goods_names = self._load_goods_names(base, key_param, key)
-            goods_list_loaded = True
-            good_ids = list(goods_names)[:max_goods]
-
+        raw_ids = (self.env.get("KCA_GOOD_IDS") or "").strip()
+        good_ids = [g.strip() for g in raw_ids.split(",") if g.strip()] or list(DEFAULT_GOOD_IDS)
+        good_ids = good_ids[:max_goods]
         if not good_ids:
             return []
 
         store_names = self._store_names(base, key_param, key)
         inspect_day, probe_records = self._resolve_inspect_day(base, key_param, key, good_ids[0], num_rows)
 
-        items: list[DealItem] = []
-        for gid in good_ids[:max_goods]:
-            if gid == good_ids[0]:
-                records = probe_records
-            else:
-                records = self._fetch_price_records(
-                    base,
-                    self._price_params(key_param, key, gid, inspect_day, num_rows),
-                    f"KCA price info ({gid}, {inspect_day})",
+        survey_days: list[tuple[str, list[dict[str, str]] | None]] = [(inspect_day, probe_records)]
+        if auto_backfill:
+            survey_days.extend(
+                self._earlier_survey_days(
+                    base, key_param, key, good_ids[0], num_rows, inspect_day,
+                    count=None, known_dates=self.known_dates,
                 )
-            for rec in records:
-                price = to_float(first_value(rec, _PRICE_FIELDS))
-                if price is None or price <= 0:
-                    continue
-                entp_id = first_value(rec, ("entpId", "storeId")) or ""
-                store = (
-                    first_value(rec, ("storeName", "storeNm", "entpName", "store"))
-                    or store_names.get(entp_id, "")
-                    or entp_id
+            )
+        elif backfill_count > 0:
+            survey_days.extend(
+                self._earlier_survey_days(
+                    base, key_param, key, good_ids[0], num_rows, inspect_day, count=backfill_count
                 )
-                name = first_value(rec, ("goodName", "goodNm", "productName")) or goods_names.get(gid, "")
-                if not name and not goods_list_loaded:
-                    # KCA_GOOD_IDS 로 건너뛴 상품명을 가격 레코드가 안 줄 때만 목록을 한 번 받아 보충한다
-                    goods_list_loaded = True
-                    try:
-                        goods_names.update(self._load_goods_names(base, key_param, key))
-                    except Exception:  # noqa: BLE001
-                        pass
-                    name = goods_names.get(gid, "")
-                if not name:
-                    continue  # 상품명이 비어 있으면 표준 스키마를 채울 수 없어 버린다
-                sale_yn = (first_value(rec, ("goodDcYn", "saleYn", "saleFlag", "discountYn")) or "").upper()
-                normal = to_float(first_value(rec, ("normalPrice", "originalPrice", "regularPrice")))
-                list_price = normal if (sale_yn == "Y" and normal is not None and normal > price) else None
-                items.append(
-                    DealItem(
-                        source="kca",
-                        source_item_id=f"{gid}:{entp_id or store or 'unknown'}",
-                        title=name,
-                        url=_KCA_REFERENCE_URL,
-                        price_krw=price,
-                        shipping_fee_krw=0.0,
-                        list_price_krw=list_price,
-                        currency="KRW",
-                        category=classify_category(name),
-                        seller=store,
-                        seller_official=False,
-                        seller_rating=None,
-                        review_count=None,
-                        demand_signal=None,
-                        conditions={},
-                        observed_at=self.observed_at(),
+            )
+
+        name_state: dict[str, Any] = {"loaded": False, "names": {}}
+
+        def name_lookup(gid: str, rec: dict[str, str]) -> str:
+            name = first_value(rec, ("goodName", "goodNm", "productName"))
+            if name:
+                return name
+            if not name_state["loaded"]:
+                name_state["loaded"] = True
+                try:
+                    name_state["names"] = self._load_goods_names(base, key_param, key, wanted=set(good_ids))
+                except Exception:  # noqa: BLE001 — 이름 보충 실패는 해당 레코드만 버린다
+                    name_state["names"] = {}
+            return name_state["names"].get(gid, "")
+
+        self.history_observations = []
+        latest_items: list[DealItem] = []
+        collected_days = 0
+        for day_index, (stamp, first_records) in enumerate(survey_days):
+            if first_records is None:
+                continue                      # 이미 이력에 있는 조사일 → 건너뜀
+            records_by_good: list[list[dict[str, str]]] = []
+            for idx, gid in enumerate(good_ids):
+                if idx == 0:
+                    records = first_records
+                else:
+                    records = self._fetch_price_records(
+                        base,
+                        self._price_params(key_param, key, gid, stamp, num_rows),
+                        f"KCA price info ({gid}, {stamp})",
                     )
-                )
-                if len(items) >= max_items:
-                    return items
-        return items
+                records_by_good.append(records)
+            items = self._build_day_items(good_ids, records_by_good, stamp, store_names, name_lookup, max_items)
+            collected_days += 1
+            if day_index == 0:
+                latest_items = items
+            else:
+                self.history_observations.extend(items)
+        if len(survey_days) > 1 or self.history_observations:
+            self.logger.info(
+                "[kca] survey days=%s (latest=%s, backfilled days=%d, backfill observations=%d)",
+                ",".join(stamp for stamp, _ in survey_days),
+                inspect_day,
+                max(0, collected_days - 1),
+                len(self.history_observations),
+            )
+        return latest_items
