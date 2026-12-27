@@ -1,7 +1,7 @@
 {
   "schema": "truedeal.history.v1",
   "retention_days": 90,
-  "updated_at": "2026-12-27T12:23:20+09:00",
+  "updated_at": "2026-12-27T12:25:05+09:00",
   "items": {
     "kca:104:12": {
       "title": "도브 센서티브 뷰티바(4개)",
