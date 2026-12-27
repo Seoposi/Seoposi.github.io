@@ -1,6 +1,6 @@
 {
   "schema": "truedeal.deals.v1",
-  "generated_at": "2026-12-27T12:28:09+09:00",
+  "generated_at": "2026-12-27T12:40:35+09:00",
   "rubric": {
     "name": "TrueDeal Radar Score",
     "version": "1.0",
@@ -31,18 +31,18 @@
   "history_window_days": 90,
   "min_score": 80,
   "summary": {
-    "collected": 30,
-    "unique_items": 30,
-    "scored": 30,
+    "collected": 200,
+    "unique_items": 200,
+    "scored": 200,
     "passed": 0,
-    "history_items": 30,
-    "history_points": 30
+    "history_items": 839,
+    "history_points": 1230
   },
   "adapters": {
     "kca": {
       "status": "ok",
       "reason": "",
-      "items": 30
+      "items": 200
     },
     "naver": {
       "status": "skipped",
