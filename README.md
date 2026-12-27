@@ -79,7 +79,7 @@ python -m pytest -q
 
 | # | 모듈 | 소스(공식) | 필수 환경변수 | 선택 환경변수 | 미설정/오류 시 |
 |---|---|---|---|---|---|
-| ① | `adapters/kca_price.py` | 한국소비자원 참가격(생필품 가격 정보) 오픈API — `apis.data.go.kr/B551919/ProductPriceInfoService` (XML) | `DATA_GO_KR_API_KEY` | `KCA_GOOD_IDS`, `KCA_MAX_GOODS`(5), `KCA_MAX_ITEMS`(30), `KCA_NUM_ROWS`(50) | 경고 로그 + `[]`, status=`skipped` |
+| ① | `adapters/kca_price.py` | 한국소비자원 참가격(생필품 가격 정보) 오픈API — `apis.data.go.kr/B551919/ProductPriceInfoService` (XML) | `DATA_GO_KR_API_KEY` | `KCA_GOOD_IDS`, `KCA_MAX_GOODS`(5), `KCA_MAX_ITEMS`(30), `KCA_NUM_ROWS`(50), `KCA_INSPECT_DAY`(YYYYMMDD, 없으면 최근 공개 금요일 자동 탐색) | 경고 로그 + `[]`, status=`skipped` |
 | ② | `adapters/naver_shopping.py` | 네이버 쇼핑 검색 API — `openapi.naver.com/v1/search/shop.json` | `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` | `NAVER_DISPLAY`(20), `NAVER_SORT`(sim), `NAVER_MAX_KEYWORDS`(4) | 경고 로그 + `[]` |
 | ③ | `adapters/coupang_partners.py` | 쿠팡 파트너스 오픈 API — `api-gateway.coupang.com/v2/providers/affiliate_open_api/apis/openapi/products/search` | `COUPANG_ACCESS_KEY`, `COUPANG_SECRET_KEY` | `COUPANG_LIMIT`(10), `COUPANG_MAX_KEYWORDS`(3) | 경고 로그 + `[]` |
 | ④ | `adapters/global_feeds.py` | eBay Browse API(`api.ebay.com/buy/browse/v1/item_summary/search`, OAuth client_credentials) / AliExpress Affiliate API(`api.taobao.com/router/rest`, TOP MD5 서명) / 공식 RSS·Atom | 셋 중 하나: `EBAY_APP_ID`+`EBAY_CLIENT_SECRET` · `ALIEXPRESS_APP_KEY`+`ALIEXPRESS_APP_SECRET` · `GLOBAL_RSS_URLS` | `EBAY_CERT_ID`, `EBAY_LIMIT`(10), `EBAY_MAX_KEYWORDS`(2), `ALIEXPRESS_TRACKING_ID`, `ALIEXPRESS_PAGE_SIZE`(10), `ALIEXPRESS_MAX_KEYWORDS`(2), `RSS_DEFAULT_CURRENCY`(KRW) | 경고 로그 + `[]` |

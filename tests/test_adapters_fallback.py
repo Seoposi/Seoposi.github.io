@@ -136,7 +136,7 @@ def test_invalid_and_duplicate_items_are_dropped(cred):
 def test_kca_skips_records_without_name_or_price(cred):
     """KCA 응답에 상품명이 없거나 가격이 0인 레코드는 DealItem 으로 만들지 않는다."""
     adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": cred(), "KCA_GOOD_IDS": "G1"}, http=FakeHttp(routes=[
-        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc.do", FakeResponse(200, text=(
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc", FakeResponse(200, text=(
             "<response><body><items>"
             "<item><goodId>G1</goodId><goodName></goodName><storeName>s</storeName><salePrice>1000</salePrice></item>"
             "<item><goodId>G1</goodId><goodName>유산균</goodName><storeName>s</storeName><salePrice>0</salePrice></item>"

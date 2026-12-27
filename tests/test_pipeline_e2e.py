@@ -75,7 +75,7 @@ NON_PASSING_IDS = {"coupang:7654322", "naver:100002", "kca:G100:가상마트"}
 
 def _fake_http() -> FakeHttp:
     return FakeHttp(routes=[
-        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc.do", FakeResponse(200, text=KCA_XML)),
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc", FakeResponse(200, text=KCA_XML)),
         ("GET", "https://openapi.naver.com/v1/search/shop.json", FakeResponse(200, json_data=NAVER_PAYLOAD)),
         ("GET", "https://api-gateway.coupang.com/v2/providers/affiliate_open_api/apis/openapi/products/search",
          FakeResponse(200, json_data=COUPANG_PAYLOAD)),

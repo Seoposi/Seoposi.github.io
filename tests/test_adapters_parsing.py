@@ -50,7 +50,7 @@ def _kca_http():
 
     return FakeHttp(routes=[
         ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductInfoSvc.do", FakeResponse(200, text=KCA_INFO_XML)),
-        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc.do", price_route),
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc", price_route),
     ])
 
 
@@ -91,6 +91,55 @@ def test_kca_uses_good_ids_env_and_skips_product_list(cred):
     items = adapter.collect()
     assert [it.id for it in items] == ["kca:G200:가상마트"]
     assert not any("getProductInfoSvc.do" in c["url"] for c in http.calls)
+
+
+def test_kca_real_gw_shape_uses_goodInspectDay_and_store_list(cred):
+    """실제 GW 응답(entpId·goodPrice·goodDcYn)과 조사일 탐색·판매점명 매핑을 확인한다."""
+    price_url = "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductPriceInfoSvc"
+    probe_days: list[str] = []
+
+    def price_route(url, params=None, headers=None, data=None):
+        assert url == price_url                      # .do 확장자 없음
+        gid = (params or {}).get("goodId")
+        day = (params or {}).get("goodInspectDay", "")
+        if gid != "G100":
+            return FakeResponse(200, text="<response><body><items/></body></response>")
+        probe_days.append(day)
+        if len(probe_days) == 1:
+            return FakeResponse(200, text="<response><body><items/></body></response>")  # 최신 금요일은 미공개
+        return FakeResponse(200, text=(
+            "<response><body><items>"
+            "<item><goodId>G100</goodId><entpId>10</entpId><goodInspectDay>20261218</goodInspectDay>"
+            "<goodPrice>1,290</goodPrice><goodDcYn>Y</goodDcYn><plusoneYn>N</plusoneYn></item>"
+            "<item><goodId>G100</goodId><entpId>14</entpId><goodInspectDay>20261218</goodInspectDay>"
+            "<goodPrice>1,190</goodPrice><goodDcYn>N</goodDcYn></item>"
+            "</items></body></response>"
+        ))
+
+    store_xml = (
+        "<response><body><items>"
+        "<item><entpId>10</entpId><entpName>이마트부천점</entpName></item>"
+        "<item><entpId>14</entpId><entpName>롯데슈퍼중동점</entpName></item>"
+        "</items></body></response>"
+    )
+    http = FakeHttp(routes=[
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getProductInfoSvc.do", FakeResponse(200, text=KCA_INFO_XML)),
+        ("GET", "https://apis.data.go.kr/B551919/ProductPriceInfoService/getStoreInfoSvc.do", FakeResponse(200, text=store_xml)),
+        ("GET", price_url, price_route),
+    ])
+    adapter = KcaPriceAdapter(env={"DATA_GO_KR_API_KEY": cred()}, http=http)
+    items = adapter.collect()
+
+    assert len(probe_days) == 2                     # 최신 금요일 → 한 주 전 금요일로 후퇴
+    assert int(probe_days[0]) - int(probe_days[1]) == 7
+    by_id = {it.id: it for it in items}
+    assert set(by_id) == {"kca:G100:10", "kca:G100:14"}   # 첫 상품(G100) 가격 레코드만 있음
+    assert by_id["kca:G100:10"].seller == "이마트부천점"
+    assert by_id["kca:G100:14"].seller == "롯데슈퍼중동점"
+    assert by_id["kca:G100:10"].price_krw == 1290
+    assert by_id["kca:G100:10"].list_price_krw is None     # GW 응답에는 정가가 없다
+    price_calls = [c for c in http.calls if c["url"].endswith("getProductPriceInfoSvc")]
+    assert all(c["params"].get("goodInspectDay") for c in price_calls)
 
 
 # ---------------------------------------------------------------------------
