@@ -9,7 +9,7 @@
 - 가격은 조사일(`goodInspectDay`, YYYYMMDD · 2주 간격 금요일) 단위로 공개된다.
   `KCA_INSPECT_DAY` 가 없으면 최근 금요일부터 거꾸로 최대 8주 짚어 자료가 있는 조사일을 고른다.
 - `KCA_BACKFILL_SURVEYS`: 비우거나 `auto`(기본)면 90일 보관 창 안의 격주 과거 조사일 중 최신 조사일
-  상품 집합이 `history.json` 에 아직 충분히(기본 80% 이상, `KCA_BACKFILL_COVERAGE_MIN`) 없는 날짜만 받아
+  상품 집합이 `history.json` 에 아직 충분히(기본 50% 이상, `KCA_BACKFILL_COVERAGE_MIN`) 없는 날짜만 받아
   `history_observations` 에 담는다(관측일 = 각 조사일).
   숫자 N 이면 그 날짜가 이미 있어도 강제로 N회 받는다. `0` 이면 최신 조사일만 받는다. 파이프라인은
   `history_observations` 를 `data/history.json` 에 날짜별로 병합한다.
@@ -60,7 +60,7 @@ class KcaPriceAdapter(BaseAdapter):
         #: 과거 조사일 백필 관측치(현재 스냅샷 제외). 파이프라인이 날짜별 이력 포인트로 기록한다.
         self.history_observations: list[DealItem] = []
         #: 이 소스로 이미 이력에 있는 {YYYY-MM-DD: {상품 이력 키}}. 파이프라인이 주면 auto 백필은
-        #: 그 날짜에 최신 조사일 상품 집합이 충분히(기본 80%) 들어 있을 때만 건너뛴다.
+        #: 그 날짜에 최신 조사일 상품 집합이 충분히(기본 50%) 들어 있을 때만 건너뛴다.
         self.history_index: dict[str, set[str]] | None = None
 
     def required_env(self) -> tuple[str, ...]:
@@ -159,13 +159,13 @@ class KcaPriceAdapter(BaseAdapter):
         return found
 
     def _coverage_enough(self, universe: set[str] | None, covered: set[str]) -> bool:
-        """그 조사일에 최신 조사일 상품 집합(우주)이 충분히(기본 80% 이상) 이미 이력에 있는가.
+        """그 조사일에 최신 조사일 상품 집합(우주)이 충분히(기본 50% 이상) 이미 이력에 있는가.
 
-        점포가 그 조사일에 아예 조사되지 않은 상품도 있어 100%는 기대하지 않는다.
+        점포가 그 조사일에 아예 조사되지 않은 상품이 있어(12-04는 일부 품목만 조사됨) 100%는 기대하지 않는다.
         """
         if not universe:
             return bool(covered)
-        ratio = self._env_float("KCA_BACKFILL_COVERAGE_MIN", 0.8)
+        ratio = self._env_float("KCA_BACKFILL_COVERAGE_MIN", 0.5)
         need = max(1, int(math.ceil(len(universe) * ratio)))
         return len(universe & covered) >= need
 
