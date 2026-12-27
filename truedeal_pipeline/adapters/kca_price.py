@@ -4,7 +4,7 @@
 - 인증: `DATA_GO_KR_API_KEY` (일반 인증키). 미설정 시 경고 로그 + 빈 결과(안전 폴백).
 - 흐름: (선택) 상품 목록 `getProductInfoSvc.do` → (선택) 판매점 목록 `getStoreInfoSvc.do`
   → 상품별 가격 `getProductPriceInfoSvc`(이 오퍼레이션만 `.do` 확장자가 없다).
-  `KCA_GOOD_IDS`(쉼표 구분)를 주면 상품 목록 호출을 건너뛴다.
+  `KCA_GOOD_IDS`(쉼표 구분)를 주면 상품 목록 호출을 건너뛴다(가격 레코드에 상품명이 없을 때만 한 번 보충 조회).
 - 가격은 조사일(`goodInspectDay`, YYYYMMDD · 2주 간격 금요일) 단위로 공개된다.
   `KCA_INSPECT_DAY` 가 없으면 최근 금요일부터 거꾸로 최대 8주 짚어 자료가 있는 조사일을 고른다.
 """
@@ -79,6 +79,21 @@ class KcaPriceAdapter(BaseAdapter):
             raise last_error
         raise RuntimeError(f"KCA price info: no published survey day in the last {lookback} Fridays")
 
+    def _load_goods_names(self, base: str, key_param: str, key: str) -> dict[str, str]:
+        """상품 목록(getProductInfoSvc.do) → {goodId: goodName} (응답 순서 유지)."""
+        resp = self.http.get(
+            f"{base}/getProductInfoSvc.do",
+            params={key_param: key, "pageNo": 1, "numOfRows": 100, "returnType": "XML"},
+            timeout=self.timeout,
+        )
+        require_ok(resp, "KCA product info")
+        names: dict[str, str] = {}
+        for rec in extract_records(resp.text, require_any_of=("goodId", "goodCd", "goodName", "goodNm")):
+            gid = first_value(rec, ("goodId", "goodCd", "goodCode"))
+            if gid and gid not in names:
+                names[gid] = first_value(rec, ("goodName", "goodNm", "productName")) or ""
+        return names
+
     def _store_names(self, base: str, key_param: str, key: str) -> dict[str, str]:
         """entpId → 판매점명. 실패해도 가격 수집은 계속한다."""
         try:
@@ -109,22 +124,12 @@ class KcaPriceAdapter(BaseAdapter):
 
         good_ids = [g.strip() for g in (self.env.get("KCA_GOOD_IDS") or "").split(",") if g.strip()]
         goods_names: dict[str, str] = {}
+        goods_list_loaded = False
 
         if not good_ids:
-            resp = self.http.get(
-                f"{base}/getProductInfoSvc.do",
-                params={key_param: key, "pageNo": 1, "numOfRows": 100, "returnType": "XML"},
-                timeout=self.timeout,
-            )
-            require_ok(resp, "KCA product info")
-            for rec in extract_records(resp.text, require_any_of=("goodId", "goodCd", "goodName", "goodNm")):
-                gid = first_value(rec, ("goodId", "goodCd", "goodCode"))
-                if not gid or gid in goods_names:
-                    continue
-                goods_names[gid] = first_value(rec, ("goodName", "goodNm", "productName")) or ""
-                good_ids.append(gid)
-                if len(good_ids) >= max_goods:
-                    break
+            goods_names = self._load_goods_names(base, key_param, key)
+            goods_list_loaded = True
+            good_ids = list(goods_names)[:max_goods]
 
         if not good_ids:
             return []
@@ -153,6 +158,14 @@ class KcaPriceAdapter(BaseAdapter):
                     or entp_id
                 )
                 name = first_value(rec, ("goodName", "goodNm", "productName")) or goods_names.get(gid, "")
+                if not name and not goods_list_loaded:
+                    # KCA_GOOD_IDS 로 건너뛴 상품명을 가격 레코드가 안 줄 때만 목록을 한 번 받아 보충한다
+                    goods_list_loaded = True
+                    try:
+                        goods_names.update(self._load_goods_names(base, key_param, key))
+                    except Exception:  # noqa: BLE001
+                        pass
+                    name = goods_names.get(gid, "")
                 if not name:
                     continue  # 상품명이 비어 있으면 표준 스키마를 채울 수 없어 버린다
                 sale_yn = (first_value(rec, ("goodDcYn", "saleYn", "saleFlag", "discountYn")) or "").upper()
