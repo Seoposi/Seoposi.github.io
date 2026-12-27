@@ -239,9 +239,17 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
 .lucky-item-line strong{font-size:1rem;font-weight:900;color:var(--ink)}
 .lucky-slot-desc{margin:5px 0 0;font-size:.82rem;font-weight:700;color:var(--ink-2);line-height:1.55}
 .lucky-slot-desc strong{color:var(--ink);font-weight:900}
-.lucky-slot-link{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;min-height:50px;padding:10px 12px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font-size:.9rem;font-weight:900;text-decoration:none;box-shadow:0 3px 0 var(--ink);text-align:center;line-height:1.3}
-.lucky-slot-link:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.lucky-disclosure{margin:10px 0 0;padding:9px 11px;border:2px solid #7A4A00;border-radius:14px;background:#fff;font-size:.76rem;font-weight:850;color:#5A3600;line-height:1.5}
 .lucky-slot-products{margin-top:10px;display:grid;gap:8px}
+.lucky-card{display:flex;align-items:center;gap:10px;min-height:62px;padding:10px 11px;border:2px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 3px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease}
+.lucky-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.lucky-card-no{flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:#FFE066;border:2px solid var(--ink);display:grid;place-items:center;font-size:.86rem;font-weight:900;font-variant-numeric:tabular-nums}
+.lucky-card-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.lucky-card-cat{font-size:.68rem;font-weight:900;color:#9C5200;letter-spacing:.01em}
+.lucky-card-name{font-size:.9rem;font-weight:900;line-height:1.35;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.lucky-card-cta{flex:0 0 auto;font-size:.72rem;font-weight:900;color:var(--ink);background:#FFE066;border:2px solid var(--ink);border-radius:999px;padding:5px 8px;white-space:nowrap}
+.lucky-slot-calc{margin:10px 0 0;text-align:center;font-size:.78rem;font-weight:800;color:var(--ink-3)}
+.lucky-slot-calc a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
 .lucky-slot-note{margin:9px 0 0;font-size:.68rem;font-weight:650;color:var(--ink-3);line-height:1.55}
 
 /* ---------- 공유 영역 (엄지 닿는 결과 맨 아래) ---------- */
@@ -445,18 +453,67 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
       <p class="rc-foot">※ 순수 재미용 병맛 사주입니다. 흑역사는 알아서 조심하세요.<br>seoposi.github.io/saju-2027.html · 한입 테스트</p>
     </article>
 
-    <!-- 2027년 행운력 UP 아이템 (쿠팡 특가) 추천 슬롯 — 검증된 실제 제휴 링크만 연결 -->
+    <!-- 2027년 행운력 UP 아이템 (쿠팡 파트너스) 추천 슬롯 — 실제 발급된 제휴 링크 6종만 연결 (가짜 가격·할인율·평점 금지) -->
     <section class="lucky-slot" id="lucky-slot" aria-labelledby="lucky-slot-title" data-slot="saju-lucky-item">
       <div class="lucky-slot-head">
-        <span class="lucky-slot-kicker">🛒 LUCKY ITEM SLOT</span>
-        <h2 id="lucky-slot-title">🍀 2027년 행운력 UP 아이템 <em>(쿠팡 특가)</em></h2>
+        <span class="lucky-slot-kicker">🛒 LUCKY ITEM PICK 6</span>
+        <h2 id="lucky-slot-title">🍀 2027년 행운력 UP 아이템 <em>(쿠팡 추천 6종)</em></h2>
       </div>
       <p class="lucky-item-line"><span id="lucky-item-lead"></span><strong id="lucky-item-name"></strong></p>
-      <p class="lucky-slot-desc">운은 타고나는 거지만 템은 사면 생긴다 😎 지금은 검증된 특가 상품 링크를 연결하기 전 단계! 먼저 <strong>가격 판단 계산기</strong>로 “진짜 특가인지” 30초 확인부터 해 보자.</p>
-      <a class="lucky-slot-link" href="price-check.html">🧮 진짜 특가인지 30초 가격 체크하러 가기 →</a>
-      <!-- 실제 상품 링크 연결 자리: 검증된 쿠팡 파트너스 상품 URL만 이 블록에 추가 (가짜 링크·가짜 가격 금지) -->
-      <div class="lucky-slot-products" id="lucky-slot-products" hidden></div>
-      <p class="lucky-slot-note">※ 이 영역은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받을 수 있는 추천 슬롯입니다. 가격·재고는 판매처 기준이며, 검증된 상품만 연결돼요.</p>
+      <p class="lucky-slot-desc">운은 타고나는 거지만 템은 사면 생긴다 😎 2027년 행운력 UP 아이템 6종을 모아 봤다. 카드를 누르면 쿠팡에서 상품·가격을 바로 확인할 수 있어.</p>
+      <p class="lucky-disclosure" id="lucky-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <div class="lucky-slot-products" id="lucky-slot-products">
+        <a class="lucky-card" href="https://link.coupang.com/a/jOCxTEPiaO" target="_blank" rel="noopener noreferrer sponsored" data-lucky-index="1">
+          <span class="lucky-card-no" aria-hidden="true">1</span>
+          <span class="lucky-card-body">
+            <span class="lucky-card-cat">2027 다이어리</span>
+            <strong class="lucky-card-name">아르디움 2027 먼슬리 13개월 플래너 · 스트로베리</strong>
+          </span>
+          <span class="lucky-card-cta" aria-hidden="true">쿠팡 ↗</span>
+        </a>
+        <a class="lucky-card" href="https://link.coupang.com/a/jOCzKqXuE0" target="_blank" rel="noopener noreferrer sponsored" data-lucky-index="2">
+          <span class="lucky-card-no" aria-hidden="true">2</span>
+          <span class="lucky-card-body">
+            <span class="lucky-card-cat">2027 탁상달력</span>
+            <strong class="lucky-card-name">짱구 2027 데스크 캘린더 가로</strong>
+          </span>
+          <span class="lucky-card-cta" aria-hidden="true">쿠팡 ↗</span>
+        </a>
+        <a class="lucky-card" href="https://link.coupang.com/a/jOCJvnhgzI" target="_blank" rel="noopener noreferrer sponsored" data-lucky-index="3">
+          <span class="lucky-card-no" aria-hidden="true">3</span>
+          <span class="lucky-card-body">
+            <span class="lucky-card-cat">무드등</span>
+            <strong class="lucky-card-name">달항아리 무드등</strong>
+          </span>
+          <span class="lucky-card-cta" aria-hidden="true">쿠팡 ↗</span>
+        </a>
+        <a class="lucky-card" href="https://link.coupang.com/a/jOCGwhVlgO" target="_blank" rel="noopener noreferrer sponsored" data-lucky-index="4">
+          <span class="lucky-card-no" aria-hidden="true">4</span>
+          <span class="lucky-card-body">
+            <span class="lucky-card-cat">행운 키링</span>
+            <strong class="lucky-card-name">붉은양 양키링 2027 정미년 키홀더 · 붉은 양 키링</strong>
+          </span>
+          <span class="lucky-card-cta" aria-hidden="true">쿠팡 ↗</span>
+        </a>
+        <a class="lucky-card" href="https://link.coupang.com/a/jOCM6LADlI" target="_blank" rel="noopener noreferrer sponsored" data-lucky-index="5">
+          <span class="lucky-card-no" aria-hidden="true">5</span>
+          <span class="lucky-card-body">
+            <span class="lucky-card-cat">카드지갑</span>
+            <strong class="lucky-card-name">미니 카드지갑</strong>
+          </span>
+          <span class="lucky-card-cta" aria-hidden="true">쿠팡 ↗</span>
+        </a>
+        <a class="lucky-card" href="https://link.coupang.com/a/jOCTvLJUAK" target="_blank" rel="noopener noreferrer sponsored" data-lucky-index="6">
+          <span class="lucky-card-no" aria-hidden="true">6</span>
+          <span class="lucky-card-body">
+            <span class="lucky-card-cat">홍삼 선물세트</span>
+            <strong class="lucky-card-name">개성상인 녹용 홍삼 스틱 + 쇼핑백 · 300ml, 1세트</strong>
+          </span>
+          <span class="lucky-card-cta" aria-hidden="true">쿠팡 ↗</span>
+        </a>
+      </div>
+      <p class="lucky-slot-calc">🧮 <a href="price-check.html">진짜 특가인지 30초 가격 체크하러 가기 →</a></p>
+      <p class="lucky-slot-note">※ 상품명·가격·재고·배송 조건은 쿠팡 판매처 기준이며, 시점에 따라 달라질 수 있어요.</p>
     </section>
 
     <div class="share-area" id="share-area">
