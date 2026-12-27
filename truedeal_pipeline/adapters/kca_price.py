@@ -8,10 +8,10 @@
   가격 레코드에 상품명이 없으면 상품 목록에서 이름을 보충한다.
 - 가격은 조사일(`goodInspectDay`, YYYYMMDD · 2주 간격 금요일) 단위로 공개된다.
   `KCA_INSPECT_DAY` 가 없으면 최근 금요일부터 거꾸로 최대 8주 짚어 자료가 있는 조사일을 고른다.
-- `KCA_BACKFILL_SURVEYS`: 비우거나 `auto`(기본)면 90일 보관 창 안의 격주 과거 조사일 중 `history.json` 에
-  아직 없는 날짜만 자동으로 받아 `history_observations` 에 담는다(관측일 = 각 조사일). 숫자 N 이면 그 날짜가
-  이미 있어도 강제로 N회 받는다. `0` 이면 최신 조사일만 받는다. 파이프라인은 `history_observations` 를
-  `data/history.json` 에 날짜별로 병합한다.
+- `KCA_BACKFILL_SURVEYS`: 비우거나 `auto`(기본)면 90일 보관 창 안의 격주 과거 조사일 중 최신 조사일
+  상품 집합이 `history.json` 에 아직 다 없는 날짜만 받아 `history_observations` 에 담는다(관측일 = 각 조사일).
+  숫자 N 이면 그 날짜가 이미 있어도 강제로 N회 받는다. `0` 이면 최신 조사일만 받는다. 파이프라인은
+  `history_observations` 를 `data/history.json` 에 날짜별로 병합한다.
 """
 
 from __future__ import annotations
@@ -57,8 +57,9 @@ class KcaPriceAdapter(BaseAdapter):
         super().__init__(*args, **kwargs)
         #: 과거 조사일 백필 관측치(현재 스냅샷 제외). 파이프라인이 날짜별 이력 포인트로 기록한다.
         self.history_observations: list[DealItem] = []
-        #: 이 소스로 이미 이력에 있는 날짜(YYYY-MM-DD). 파이프라인이 주면 auto 백필은 그 날짜를 건너뛴다.
-        self.known_dates: set[str] | None = None
+        #: 이 소스로 이미 이력에 있는 {YYYY-MM-DD: {상품 이력 키}}. 파이프라인이 주면 auto 백필은
+        #: 그 날짜에 최신 조사일 상품 집합이 다 들어 있을 때만 건너뛴다.
+        self.history_index: dict[str, set[str]] | None = None
 
     def required_env(self) -> tuple[str, ...]:
         return ("DATA_GO_KR_API_KEY",)
@@ -120,12 +121,14 @@ class KcaPriceAdapter(BaseAdapter):
         num_rows: int,
         latest_stamp: str,
         count: int | None = None,
-        known_dates: set[str] | None = None,
+        history_index: dict[str, set[str]] | None = None,
+        universe: set[str] | None = None,
     ) -> list[tuple[str, list[dict[str, str]] | None]]:
         """최신 조사일에서 거꾸로 격주 과거 조사일을 찾는다 (보관 기간 안에서만).
 
-        `count=None` 이면 보관 창의 모든 과거 조사일이 대상이고, `known_dates` 에 이미 있는 날짜는
-        조회 없이 `None`(건너뜀)으로 표시한다. 숫자 `count` 를 주면 이미 있어도 그 횟수만큼 강제로 받는다.
+        `count=None` 이면 보관 창의 모든 과거 조사일이 대상이고, `history_index`(날짜별 이력 키 집합)에
+        최신 조사일 상품 집합(`universe`)이 이미 다 들어 있는 날짜는 조회 없이 `None`(건너뜀)으로 표시한다.
+        숫자 `count` 를 주면 이미 있어도 그 횟수만큼 강제로 받는다.
         """
         window_days = self._env_int("KCA_BACKFILL_WINDOW_DAYS", 89, lo=14, hi=365)
         oldest = self.now.astimezone(KST).date() - timedelta(days=window_days)
@@ -134,10 +137,12 @@ class KcaPriceAdapter(BaseAdapter):
         while (count is None or len(found) < count) and day >= oldest:
             stamp = day.strftime("%Y%m%d")
             iso = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}"
-            if known_dates and iso in known_dates:
-                found.append((stamp, None))                     # 이미 이력에 있는 조사일 → 다시 받지 않는다
-                day -= timedelta(days=_SURVEY_INTERVAL_DAYS)
-                continue
+            if history_index:
+                covered = history_index.get(iso)
+                if covered is not None and (universe is None or universe.issubset(covered)):
+                    found.append((stamp, None))                 # 이미 다 받아 둔 조사일 → 다시 받지 않는다
+                    day -= timedelta(days=_SURVEY_INTERVAL_DAYS)
+                    continue
             try:
                 records = self._fetch_price_records(
                     base, self._price_params(key_param, key, gid, stamp, num_rows), f"KCA price info ({gid}, {stamp})"
@@ -220,28 +225,37 @@ class KcaPriceAdapter(BaseAdapter):
                 break
         return out
 
+    @staticmethod
+    def _record_store(rec: dict[str, str], store_names: dict[str, str]) -> tuple[str, str]:
+        entp_id = first_value(rec, ("entpId", "storeId")) or ""
+        store = (
+            first_value(rec, ("storeName", "storeNm", "entpName", "store"))
+            or store_names.get(entp_id, "")
+            or entp_id
+        )
+        return entp_id, store
+
+    def _record_key(self, gid: str, rec: dict[str, str], store_names: dict[str, str]) -> str:
+        """조사일이 달라도 같은 상품·판매점을 가리키는 이력 키(item.id = `kca:gid:entpId`)."""
+        entp_id, store = self._record_store(rec, store_names)
+        return f"{self.name}:{gid}:{entp_id or store or 'unknown'}"
+
     def _build_day_items(
         self,
         good_ids: list[str],
-        records_by_good: list[list[dict[str, str]]],
+        selection: list[tuple[int, dict[str, str]]],
         stamp: str,
         store_names: dict[str, str],
         name_lookup: Callable[[str, dict[str, str]], str],
-        max_items: int,
     ) -> list[DealItem]:
         items: list[DealItem] = []
         observed_at = _survey_observed_at(stamp)
-        for good_idx, rec in self._interleave(records_by_good, max_items):
+        for good_idx, rec in selection:
             gid = good_ids[good_idx]
             price = to_float(first_value(rec, _PRICE_FIELDS))
             if price is None or price <= 0:
                 continue
-            entp_id = first_value(rec, ("entpId", "storeId")) or ""
-            store = (
-                first_value(rec, ("storeName", "storeNm", "entpName", "store"))
-                or store_names.get(entp_id, "")
-                or entp_id
-            )
+            entp_id, store = self._record_store(rec, store_names)
             name = name_lookup(gid, rec)
             if not name:
                 continue  # 상품명이 비어 있으면 표준 스키마를 채울 수 없어 버린다
@@ -291,21 +305,6 @@ class KcaPriceAdapter(BaseAdapter):
         store_names = self._store_names(base, key_param, key)
         inspect_day, probe_records = self._resolve_inspect_day(base, key_param, key, good_ids[0], num_rows)
 
-        survey_days: list[tuple[str, list[dict[str, str]] | None]] = [(inspect_day, probe_records)]
-        if auto_backfill:
-            survey_days.extend(
-                self._earlier_survey_days(
-                    base, key_param, key, good_ids[0], num_rows, inspect_day,
-                    count=None, known_dates=self.known_dates,
-                )
-            )
-        elif backfill_count > 0:
-            survey_days.extend(
-                self._earlier_survey_days(
-                    base, key_param, key, good_ids[0], num_rows, inspect_day, count=backfill_count
-                )
-            )
-
         name_state: dict[str, Any] = {"loaded": False, "names": {}}
 
         def name_lookup(gid: str, rec: dict[str, str]) -> str:
@@ -321,11 +320,8 @@ class KcaPriceAdapter(BaseAdapter):
             return name_state["names"].get(gid, "")
 
         self.history_observations = []
-        latest_items: list[DealItem] = []
-        collected_days = 0
-        for day_index, (stamp, first_records) in enumerate(survey_days):
-            if first_records is None:
-                continue                      # 이미 이력에 있는 조사일 → 건너뜀
+
+        def fetch_day_records(stamp: str, first_records: list[dict[str, str]]) -> list[list[dict[str, str]]]:
             records_by_good: list[list[dict[str, str]]] = []
             for idx, gid in enumerate(good_ids):
                 if idx == 0:
@@ -337,18 +333,47 @@ class KcaPriceAdapter(BaseAdapter):
                         f"KCA price info ({gid}, {stamp})",
                     )
                 records_by_good.append(records)
-            items = self._build_day_items(good_ids, records_by_good, stamp, store_names, name_lookup, max_items)
-            collected_days += 1
-            if day_index == 0:
-                latest_items = items
-            else:
-                self.history_observations.extend(items)
+            return records_by_good
+
+        # 1) 최신 조사일 레코드로 상한(max_items) 안의 상품·판매점 집합(우주)을 정한다
+        latest_records = fetch_day_records(inspect_day, probe_records)
+        latest_selection = self._interleave(latest_records, max_items)
+        universe = {self._record_key(good_ids[gi], rec, store_names) for gi, rec in latest_selection}
+
+        # 2) 과거 조사일 목록. auto 면 이미 이력에 우주까지 다 있는 날짜는 건너뛴다
+        earlier: list[tuple[str, list[dict[str, str]] | None]] = []
+        if auto_backfill:
+            earlier = self._earlier_survey_days(
+                base, key_param, key, good_ids[0], num_rows, inspect_day,
+                count=None, history_index=self.history_index, universe=universe,
+            )
+        elif backfill_count > 0:
+            earlier = self._earlier_survey_days(
+                base, key_param, key, good_ids[0], num_rows, inspect_day, count=backfill_count
+            )
+
+        survey_days: list[tuple[str, list[list[dict[str, str]]]]] = [(inspect_day, latest_records)]
+        for stamp, first_records in earlier:
+            if first_records is None:
+                continue                      # 이미 이력에 있는 조사일 → 건너뜀
+            survey_days.append((stamp, fetch_day_records(stamp, first_records)))
+
+        # 3) 최신 조사일은 그대로, 과거 조사일은 우주에 속한 레코드만 모아 같은 이력 키로 날짜별 포인트가 쌓이게 한다
+        latest_items = self._build_day_items(good_ids, latest_selection, inspect_day, store_names, name_lookup)
+        for stamp, records_by_good in survey_days[1:]:
+            filtered = [
+                [rec for rec in recs if self._record_key(gid, rec, store_names) in universe]
+                for gid, recs in zip(good_ids, records_by_good)
+            ]
+            selection = self._interleave(filtered, max_items)
+            self.history_observations.extend(
+                self._build_day_items(good_ids, selection, stamp, store_names, name_lookup)
+            )
+
         if len(survey_days) > 1 or self.history_observations:
             self.logger.info(
-                "[kca] survey days=%s (latest=%s, backfilled days=%d, backfill observations=%d)",
+                "[kca] survey days=%s (latest=%s, collected days=%d, universe=%d, backfill observations=%d)",
                 ",".join(stamp for stamp, _ in survey_days),
-                inspect_day,
-                max(0, collected_days - 1),
-                len(self.history_observations),
+                inspect_day, len(survey_days), len(universe), len(self.history_observations),
             )
         return latest_items

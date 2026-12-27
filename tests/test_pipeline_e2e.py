@@ -285,7 +285,7 @@ def test_cli_main_returns_2_on_corrupt_history(tmp_path, capsys):
 
 
 def test_pipeline_passes_existing_history_dates_to_adapters(tmp_path):
-    """파이프라인은 소스별로 이력에 이미 있는 날짜를 어댑터.known_dates 로 넘긴다(auto 백필 건넌뜀용)."""
+    """파이프라인은 소스별 이력 인덱스 {날짜: {이력 키}}를 어댑터.history_index 로 넘긴다(auto 백필 건넌뜀용)."""
     store = HistoryStore(retention_days=90)
     store.record(
         DealItem(source="kca", source_item_id="1", title="t", url="https://www.price.go.kr", price_krw=1000,
@@ -296,7 +296,7 @@ def test_pipeline_passes_existing_history_dates_to_adapters(tmp_path):
 
     class ProbeAdapter:
         name = "kca"
-        known_dates = None
+        history_index = None
         history_observations: list = []
         status = {"status": "ok", "reason": "", "items": 0}
 
@@ -305,7 +305,7 @@ def test_pipeline_passes_existing_history_dates_to_adapters(tmp_path):
 
     adapter = ProbeAdapter()
     run_pipeline(tmp_path, env={}, adapters=[adapter], now=datetime(2026, 12, 27, 3, 0, tzinfo=timezone.utc))
-    assert adapter.known_dates == {"2026-12-04"}
+    assert adapter.history_index == {"2026-12-04": {"kca:1"}}
 
 
 def test_backfilled_survey_history_merges_by_date_and_unlocks_80_score(tmp_path):

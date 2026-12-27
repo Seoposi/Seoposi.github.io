@@ -180,20 +180,21 @@ def run_pipeline(
     history_observations: list[DealItem] = []
     adapter_status: dict[str, dict[str, Any]] = {}
 
-    # 소스별로 이력에 이미 있는 날짜(YYYY-MM-DD) — 어댑터가 주면(auto 백필) 그 날짜는 다시 받지 않는다.
-    known_by_source: dict[str, set[str]] = {}
+    # 소스별 이력 인덱스 {날짜: {상품 이력 키}} — 어댑터가 주면(auto 백필) 그 날짜에 최신 조사일 상품이
+    # 다 들어 있을 때만 다시 받지 않는다.
+    history_index: dict[str, dict[str, set[str]]] = {}
     for item_id, entry in store.items.items():
         if not isinstance(entry, dict):
             continue
         src = str(entry.get("source") or str(item_id).split(":", 1)[0])
-        dates = known_by_source.setdefault(src, set())
+        by_date = history_index.setdefault(src, {})
         for pt in entry.get("points") or []:
             if isinstance(pt, dict) and pt.get("date"):
-                dates.add(str(pt["date"])[:10])
+                by_date.setdefault(str(pt["date"])[:10], set()).add(str(item_id))
 
     for adapter in adapters:
         name = getattr(adapter, "name", type(adapter).__name__)
-        setattr(adapter, "known_dates", set(known_by_source.get(name, set())))
+        setattr(adapter, "history_index", {d: set(ids) for d, ids in history_index.get(name, {}).items()})
         items = adapter.collect() or []
         collected += len(items)
         for item in items:
