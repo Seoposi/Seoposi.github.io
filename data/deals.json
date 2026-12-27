@@ -1,6 +1,6 @@
 {
   "schema": "truedeal.deals.v1",
-  "generated_at": "2026-12-27T12:18:51+09:00",
+  "generated_at": "2026-12-27T12:22:34+09:00",
   "rubric": {
     "name": "TrueDeal Radar Score",
     "version": "1.0",
@@ -41,7 +41,7 @@
   "adapters": {
     "kca": {
       "status": "error",
-      "reason": "RuntimeError: KCA price info (35) HTTP 400: <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<OpenAPI_ServiceResponse>\n<cmmMsgHeader>\n  <errMsg>NO_OPENAPI_SERVICE_ERROR</errMsg>\n  <returnAuthMsg>해당 오픈API 서비스가 없거나 폐기됨</returnAuthMsg>\n  <returnReasonCode>1",
+      "reason": "ConnectTimeout: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with url: /B551919/ProductPriceInfoService/getProductInfoSvc.do?serviceKey=ac116a55535b011f495134be25925629bf6884bc8d22a353c29bf0286de0d27f&pageNo=1&numOfRows=100&returnType=XML (Caused by ConnectTimeoutError(<HTTPSConnection(host='apis.data.go.kr', port=443) at 0x7f3d79f77b60>, 'Connection to apis.data.go.kr timed out. (connect timeout=10.0)'))",
       "items": 0
     },
     "naver": {
