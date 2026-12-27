@@ -1,12 +1,12 @@
 {
   "schema": "truedeal.history.v1",
   "retention_days": 90,
-  "updated_at": "2026-12-27T12:45:33+09:00",
+  "updated_at": "2026-12-27T12:48:40+09:00",
   "items": {
     "kca:1274:103": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -45,7 +45,7 @@
     "kca:1274:114": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -84,7 +84,7 @@
     "kca:1274:153": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -123,7 +123,7 @@
     "kca:1274:164": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -162,7 +162,7 @@
     "kca:1274:2221": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -201,7 +201,7 @@
     "kca:1274:33": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -240,7 +240,7 @@
     "kca:1274:34": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -279,7 +279,7 @@
     "kca:1274:415": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -318,7 +318,7 @@
     "kca:1274:417": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -357,7 +357,7 @@
     "kca:1274:418": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -396,7 +396,7 @@
     "kca:1274:82": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -435,7 +435,7 @@
     "kca:1274:83": {
       "title": "때가 쏙 비트 분말세제(6kg)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -474,7 +474,7 @@
     "kca:1276:100": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -508,7 +508,7 @@
     "kca:1276:135": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -542,7 +542,7 @@
     "kca:1276:136": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -576,7 +576,7 @@
     "kca:1276:151": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -605,7 +605,7 @@
     "kca:1276:1787": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -644,7 +644,7 @@
     "kca:1276:1943": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -678,7 +678,7 @@
     "kca:1276:1945": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -712,7 +712,7 @@
     "kca:1276:21": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -746,7 +746,7 @@
     "kca:1276:297": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -780,7 +780,7 @@
     "kca:1276:55": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
@@ -814,7 +814,7 @@
     "kca:1276:681": {
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
-      "category": "OTHER",
+      "category": "C3",
       "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
