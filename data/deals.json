@@ -1,6 +1,6 @@
 {
   "schema": "truedeal.deals.v1",
-  "generated_at": "2026-12-27T12:40:35+09:00",
+  "generated_at": "2026-12-27T12:45:33+09:00",
   "rubric": {
     "name": "TrueDeal Radar Score",
     "version": "1.0",
@@ -35,8 +35,8 @@
     "unique_items": 200,
     "scored": 200,
     "passed": 0,
-    "history_items": 839,
-    "history_points": 1230
+    "history_items": 200,
+    "history_points": 1065
   },
   "adapters": {
     "kca": {

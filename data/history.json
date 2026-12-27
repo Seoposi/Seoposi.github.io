@@ -1,7 +1,7 @@
 {
   "schema": "truedeal.history.v1",
   "retention_days": 90,
-  "updated_at": "2026-12-27T12:50:00+09:00",
+  "updated_at": "2026-12-27T12:45:33+09:00",
   "items": {
     "kca:1274:103": {
       "title": "때가 쏙 비트 분말세제(6kg)",
@@ -475,9 +475,29 @@
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
       "category": "OTHER",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 19600,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 19600,
@@ -489,9 +509,29 @@
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
       "category": "OTHER",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 19600,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 19600,
@@ -503,11 +543,26 @@
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
       "category": "OTHER",
-      "first_seen": "2026-11-06",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-06",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
           "price": 19600,
           "shipping": 0
         },
@@ -522,9 +577,24 @@
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
       "category": "OTHER",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 19600,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 19600,
@@ -545,6 +615,26 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 11900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 11900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 11900,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 9800,
           "shipping": 0
@@ -555,9 +645,29 @@
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
       "category": "OTHER",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 19600,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 19600,
@@ -569,9 +679,29 @@
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
       "category": "OTHER",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 19600,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 19600,
@@ -583,9 +713,29 @@
       "title": "테크 실내건조 액체세제(2.7L)",
       "source": "kca",
       "category": "OTHER",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 19600,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 19600,
@@ -602,6 +752,21 @@
       "points": [
         {
           "date": "2026-10-09",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
           "price": 19600,
           "shipping": 0
         },
@@ -625,6 +790,21 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 19600,
           "shipping": 0
@@ -640,6 +820,21 @@
       "points": [
         {
           "date": "2026-10-09",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 19600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
           "price": 19600,
           "shipping": 0
         },
@@ -989,9 +1184,14 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-11-20",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 24500,
@@ -1003,9 +1203,19 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-11-20",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 24500,
@@ -1031,6 +1241,21 @@
           "shipping": 0
         },
         {
+          "date": "2026-11-06",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 24500,
           "shipping": 0
@@ -1046,6 +1271,11 @@
       "points": [
         {
           "date": "2026-11-06",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
           "price": 24500,
           "shipping": 0
         },
@@ -1079,6 +1309,11 @@
           "shipping": 0
         },
         {
+          "date": "2026-11-20",
+          "price": 23900,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 23900,
           "shipping": 0
@@ -1094,6 +1329,16 @@
       "points": [
         {
           "date": "2026-11-06",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 24500,
           "shipping": 0
         },
@@ -1117,6 +1362,11 @@
           "shipping": 0
         },
         {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 24500,
           "shipping": 0
@@ -1127,9 +1377,19 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-11-20",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 24500,
@@ -1141,9 +1401,14 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-11-20",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 24500,
@@ -1155,9 +1420,14 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-11-20",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 24500,
@@ -1169,9 +1439,19 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-11-06",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-06",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 24500,
@@ -1183,9 +1463,29 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-04",
           "price": 24500,
@@ -1202,9 +1502,19 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-11-06",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-06",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-04",
           "price": 24500,
@@ -1221,9 +1531,14 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-11-20",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 24500,
@@ -1235,11 +1550,26 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
           "date": "2026-10-23",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
           "price": 24500,
           "shipping": 0
         },
@@ -1259,11 +1589,26 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
           "date": "2026-10-23",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
           "price": 24500,
           "shipping": 0
         },
@@ -1278,9 +1623,14 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-11-20",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 24500,
@@ -1292,9 +1642,14 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-11-20",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 24500,
@@ -1306,9 +1661,19 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-11-06",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-06",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-04",
           "price": 24500,
@@ -1325,9 +1690,19 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-11-06",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-06",
+          "price": 24500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 24500,
@@ -1339,9 +1714,14 @@
       "title": "닥터아토 트리플 히알루론 모이스춰 로션(310ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-11-20",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-11-20",
+          "price": 24500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-04",
           "price": 24500,
@@ -1367,6 +1747,21 @@
           "shipping": 0
         },
         {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 26900,
           "shipping": 0
@@ -1377,11 +1772,26 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
           "date": "2026-10-23",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
           "price": 20600,
           "shipping": 0
         },
@@ -1405,6 +1815,21 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 20200,
           "shipping": 0
@@ -1420,6 +1845,26 @@
       "points": [
         {
           "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 26500,
           "shipping": 0
         },
@@ -1443,6 +1888,21 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 20200,
           "shipping": 0
@@ -1453,9 +1913,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1467,12 +1952,32 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-06",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-06",
           "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
           "shipping": 0
         },
         {
@@ -1495,6 +2000,21 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 20600,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 20200,
           "shipping": 0
@@ -1505,9 +2025,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1519,9 +2064,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1533,9 +2103,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1547,9 +2142,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1561,9 +2181,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1575,9 +2220,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1589,9 +2259,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1603,9 +2298,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1617,9 +2337,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1631,9 +2376,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1645,9 +2415,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1659,9 +2454,34 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 26900,
@@ -1673,9 +2493,29 @@
       "title": "그린핑거 촉촉한자연보습 베이비로션(320ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 26500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 25500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 26500,
+          "shipping": 0
+        },
         {
           "date": "2026-12-04",
           "price": 26500,
@@ -1692,9 +2532,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1706,9 +2571,29 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 12000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12200,
@@ -1720,11 +2605,31 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
           "date": "2026-10-23",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 8900,
           "shipping": 0
         },
@@ -1739,9 +2644,29 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 12000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12200,
@@ -1753,9 +2678,29 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 12000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 9000,
@@ -1776,6 +2721,26 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 14000,
           "shipping": 0
@@ -1786,9 +2751,29 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 12000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12200,
@@ -1800,9 +2785,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1814,11 +2824,31 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-06",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 14000,
           "shipping": 0
         },
@@ -1842,6 +2872,21 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 12200,
           "shipping": 0
@@ -1852,9 +2897,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1866,11 +2936,26 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-20",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 14000,
           "shipping": 0
         },
@@ -1885,9 +2970,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1899,9 +3009,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1913,9 +3048,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1927,9 +3087,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1941,9 +3126,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1955,9 +3165,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1969,9 +3204,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1983,9 +3243,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -1997,9 +3282,34 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 14000,
@@ -2011,9 +3321,29 @@
       "title": "미쟝센 퍼펙트 오리지널 세럼 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 14000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 14000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-04",
           "price": 14000,
@@ -2044,6 +3374,16 @@
           "shipping": 0
         },
         {
+          "date": "2026-11-06",
+          "price": 7450,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 7450,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-04",
           "price": 7450,
           "shipping": 0
@@ -2059,9 +3399,14 @@
       "title": "엘라스틴 모로칸 아르간 오일 집중영양 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 9900,
+          "shipping": 0
+        },
         {
           "date": "2026-10-23",
           "price": 7450,
@@ -2069,6 +3414,11 @@
         },
         {
           "date": "2026-11-06",
+          "price": 9900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
           "price": 9900,
           "shipping": 0
         },
@@ -2122,9 +3472,14 @@
       "title": "엘라스틴 모로칸 아르간 오일 집중영양 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 7920,
+          "shipping": 0
+        },
         {
           "date": "2026-10-23",
           "price": 7920,
@@ -2151,9 +3506,14 @@
       "title": "엘라스틴 모로칸 아르간 오일 집중영양 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 9900,
+          "shipping": 0
+        },
         {
           "date": "2026-10-23",
           "price": 7450,
@@ -2219,9 +3579,14 @@
       "title": "엘라스틴 모로칸 아르간 오일 집중영양 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 7920,
+          "shipping": 0
+        },
         {
           "date": "2026-10-23",
           "price": 7920,
@@ -2267,6 +3632,11 @@
           "shipping": 0
         },
         {
+          "date": "2026-11-20",
+          "price": 7920,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 8030,
           "shipping": 0
@@ -2287,6 +3657,16 @@
         },
         {
           "date": "2026-10-23",
+          "price": 7920,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 7920,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
           "price": 7920,
           "shipping": 0
         },
@@ -2335,9 +3715,14 @@
       "title": "엘라스틴 모로칸 아르간 오일 집중영양 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 7920,
+          "shipping": 0
+        },
         {
           "date": "2026-10-23",
           "price": 7920,
@@ -2383,6 +3768,11 @@
           "shipping": 0
         },
         {
+          "date": "2026-11-20",
+          "price": 7920,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 8030,
           "shipping": 0
@@ -2403,6 +3793,11 @@
         },
         {
           "date": "2026-10-23",
+          "price": 7920,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
           "price": 7920,
           "shipping": 0
         },
@@ -2436,6 +3831,11 @@
           "shipping": 0
         },
         {
+          "date": "2026-11-06",
+          "price": 9900,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-20",
           "price": 9900,
           "shipping": 0
@@ -2465,7 +3865,17 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 7920,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-06",
+          "price": 7920,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
           "price": 7920,
           "shipping": 0
         },
@@ -2486,6 +3896,11 @@
         {
           "date": "2026-10-09",
           "price": 9900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 7450,
           "shipping": 0
         },
         {
@@ -2523,6 +3938,11 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 7450,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-06",
           "price": 9900,
           "shipping": 0
@@ -2554,6 +3974,11 @@
         {
           "date": "2026-10-09",
           "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 7450,
           "shipping": 0
         },
         {
@@ -2591,6 +4016,21 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 7450,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 9900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 9900,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-04",
           "price": 9900,
           "shipping": 0
@@ -2611,6 +4051,11 @@
       "points": [
         {
           "date": "2026-10-09",
+          "price": 7920,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
           "price": 7920,
           "shipping": 0
         },
@@ -2644,6 +4089,11 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 7920,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-06",
           "price": 7920,
           "shipping": 0
@@ -2664,9 +4114,24 @@
       "title": "엘라스틴 모로칸 아르간 오일 집중영양 샴푸(680ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-20",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 7500,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 7500,
+          "shipping": 0
+        },
         {
           "date": "2026-11-20",
           "price": 7500,
@@ -3271,9 +4736,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3285,9 +4775,29 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 6200,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 6200,
@@ -3299,11 +4809,31 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 6450,
+          "shipping": 0
+        },
+        {
           "date": "2026-10-23",
+          "price": 6450,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 6450,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6450,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 6450,
           "shipping": 0
         },
@@ -3318,9 +4848,29 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 6900,
@@ -3332,9 +4882,29 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 6900,
@@ -3355,6 +4925,26 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 12900,
           "shipping": 0
@@ -3365,9 +4955,29 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 6900,
@@ -3379,9 +4989,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3393,12 +5028,32 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-06",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-06",
           "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
           "shipping": 0
         },
         {
@@ -3421,6 +5076,21 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6900,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 6900,
           "shipping": 0
@@ -3431,9 +5101,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3445,9 +5140,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3459,9 +5179,29 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3473,9 +5213,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3487,9 +5252,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3501,9 +5291,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3515,9 +5330,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 6400,
@@ -3529,9 +5369,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3543,9 +5408,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3557,9 +5447,34 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12900,
@@ -3571,9 +5486,29 @@
       "title": "메디안 치석 치약 오리지널(3개)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 6400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-04",
           "price": 6400,
@@ -3590,9 +5525,29 @@
       "title": "바세린 데일리 선크림(50ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 11400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 11400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 11400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 11400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 11600,
@@ -3604,9 +5559,24 @@
       "title": "바세린 데일리 선크림(50ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 13900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 13900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 13900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 13900,
@@ -3618,11 +5588,31 @@
       "title": "바세린 데일리 선크림(50ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 7650,
+          "shipping": 0
+        },
+        {
           "date": "2026-10-23",
+          "price": 7650,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 7650,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 7650,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 7650,
           "shipping": 0
         },
@@ -3637,9 +5627,29 @@
       "title": "바세린 데일리 선크림(50ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 11400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 11400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 11400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 11400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 11600,
@@ -3651,9 +5661,29 @@
       "title": "바세린 데일리 선크림(50ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 11400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 11400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 11400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 11400,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 11600,
@@ -3665,9 +5695,29 @@
       "title": "바세린 데일리 선크림(50ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 13900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 13900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 13900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 13900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 13900,
@@ -3679,11 +5729,31 @@
       "title": "바세린 데일리 선크림(50ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-20",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 19900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 19900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 19900,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-20",
+          "price": 19900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 19900,
           "shipping": 0
         },
@@ -3698,11 +5768,26 @@
       "title": "바세린 데일리 선크림(50ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-20",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 13900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 13900,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-20",
+          "price": 13900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 13900,
           "shipping": 0
         },
@@ -3717,9 +5802,24 @@
       "title": "바세린 데일리 선크림(50ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-20",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 13900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 13900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 13900,
+          "shipping": 0
+        },
         {
           "date": "2026-11-20",
           "price": 13900,
@@ -3741,9 +5841,34 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 27400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 27400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 28900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 27900,
@@ -3755,12 +5880,32 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-11-06",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-06",
           "price": 27400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 27400,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 28900,
           "shipping": 0
         },
         {
@@ -3783,6 +5928,26 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 28900,
           "shipping": 0
@@ -3793,9 +5958,34 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 28900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 28900,
@@ -3807,9 +5997,34 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 27900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 28900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 28900,
@@ -3821,9 +6036,34 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 28900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 28900,
@@ -3835,9 +6075,34 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 28900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 28900,
@@ -3849,9 +6114,34 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 28900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 28900,
@@ -3863,9 +6153,34 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 38900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 28900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 38900,
@@ -3877,9 +6192,34 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 28900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 28900,
@@ -3891,11 +6231,31 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-11-20",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-20",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 28900,
           "shipping": 0
         },
@@ -3910,11 +6270,31 @@
       "title": "크리넥스 수프림소프트 3겹 화장지(30롤)",
       "source": "kca",
       "category": "C3",
-      "first_seen": "2026-11-20",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 38900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-20",
+          "price": 28900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 28900,
           "shipping": 0
         },
@@ -3929,9 +6309,29 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 12000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12200,
@@ -3943,11 +6343,31 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-06",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 10900,
           "shipping": 0
         },
@@ -3962,12 +6382,32 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-10-23",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 9900,
+          "shipping": 0
+        },
+        {
           "date": "2026-10-23",
           "price": 9450,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 8990,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 8990,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 8990,
           "shipping": 0
         },
         {
@@ -3981,9 +6421,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 8900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 8900,
@@ -3995,9 +6460,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4009,9 +6499,29 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 12000,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 12200,
@@ -4023,9 +6533,29 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 8900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 13900,
@@ -4046,6 +6576,21 @@
           "shipping": 0
         },
         {
+          "date": "2026-10-23",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 12000,
+          "shipping": 0
+        },
+        {
           "date": "2026-12-18",
           "price": 12200,
           "shipping": 0
@@ -4056,9 +6601,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4070,9 +6640,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4084,11 +6679,26 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-20",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-20",
+          "price": 8900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 8900,
           "shipping": 0
         },
@@ -4103,11 +6713,31 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-11-20",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
         {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
           "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
           "price": 10900,
           "shipping": 0
         },
@@ -4122,9 +6752,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4136,9 +6791,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4150,9 +6830,29 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4164,9 +6864,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4178,9 +6903,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4192,9 +6942,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4206,9 +6981,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4220,9 +7020,34 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-18",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-18",
           "price": 10900,
@@ -4234,9 +7059,29 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-06",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-04",
           "price": 10900,
@@ -4253,9 +7098,24 @@
       "title": "려 함빛 극손상앤영양 샴푸(480ml)",
       "source": "kca",
       "category": "C2",
-      "first_seen": "2026-12-04",
+      "first_seen": "2026-10-09",
       "last_seen": "2026-12-18",
       "points": [
+        {
+          "date": "2026-10-09",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-10-23",
+          "price": 10900,
+          "shipping": 0
+        },
+        {
+          "date": "2026-11-20",
+          "price": 10900,
+          "shipping": 0
+        },
         {
           "date": "2026-12-04",
           "price": 10900,
