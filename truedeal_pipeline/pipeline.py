@@ -48,9 +48,21 @@ def build_adapters(
     logger: logging.Logger | None = None,
     now: datetime | None = None,
     keywords: list[str] | None = None,
-    timeout: float = 10.0,
+    timeout: float | None = None,
 ) -> list[Any]:
-    """4종 어댑터 인스턴스를 만든다 (키 미설정 어댑터는 collect() 시 스스로 skip)."""
+    """4종 어댑터 인스턴스를 만든다 (키 미설정 어댑터는 collect() 시 스스로 skip).
+
+    HTTP 타임아웃 기본값은 25초(`TRUEDEAL_HTTP_TIMEOUT` 로 조정). 공공데이터포털이
+    해외 러너에서 10초 안에 핸드셰이크를 못 끝내 ConnectTimeout 으로 죽는 경우가 있어 넉넉히 둔다.
+    """
+    if timeout is None:
+        raw = (env if env is not None else os.environ).get("TRUEDEAL_HTTP_TIMEOUT")
+        try:
+            timeout = float(str(raw).strip()) if raw not in (None, "") else 25.0
+        except ValueError:
+            timeout = 25.0
+        if timeout <= 0:
+            timeout = 25.0
     kwargs = dict(env=env, http=http, logger=logger, now=now, keywords=keywords, timeout=timeout)
     return [
         KcaPriceAdapter(**kwargs),
