@@ -1,14 +1,14 @@
 # 한입 테스트 (Snack Test Club) — seoposi.github.io
 
-> 스낵처럼 가볍게 1분 안에 끝내는 무료 인터랙티브 스낵 테스트 5종(한국어·English), 실전 계산기·도구 10종(한국어 8 + English 2 — Quick Calc·TrueDeal Radar), 30초 브레인 트랩 퀴즈 2종(한국어·English), 2027 내 통장 생존률 테스트·2027 Wallet Survival Test 1종(한국어·English), 2027 병맛 운빨 사주 1종을 모은 정적 사이트입니다.
+> 스낵처럼 가볍게 1분 안에 끝내는 무료 인터랙티브 스낵 테스트 5종(한국어·English), 실전 계산기·도구 11종(한국어 9 + English 2 — Quick Calc·TrueDeal Radar), 30초 브레인 트랩 퀴즈 2종(한국어·English · 각 38문항), 2027 바이럴 미니게임 5종(2탄 2027 내 통장 생존률 테스트·2027 Wallet Survival Test, 3탄 2027 직장인 탈출 각성 테스트, 4탄 2027 내 갓생 지속력 테스트·2027 Habit Streak Test, 5탄 2027 내 연애·인간관계 생존률 테스트·2027 Relationship Survival Test, 6탄 2027 내 멘탈·번아웃 생존률 테스트·2027 Burnout Survival Test), 2027 병맛 운빨 사주 1종을 모은 정적 사이트입니다.
 > 회원가입·결제 없음. 테스트 문항 선택과 계산은 브라우저 안에서만 처리되며, 입력값·답변은 서버로 전송·저장되지 않습니다.
 > 방문 통계는 Google Analytics(GA4 · G-0XLJ4YXY4J)로 익명 집계됩니다.
 
 - 사이트: https://seoposi.github.io/
 - 언어: 한국어(기본) · English(/en/)
-- 최종 갱신: 2026-12-27
+- 최종 갱신: 2026-12-28
 - 정규 URL: 모든 페이지는 `<link rel="canonical">`·`og:url`·JSON-LD `url` 이 자기 절대 URL로 배포 완료되었습니다(canonical 배포 완료). 사이트맵: https://seoposi.github.io/sitemap.xml
-- 수록 범위: 정규 HTML 문서 27개 + 레거시 별칭 2개(정본으로 리다이렉트) = 29개 문서
+- 수록 범위: 정규 HTML 문서 35개 + 레거시 별칭 2개(정본으로 리다이렉트) = 37개 문서
 - robots.txt: https://seoposi.github.io/robots.txt · llms.txt: https://seoposi.github.io/llms.txt
 
 ## 1. 스낵 테스트 5종 (한국어)
@@ -19,21 +19,22 @@
 - [4호 · 연말정산 절세 스낵 체크](https://seoposi.github.io/test-4-tax.html) — 8문항·약 1분. 주거·소비·연금·가족·의료 4축으로 절세 준비도와 5종 유형, 절세 체크리스트 3가지.
 - [5호 · 신년 목표·작심삼일 스낵 체크](https://seoposi.github.io/test-5-goal.html) — 8문항·약 1분. 목표 설계·환경/트리거·지속·기록 4축으로 작심삼일 원인 5종 유형과 루틴 3가지.
 
-## 2. 실전 계산기·도구 8종 (한국어)
+## 2. 실전 계산기·도구 9종 (한국어)
 
 - [6호 · 가격 판단 계산기](https://seoposi.github.io/price-check.html) — 정가·현재가·수량·배송비·쿠폰/카드할인으로 실체감가·개당 단가·절감률을 계산하고 ‘역대급 꿀딜 / 평균 수준 / 좀 더 대기’로 판정. 생수·휴지·세제·라면 기준가 프리셋.
 - [7호 · 부천 아파트 A vs B 비교 카드](https://seoposi.github.io/bucheon-apt-compare.html) — 부천 두 단지를 나란히 놓고 매매가·전세가·전세가율·갭·추정 월 대출부담(LTV·금리·만기·상환방식)·연식·세대수·역 도보·재건축 기대감 비교.
 - [8호 · 부천 재건축 입주권·분담금 손익 계산기](https://seoposi.github.io/bucheon-reconstruction-calc.html) — 부천 1기신도시(중동·상동·은하마을 등) 매수가·감정가·비례율·분양가로 추가분담금·총 투입 예상액·예상 순손익·손익분기 입주 시세를 3단 시나리오(보수·기본·상승)로 계산.
 - [9호 · 부천 전세 vs 월세·전세대출 손익분기 30초 계산기](https://seoposi.github.io/bucheon-jeonse-vs-wolse.html) — 부천 생활권 전세·월세(반전세) 조건을 전세대출 이자·자기자본 기회비용·전세보증보험료·월세 세액공제까지 반영해 월 실질 주거비, 연간·2년 누적 비용 차이, 손익분기 전월세전환율·손익분기 월세를 계산. 프리셋 5종(상동 84㎡·중동 59㎡·소사역세권 신축·부천역 오피스텔·중동 84㎡), 2026년 12월 기준 예시 가정치(추정치).
-- [10호 · 찐특가 레이더 — 표시 할인율 vs 실제 하락률·5항목 100점 루브릭 핫딜 검증 보드](https://seoposi.github.io/truedeal-board.html) — 개당·100g·100ml당 단가와 시장 평균가(참가격 기준가) 대비 실제 하락률을 검산하고, 5항목 100점 루브릭(정가 부풀리기 30점·배송비 15점·슈링크플레이션 20점·묶음 역전 20점·조건 감점 15점)으로 ✅ 검증된 특가(80~100점) / ⚠️ 조건 확인 필요(55~79점) / 🔍 표시 할인 미확인(0~54점) 3단 배지로 안내. 고전환 TOP 3 카테고리(영양제·대용량 생활소모품·데일리 스킨케어) 포함. 비교 모달의 ‘이 딜 가격 직접 검산’ 버튼으로 price-check.html 연동. 현재는 샘플 검증 데이터 19건(✅ 5·⚠️ 11·🔍 3, 라이브 API 연동 전 시뮬레이션).
+- [10호 · 찐특가 레이더 — 90일 가격 이력·100점 루브릭 핫딜 검증 보드](https://seoposi.github.io/truedeal-board.html) — 판매처가 표시한 할인율 대신 90일 가격 이력의 중앙값·최저가와 비교한 배송비 포함 실구매가로 진짜 특가를 가려내는 무료 핫딜 검증 보드. 공식 OpenAPI·공식 RSS만으로 하루 3회(09:10·15:10·21:10 KST) 자동 갱신되고, 100점 루브릭(TrueDeal Radar Score v1.0: 최저가 대비 할인 40 · 가격 추세·안정성 15 · 공식 판매처·신뢰도 15 · 수요·카테고리 가중치 15 · 표시가 정합성·조건 15)에서 75점 이상을 받은 상품만 게재합니다. 배지 3단(🟢 검증된 특가 80~100 / 🟡 조건 확인 필요 55~79 / 🔴 표시 할인 미확인 0~54). 브라우저 위젯은 공개 데이터 JSON(data/deals.json·data/history.json)만 읽으며, 단가 계산기 30종(truedeal-calc.html)과 가격 판단 계산기(price-check.html)로 이어집니다.
+- [단가 계산기 30종 — 생필품·식품 100g·100ml당 즉시 판정](https://seoposi.github.io/truedeal-calc.html) — 제로콜라·만두·스팸·즉석밥·생수·휴지까지 생필품·식품 30종의 단가 계산기. 총 결제 금액·용량·묶음 수 3칸만 넣으면 100g·100ml·1개당 가격을 바로 계산하고 🟢 역대가급 찐특가 · 🔵 살 만한 핫딜 · 🟡 보통가 · 🔴 비쌈 패스로 판정합니다. 옵션 A vs B 비교 포함, 무료, 회원가입 없음.
 - [11호 · 연말정산 12월 막차 30초 절세·환급 계산기](https://seoposi.github.io/tax-refund-check.html) — 2026년 귀속 연말정산에서 12월 31일 전에 바꿀 수 있는 연금저축·IRP 세액공제 한도, 신용카드·체크카드·현금영수증 소득공제, 월세 세액공제, 부양가족·자녀세액공제를 간이 계산해 ① 추가 가능한 최대 절세 여력 ② 현재 예상 환급액 ③ 최우선 행동 1순위를 30초에 표시. 직장인 유형 프리셋 4종(자취 월세 직장인·신혼 맞벌이·고연봉 미혼·사회초년생). 2026년 12월 시점 세법 참고용 시뮬레이션(2027년 개정 미적용) · 국세청 홈택스(hometax.go.kr) 최종 확인 안내. 빈 수익 슬롯은 비노출.
 - [12호 · 온라인 셀러 마진·정산 30초 계산기](https://seoposi.github.io/seller-margin-calc.html) — 스마트스토어·쿠팡 윙·Etsy 판매자를 위한 온라인 셀러 통합 마진·정산 30초 계산기. 판매가(VAT 포함)·매입원가·배송비·포장비·마켓·광고비(ROAS 또는 건당)·반품률·부가세 과세유형(일반/간이)·목표 월 순수익을 넣으면 ① 주문 1건당 순이익·실마진율 ② 손익분기 ROAS·적자 전환 최대 광고비 ③ 목표 월 순수익 달성 필요 판매건수를 로드 즉시 표시. 마켓 프리셋 4종(스마트스토어 생활용품·쿠팡 윙 소형가전·Etsy 디지털/핸드메이드·위탁판매 저마진), 같은 상품의 마켓 3곳 비교, 판매가 +1,000원·매입원가 −1,000원 민감도 포함. 마켓별 수수료는 카테고리·매출 등급에 따라 다를 수 있으며 2026년 12월 시점 대표 요율을 적용한 참고용 시뮬레이션(스마트스토어 매출연동 3.3%+네이버페이 3.0%, 쿠팡 윙 카테고리 대표 7.8%, Etsy 거래 6.5%+결제 4.0%+건당 고정비 710원). 세무·회계 자문이 아니며 실제 정산액은 각 마켓 셀러센터 정산 내역으로 확인. 빈 수익 슬롯은 비노출.
 - [13호 · 반려동물 병원비 vs 펫보험 손익 30초 계산기](https://seoposi.github.io/pet-insurance-calc.html) — 강아지·고양이 반려동물의 병원비와 펫보험 가입 손익을 비교하는 30초 계산기. 종류(강아지/고양이)·나이·월 보험료·자기부담금(만원/회)·보장비율(50/70/80/90%)·연간 통원 횟수·평균 진료비·수술/고액 진료 확률·1회 수술비·보험료 연 인상률을 넣으면 ① 연간 펫보험 vs 자가적립 순비용 차이 ② 손익분기 연간 병원비 ③ 3년·5년 누적 손익 차이와 추천 판단(가입 유리/자가적립 유리/조건부)을 로드 즉시 표시. 프리셋 4종(소형견 슬개골·피부형·대형견 고관절형·실내 고양이 비뇨기형·노령견 8세+ 만성관리형), 회당 자기부담금 차감 후 보장비율을 적용한 기대 보험금과 손익분기 연간 병원비 게이지 포함. 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다르며 2026년 12월 시점 참고용 시뮬레이션. 보험 가입 권유나 보험 상품 추천이 아님. 빈 수익 슬롯은 비노출.
 
 ## 2-1. 30초 브레인 트랩 퀴즈 2종 (한국어·English)
 
-- [30초 브레인 트랩 — 무료 두뇌 함정 퀴즈 28문항](https://seoposi.github.io/brain-traps-quiz.html) — 30-Second Brain Traps 숏츠와 같은 28개 함정(시즌 1 18문항 P1 삼각형 세기 ~ P18 동전 12개 + 시즌 2 신규 10문항 P19 문 100개 ~ P28 시계 바늘 겹침). 함정마다 30초 카운트다운, 즉시 채점, 함정 답 대 반전 답, 한 줄 규칙. 시즌 필터 S1 (1~18) / S2 (19~28) / 전체 (28), 미니 5문항 도전·전체 28문항 풀 코스·단일 함정 연습. 무료, 회원가입 없음.
-- [30-Second Brain Traps — 28 Free Brain Teaser Quizzes](https://seoposi.github.io/en/brain-traps-quiz.html) — English version of the same 28 traps (Season 1: 18, P1 Triangle Count through P18 12 Coins + Season 2: 10 new, P19 100 Doors through P28 Clock Hands Overlap). 30-second timer per trap, instant grading, trap answer vs. twist answer, one-line rule; a 5-trap mini challenge, a full 28-trap run, single-trap practice, and Season filters S1 (1–18) / S2 (19–28) / All (28). Free, no sign-up.
+- [30초 브레인 트랩 — 무료 두뇌 함정 퀴즈 38문항](https://seoposi.github.io/brain-traps-quiz.html) — 30-Second Brain Traps 숏츠와 같은 38개 함정(시즌 1 18문항 P1 삼각형 세기 ~ P18 동전 12개 + 시즌 2 10문항 P19 문 100개 ~ P28 시계 바늘 겹침 + 시즌 3 3초 직관 함정 10문항 P29 길쭉한 잔 ~ P38 달 낙하). 함정마다 30초 카운트다운, 즉시 채점, 함정 답 대 반전 답, 한 줄 규칙. 시즌 필터 S1 (18) / S2 (10) / S3 (10) / 전체 (38), 미니 5문항 도전·전체 38문항 풀 코스·단일 함정 연습. 무료, 회원가입 없음.
+- [30-Second Brain Traps — 38 Free Brain Teaser Quizzes](https://seoposi.github.io/en/brain-traps-quiz.html) — English version of the same 38 traps (Season 1: 18, P1 Triangle Count through P18 12 Coins + Season 2: 10 new, P19 100 Doors through P28 Clock Hands Overlap + Season 3: 10 three-second intuition traps, P29 Tall Glass through P38 Moon Drop). 30-second timer per trap, instant grading, trap answer vs. twist answer, one-line rule; a 5-trap mini challenge, a full 38-trap run, single-trap practice, and Season filters S1 (18) / S2 (10) / S3 (10) / All (38). Free, no sign-up.
 
 ## 2-2. 2027 병맛 운빨 사주 (한국어)
 
@@ -43,18 +44,41 @@
 
 - [2027 내 통장 생존률 테스트 — 10문항 40초, 내 2027년 통장 생존률·멸종위기 등급](https://seoposi.github.io/money-survival-2027.html) — 월급날 카페·2+1 행사·배달비 2천 원 같은 10가지 소비 순간에 답하면 2027년 내 통장 생존률(3~97%)과 6단계 생존 등급(통장 멸종위기 1급~통장 멸종위기 면제 6급), 생존 처방 3줄을 알려주는 무료 바이럴 미니게임. 결과 카드 PNG 저장·딥링크(?s=점수) 단톡방 비교 공유. 무료, 회원가입 없음.
 - [2027 Wallet Survival Test (English)](https://seoposi.github.io/en/money-survival-2027.html) — English version of the same 10-question, 40-second quiz; details in §3.
+- [2027 Relationship Survival Test (English)](https://seoposi.github.io/en/love-2027.html) — English version of the same 10-question, 40-second quiz; details in §3.
+
+## 2-4. 2027 직장인 탈출 각성 테스트 (한국어 · 바이럴 3탄)
+
+- [2027 직장인 탈출 각성 테스트 — 10문항 40초, 내 탈출 각성 유형은?](https://seoposi.github.io/office-escape-2027.html) — 월요일 알람·주말 비상근무·월급명세서 같은 직장인의 평범한 순간 10가지에 답하면 40초 만에 2027년 내 탈출 각성률(%)과 6가지 각성 유형(인간 지문인식기~2027 탈출 신선), 부적 캐릭터·붉은 직인 도장·팩폭 3줄을 알려주는 무료 바이럴 미니게임. 결과 카드 PNG 저장·딥링크(?r=점수) 단톡방 비교 공유. 무료, 회원가입 없음.
+
+## 2-5. 2027 내 갓생 지속력 테스트 (한국어 · 바이럴 4탄)
+
+- [2027 내 갓생 지속력 테스트 — 10문항 40초, 내 작심삼일 돌파 유형은?](https://seoposi.github.io/godsaeng-2027.html) — 새해 다짐·작심삼일이 걸리는 순간 10가지에 답하면 40초 만에 2027년 내 갓생 생존 예측 일수(1~365일)와 지속력(%), 6가지 돌파 유형(3일 천하 성냥불~365 갓생 신선), 팩폭·2027 예측·돌파 처방 3줄을 알려주는 무료 바이럴 미니게임. 결과 카드 PNG(900×1200) 저장·딥링크(?r=점수) 단톡방 비교 공유. 무료, 회원가입 없음.
+- [2027 Habit Streak Test (English)](https://seoposi.github.io/en/godsaeng-2027.html) — English version of the same 10-question, 40-second quiz; details in §3.
+
+
+## 2-6. 2027 내 연애·인간관계 생존률 테스트 (한국어 · 바이럴 5탄)
+
+- [2027 내 연애·인간관계 생존률 테스트 — 10문항 40초, 내 관계 생존 유형은?](https://seoposi.github.io/love-2027.html) — 밤 11시 ‘자니?’ 카톡·단톡방 장난·3년째 썸처럼 관계에서 에너지가 새는 순간 10가지에 답하면 40초 만에 2027년 내 연애·인간관계 생존률(5~99%)과 6가지 관계 생존 유형(카톡 인질~관계 평화 신선), 고유 부적 캐릭터·붉은 직인 도장·팩폭 3줄을 알려주는 무료 바이럴 미니게임. 결과 카드 PNG(900×1200) 저장·딥링크(?r=점수) 단톡방 비교 공유. 무료, 회원가입 없음.
+
+## 2-7. 2027 내 멘탈·번아웃 생존률 테스트 (한국어 · 바이럴 6탄)
+
+- [2027 내 멘탈·번아웃 생존률 테스트 — 10문항 30초, 내 배터리 잔량은?](https://seoposi.github.io/burnout-2027.html) — 아침 알람 다섯 번·오후 2시 세 번째 커피·밤 12시 유튜브·주말 몰아잠처럼 배터리가 빠지는 순간 10가지에 답하면 30초 만에 2027년 내 멘탈·번아웃 생존률(5~99%)과 6가지 멘탈 생존 유형(감정 잿더미~충전 만렙), 붉은 직인 도장·고유 캐릭터·팩폭 3줄을 알려주는 무료 바이럴 미니게임. 결과 카드 PNG(900×1200) 저장·딥링크(?r=점수) 단톡방 비교 공유. 무료, 회원가입 없음.
+- [2027 Burnout Survival Test (English)](https://seoposi.github.io/en/burnout-2027.html) — English version of the same 10-question, 30-second quiz; details in §3.
 
 ## 3. English pages (/en/)
 
-- [Snack Test Club — hub](https://seoposi.github.io/en/) — six free snack tests (five 1-minute tests plus the 10-question, 40-second 2027 Wallet Survival Test) and two free 30-second tools: a rent vs. buy & renovation ROI calculator and TrueDeal Radar, a deal safety and unit price checker. No sign-up.
+- [Snack Test Club — hub](https://seoposi.github.io/en/) — nine free snack tests (five 1-minute tests plus the 10-question, 40-second 2027 Wallet Survival Test, the 10-question, 40-second 2027 Relationship Survival Test, the 10-question, 40-second 2027 Habit Streak Test and the 10-question, 30-second 2027 Burnout Survival Test) and two free 30-second tools: a rent vs. buy & renovation ROI calculator and TrueDeal Radar, a deal safety and unit price checker. No sign-up.
 - [No. 1 Room Condition Snack Check](https://seoposi.github.io/en/test-1-condition.html) — air, sleep and focus in 8 questions; 5 routine types.
 - [No. 2 Daily Tarot & Mindset Reset](https://seoposi.github.io/en/test-2-tarot.html) — 6 Major Arcana archetypes; Energy, Calm, Clarity.
 - [No. 3 Desk Fatigue Snack Check](https://seoposi.github.io/en/test-3-desk.html) — neck & shoulders, eyes, wrist & arm, focus & posture.
 - [No. 4 Year-End Tax Prep Snack Check](https://seoposi.github.io/en/test-4-tax.html) — US year-end tax readiness (education only, not tax advice).
 - [No. 5 New Year Goal Snack Check](https://seoposi.github.io/en/test-5-goal.html) — why goals end on day three; 5 habit types.
 - [2027 Wallet Survival Test — 10 Questions, 40 Seconds: Which Wallet Tier Are You?](https://seoposi.github.io/en/money-survival-2027.html) — answer 10 everyday money moments (payday iced coffee, a midnight Amazon cart, a $5 delivery fee, streaming subscriptions) and get a 2027 Wallet Survival Score (3–97%), one of 6 wallet tiers (Ghost Paycheck · Checkout Addict · Weekend Splurger · Half-Safe Saver · Deal Guardian · Vault Fortress) and a 3-line survival plan; save a result card PNG and share a deep link (?s=score). Free, no sign-up. Just for fun — not financial advice.
+- [2027 Relationship Survival Test — 10 Questions, 40 Seconds: What's Your Relationship Score?](https://seoposi.github.io/en/love-2027.html) — left on read again? Answer 10 everyday relationship moments (an 11 p.m. "You up?" text, a group chat roast, a canceled Saturday plan, a three-year situationship) and get a 2027 Relationship Survival Score (5–99%), one of 6 archetypes (Reply Hostage · Social Chameleon · Situationship Swamp · Group Chat Overthinker · Boundary Pro · Relationship Zen), a red verdict stamp, a custom character and a one-line truth bomb; save a result card PNG and share a deep link (?r=score). Free, no sign-up. Just for fun — not a psychology assessment.
+- [2027 Habit Streak Test — 10 Questions, 40 Seconds: How Many Days Will Your Habit Last?](https://seoposi.github.io/en/godsaeng-2027.html) — New Year's resolution dead by Day 3? Answer 10 everyday habit-breaking moments (the January 2 alarm, a rainy Day 4, the Notion template you decorate instead of using, a missed week, the 11 p.m. phone in bed) and get a 2027 Habit Streak (1–365 days), your Habit Power (1–100%), one of 6 Habit Wall archetypes (3-Day Matchstick · Planner Collector · Motivation Battery · Streak Buddy · Micro-Habit · Locked-In Legend), a custom medal badge, a stamp and a one-line truth bomb; save a result card PNG (900×1200) and share a deep link (?r=score). Free, no sign-up. Just for fun — not a medical or psychological assessment.
+- [2027 Burnout Survival Test — 10 Questions, 30 Seconds: How Full Is Your Battery?](https://seoposi.github.io/en/burnout-2027.html) — Five alarms, a third coffee, weekend hibernation? Answer 10 everyday battery-draining moments (five alarms, a third coffee, weekend hibernation, a “we need to talk” text) and get a 2027 Burnout Survival Score (5–99%), one of 6 battery types (Emotional Toast · Espresso Life Support · Weekend Hibernator · Monday Survivor · Recovery Regular · 100% Charged), a red verdict stamp, a custom character and a one-line truth bomb; save a result card PNG (900×1200) and share a deep link (?r=score). Free, no sign-up. Just for fun — not a medical or psychological assessment.
 - [Quick Calc · Rent vs Buy & Condo Renovation ROI 30-Second Calculator](https://seoposi.github.io/en/quick-calc.html) — three numbers in 30 seconds: break-even year buying vs. renting, year-1 monthly cost of owning vs. renting (HOA dues + one-time special assessment included), and net-worth gap at your horizon; plus condo renovation ROI from 2025 Zonda/JLC Cost vs. Value averages. Browser-only, no sign-up; educational estimate, not financial advice.
-- [TrueDeal Radar — Deal Safety & 100-Point Rubric Checker](https://seoposi.github.io/en/truedeal-board.html) — scores 32 sample deals on a 100-point rubric (List Price Inflation 30 · Shipping Cost Check 15 · Shrinkflation / Unit Drop 20 · Bundle Price Inversion 20 · Condition / Coupon Deductions 15) with ✅ Verified Deal (80–100) / ⚠️ Check Conditions (55–79) / 🔍 Unverified Discount (0–54), advertised discount vs. the real 30-day drop and USD unit price (oz / lb / fl oz / ct); TOP 3 categories Supplements · Bulk Household Essentials · Daily Skincare. Sample Verified Data (Pre-API Demo), browser-only.
+- [TrueDeal Radar — 90-Day Price History & 100-Point Rubric Deal Checker](https://seoposi.github.io/en/truedeal-board.html) — not the advertised discount: compares the delivered price (shipping included) with the median and lowest price across a 90-day price history, updated three times a day (09:10, 15:10, 21:10 KST) from official OpenAPIs and official feeds only. A 100-point rubric (TrueDeal Radar Score v1.0: price drop vs. lowest 40 · trend and stability 15 · official seller and trust 15 · demand and category weight 15 · list-price honesty and conditions 15) lists only deals scoring 75 or higher, with badges ✅ Verified Deal (80–100) / ⚠️ Check Conditions (55–79) / 🔍 Unconfirmed Discount (0–54). Browser-only widget reads public data JSON (data/deals.json, data/history.json); not a price guarantee — confirm at checkout.
 
 ## 4. 레거시 별칭 (정본으로 리다이렉트, noindex)
 
@@ -66,9 +90,9 @@
 - 인용 표기: ‘한입 테스트 — 1분 스낵 테스트 모음’(2026) / English: “Snack Test Club — 1-Minute Snack Tests” (2026).
 - 수익 구조: 결과 화면의 맞춤 추천 카드에 쿠팡 파트너스(AF7062424)·Gumroad 등 제휴 링크가 포함될 수 있으며, 링크가 연결된 슬롯만 화면에 표시됩니다. 테스트·도구 이용은 무료입니다.
 - 영문판 제휴: Gumroad 실 상품 5종(모찌 디지털 스티커 + 유아용 색칠·워크북 4종)에 직연결되어 있습니다.
-- 찐특가 레이더(truedeal-board.html)와 TrueDeal Radar(en/truedeal-board.html)는 라이브 API 연동 전 샘플 검증 데이터로 동작하며(국문 19건, 영문 32건), 화면 상단·푸터·비교 카드에 샘플 고지를 표시합니다. 두 페이지 모두 법적 안전 배지 3단(검증된 특가 / 조건 확인 필요 / 표시 할인 미확인)과 5항목 100점 루브릭을 사용합니다.
+- 찐특가 레이더(truedeal-board.html)·TrueDeal Radar(en/truedeal-board.html)는 공식 OpenAPI·공개 피드만 사용하며 어떤 사이트도 크롤링하지 않습니다. 노출 게이트는 75점(2026-12-27 80→75 완화)이고 가격 이력이 14일·7포인트에 못 미치면 점수를 69점으로 제한합니다. 표시 가격은 수집 시점 스냅샷이며 쿠폰·카드 조건·재고에 따라 달라질 수 있어 결제 전 판매처 화면에서 최종 가격을 확인해야 합니다. 단가 계산기 30종(truedeal-calc.html)은 생필품·식품 30종의 100g·100ml·1개당 단가를 계산해 🟢 역대가급 찐특가 / 🔵 살 만한 핫딜 / 🟡 보통가 / 🔴 비쌈 패스로 판정합니다.
 - 연말정산 절세·환급 계산기(tax-refund-check.html)는 2026년 귀속 기준 참고용 시뮬레이션(2027년 개정 미적용)이며, 공제 대상·한도는 국세청 홈택스에서 최종 확인해야 합니다.
 - 온라인 셀러 마진·정산 계산기(seller-margin-calc.html)는 2026년 12월 시점 판매자 일반 안내를 바탕으로 한 대표 수수료 요율(스마트스토어·쿠팡 윙·Etsy)을 적용한 참고용 시뮬레이션이며, 실제 정산액은 각 마켓 셀러센터의 정산 내역으로 확인해야 합니다. 세무·회계 자문이 아닙니다.
 - 반려동물 병원비 vs 펫보험 손익 계산기(pet-insurance-calc.html)는 2026년 12월 시점 일반 안내를 바탕으로 한 참고용 시뮬레이션이며, 보험료·보장범위·면책기간은 보험사·상품·품종·연령에 따라 다릅니다. 실제 보험료·보험금·갱신 조건은 가입 상품의 약관과 견적으로 확인해야 하며, 보험 가입 권유나 보험 상품 추천이 아닙니다.
 - 각 테스트·도구 페이지는 자체 완결형 HTML(외부 CSS·폰트·이미지 없음)이며, 공통 계측(GA4 + 제휴 클릭 이벤트)만 인라인 스크립트로 포함합니다.
-- 30초 브레인 트랩 퀴즈(brain-traps-quiz.html·en/brain-traps-quiz.html)와 2027 병맛 운빨 사주(saju-2027.html), 2027 내 통장 생존률 테스트(money-survival-2027.html·en/money-survival-2027.html)는 오락·재미 목적 콘텐츠이며, 운세·사주는 참고용 재미, 통장 생존률은 실제 재무 조언이 아닙니다.
+- 30초 브레인 트랩 퀴즈(brain-traps-quiz.html·en/brain-traps-quiz.html), 2027 병맛 운빨 사주(saju-2027.html), 2027 내 통장 생존률 테스트(money-survival-2027.html·en/money-survival-2027.html), 2027 직장인 탈출 각성 테스트(office-escape-2027.html), 2027 내 갓생 지속력 테스트(godsaeng-2027.html·en/godsaeng-2027.html), 2027 내 연애·인간관계 생존률 테스트(love-2027.html·en/love-2027.html), 2027 내 멘탈·번아웃 생존률 테스트(burnout-2027.html·en/burnout-2027.html)는 오락·재미 목적 콘텐츠이며, 운세·사주는 참고용 재미, 통장 생존률은 실제 재무 조언이 아닙니다.

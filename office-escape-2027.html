@@ -196,6 +196,38 @@ button{font-family:inherit}
   *{transition:none !important;animation:none !important}
   html{scroll-behavior:auto}
 }
+/* ---------- 2026-12-28 TL;DR 두괄식 결과 개편 ---------- */
+.rc-tldr{margin:11px 12px 0;padding:11px 12px 12px;border-radius:16px;background:var(--ink);color:#fff}
+.rc-tldr-kicker{display:block;font-size:11px;font-weight:900;color:#FFD43B;letter-spacing:.01em}
+.rc-tldr-text{margin:4px 0 0;font-size:16.5px;font-weight:900;line-height:1.4;letter-spacing:-.02em;color:#fff;word-break:keep-all}
+.rc-tldr-text::before{content:"\201C"}
+.rc-tldr-text::after{content:"\201D"}
+
+.rc-kw{margin:11px 12px 0}
+.rc-kw-title{display:block;margin:0 0 5px;font-size:11px;font-weight:900;color:var(--ink-2)}
+.kw-chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kw-chip{display:flex;align-items:center;justify-content:center;min-height:38px;padding:5px 3px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--rc-soft2);font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.2;text-align:center;word-break:keep-all}
+.kw-chip::before{content:"#";color:var(--rc-main);margin-right:1px}
+
+.luck-slot{margin:11px 12px 0;padding:10px 12px 11px}
+.luck-kicker{display:inline-block;margin:0 0 3px;font-size:10.5px;font-weight:900;color:#fff;background:var(--red);border-radius:99px;padding:2px 8px;line-height:1.4}
+.luck-item{margin:0 0 7px;font-size:14px;font-weight:900;line-height:1.4}
+.luck-link{font-size:11.5px;padding:8px 8px}
+.luck-note{margin:6px 0 0;font-size:10.5px}
+
+.tldr-more{margin:11px 12px 0;border:2px dashed var(--red);border-radius:16px;background:#FFFDF6;overflow:hidden}
+.tldr-more > summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;min-height:50px;padding:9px 12px;cursor:pointer;font-size:15px;font-weight:900;color:var(--red-dark);-webkit-tap-highlight-color:transparent;user-select:none}
+.tldr-more > summary::-webkit-details-marker{display:none}
+.tldr-more > summary .tm-caret{display:inline-block;transition:transform .2s ease}
+.tldr-more[open] > summary .tm-caret{transform:rotate(180deg)}
+.tldr-more > summary .tm-sub{flex-basis:100%;text-align:center;font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.tldr-more .tm-body{padding:0 0 4px}
+.tldr-more .rc-lines{margin-top:2px}
+.tldr-more .rc-block{margin-top:10px}
+.faq-more{margin:10px 0 0;border-color:var(--line);background:#fff}
+.faq-more > summary{color:var(--ink);font-size:14px}
+.faq-more .tm-body{padding:0 10px 10px}
+.faq-more .tm-body > h3:first-child{margin-top:2px}
 </style>
 <script type="application/ld+json">
 {
@@ -599,6 +631,8 @@ button{font-family:inherit}
         <span class="rc-head-brand">한입 테스트 · 2027 탈출 각성</span>
         <span class="rc-grade" id="rc-grade">각성 3단계</span>
       </div>
+
+      <!-- ① 첫 화면: 큰 숫자(%) · 병맛 캐릭터/도장 · 유형 이름 (원본 스케일 유지) -->
       <div class="rc-hero">
         <p class="rc-awaken-label">2027년 내 탈출 각성률</p>
         <p class="rc-awaken"><span class="rc-awaken-num" id="rc-percent">0</span><span class="rc-awaken-unit" aria-hidden="true">%</span></p>
@@ -627,26 +661,45 @@ button{font-family:inherit}
         <p class="rc-tag" id="rc-tag"></p>
       </div>
 
-      <ul class="rc-lines" id="rc-lines" aria-label="팩폭·2027 예측·생존 처방 3줄"></ul>
-
-      <section class="rc-block rc-stats" aria-labelledby="rc-stats-title">
-        <h3 id="rc-stats-title">📊 내 직장 스탯</h3>
-        <ul class="stat-list" id="rc-stats"></ul>
+      <!-- ② 바로 아래: 1줄 팩폭 결론 -->
+      <section class="rc-tldr" aria-label="한 줄 팩폭 결론">
+        <span class="rc-tldr-kicker">💬 한 줄 팩폭 결론</span>
+        <p class="rc-tldr-text" id="rc-tldr-text"></p>
       </section>
 
-      <p class="rc-compare" id="rc-compare"></p>
-
-      <section class="rc-block rc-ladder" aria-labelledby="rc-ladder-title">
-        <h3 id="rc-ladder-title">🪜 2027 탈출 각성 등급표</h3>
-        <ul class="ladder" id="rc-ladder"></ul>
-      </section>
+      <!-- ③ 중간: 핵심 키워드 3칩 + 쿠팡 행운템 1픽 -->
+      <div class="rc-kw">
+        <span class="rc-kw-title" id="rc-kw-title">🔑 핵심 키워드 3</span>
+        <ul class="kw-chips" id="rc-keywords" aria-labelledby="rc-kw-title"></ul>
+      </div>
 
       <section class="luck-slot" id="rc-luck" aria-labelledby="rc-luck-title">
+        <span class="luck-kicker">🎯 행운템 1픽</span>
         <h3 id="rc-luck-title">🍀 2027 탈출 행운템 (쿠팡)</h3>
         <p class="luck-item" id="rc-luck-item">행운템</p>
         <span class="luck-link" id="rc-luck-link">[PLACEHOLDER: 제휴 링크 연결 예정]</span>
         <p class="luck-note">※ 아직 제휴 링크를 연결하지 않은 자리표시자예요. 링크가 연결되면 쿠팡 파트너스 고지 문구와 함께 안내됩니다.</p>
       </section>
+
+      <!-- ④ 긴 해석·스탯·등급표·비교: 자세히 보기 아코디언(기본 접힘 · 텍스트는 DOM에 그대로 유지) -->
+      <details class="tldr-more" id="tldr-more">
+        <summary>자세히 보기 <span class="tm-caret" aria-hidden="true">▾</span><span class="tm-sub">팩폭 3줄 · 직장 스탯 · 등급표 · 또래 비교</span></summary>
+        <div class="tm-body">
+        <ul class="rc-lines" id="rc-lines" aria-label="팩폭·2027 예측·생존 처방 3줄"></ul>
+
+        <section class="rc-block rc-stats" aria-labelledby="rc-stats-title">
+          <h3 id="rc-stats-title">📊 내 직장 스탯</h3>
+          <ul class="stat-list" id="rc-stats"></ul>
+        </section>
+
+        <p class="rc-compare" id="rc-compare"></p>
+
+        <section class="rc-block rc-ladder" aria-labelledby="rc-ladder-title">
+          <h3 id="rc-ladder-title">🪜 2027 탈출 각성 등급표</h3>
+          <ul class="ladder" id="rc-ladder"></ul>
+        </section>
+        </div>
+      </details>
 
       <p class="rc-foot">※ 재미로 보는 테스트예요. 실제 이직·퇴사·투자 조언이 아닙니다.<br>seoposi.github.io/office-escape-2027.html · 한입 테스트</p>
     </article>
@@ -664,6 +717,9 @@ button{font-family:inherit}
   <!-- ============ 소개·등급표·FAQ ============ -->
   <section class="info-section" id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">🧿 2027 직장인 탈출 각성 테스트, 이거 뭐예요?</h2>
+    <details class="tldr-more faq-more" id="faq-more">
+      <summary>자세히 보기 <span class="tm-caret" aria-hidden="true">▾</span><span class="tm-sub">등급표 · 계산법 · 쿠팡 행운템 안내 · 자주 묻는 질문</span></summary>
+      <div class="tm-body">
     <p>월요일 알람, 주말 비상근무, 월급명세서, 야근 끝 회사 앞…. 직장인의 평범한 10가지 순간에 답하면 <strong>2027년 내 탈출 각성률(%)</strong>과 6가지 각성 유형, 부적 캐릭터·붉은 직인 도장·팩폭 3줄을 알려주는 무료 재미 테스트입니다. 10문항·40초·회원가입 없음, 모든 계산은 브라우저 안에서만 이뤄져요.</p>
 
     <h3>📏 탈출 각성 등급표 (각성률 3%~97%)</h3>
@@ -690,12 +746,15 @@ button{font-family:inherit}
 <div class="faq-item"><h3>Q4. 입력한 답이 저장되거나 서버로 전송되나요?</h3><p>아니요. 답변과 결과는 서버로 전송·저장되지 않고 브라우저 안에서만 계산됩니다. 공유 링크에는 점수만 들어가고 이름·연락처 같은 개인정보는 담기지 않습니다.</p></div>
 <div class="faq-item"><h3>Q5. 결과의 ‘쿠팡 행운템’은 무엇인가요?</h3><p>각성 유형마다 어울리는 직장인 행운템을 소개하는 자리입니다. 지금은 제휴 링크를 연결하기 전이라 [PLACEHOLDER: 제휴 링크 연결 예정] 자리표시자 카드로만 표시되며, 실제 링크·제휴 ID는 들어 있지 않습니다. 링크가 연결되면 제휴 고지 문구와 함께 안내됩니다.</p></div>
     </div>
+      </div>
+    </details>
   </section>
 
   <nav class="other-tests" aria-label="다른 한입 테스트">
     <a href="money-survival-2027.html">🧾 2027 통장 생존률 테스트</a>
     <a href="saju-2027.html">🔮 2027 병맛 운빨 사주</a>
     <a href="brain-traps-quiz.html">🧠 브레인 트랩 퀴즈</a>
+    <a href="love-2027.html">💖 2027 내 연애·인간관계 생존률 테스트</a>
     <a href="./">← 한입 테스트 홈</a>
   </nav>
 </main>
@@ -723,6 +782,15 @@ button{font-family:inherit}
   var QUESTIONS = [{"q": "월요일 오전 7시, 알람이 다섯 번째 울린다. 머릿속에 드는 첫 생각은?", "opts": [{"e": "🙃", "t": "또 월요일… 오늘도 회사가 나를 부른다. 일단 출근", "s": 0}, {"e": "📱", "t": "출근길에 채용공고 하나만 더 보자", "s": 2}, {"e": "☕", "t": "하… 커피 한 잔 마시면 그래도 살 수 있어", "s": 1}, {"e": "⏳", "t": "이직 D-day 앱부터 켠다. 알람 대신 카운트다운", "s": 3}]}, {"q": "팀장이 단톡방에 “이번 주말 비상근무” 공지를 올렸다. 나는?", "opts": [{"e": "😅", "t": "“그날… 가족 행사가 있어서요” 눈치 보며 말을 꺼낸다", "s": 1}, {"e": "🫡", "t": "“넵! 주말에도 일할 수 있다니 영광입니다”", "s": 0}, {"e": "📅", "t": "“주말엔 개인 일정이 있어요” 하고 캘린더에 ‘예약’을 박는다", "s": 3}, {"e": "🧾", "t": "“주말 근로 수당은 어떻게 되나요?” 정중히 묻는다", "s": 2}]}, {"q": "회의가 1시간째 결론 없이 같은 말만 돈다. 그때 내 머릿속은?", "opts": [{"e": "🤧", "t": "‘결론: 다음 회의’라고 회의록에 적으며 한숨 쉰다", "s": 2}, {"e": "📝", "t": "메모 열심히 하며 고개를 끄덕인다", "s": 0}, {"e": "🧋", "t": "몰래 카페 라떼 주문하고 화면만 지켜본다", "s": 1}, {"e": "🧮", "t": "‘이 시간에 이력서 한 줄 썼으면’ 하고 계산한다", "s": 3}]}, {"q": "점심시간, 동료가 “우리 회사에서 언제 은퇴할 수 있을까?” 묻는다.", "opts": [{"e": "😄", "t": "“회사가 알아서 해 주겠지~” 하고 웃는다", "s": 0}, {"e": "🔥", "t": "“난 회사 말고 내 이름으로 버는 거 하나 만들 거야”", "s": 3}, {"e": "💰", "t": "“적금·퇴직금 넣으면 60세 전에는…” 계산해 본다", "s": 2}, {"e": "🙂", "t": "“65세까지 다닐 수 있으면 감사하죠”", "s": 1}]}, {"q": "월급명세서를 열었다. ‘실수령액’을 보고 든 생각은?", "opts": [{"e": "🧾", "t": "“이번 달도 잘 버텼다” 하고 다음 달 근무표부터 확인", "s": 0}, {"e": "🔍", "t": "“이 월급의 2배 버는 방법이 뭐가 있을까” 검색한다", "s": 2}, {"e": "😑", "t": "“세금만 이렇게 떼가네…” 하며 앱을 닫는다", "s": 1}, {"e": "📊", "t": "월급날을 ‘결산일’로 정하고 부업 수입란부터 적는다", "s": 3}]}, {"q": "야근 끝, 밤 11시 회사 앞. 나는?", "opts": [{"e": "🍗", "t": "“이 정도면 나도 열심히 사는 거지” 하며 치킨 앱을 켠다", "s": 1}, {"e": "😎", "t": "내일 아침 면접 일정을 확인하고 가볍게 웃는다", "s": 3}, {"e": "🛌", "t": "내일도 출근해야 하니 아무 생각 없이 집으로 간다", "s": 0}, {"e": "📉", "t": "“이 시간에 남아 있으면 남는 게 뭐지?” 계산해 본다", "s": 2}]}, {"q": "상사가 “한 번만 참고 다니면 연봉 오른다”며 달랜다.", "opts": [{"e": "🗂️", "t": "“지난 3년에도 똑같은 말이었다”를 조용히 기록해 둔다", "s": 2}, {"e": "🤔", "t": "“올해는 진짜 오르려나?” 희망을 가져본다", "s": 1}, {"e": "🤝", "t": "“믿고 계속 다니겠습니다” 하고 고개 숙인다", "s": 0}, {"e": "✏️", "t": "“오르면 얼마 오르는데, 그 전에 나가면?” 이직 계산서를 쓴다", "s": 3}]}, {"q": "SNS에 동료가 ‘이직 인증샷’을 올렸다.", "opts": [{"e": "🔎", "t": "“저 회사 채용 있나” 조용히 검색해 본다", "s": 2}, {"e": "❤️", "t": "“부럽다…” 좋아요 누르고 넘긴다", "s": 0}, {"e": "📄", "t": "“다음 달엔 내 차례” 하며 내 이력서 파일을 연다", "s": 3}, {"e": "💬", "t": "“다음에 밥 먹자” 댓글 달고 부러워한다", "s": 1}]}, {"q": "퇴근 후 저녁 2시간, 나는 주로?", "opts": [{"e": "✍️", "t": "내가 좋아하는 걸로 돈 받는 법을 노트에 적는다", "s": 3}, {"e": "🍻", "t": "회사 동료와 회사 욕 한 판 하며 스트레스를 푼다", "s": 1}, {"e": "📺", "t": "내일 출근 생각에 넷플릭스만 틀다 잠든다", "s": 0}, {"e": "💻", "t": "온라인 강의를 결제해 놓고 첫 강의만 듣는다", "s": 2}]}, {"q": "2027년 1월 1일, 회사와 나 사이의 다짐 하나를 고른다면?", "opts": [{"e": "📆", "t": "“올해는 이직 준비해야지” — 3월까지 미루기", "s": 1}, {"e": "🚇", "t": "“올해도 잘 다니자” — 출근길 지하철에서 조용히 결심", "s": 0}, {"e": "🎯", "t": "“6개월 안에 이력서 1개 완성” — 마감일을 캘린더에 박는다", "s": 2}, {"e": "🗺️", "t": "“2027년 마지막 날엔 회사 밖에서 일한다” — 역산 계획표를 쓴다", "s": 3}]}];
   var TYPES = [{"id": "machine", "band": [0, 4], "short": "0단계", "grade": "각성 전 0단계", "name": "인간 지문인식기", "emoji": "🫥", "seal": ["각성", "보류"], "tag": "출근 도장만 찍고 하루가 사라진다", "punch": "월요일이 무서운 게 아니다. 일요일 밤의 나 자신이 무섭다.", "forecast": "2027년 12월 31일: 같은 자리, 같은 명함. 바뀐 건 연차 하나뿐.", "rx": "오늘 퇴근길에 ‘돈 받고 할 수 있는 일 3가지’를 메모장에 적기.", "stats": [95, 15, 5, 8], "colors": {"main": "#C92A2A", "ink": "#8C1D18", "soft": "#FFE8E4", "soft2": "#FFC9C2"}, "lucky": "내 이름 새긴 도장 — 회사 명함이 아니라 내 이름을 먼저 새길 것"}, {"id": "slacker", "band": [5, 9], "short": "1단계", "grade": "각성 1단계", "name": "월급 루팡 견습생", "emoji": "🥷", "seal": ["재각성", "대기"], "tag": "시급 대비 최소한의 손가락만 움직인다", "punch": "루팡의 기본기: 화장실 간 김에 복도에서 5분 멍 때리기.", "forecast": "2027년: ‘적당히’ 한 결과 연봉도 ‘적당히’ 오른다. 인상률 2.9%.", "rx": "루팡 기술로 아낀 하루 30분을 ‘내 이력서·포트폴리오’에 쓰기.", "stats": [80, 45, 18, 22], "colors": {"main": "#D9480F", "ink": "#8A3A00", "soft": "#FFF0E2", "soft2": "#FFD8B8"}, "lucky": "책상 가림막 파티션 — 루팡의 시야를 지켜 주는 최후의 방패"}, {"id": "clock", "band": [10, 14], "short": "2단계", "grade": "각성 2단계", "name": "칼퇴 기도사", "emoji": "🧘", "seal": ["칼퇴", "수련중"], "tag": "18시 00분 30초에 책상을 떠난다", "punch": "회의가 17시 50분에 시작되면 마음은 이미 퇴근길 신호등 앞이다.", "forecast": "2027년: 칼퇴 실적은 만점. 다만 회사 밖 ‘내 일’은 아직 0건.", "rx": "칼퇴로 번 저녁 2시간을 ‘내 이력서·포트폴리오’에 한 번씩 쓰기.", "stats": [45, 97, 35, 44], "colors": {"main": "#5F3DC4", "ink": "#3B2382", "soft": "#EFEBFF", "soft2": "#D8CCFF"}, "lucky": "손목시계 — 18시 정각을 성지처럼 모시는 비밀 도구"}, {"id": "draft", "band": [15, 19], "short": "3단계", "grade": "각성 3단계", "name": "퇴사각 재는 자", "emoji": "📐", "seal": ["사직서", "보류"], "tag": "월급명세서 옆에 채용공고 탭을 띄운다", "punch": "엑셀 함수는 몰라도 ‘잔여 연차 ÷ 버틸 개월’은 머릿속에서 자동 계산된다.", "forecast": "2027년 상반기: 면접 연락 1~2건. 사직서 파일명은 ‘최종_진짜최종_v3’.", "rx": "퇴사 시점은 감정이 아니라 ‘비상금 6개월 + 이직 확정’ 두 조건으로 정하기.", "stats": [55, 78, 70, 68], "colors": {"main": "#0B7285", "ink": "#07505C", "soft": "#E0F6FA", "soft2": "#B5E8F2"}, "lucky": "6개월 달력 — 퇴사각 D-day를 한눈에 세는 비밀 무기"}, {"id": "awakened", "band": [20, 24], "short": "4단계", "grade": "각성 4단계", "name": "각성한 이직러", "emoji": "🧭", "seal": ["이직각", "완성"], "tag": "회의보다 면접 일정이 더 많은 주", "punch": "회사를 ‘배우는 곳’에서 ‘다음 곳으로 가는 환승역’으로 바꿔 읽는 중이다.", "forecast": "2027년: 이직 확률 74%. 목표는 연봉 인상보다 ‘1년 뒤 후회 없음’.", "rx": "이직 전에 ‘내가 실제로 해낸 일’을 문서로 남겨 포트폴리오로 묶기.", "stats": [30, 88, 92, 88], "colors": {"main": "#2B8A3E", "ink": "#1B5E2B", "soft": "#E6F9EA", "soft2": "#BEF0C8"}, "lucky": "노트북 파우치 — 면접 갈 땐 회사 로고 가방 대신"}, {"id": "immortal", "band": [25, 30], "short": "완전각성", "grade": "완전 각성", "name": "2027 탈출 신선", "emoji": "🐉", "seal": ["각성", "완료"], "tag": "회사 밖에서 밥 먹는 법을 이미 안다", "punch": "회사는 ‘월급 주는 수련장’일 뿐. 부러울 게 없으니 남은 건 실행뿐이다.", "forecast": "2027년: 회사 밖 수입 1건 이상 + 이직 또는 독립. 퇴사 통보는 담담하게.", "rx": "들뜬 마음에 통장 6개월치 비상금·건강검진·계약서를 먼저 챙기기.", "stats": [12, 95, 98, 97], "colors": {"main": "#9A7000", "ink": "#5E4400", "soft": "#FFF7DB", "soft2": "#FFE59E"}, "lucky": "조롱박 물병 — 신선처럼 탈출 수분 보충"}];
   var STAT_LABELS = ["회사 순응도", "칼퇴 사수력", "이직 추진력", "탈출 각성도"];
+  /* TL;DR 핵심 키워드 3칩 (2026-12-28 두괄식 개편 · 유형별 3개) */
+  var TYPE_KEYWORDS = {
+    "machine": ["출근 도장", "월요일 공포", "연차 하나"],
+    "slacker": ["화장실 5분", "연봉 2.9%", "적당히"],
+    "clock": ["칼퇴 만점", "18시 정각", "내 일 0건"],
+    "draft": ["잔여 연차", "채용공고 탭", "사직서 v3"],
+    "awakened": ["환승역", "이직 확률 74%", "면접 주간"],
+    "immortal": ["월급 수련장", "회사 밖 수입", "담담한 퇴사"]
+  };
   var LINE_TAGS = ["팩폭", "2027 예측", "생존 처방"];
 
   var ORIG_TITLE = document.title;
@@ -915,6 +983,15 @@ button{font-family:inherit}
     $("rc-grade").textContent = t.grade;
     $("rc-name").textContent = t.name;
     $("rc-tag").textContent = t.tag;
+    $("rc-tldr-text").textContent = t.punch;
+    var kwBox = $("rc-keywords");
+    kwBox.innerHTML = "";
+    (TYPE_KEYWORDS[t.id] || []).forEach(function(k){
+      var kwLi = document.createElement("li");
+      kwLi.className = "kw-chip";
+      kwLi.textContent = k;
+      kwBox.appendChild(kwLi);
+    });
     $("rc-percent").textContent = String(pct);
     $("rc-compare").dataset.type = t.id;
 
@@ -1351,6 +1428,14 @@ button{font-family:inherit}
   $("btn-share").addEventListener("click", handleShare);
   $("btn-copy").addEventListener("click", handleCopy);
   $("btn-image").addEventListener("click", handleImage);
+
+  /* TL;DR: #faq 앵커(상단 '각성 등급표')로 들어오면 접힌 자세히 보기(FAQ)를 펼쳐 준다 */
+  var faqMoreEl = $("faq-more");
+  var faqTopLink = document.querySelector('.top-link[href="#faq"]');
+  if (faqMoreEl && faqTopLink){
+    faqTopLink.addEventListener("click", function(){ faqMoreEl.open = true; });
+  }
+  if (faqMoreEl && location.hash === "#faq") faqMoreEl.open = true;
 
   /* ---------- 시작 ---------- */
   var r0 = parseResultFromQuery();

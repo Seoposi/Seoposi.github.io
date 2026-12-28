@@ -421,6 +421,54 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
   .pillar-tag{font-size:.6rem;padding:1px 4px}
 }
 
+/* ---------- 2026-12-28 TL;DR 두괄식 결과 개편 ---------- */
+.result-card{padding:20px 13px 16px}
+.rc-hero{gap:10px;margin-top:8px}
+.rc-char{width:86px;height:86px}
+.result-card .rc-grade-label{font-size:.88rem}
+.result-card .rc-grade{font-size:clamp(2.9rem,15vw,3.5rem)}
+.rc-luckbar{margin-top:7px;height:14px}
+.rc-title-row{margin-top:11px}
+.rc-title-row h2{font-size:clamp(1.4rem,6.3vw,1.8rem);line-height:1.24}
+.rc-tag{margin:3px 0 0;font-size:.88rem}
+
+.rc-tldr{margin-top:12px;padding:12px 13px 13px;border-radius:18px;background:#221B2E;border:2px solid #221B2E;color:#fff}
+.rc-tldr h3{margin:0;font-size:.72rem;font-weight:900;color:#FFD43B;letter-spacing:.01em}
+.rc-tldr blockquote{margin:5px 0 0;font-size:1.16rem;font-weight:900;line-height:1.4;letter-spacing:-.02em;color:#fff}
+.rc-tldr blockquote::before{content:"\201C"}
+.rc-tldr blockquote::after{content:"\201D"}
+
+.rc-kw{margin-top:12px}
+.rc-kw-title{display:block;margin:0 0 5px;font-size:.7rem;font-weight:900;color:var(--ink-2);letter-spacing:.01em}
+.kw-chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kw-chip{display:flex;align-items:center;justify-content:center;min-height:42px;padding:6px 4px;background:#fff;border:2.5px solid #2B2233;border-radius:13px;box-shadow:0 3px 0 #C92A2A;font-size:.86rem;font-weight:900;color:#2B2233;line-height:1.2;letter-spacing:-.02em;text-align:center;word-break:keep-all}
+.kw-chip::before{content:"#";color:#C92A2A;margin-right:1px}
+
+.rc-pick{margin-top:12px}
+.result-card .rc-pick .lucky-top-pick{margin-top:0}
+.result-card .rc-pick .lucky-disclosure{margin-top:8px}
+
+.tldr-more{margin-top:12px;border-radius:18px;background:rgba(255,253,246,.92);border:2px dashed rgba(201,42,42,.6);overflow:hidden}
+.tldr-more > summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 7px;min-height:52px;padding:10px 12px;cursor:pointer;font-size:.98rem;font-weight:900;color:#7A1E1E;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;user-select:none}
+.tldr-more > summary::-webkit-details-marker{display:none}
+.tldr-more > summary .tm-caret{display:inline-block;transition:transform .2s ease}
+.tldr-more[open] > summary .tm-caret{transform:rotate(180deg)}
+.tldr-more > summary .tm-sub{flex-basis:100%;text-align:center;font-size:.7rem;font-weight:800;color:var(--ink-3)}
+.tldr-more .tm-body{padding:0 9px 12px}
+.tldr-more .tm-body > .rc-block:first-child{margin-top:2px}
+.tldr-more .rc-meta,.tldr-more .rc-code{margin:7px 0 0;font-size:.74rem;font-weight:800;color:var(--ink-2);line-height:1.5}
+.tldr-more .rc-badge{white-space:normal;max-width:100%}
+.tldr-info{padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.72);border:2px solid rgba(201,42,42,.22)}
+.tldr-info p{margin:0 0 3px}
+.tldr-info p:last-child{margin-bottom:0}
+
+.lucky-rest{margin-top:10px;border:2px dashed #C99A00;border-radius:16px;background:rgba(255,255,255,.6)}
+.lucky-rest > summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:9px 12px;cursor:pointer;font-size:.86rem;font-weight:900;color:#7A4A00;-webkit-tap-highlight-color:transparent;user-select:none}
+.lucky-rest > summary::-webkit-details-marker{display:none}
+.lucky-rest > summary .tm-caret{display:inline-block;transition:transform .2s ease}
+.lucky-rest[open] > summary .tm-caret{transform:rotate(180deg)}
+.lucky-rest .lucky-rest-title{margin:2px 12px 0;text-align:center}
+.lucky-rest .lucky-slot-products{padding:0 10px 10px}
 </style>
 </head>
 <body id="top">
@@ -546,91 +594,115 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
         </div>
       </div>
 
+      <!-- ① 첫 화면: 큰 숫자(%) · 병맛 캐릭터 · 도장 · 유형 이름 -->
       <div class="rc-hero">
         <div class="rc-char" id="rc-char" role="img" aria-label="병맛 양 캐릭터"></div>
         <div class="rc-hero-main">
-          <div class="rc-grade-row">
-            <div class="rc-grade-label">
-              <span id="rc-owner">익명의 주인공</span>님의<br>2027 행운력
-            </div>
-            <div class="rc-grade" id="rc-grade">87%</div>
-          </div>
+          <div class="rc-grade-label"><span id="rc-owner">익명의 주인공</span>님의 2027 행운력</div>
+          <div class="rc-grade" id="rc-grade">87%</div>
           <div class="rc-luckbar" aria-hidden="true"><i id="rc-luckbar-fill"></i></div>
-          <p class="rc-birth" id="rc-birth"></p>
-          <p class="rc-meta" id="rc-meta"></p>
         </div>
       </div>
-      <p class="rc-code" id="rc-code"></p>
-      <p class="rc-badge" id="rc-badge"></p>
       <div class="rc-title-row">
         <h2 id="rc-name">유형 이름</h2>
         <p class="rc-tag" id="rc-tag"></p>
       </div>
 
-      <section class="rc-block rc-pillars" aria-labelledby="rc-pillars-title">
-        <h3 id="rc-pillars-title">🀄 사주 팔자 패러디 · 四柱</h3>
-        <ul class="pillar-grid" id="rc-pillars" aria-label="사주 팔자 4기둥 패러디"></ul>
-      </section>
-
-      <section class="rc-block rc-black">
-        <h3>💥 올해 터질 흑역사 TOP 1</h3>
-        <p id="rc-black"></p>
-        <p class="rc-black-note" id="rc-black-note"></p>
-      </section>
-
-      <section class="rc-block rc-life">
-        <h3>📆 2027 현실 예보 <span class="rc-life-note">(직장 · 연애/결혼/썸 · 지갑)</span></h3>
-        <ul class="life-list">
-          <li><span class="life-ico" aria-hidden="true">💼</span><div><strong>직장/현생</strong><p id="rc-job"></p></div></li>
-          <li><span class="life-ico" aria-hidden="true">💘</span><div><strong>연애/결혼/썸</strong><p id="rc-love"></p></div></li>
-          <li><span class="life-ico" aria-hidden="true">💰</span><div><strong>지갑/금전</strong><p id="rc-money"></p></div></li>
-        </ul>
-      </section>
-
-      <section class="rc-block rc-avoid">
-        <h3>🚫 피해야 할 인간유형</h3>
-        <p id="rc-avoid"></p>
-      </section>
-
-      <section class="rc-block rc-fact">
+      <!-- ② 바로 아래: 1줄 팩폭 결론 -->
+      <section class="rc-tldr" aria-label="한 줄 팩폭 결론">
         <h3>💬 단톡방 팩폭 1줄</h3>
         <blockquote id="rc-fact"></blockquote>
       </section>
 
-      <section class="rc-block rc-provoke">
-        <h3>🔥 오늘 단톡방 도발 한 줄</h3>
-        <p id="rc-provoke"></p>
-      </section>
-
-      <div class="rc-two">
-        <section class="rc-mini rc-lucky">
-          <h3>🍀 행운의 뻘짓(부적)</h3>
-          <p id="rc-lucky"></p>
-        </section>
-        <section class="rc-mini rc-rx">
-          <h3>💊 2027 1줄 처방</h3>
-          <p id="rc-rx"></p>
-        </section>
+      <!-- ③ 중간: 핵심 키워드 3칩 + 쿠팡 행운템 1픽 -->
+      <div class="rc-kw">
+        <span class="rc-kw-title" id="rc-kw-title">🔑 핵심 키워드 3</span>
+        <ul class="kw-chips" id="rc-keywords" aria-labelledby="rc-kw-title"></ul>
+      </div>
+      <div class="rc-pick" id="rc-pick">
+        <div class="lucky-top-pick" id="lucky-top-pick" hidden>
+          <div class="ltp-head">
+            <span class="ltp-kicker" id="lucky-pick-kicker">🎯 너한테 딱 맞는 행운력 UP 1픽</span>
+            <span class="ltp-match" id="lucky-pick-match"></span>
+          </div>
+          <p class="ltp-reason" id="lucky-pick-reason"></p>
+          <p class="lucky-item-line"><span id="lucky-item-lead"></span><strong id="lucky-item-name"></strong></p>
+        </div>
+        <p class="lucky-disclosure" id="lucky-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
 
-      <section class="rc-block rc-luckyinfo">
-        <h3>🍀 2027 행운의 색 · 숫자 · 시간대</h3>
-        <ul class="lucky-chips" id="rc-lucky-chips">
-          <li><span class="lc-label">행운의 색</span><b id="rc-lucky-color"></b></li>
-          <li><span class="lc-label">행운의 숫자</span><b id="rc-lucky-number"></b></li>
-          <li><span class="lc-label">행운의 시간대</span><b id="rc-lucky-time"></b></li>
-        </ul>
-      </section>
+      <!-- ④ 긴 해석·예보·등급·통계: 자세히 보기 아코디언(기본 접힘 · 텍스트는 DOM에 그대로 유지) -->
+      <details class="tldr-more" id="tldr-more">
+        <summary>자세히 보기 <span class="tm-caret" aria-hidden="true">▾</span><span class="tm-sub">사주 팔자 · 흑역사 · 현실 예보 · 운빨 레이더</span></summary>
+        <div class="tm-body">
+          <div class="tldr-info">
+            <p class="rc-birth" id="rc-birth"></p>
+            <p class="rc-meta" id="rc-meta"></p>
+            <p class="rc-code" id="rc-code"></p>
+            <p class="rc-badge" id="rc-badge"></p>
+          </div>
 
-      <section class="rc-block rc-radar">
-        <h3>📊 2027 운빨 레이더</h3>
-        <ul class="radar-list" id="rc-radar" aria-label="2027 운빨 레이더 바"></ul>
-      </section>
+          <section class="rc-block rc-pillars" aria-labelledby="rc-pillars-title">
+            <h3 id="rc-pillars-title">🀄 사주 팔자 패러디 · 四柱</h3>
+            <ul class="pillar-grid" id="rc-pillars" aria-label="사주 팔자 4기둥 패러디"></ul>
+          </section>
 
-      <section class="rc-block rc-stats">
-        <h3>🎲 2027 운빨 스탯</h3>
-        <ul class="stat-grid" id="rc-stats" aria-label="2027 운빨 스탯"></ul>
-      </section>
+          <section class="rc-block rc-black">
+            <h3>💥 올해 터질 흑역사 TOP 1</h3>
+            <p id="rc-black"></p>
+            <p class="rc-black-note" id="rc-black-note"></p>
+          </section>
+
+          <section class="rc-block rc-life">
+            <h3>📆 2027 현실 예보 <span class="rc-life-note">(직장 · 연애/결혼/썸 · 지갑)</span></h3>
+            <ul class="life-list">
+              <li><span class="life-ico" aria-hidden="true">💼</span><div><strong>직장/현생</strong><p id="rc-job"></p></div></li>
+              <li><span class="life-ico" aria-hidden="true">💘</span><div><strong>연애/결혼/썸</strong><p id="rc-love"></p></div></li>
+              <li><span class="life-ico" aria-hidden="true">💰</span><div><strong>지갑/금전</strong><p id="rc-money"></p></div></li>
+            </ul>
+          </section>
+
+          <section class="rc-block rc-avoid">
+            <h3>🚫 피해야 할 인간유형</h3>
+            <p id="rc-avoid"></p>
+          </section>
+
+          <section class="rc-block rc-provoke">
+            <h3>🔥 오늘 단톡방 도발 한 줄</h3>
+            <p id="rc-provoke"></p>
+          </section>
+
+          <div class="rc-two">
+            <section class="rc-mini rc-lucky">
+              <h3>🍀 행운의 뻘짓(부적)</h3>
+              <p id="rc-lucky"></p>
+            </section>
+            <section class="rc-mini rc-rx">
+              <h3>💊 2027 1줄 처방</h3>
+              <p id="rc-rx"></p>
+            </section>
+          </div>
+
+          <section class="rc-block rc-luckyinfo">
+            <h3>🍀 2027 행운의 색 · 숫자 · 시간대</h3>
+            <ul class="lucky-chips" id="rc-lucky-chips">
+              <li><span class="lc-label">행운의 색</span><b id="rc-lucky-color"></b></li>
+              <li><span class="lc-label">행운의 숫자</span><b id="rc-lucky-number"></b></li>
+              <li><span class="lc-label">행운의 시간대</span><b id="rc-lucky-time"></b></li>
+            </ul>
+          </section>
+
+          <section class="rc-block rc-radar">
+            <h3>📊 2027 운빨 레이더</h3>
+            <ul class="radar-list" id="rc-radar" aria-label="2027 운빨 레이더 바"></ul>
+          </section>
+
+          <section class="rc-block rc-stats">
+            <h3>🎲 2027 운빨 스탯</h3>
+            <ul class="stat-grid" id="rc-stats" aria-label="2027 운빨 스탯"></ul>
+          </section>
+        </div>
+      </details>
 
       <p class="rc-foot">※ 순수 재미용 병맛 사주입니다. 흑역사는 알아서 조심하세요.<br>seoposi.github.io/saju-2027.html · 한입 테스트</p>
     </article>
@@ -641,16 +713,9 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
         <span class="lucky-slot-kicker">🛒 LUCKY ITEM PICK 9</span>
         <h2 id="lucky-slot-title">🍀 2027년 행운력 UP 아이템 <em>(쿠팡 추천 9종)</em></h2>
       </div>
-      <p class="lucky-item-line"><span id="lucky-item-lead"></span><strong id="lucky-item-name"></strong></p>
       <p class="lucky-slot-desc">운은 타고나는 거지만 템은 사면 생긴다 😎 2027년 행운력 UP 아이템 9종 중 <strong>내 사주에 딱 맞는 1픽</strong>을 골라 봤다. 카드를 누르면 쿠팡에서 상품·가격을 바로 확인할 수 있어.</p>
-      <p class="lucky-disclosure" id="lucky-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <div class="lucky-top-pick" id="lucky-top-pick" hidden>
-        <div class="ltp-head">
-          <span class="ltp-kicker" id="lucky-pick-kicker">🎯 너한테 딱 맞는 행운력 UP 1픽</span>
-          <span class="ltp-match" id="lucky-pick-match"></span>
-        </div>
-        <p class="ltp-reason" id="lucky-pick-reason"></p>
-      </div>
+      <details class="lucky-rest" id="lucky-rest">
+        <summary>🎁 나머지 행운템 8종 보기 <span class="tm-caret" aria-hidden="true">▾</span></summary>
       <p class="lucky-rest-title" id="lucky-rest-title">🎁 나머지 행운템 8종도 구경해 보세요</p>
       <div class="lucky-slot-products" id="lucky-slot-products">
         <a class="lucky-card" href="https://link.coupang.com/a/jOCxTEPiaO" target="_blank" rel="noopener noreferrer sponsored" data-lucky-index="1">
@@ -726,6 +791,7 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
           <span class="lucky-card-cta" aria-hidden="true">쿠팡 ↗</span>
         </a>
       </div>
+      </details>
       <p class="lucky-slot-calc">🧮 <a href="price-check.html">진짜 특가인지 30초 가격 체크하러 가기 →</a></p>
       <p class="lucky-slot-note">※ 상품명·가격·재고·배송 조건은 쿠팡 판매처 기준이며, 시점에 따라 달라질 수 있어요.</p>
     </section>
@@ -746,7 +812,9 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
   <div class="wrap">
     <nav class="footer-links" aria-label="사이트 링크">
       <a href="index.html">← 한입 테스트 홈</a>
-      <a href="brain-traps-quiz.html">🧠 30초 브레인 트랩 28문항</a>
+      <a href="brain-traps-quiz.html">🧠 30초 브레인 트랩 38문항</a>
+      <a href="office-escape-2027.html">🧿 2027 직장인 탈출 각성 테스트</a>
+      <a href="love-2027.html">💖 2027 내 연애·인간관계 생존률 테스트</a>
     </nav>
     <p>※ 순수 재미용 병맛 사주입니다. 흑역사는 알아서 조심하세요.</p>
     <p>입력값은 서버로 전송·저장되지 않으며, 모든 계산은 브라우저 안에서만 이루어집니다.</p>
@@ -2194,9 +2262,32 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
     { key: "nonsense", label: "뻘짓운", color: "#0C8599" }
   ];
 
+
+  /* -----------------------------------------------------------
+     TL;DR 핵심 키워드 3칩 (2026-12-28 두괄식 개편 · 유형별 3개)
+     ----------------------------------------------------------- */
+  var TYPE_KEYWORDS = {
+    "hole-wallet": ["대박 체질", "지갑 빵꾸", "지름신 강림"],
+    "read-ghost": ["읽씹 장인", "답장 0.5년", "배지 99개"],
+    "kakao-regret": ["전송 후회", "초안 14번", "새벽 카톡"],
+    "midnight-snack": ["야식 본능", "결심 9시", "치킨 11시"],
+    "bad-timing": ["운은 있음", "타이밍 망함", "비싼 수업료"],
+    "battery-3": ["배터리 3%", "기회는 그때", "충전기 소지"],
+    "dec31-planner": ["계획 A+", "실행 미정", "플래너 수집"],
+    "useless-luck": ["쓸데없는 운", "미꾸라지", "100원 줍기"],
+    "love-professor": ["연애 도사", "남의 연애", "내 건 0점"],
+    "lunch-menu": ["결정 장애", "아무거나", "메뉴 고민"],
+    "diet-tomorrow": ["내일부터", "365일차", "체중계 신앙"],
+    "lucky-vicky": ["무근본 자신감", "럭키비키", "쓸데없는 1등"],
+    "hoesik-slip": ["3잔째", "말실수", "회식 단추"],
+    "deepsea-notif": ["알림 100개", "확인 0개", "심해 잠수"],
+    "others-life": ["남 일 박사", "내 일 숙제", "댓글 요정"],
+    "frozen-resolution": ["작심삼일", "유통기한 3일", "동결 계좌"]
+  };
+
   function resetLuckyCards(){
     var box = $("lucky-slot-products");
-    var cards = Array.prototype.slice.call(document.querySelectorAll("#lucky-slot .lucky-card"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".lucky-card"));
     cards.sort(function(a, b){
       return parseInt(a.getAttribute("data-lucky-index"), 10) - parseInt(b.getAttribute("data-lucky-index"), 10);
     });
@@ -2287,6 +2378,15 @@ input[type="text"]:focus, select:focus{outline:none;border-color:var(--ink);box-
     $("rc-money").textContent = t.money;
     $("rc-avoid").textContent = t.avoid;
     $("rc-fact").textContent = t.fact;
+    // 핵심 키워드 3칩 (TL;DR)
+    var kwList = $("rc-keywords");
+    while (kwList.firstChild) kwList.removeChild(kwList.firstChild);
+    (TYPE_KEYWORDS[t.id] || []).forEach(function(k){
+      var kwLi = document.createElement("li");
+      kwLi.className = "kw-chip";
+      kwLi.textContent = k;
+      kwList.appendChild(kwLi);
+    });
     $("rc-provoke").textContent = r.provoke;
     $("rc-lucky").textContent = t.lucky;
     $("rc-rx").textContent = t.rx;
