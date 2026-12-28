@@ -1,6 +1,6 @@
 {
   "schema": "truedeal.deals.v1",
-  "generated_at": "2026-12-28T15:15:33+09:00",
+  "generated_at": "2026-12-29T01:24:14+09:00",
   "rubric": {
     "name": "TrueDeal Radar Score",
     "version": "1.0",
@@ -103,7 +103,7 @@
           "median": 11900,
           "min": 9800,
           "max": 19600,
-          "history_days": 81,
+          "history_days": 82,
           "history_points": 7,
           "retention_days": 90,
           "ratio_to_median": 0.82,
