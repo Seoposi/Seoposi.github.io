@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Snack Paper v1 — 핵심 6페이지 페이지 레이어 (core6)
+   --------------------------------------------------------------------------
+   대상: target-prices.html · about.html · privacy.html · terms.html ·
+         contact.html · en/truedeal-board.html
+   · 공통 셸은 assets/snack-paper.css (--sp-* 토큰 · .sp-gnb · .sp-footer) 그대로 사용.
+   · 이 파일은 위 6페이지 전용 레이어다. 모든 클래스는 c6- 접두사(또는
+     target-prices 스크립트가 직접 만드는 클래스 .tcard/.chip 등)만 쓴다.
+   · 새 색을 만들지 않는다 — 의미 있는 --sp-* 토큰만 사용.
+   · 숫자(tabular-nums) · 카드 테두리 규칙 · #FFE066 는 .sp-adbar-tag 전용.
+   ========================================================================== */
+
+/* ── 공통: 좁은 컬럼(법적 4페이지) ─────────────────────────────────────── */
+.c6-wrap--narrow{max-width:820px}
+
+/* ── 공통: 흰 히어로 밴드 ──────────────────────────────────────────────── */
+.c6-hero{background:var(--sp-white);border-bottom:1px solid var(--sp-line-2)}
+.c6-hero-in{padding-top:28px;padding-bottom:26px}
+.c6-hero .sp-eyebrow{margin-bottom:0}
+.c6-title{margin-top:14px}
+.c6-hero-lead{margin-top:12px;max-width:640px}
+.c6-hero-lead b{color:var(--sp-ink);font-weight:700}
+.c6-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.c6-pill{display:inline-flex;align-items:center;max-width:100%;padding:5px 10px;border-radius:var(--sp-r-pill);border:1px solid var(--sp-line);background:var(--sp-white);color:var(--sp-ink-2);font-size:12px;font-weight:650;line-height:1.45;overflow-wrap:anywhere}
+.c6-pill.is-strong{background:var(--sp-blue-50);border-color:transparent;color:var(--sp-blue-600);font-weight:700}
+.c6-toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.c6-toc a{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:var(--sp-r-pill);background:var(--sp-bg);border:1px solid var(--sp-line-2);font-size:12.5px;font-weight:600;color:var(--sp-ink-2);white-space:nowrap}
+.c6-toc a:hover{background:var(--sp-blue-50);border-color:var(--sp-blue-50);color:var(--sp-blue-600)}
+@media (min-width:900px){
+  .c6-hero-in{padding-top:46px;padding-bottom:40px}
+  .c6-toc{gap:8px;margin-top:20px}
+}
+
+/* ── 공통: 본문 컬럼 ───────────────────────────────────────────────────── */
+.c6-main{padding-top:18px;padding-bottom:10px}
+@media (min-width:900px){.c6-main{padding-top:26px}}
+
+/* ── 공통: 종이 카드(.c6-card = .sp-card) + 법적 문서 타이포 ───────────── */
+.c6-card{margin-top:14px;padding:18px 16px;scroll-margin-top:84px}
+.c6-card:first-child{margin-top:0}
+.c6-card h2{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:760;letter-spacing:-.025em;line-height:1.36;color:var(--sp-ink);word-break:keep-all}
+.c6-card h2 .c6-n{flex:none;display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:8px;background:var(--sp-blue-50);color:var(--sp-blue-600);font-size:12px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:0}
+.c6-card h3{margin-top:18px;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.45;color:var(--sp-ink);word-break:keep-all}
+.c6-card h2 + h3{margin-top:12px}
+.c6-card p{margin-top:10px;font-size:14px;line-height:1.68;color:var(--sp-ink-2);word-break:keep-all}
+.c6-card ul,.c6-card ol{margin-top:10px;padding-left:18px;list-style:disc}
+.c6-card ol{list-style:decimal}
+.c6-card li{margin-top:6px;font-size:13.5px;line-height:1.66;color:var(--sp-ink-2);word-break:keep-all}
+.c6-card li::marker{color:var(--sp-blue);font-weight:700}
+.c6-card strong{color:var(--sp-ink);font-weight:700}
+.c6-card code{padding:1px 5px;border-radius:6px;background:var(--sp-note-bg);color:var(--sp-ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.c6-card a:not([class]){color:var(--sp-blue-600);font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.c6-card a:not([class]):hover{color:var(--sp-blue)}
+.c6-accent{color:var(--sp-blue)}
+.c6-sub{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--sp-ink-3);word-break:keep-all}
+.c6-card p.c6-sub{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--sp-ink-3);word-break:keep-all}
+.c6-card p.c6-sub b{color:var(--sp-ink-2);font-weight:650}
+.c6-link{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin-top:2px;font-size:13.5px;font-weight:650;color:var(--sp-blue-600);text-decoration:none}
+.c6-link:hover{text-decoration:underline;text-underline-offset:2px}
+@media (min-width:900px){
+  .c6-card{margin-top:16px;padding:24px 26px}
+  .c6-card h2{font-size:20px}
+  .c6-card p{font-size:14.5px}
+  .c6-card li{font-size:14px}
+}
+
+/* ── 공통: 한눈에 보기 타일 ────────────────────────────────────────────── */
+.c6-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.c6-tile{min-width:0;padding:11px 12px;border-radius:var(--sp-r-md);border:1px solid var(--sp-line-2);background:var(--sp-bg)}
+.c6-tile.is-full{grid-column:1 / -1}
+.c6-k{display:block;font-size:11.5px;font-weight:650;color:var(--sp-ink-3)}
+.c6-v{display:block;margin-top:3px;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--sp-ink);overflow-wrap:break-word;word-break:normal;font-variant-numeric:tabular-nums}
+@media (min-width:700px){.c6-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ── 공통: 대가성 고지 박스 — #FFE066 은 .sp-adbar-tag 칩에만 ───────────── */
+.c6-disclosure{margin-top:14px;padding:14px 16px;border:1px solid var(--sp-ad-line);border-radius:var(--sp-r-lg);background:var(--sp-ad-bg);color:#5C5222}
+.c6-disclosure .c6-disc-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0;font-size:14px;font-weight:750;letter-spacing:-.02em;line-height:1.45;color:var(--sp-ad-ink);word-break:keep-all}
+.c6-disclosure p{margin-top:8px;font-size:13px;font-weight:500;line-height:1.66;color:#5C5222;word-break:keep-all}
+.c6-disclosure p.c6-disc-title{margin-top:0}
+.c6-disclosure p.c6-disc-sub{margin-top:8px;font-size:11.5px;font-weight:500;line-height:1.55;color:#6B5E22}
+.c6-disclosure strong{color:var(--sp-ad-ink);font-weight:700}
+.c6-disclosure code{background:rgba(61,52,0,.08);color:var(--sp-ad-ink)}
+
+/* ── 공통: 정의 목록(kv) ───────────────────────────────────────────────── */
+.c6-kv{margin-top:12px;display:grid;grid-template-columns:minmax(84px,auto) minmax(0,1fr);gap:9px 14px;font-size:13px;align-items:start}
+.c6-kv dt{font-weight:650;line-height:1.6;color:var(--sp-ink-3);white-space:nowrap;word-break:keep-all}
+.c6-kv dd{margin:0;line-height:1.6;color:var(--sp-ink-2);overflow-wrap:break-word;word-break:keep-all}
+.c6-kv dd strong{color:var(--sp-ink);font-weight:700}
+.c6-kv dd a{color:var(--sp-blue-600);font-weight:650;text-decoration:underline;text-underline-offset:2px}
+
+/* ── 공통: 함께 보기 ───────────────────────────────────────────────────── */
+.c6-rel-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+.c6-rel-link{display:flex;flex-direction:column;gap:2px;min-width:0;padding:13px 14px;border-radius:var(--sp-r-md);border:1px solid var(--sp-line-2);background:var(--sp-bg);color:var(--sp-ink)}
+.c6-rel-link:hover{border-color:var(--sp-line);background:var(--sp-white)}
+.c6-rel-link b{font-size:14px;font-weight:700;letter-spacing:-.02em}
+.c6-rel-link span{font-size:12px;font-weight:500;line-height:1.5;color:var(--sp-ink-3)}
+@media (min-width:600px){.c6-rel-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+
+/* ── 공통: 푸터 미세 조정(긴 저작권 줄이 390px 에서 넘치지 않게) ────────── */
+.c6-foot-copy{white-space:normal;margin-left:0;overflow-wrap:anywhere;text-align:left}
+.sp-footer .c6-foot-copy{flex:1 1 auto}
+.sp-footer-disc + .sp-footer-disc{margin-top:-2px;padding-top:0;border-top:0}
+
+/* ── 공통: .sr-only (target-prices 스크립트가 그대로 출력) ─────────────── */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   target-prices.html — 목표가 기준표
+   ══════════════════════════════════════════════════════════════════════════ */
+.c6-tp-hero{padding-top:26px;padding-bottom:8px}
+.c6-tp-title{margin-top:14px}
+.c6-tp-lead{margin-top:12px;max-width:620px}
+.c6-tp-lead b{color:var(--sp-ink);font-weight:700}
+.c6-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.c6-legend li{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:var(--sp-r-pill);font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap}
+.c6-legend li.is-hot{background:var(--sp-accent-50);color:var(--sp-accent-700)}
+.c6-legend li.is-good{background:var(--sp-green-50);color:var(--sp-green-600)}
+.c6-legend li.is-mid{background:var(--sp-warn-50);color:var(--sp-warn)}
+.c6-legend li.is-bad{background:var(--sp-danger-50);color:var(--sp-danger)}
+.c6-tp-legend-note{margin-top:10px;font-size:12.5px;font-weight:650;line-height:1.5;color:var(--sp-ink-2);font-variant-numeric:tabular-nums}
+.c6-tp-legend-note b{color:var(--sp-accent-700);font-weight:750}
+.c6-tp-hint{margin-top:10px;font-size:12px;line-height:1.55;color:var(--sp-ink-3);word-break:keep-all}
+.c6-tp-hint b{color:var(--sp-ink-2);font-weight:650}
+
+/* 카테고리 필터 칩 — 스크립트가 button.chip + aria-pressed 를 만든다 */
+.c6-chips{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding:2px 0 12px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.c6-chips::-webkit-scrollbar{display:none}
+.c6-chips .chip{flex:none;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px;border-radius:var(--sp-r-pill);border:1px solid var(--sp-line);background:var(--sp-white);color:var(--sp-ink-2);font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.c6-chips .chip:hover{background:var(--sp-bg)}
+.c6-chips .chip[aria-pressed="true"]{background:var(--sp-ink);border-color:var(--sp-ink);color:#fff;font-weight:700}
+.c6-chips .chip span{font-size:12px;font-weight:650;color:var(--sp-ink-3);font-variant-numeric:tabular-nums}
+.c6-chips .chip[aria-pressed="true"] span{color:rgba(255,255,255,.72)}
+
+/* 카드 목록 — 스크립트 DOM(li.tcard > .trow …)을 그대로 받는다 */
+.c6-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:4px}
+.tcard{min-width:0;padding:14px 16px;background:var(--sp-white);border:1px solid var(--sp-line-2);border-radius:var(--sp-r-lg);box-shadow:var(--sp-sh-1)}
+.tcard[data-tone="hot"]{border-color:#FFD9B8}
+.tcard[data-tone="good"]{border-color:#BFE5CF}
+.tcard[data-tone="mid"]{border-color:#F1DDA8}
+.tcard[data-tone="bad"]{border-color:#F3C4C0}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.trow.mid{margin-top:10px}
+.tname{min-width:0;font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--sp-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:inline-flex;align-items:center;gap:5px;flex:none}
+.unit{font-size:11.5px;font-weight:650;color:var(--sp-ink-2);background:var(--sp-line-2);border-radius:var(--sp-r-pill);padding:3px 8px;white-space:nowrap}
+.src{font-size:11.5px;font-weight:600;color:var(--sp-ink-3);white-space:nowrap}
+.src[data-b="kca_price_go_kr"]{color:var(--sp-blue-600)}
+.badge{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:var(--sp-r-pill);border:1px solid var(--sp-line);background:var(--sp-bg);color:var(--sp-ink-2);font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap}
+.badge[data-tone="hot"]{background:var(--sp-accent-50);border-color:transparent;color:var(--sp-accent-700);font-weight:750}
+.badge[data-tone="good"]{background:var(--sp-green-50);border-color:transparent;color:var(--sp-green-600)}
+.badge[data-tone="mid"]{background:var(--sp-warn-50);border-color:transparent;color:var(--sp-warn)}
+.badge[data-tone="bad"]{background:var(--sp-danger-50);border-color:transparent;color:var(--sp-danger)}
+.amt{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:12.5px;font-weight:650;color:var(--sp-ink-3)}
+.amt input{width:96px;height:44px;padding:0 10px;text-align:right;font-size:16px;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--sp-ink);background:var(--sp-white);border:1.5px solid var(--sp-line);border-radius:var(--sp-r-sm);outline:0;-webkit-appearance:none;appearance:none}
+.amt input:focus{border-color:var(--sp-blue);box-shadow:0 0 0 3px rgba(31,111,235,.12)}
+.tcard[data-tone="hot"] .amt input{border-color:#F3C090}
+.thr{margin-top:10px;font-size:12px;font-weight:550;line-height:1.5;color:var(--sp-ink-3);font-variant-numeric:tabular-nums}
+.thr b{font-weight:700;color:var(--sp-ink-2)}
+.thr .hotline{font-weight:750;color:var(--sp-accent-700)}
+.notice{margin-top:3px;font-size:11px;font-weight:500;line-height:1.5;color:var(--sp-muted)}
+
+.c6-tp-foot{margin-top:22px;padding:16px 18px;border-radius:var(--sp-r-lg);background:var(--sp-white);border:1px solid var(--sp-line-2)}
+.c6-tp-foot p{font-size:12px;line-height:1.65;color:var(--sp-ink-3);word-break:keep-all}
+.c6-tp-foot p + p{margin-top:4px}
+.c6-tp-foot b{color:var(--sp-ink-2);font-weight:650}
+.c6-tp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.c6-tp-links .sp-btn{height:44px;padding:0 14px;font-size:13.5px;border-radius:var(--sp-r-md)}
+@media (min-width:900px){
+  .c6-tp-hero{padding-top:40px}
+  .c6-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tcard{padding:16px 18px}
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   contact.html — 문의하기 전용
+   ══════════════════════════════════════════════════════════════════════════ */
+.c6-email-box{display:flex;flex-direction:column;gap:4px;margin-top:12px;padding:16px 18px;background:var(--sp-white);border:1.5px solid #C9DDFF;border-radius:var(--sp-r-xl);box-shadow:var(--sp-sh-glow)}
+.c6-email-label{font-size:11.5px;font-weight:650;color:var(--sp-blue-600);letter-spacing:.01em}
+.c6-email-value{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--sp-ink);overflow-wrap:anywhere}
+.c6-btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.c6-btn-row .sp-btn{height:48px;padding:0 16px;font-size:14px;gap:6px}
+.c6-btn-copy.is-copied{background:var(--sp-green-50);border-color:var(--sp-green);color:var(--sp-green-600)}
+.c6-status{margin-top:10px;min-height:18px;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--sp-green-600)}
+.c6-status.is-warn{color:var(--sp-warn)}
+.c6-contact-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.c6-chip{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 14px;border-radius:var(--sp-r-pill);border:1px solid var(--sp-line);background:var(--sp-white);font-size:13.5px;font-weight:650;color:var(--sp-ink-2);white-space:nowrap;cursor:pointer}
+.c6-chip:hover{background:var(--sp-bg)}
+.c6-chip[aria-checked="true"]{background:var(--sp-blue-50);border-color:var(--sp-blue);color:var(--sp-blue-600);font-weight:750}
+.c6-subject{margin-top:12px;font-size:13px;font-weight:550;line-height:1.55;color:var(--sp-ink-2);word-break:keep-all}
+.c6-subject b{font-weight:750;color:var(--sp-ink)}
+.c6-checklist{margin-top:8px;padding-left:18px;list-style:disc}
+.c6-checklist li{margin-top:5px;font-size:13.5px;line-height:1.6;color:var(--sp-ink-2);word-break:keep-all}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   en/truedeal-board.html — English page layer
+   ══════════════════════════════════════════════════════════════════════════ */
+.c6-en-title small{display:block;margin-top:6px;font-size:15px;font-weight:650;letter-spacing:-.01em;color:var(--sp-ink-3)}
+/* 위젯 블록 원문은 그대로 두고, 글꼴 계산값만 사이트 폰트(--sp-font · Seoposi Paper Sans)로 맞춘다 */
+main #truedeal-radar{font-family:var(--sp-font)}
+.c6-cta-row{margin-top:18px}
+.c6-cta-row .sp-btn{height:50px;padding:0 20px;font-size:15px;width:100%}
+.c6-badge-legend{display:grid;gap:8px;margin-top:12px;list-style:none}
+.c6-badge-legend li{padding:10px 12px;border:1px solid var(--sp-line-2);border-radius:var(--sp-r-md);background:var(--sp-bg);font-size:13.5px;line-height:1.6;color:var(--sp-ink-2);word-break:normal}
+.c6-badge-legend b{color:var(--sp-ink);font-weight:700}
+.c6-tablewrap{overflow-x:auto;margin-top:12px;border:1px solid var(--sp-line-2);border-radius:var(--sp-r-md);-webkit-overflow-scrolling:touch}
+.c6-table{width:100%;min-width:300px;border-collapse:collapse;font-size:12.5px;line-height:1.5}
+.c6-table th,.c6-table td{padding:9px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--sp-line-2)}
+.c6-table thead th{border-top:0;background:var(--sp-bg);font-size:11.5px;font-weight:700;letter-spacing:.01em;color:var(--sp-ink-3);white-space:nowrap}
+.c6-table tbody td:first-child{font-weight:700;color:var(--sp-ink)}
+.c6-table tbody td:nth-child(2){font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--sp-ink)}
+.c6-faq-item{border-top:1px solid var(--sp-line-2)}
+.c6-faq-item:first-of-type{border-top:0}
+.c6-faq-item summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 0;font-size:14.5px;font-weight:680;letter-spacing:-.02em;line-height:1.45;color:var(--sp-ink);cursor:pointer}
+.c6-faq-item summary::-webkit-details-marker{display:none}
+.c6-faq-item summary::after{content:"›";margin-left:auto;flex:none;font-size:20px;font-weight:600;line-height:1;color:var(--sp-ink-3);transition:transform .15s ease}
+.c6-faq-item[open] summary::after{transform:rotate(90deg)}
+.c6-faq-item p{margin:0;padding-bottom:14px;font-size:13.5px;line-height:1.66;color:var(--sp-ink-2);word-break:normal}
+.sp-footer-disc.c6-en-foot-disclosure{margin-top:12px;padding:12px 14px;border:1px solid var(--sp-ad-line);border-radius:var(--sp-r-md);background:var(--sp-ad-bg);color:#5C5222;font-size:12px;font-weight:600;line-height:1.6;word-break:normal}
+@media (min-width:900px){
+  .c6-en-title small{display:inline-block;margin-top:0;margin-left:10px;font-size:17px;vertical-align:middle}
+  .c6-cta-row .sp-btn{width:auto}
+  .c6-table{font-size:13px}
+}
+
+/* ── 인쇄(법적 문서) — 종이로 깔끔하게 ─────────────────────────────────── */
+@media print{
+  .sp-gnb,.skip-link,.sp-footer-links,.c6-toc,#related,.c6-btn-row,.c6-contact-chips,.c6-status,.c6-subject{display:none !important}
+  body{background:#fff;color:#000}
+  .c6-hero{background:#fff;border-bottom:1px solid #999}
+  .c6-card{box-shadow:none;border:1px solid #999;border-radius:0;break-inside:avoid;page-break-inside:avoid}
+  .c6-tile,.c6-disclosure,.c6-rel-link,.c6-email-box{box-shadow:none;background:#fff;border:1px solid #999}
+}

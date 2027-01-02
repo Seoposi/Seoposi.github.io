@@ -1,0 +1,1602 @@
+{
+ "$comment": "Brain Traps quiz hub v5 — local implementation candidate registry (2026-12-29). S1~S3 live (38 questions), S4 planned (10 reserved slots · 0 questions). No deployment.",
+ "schemaVersion": "5.0.0",
+ "kind": "brain-traps-season-registry",
+ "generatedAt": "2026-12-29",
+ "designOnly": false,
+ "hub": {
+  "id": "brain-traps-quiz",
+  "pageId": {
+   "ko": "ko-brain-traps-quiz",
+   "en": "en-brain-traps-quiz"
+  },
+  "brand": {
+   "ko": "30초 브레인 트랩",
+   "en": "30-Second Brain Traps"
+  },
+  "site": {
+   "ko": "한입 테스트",
+   "en": "Snack Test Club"
+  },
+  "origin": "https://seoposi.github.io",
+  "canonical": {
+   "ko": "https://seoposi.github.io/brain-traps-quiz.html",
+   "en": "https://seoposi.github.io/en/brain-traps-quiz.html"
+  },
+  "hreflang": {
+   "ko": "https://seoposi.github.io/brain-traps-quiz.html",
+   "en": "https://seoposi.github.io/en/brain-traps-quiz.html",
+   "x-default": "https://seoposi.github.io/brain-traps-quiz.html"
+  },
+  "languages": [
+   "ko",
+   "en"
+  ],
+  "ga4MeasurementId": "G-0XLJ4YXY4J",
+  "dataBase": "brain-traps/data/",
+  "baseline": {
+   "v4_1": {
+    "ko": {
+     "path": "/workspace/brain_traps_hub_v4_1/brain-traps-quiz.html",
+     "bytes": 227971,
+     "md5": "a4f5ed7e5808896c86aabc059d6eb82b"
+    },
+    "en": {
+     "path": "/workspace/brain_traps_hub_v4_1/en/brain-traps-quiz.html",
+     "bytes": 217477,
+     "md5": "8b5a6dc9e7d1cb3ade4ae3410a308e6a"
+    }
+   },
+   "v11_live_candidate": {
+    "ko": {
+     "path": "/workspace/seoposi-deploy-candidate-v11/brain-traps-quiz.html",
+     "bytes": 228149,
+     "md5": "5c7cc9dfe967e885f6aa9de6628967d2"
+    },
+    "en": {
+     "path": "/workspace/seoposi-deploy-candidate-v11/en/brain-traps-quiz.html",
+     "bytes": 217570,
+     "md5": "14cae1ed729ff48327ad5bb82a398736"
+    }
+   }
+  }
+ },
+ "totals": {
+  "live": 38,
+  "planned": 10,
+  "all": 48
+ },
+ "seasons": [
+  {
+   "id": "s1",
+   "index": 1,
+   "label": {
+    "ko": "시즌 1",
+    "en": "Season 1"
+   },
+   "subtitle": {
+    "ko": "고전 두뇌 퍼즐 18",
+    "en": "Classic brain traps 18"
+   },
+   "format": "classic",
+   "count": 18,
+   "range": {
+    "from": 1,
+    "to": 18
+   },
+   "codes": {
+    "hub": "P1~P18",
+    "shortsEn": "P1~P18",
+    "shortsKo": "K1~K18"
+   },
+   "data": {
+    "ko": "brain-traps/data/s1.ko.json",
+    "en": "brain-traps/data/s1.en.json"
+   },
+   "counts": {
+    "ko": 18,
+    "en": 18
+   },
+   "status": "live",
+   "introducedIn": "v2.0",
+   "slots": [
+    {
+     "id": "p1",
+     "code": "P1",
+     "short": {
+      "ko": "K1",
+      "en": "P1"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p2",
+     "code": "P2",
+     "short": {
+      "ko": "K2",
+      "en": "P2"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p3",
+     "code": "P3",
+     "short": {
+      "ko": "K3",
+      "en": "P3"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p4",
+     "code": "P4",
+     "short": {
+      "ko": "K4",
+      "en": "P4"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p5",
+     "code": "P5",
+     "short": {
+      "ko": "K5",
+      "en": "P5"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p6",
+     "code": "P6",
+     "short": {
+      "ko": "K6",
+      "en": "P6"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p7",
+     "code": "P7",
+     "short": {
+      "ko": "K7",
+      "en": "P7"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p8",
+     "code": "P8",
+     "short": {
+      "ko": "K8",
+      "en": "P8"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p9",
+     "code": "P9",
+     "short": {
+      "ko": "K9",
+      "en": "P9"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p10",
+     "code": "P10",
+     "short": {
+      "ko": "K10",
+      "en": "P10"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p11",
+     "code": "P11",
+     "short": {
+      "ko": "K11",
+      "en": "P11"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p12",
+     "code": "P12",
+     "short": {
+      "ko": "K12",
+      "en": "P12"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p13",
+     "code": "P13",
+     "short": {
+      "ko": "K13",
+      "en": "P13"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p14",
+     "code": "P14",
+     "short": {
+      "ko": "K14",
+      "en": "P14"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p15",
+     "code": "P15",
+     "short": {
+      "ko": "K15",
+      "en": "P15"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p16",
+     "code": "P16",
+     "short": {
+      "ko": "K16",
+      "en": "P16"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p17",
+     "code": "P17",
+     "short": {
+      "ko": "K17",
+      "en": "P17"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p18",
+     "code": "P18",
+     "short": {
+      "ko": "K18",
+      "en": "P18"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "index": 2,
+   "label": {
+    "ko": "시즌 2",
+    "en": "Season 2"
+   },
+   "subtitle": {
+    "ko": "계산·논리 10",
+    "en": "Numbers & logic 10"
+   },
+   "format": "classic",
+   "count": 10,
+   "range": {
+    "from": 19,
+    "to": 28
+   },
+   "codes": {
+    "hub": "P19~P28",
+    "shortsEn": "P19~P28",
+    "shortsKo": "K19~K28"
+   },
+   "data": {
+    "ko": "brain-traps/data/s2.ko.json",
+    "en": "brain-traps/data/s2.en.json"
+   },
+   "counts": {
+    "ko": 10,
+    "en": 10
+   },
+   "status": "live",
+   "introducedIn": "v3.0",
+   "slots": [
+    {
+     "id": "p19",
+     "code": "P19",
+     "short": {
+      "ko": "K19",
+      "en": "P19"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p20",
+     "code": "P20",
+     "short": {
+      "ko": "K20",
+      "en": "P20"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p21",
+     "code": "P21",
+     "short": {
+      "ko": "K21",
+      "en": "P21"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p22",
+     "code": "P22",
+     "short": {
+      "ko": "K22",
+      "en": "P22"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p23",
+     "code": "P23",
+     "short": {
+      "ko": "K23",
+      "en": "P23"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p24",
+     "code": "P24",
+     "short": {
+      "ko": "K24",
+      "en": "P24"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p25",
+     "code": "P25",
+     "short": {
+      "ko": "K25",
+      "en": "P25"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p26",
+     "code": "P26",
+     "short": {
+      "ko": "K26",
+      "en": "P26"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p27",
+     "code": "P27",
+     "short": {
+      "ko": "K27",
+      "en": "P27"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    },
+    {
+     "id": "p28",
+     "code": "P28",
+     "short": {
+      "ko": "K28",
+      "en": "P28"
+     },
+     "trapType": null,
+     "trapFamily": null,
+     "status": "live"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "index": 3,
+   "label": {
+    "ko": "시즌 3",
+    "en": "Season 3"
+   },
+   "subtitle": {
+    "ko": "3초 직관 함정 10",
+    "en": "3-second intuition traps 10"
+   },
+   "format": "intuition3s",
+   "count": 10,
+   "range": {
+    "from": 29,
+    "to": 38
+   },
+   "codes": {
+    "hub": "P29~P38",
+    "shortsEn": "P29~P38",
+    "shortsKo": "K29~K38"
+   },
+   "data": {
+    "ko": "brain-traps/data/s3.ko.json",
+    "en": "brain-traps/data/s3.en.json"
+   },
+   "counts": {
+    "ko": 10,
+    "en": 10
+   },
+   "status": "live",
+   "introducedIn": "v4.0",
+   "slots": [
+    {
+     "id": "p29",
+     "code": "P29",
+     "short": {
+      "ko": "K29",
+      "en": "P29"
+     },
+     "trapType": "conservation",
+     "trapFamily": "perception",
+     "status": "live"
+    },
+    {
+     "id": "p30",
+     "code": "P30",
+     "short": {
+      "ko": "K30",
+      "en": "P30"
+     },
+     "trapType": "lightness",
+     "trapFamily": "perception",
+     "status": "live"
+    },
+    {
+     "id": "p31",
+     "code": "P31",
+     "short": {
+      "ko": "K31",
+      "en": "P31"
+     },
+     "trapType": "geometry",
+     "trapFamily": "perception",
+     "status": "live"
+    },
+    {
+     "id": "p32",
+     "code": "P32",
+     "short": {
+      "ko": "K32",
+      "en": "P32"
+     },
+     "trapType": "optics",
+     "trapFamily": "physics",
+     "status": "live"
+    },
+    {
+     "id": "p33",
+     "code": "P33",
+     "short": {
+      "ko": "K33",
+      "en": "P33"
+     },
+     "trapType": "interference",
+     "trapFamily": "attention",
+     "status": "live"
+    },
+    {
+     "id": "p34",
+     "code": "P34",
+     "short": {
+      "ko": "K34",
+      "en": "P34"
+     },
+     "trapType": "filling",
+     "trapFamily": "perception",
+     "status": "live"
+    },
+    {
+     "id": "p35",
+     "code": "P35",
+     "short": {
+      "ko": "K35",
+      "en": "P35"
+     },
+     "trapType": "impossible",
+     "trapFamily": "perception",
+     "status": "live"
+    },
+    {
+     "id": "p36",
+     "code": "P36",
+     "short": {
+      "ko": "K36",
+      "en": "P36"
+     },
+     "trapType": "optics",
+     "trapFamily": "physics",
+     "status": "live"
+    },
+    {
+     "id": "p37",
+     "code": "P37",
+     "short": {
+      "ko": "K37",
+      "en": "P37"
+     },
+     "trapType": "spatial",
+     "trapFamily": "spatial",
+     "status": "live"
+    },
+    {
+     "id": "p38",
+     "code": "P38",
+     "short": {
+      "ko": "K38",
+      "en": "P38"
+     },
+     "trapType": "gravity",
+     "trapFamily": "physics",
+     "status": "live"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "index": 4,
+   "label": {
+    "ko": "시즌 4",
+    "en": "Season 4"
+   },
+   "subtitle": {
+    "ko": "3초 직관 함정 10 (예정)",
+    "en": "3-second intuition traps 10 (planned)"
+   },
+   "format": "intuition3s",
+   "count": 10,
+   "range": {
+    "from": 39,
+    "to": 48
+   },
+   "codes": {
+    "hub": "P39~P48",
+    "shortsEn": "P39~P48",
+    "shortsKo": "K39~K48"
+   },
+   "data": {
+    "ko": "brain-traps/data/s4.ko.json",
+    "en": "brain-traps/data/s4.en.json"
+   },
+   "counts": {
+    "ko": 0,
+    "en": 0
+   },
+   "status": "planned",
+   "introducedIn": "v5.0",
+   "slots": [
+    {
+     "id": "p39",
+     "code": "P39",
+     "short": {
+      "ko": "K39",
+      "en": "P39"
+     },
+     "trapType": null,
+     "proposedTrapType": "perspective",
+     "trapFamily": null,
+     "status": "reserved"
+    },
+    {
+     "id": "p40",
+     "code": "P40",
+     "short": {
+      "ko": "K40",
+      "en": "P40"
+     },
+     "trapType": null,
+     "proposedTrapType": "motion",
+     "trapFamily": null,
+     "status": "reserved"
+    },
+    {
+     "id": "p41",
+     "code": "P41",
+     "short": {
+      "ko": "K41",
+      "en": "P41"
+     },
+     "trapType": null,
+     "proposedTrapType": "sound",
+     "trapFamily": null,
+     "status": "reserved"
+    },
+    {
+     "id": "p42",
+     "code": "P42",
+     "short": {
+      "ko": "K42",
+      "en": "P42"
+     },
+     "trapType": null,
+     "proposedTrapType": "temperature",
+     "trapFamily": null,
+     "status": "reserved"
+    },
+    {
+     "id": "p43",
+     "code": "P43",
+     "short": {
+      "ko": "K43",
+      "en": "P43"
+     },
+     "trapType": null,
+     "proposedTrapType": "balance",
+     "trapFamily": null,
+     "status": "reserved"
+    },
+    {
+     "id": "p44",
+     "code": "P44",
+     "short": {
+      "ko": "K44",
+      "en": "P44"
+     },
+     "trapType": null,
+     "proposedTrapType": "perspective",
+     "trapFamily": null,
+     "status": "reserved"
+    },
+    {
+     "id": "p45",
+     "code": "P45",
+     "short": {
+      "ko": "K45",
+      "en": "P45"
+     },
+     "trapType": null,
+     "proposedTrapType": "optics",
+     "trapFamily": null,
+     "status": "reserved"
+    },
+    {
+     "id": "p46",
+     "code": "P46",
+     "short": {
+      "ko": "K46",
+      "en": "P46"
+     },
+     "trapType": null,
+     "proposedTrapType": "gravity",
+     "trapFamily": null,
+     "status": "reserved"
+    },
+    {
+     "id": "p47",
+     "code": "P47",
+     "short": {
+      "ko": "K47",
+      "en": "P47"
+     },
+     "trapType": null,
+     "proposedTrapType": "spatial",
+     "trapFamily": null,
+     "status": "reserved"
+    },
+    {
+     "id": "p48",
+     "code": "P48",
+     "short": {
+      "ko": "K48",
+      "en": "P48"
+     },
+     "trapType": null,
+     "proposedTrapType": "interference",
+     "trapFamily": null,
+     "status": "reserved"
+    }
+   ],
+   "proposalNote": "proposedTrapType은 S4 작가용 유형 배분 제안(확정 아님). 문항 본문은 아직 없으며, 발행 시 slots[].trapType·trapFamily를 채우고 status를 live로 바꾼다."
+  }
+ ],
+ "taxonomy": {
+  "version": "5.0",
+  "appliesTo": [
+   "intuition3s"
+  ],
+  "families": [
+   {
+    "code": "perception",
+    "order": 1,
+    "label": {
+     "ko": "지각 착시",
+     "en": "Perception"
+    },
+    "badge": {
+     "ko": "지각 착시형",
+     "en": "Perception trap"
+    },
+    "color": "#d24a33",
+    "note": "눈이 먼저 보여 주는 답이 틀리는 시지각 유형 (S3·S4 3초 직관 전용)"
+   },
+   {
+    "code": "physics",
+    "order": 2,
+    "label": {
+     "ko": "물리 직관",
+     "en": "Physics"
+    },
+    "badge": {
+     "ko": "물리 직관형",
+     "en": "Physics trap"
+    },
+    "color": "#4f8ef7",
+    "note": "일상 물리 직관이 반대로 가는 유형 (빛·중력·운동 등)"
+   },
+   {
+    "code": "attention",
+    "order": 3,
+    "label": {
+     "ko": "주의 간섭",
+     "en": "Attention"
+    },
+    "badge": {
+     "ko": "주의 간섭형",
+     "en": "Attention trap"
+    },
+    "color": "#6a58d8",
+    "note": "읽기·세기 같은 자동 반응이 방해하는 유형"
+   },
+   {
+    "code": "spatial",
+    "order": 4,
+    "label": {
+     "ko": "공간 통찰",
+     "en": "Spatial"
+    },
+    "badge": {
+     "ko": "공간 통찰형",
+     "en": "Spatial trap"
+    },
+    "color": "#1fa392",
+    "note": "모양·배치를 한 번 비틀어 보면 풀리는 유형 (도형·접기·구멍)"
+   },
+   {
+    "code": "logic",
+    "order": 5,
+    "label": {
+     "ko": "논리 추리",
+     "en": "Logic"
+    },
+    "badge": {
+     "ko": "논리 추리형",
+     "en": "Logic trap"
+    },
+    "color": "#7a5200",
+    "note": "S1·S2 계산형 문항 중 조건 추리·수수께끼 계열"
+   },
+   {
+    "code": "math",
+    "order": 6,
+    "label": {
+     "ko": "수·비율",
+     "en": "Numbers & Rates"
+    },
+    "badge": {
+     "ko": "수·비율형",
+     "en": "Numbers & Rates trap"
+    },
+    "color": "#0b675d",
+    "note": "S1·S2 계산형 문항 중 대수·비율·속력 계열"
+   },
+   {
+    "code": "prob",
+    "order": 7,
+    "label": {
+     "ko": "확률",
+     "en": "Probability"
+    },
+    "badge": {
+     "ko": "확률형",
+     "en": "Probability trap"
+    },
+    "color": "#6a58d8",
+    "note": "S1·S2 확률·경우의 수 계열"
+   },
+   {
+    "code": "count",
+    "order": 8,
+    "label": {
+     "ko": "세기·패턴",
+     "en": "Counting"
+    },
+    "badge": {
+     "ko": "세기·패턴형",
+     "en": "Counting trap"
+    },
+    "color": "#55506a",
+    "note": "S1·S2 세기·패턴 계열"
+   }
+  ],
+  "types": [
+   {
+    "code": "conservation",
+    "family": "perception",
+    "label": {
+     "ko": "양 보존 착각",
+     "en": "Quantity Conservation"
+    },
+    "definition": {
+     "ko": "같은 양인데 그릇 모양 때문에 달라 보인다",
+     "en": "Same amount looks different because the container shape changed"
+    },
+    "status": "live",
+    "usedBy": [
+     "p29"
+    ]
+   },
+   {
+    "code": "lightness",
+    "family": "perception",
+    "label": {
+     "ko": "밝기 항상성",
+     "en": "Lightness Constancy"
+    },
+    "definition": {
+     "ko": "그림자 속 밝기를 뇌가 보정해 같은 회색을 다르게 본다",
+     "en": "The brain corrects for shadow and reads one gray as two"
+    },
+    "status": "live",
+    "usedBy": [
+     "p30"
+    ]
+   },
+   {
+    "code": "geometry",
+    "family": "perception",
+    "label": {
+     "ko": "길이·각 왜곡",
+     "en": "Length & Angle Distortion"
+    },
+    "definition": {
+     "ko": "주변 방향선이 같은 길이를 다르게 보이게 한다",
+     "en": "Surrounding lines make equal lengths look different"
+    },
+    "status": "live",
+    "usedBy": [
+     "p31"
+    ]
+   },
+   {
+    "code": "optics",
+    "family": "physics",
+    "label": {
+     "ko": "굴절·반사",
+     "en": "Refraction & Reflection"
+    },
+    "definition": {
+     "ko": "빛이 꺾이거나 되돌아가는 경로를 직선으로 착각한다",
+     "en": "Light bends or bounces, but we read it as a straight line"
+    },
+    "status": "live",
+    "usedBy": [
+     "p32",
+     "p36"
+    ]
+   },
+   {
+    "code": "interference",
+    "family": "attention",
+    "label": {
+     "ko": "주의 간섭",
+     "en": "Attention Interference"
+    },
+    "definition": {
+     "ko": "글자를 읽는 자동 반응이 색 이름 말하기를 방해한다",
+     "en": "Automatic reading interferes with naming the ink color"
+    },
+    "status": "live",
+    "usedBy": [
+     "p33"
+    ]
+   },
+   {
+    "code": "filling",
+    "family": "perception",
+    "label": {
+     "ko": "뇌가 채워 넣기",
+     "en": "Filling-In"
+    },
+    "definition": {
+     "ko": "없는 점·윤곽을 뇌가 교차점에 채워 넣는다",
+     "en": "The brain fills in dots or edges that are not there"
+    },
+    "status": "live",
+    "usedBy": [
+     "p34"
+    ]
+   },
+   {
+    "code": "impossible",
+    "family": "perception",
+    "label": {
+     "ko": "불가능 도형",
+     "en": "Impossible Object"
+    },
+    "definition": {
+     "ko": "부분은 각각 말이 되는데 전체로는 연결되지 않는다",
+     "en": "Each part makes sense; the whole cannot exist"
+    },
+    "status": "live",
+    "usedBy": [
+     "p35"
+    ]
+   },
+   {
+    "code": "spatial",
+    "family": "spatial",
+    "label": {
+     "ko": "공간 통찰",
+     "en": "Spatial Insight"
+    },
+    "definition": {
+     "ko": "접거나 돌리는 한 수로 '불가능'이 가능이 된다",
+     "en": "One fold or turn turns 'impossible' into 'possible'"
+    },
+    "status": "live",
+    "usedBy": [
+     "p37"
+    ]
+   },
+   {
+    "code": "gravity",
+    "family": "physics",
+    "label": {
+     "ko": "중력·낙하",
+     "en": "Gravity & Falling"
+    },
+    "definition": {
+     "ko": "무게가 다르면 먼저 떨어질 것 같지만 중력은 같다",
+     "en": "Heavier feels faster, but gravity pulls the same"
+    },
+    "status": "live",
+    "usedBy": [
+     "p38"
+    ]
+   },
+   {
+    "code": "perspective",
+    "family": "perception",
+    "label": {
+     "ko": "크기·원근",
+     "en": "Size & Perspective"
+    },
+    "definition": {
+     "ko": "원근 단서가 같은 크기를 다르게 보이게 한다",
+     "en": "Perspective cues make equal sizes look different"
+    },
+    "status": "reserved",
+    "usedBy": []
+   },
+   {
+    "code": "motion",
+    "family": "physics",
+    "label": {
+     "ko": "운동·속도",
+     "en": "Motion & Speed"
+    },
+    "definition": {
+     "ko": "상대 속도와 방향을 직관이 거꾸로 읽는다",
+     "en": "Intuition misreads relative speed and direction"
+    },
+    "status": "reserved",
+    "usedBy": []
+   },
+   {
+    "code": "sound",
+    "family": "perception",
+    "label": {
+     "ko": "소리·청각",
+     "en": "Sound & Hearing"
+    },
+    "definition": {
+     "ko": "보이는 것과 들리는 것이 어긋난다",
+     "en": "What you see and what you hear disagree"
+    },
+    "status": "reserved",
+    "usedBy": []
+   },
+   {
+    "code": "temperature",
+    "family": "physics",
+    "label": {
+     "ko": "열·온도",
+     "en": "Heat & Temperature"
+    },
+    "definition": {
+     "ko": "느끼는 온도와 실제 온도가 다르다",
+     "en": "Felt temperature differs from actual temperature"
+    },
+    "status": "reserved",
+    "usedBy": []
+   },
+   {
+    "code": "balance",
+    "family": "physics",
+    "label": {
+     "ko": "무게·균형",
+     "en": "Weight & Balance"
+    },
+    "definition": {
+     "ko": "무게 배치가 만드는 균형을 직관이 놓친다",
+     "en": "Intuition misses the balance a weight layout creates"
+    },
+    "status": "reserved",
+    "usedBy": []
+   }
+  ],
+  "catFamilyMap": {
+   "세기": "count",
+   "돈 계산": "math",
+   "대수": "math",
+   "추리": "logic",
+   "비례·속도": "math",
+   "수수께끼": "logic",
+   "확률": "prob",
+   "논리": "logic",
+   "도형": "spatial",
+   "정수·약수": "math",
+   "비율·퍼센트": "math",
+   "속력·비율": "math",
+   "계량·탐색": "logic",
+   "분수·수수께끼": "math",
+   "불변량": "logic",
+   "회계·논리": "logic",
+   "논리 추리": "logic",
+   "도형·세기": "spatial",
+   "시각·각도": "math"
+  },
+  "catFamilyMapEn": {
+   "Counting": "count",
+   "Money math": "math",
+   "Algebra": "math",
+   "Reasoning": "logic",
+   "Rates": "math",
+   "Riddle": "logic",
+   "Probability": "prob",
+   "Logic": "logic",
+   "Geometry": "spatial",
+   "Number theory": "math",
+   "Percent": "math",
+   "Measurement": "logic",
+   "Fractions": "math",
+   "Invariant": "logic",
+   "Accounting": "logic",
+   "Deduction": "logic",
+   "Time": "math",
+   "Volume": "perception",
+   "Perception": "perception",
+   "Size illusion": "perception",
+   "Physics · Refraction": "physics",
+   "Attention": "attention",
+   "Perception · Impossible object": "perception",
+   "Physics · Reflection": "physics",
+   "Spatial · Insight": "spatial",
+   "Physics · Gravity": "physics"
+  },
+  "rules": {
+   "intuition3s": "trapType 1개 필수(types 중 status=live 또는 신규 등록), trapFamily는 그 type의 family. 계산형 금지(기존 S3 규칙 유지).",
+   "classic": "trapType 없음. trapFamily = catFamilyMap[cat].",
+   "topFamily": "오답 문항의 trapFamily 빈도를 세어 최다 가족을 TOP1으로 고른다. 동률이면 (1) 오답 수 많은 가족, (2) families.order 작은 쪽, (3) 오답이 0이면 'none'."
+  }
+ },
+ "ratingLadder": [
+  {
+   "minPct": 100,
+   "title": {
+    "ko": "함정 면역 천재",
+    "en": "Trap-Proof Genius"
+   }
+  },
+  {
+   "minPct": 80,
+   "title": {
+    "ko": "함정 회피 달인",
+    "en": "Trap Dodger"
+   }
+  },
+  {
+   "minPct": 60,
+   "title": {
+    "ko": "매서운 관찰력",
+    "en": "Sharp Eye"
+   }
+  },
+  {
+   "minPct": 40,
+   "title": {
+    "ko": "반쯤 걸린 두뇌",
+    "en": "Half-Trapped"
+   }
+  },
+  {
+   "minPct": 0,
+   "title": {
+    "ko": "함정의 먹잇감",
+    "en": "The Trap Got You"
+   }
+  }
+ ],
+ "singleModeTitles": {
+  "hit": {
+   "ko": "함정 회피 달인",
+   "en": "Trap Dodger"
+  },
+  "miss": {
+   "ko": "함정의 먹잇감",
+   "en": "The Trap Got You"
+  }
+ },
+ "percentileTables": {
+  "calibrated": false,
+  "source": "internal_estimate_v5.0",
+  "note": "초기에는 정적 추정 밴드. 시즌 4 공개 14일 후 GA4 quiz_complete 분포로 실측 보정하고 calibrated=true로 올린다. 카드에는 '추정' 표기(각주)를 유지한다.",
+  "disclaimer": {
+   "ko": "v5.0 추정 밴드 · 출시 후 실측 보정",
+   "en": "v5.0 estimated band · calibrated after launch"
+  },
+  "full48": [
+   {
+    "minScore": 48,
+    "topPct": 1
+   },
+   {
+    "minScore": 46,
+    "topPct": 3
+   },
+   {
+    "minScore": 44,
+    "topPct": 5
+   },
+   {
+    "minScore": 42,
+    "topPct": 8
+   },
+   {
+    "minScore": 39,
+    "topPct": 12
+   },
+   {
+    "minScore": 35,
+    "topPct": 20
+   },
+   {
+    "minScore": 31,
+    "topPct": 30
+   },
+   {
+    "minScore": 27,
+    "topPct": 45
+   },
+   {
+    "minScore": 23,
+    "topPct": 60
+   },
+   {
+    "minScore": 18,
+    "topPct": 75
+   },
+   {
+    "minScore": 0,
+    "topPct": 90
+   }
+  ],
+  "season10": [
+   {
+    "minScore": 10,
+    "topPct": 5
+   },
+   {
+    "minScore": 9,
+    "topPct": 12
+   },
+   {
+    "minScore": 8,
+    "topPct": 20
+   },
+   {
+    "minScore": 7,
+    "topPct": 32
+   },
+   {
+    "minScore": 6,
+    "topPct": 45
+   },
+   {
+    "minScore": 5,
+    "topPct": 55
+   },
+   {
+    "minScore": 4,
+    "topPct": 68
+   },
+   {
+    "minScore": 3,
+    "topPct": 80
+   },
+   {
+    "minScore": 0,
+    "topPct": 90
+   }
+  ],
+  "quick5": [
+   {
+    "minScore": 5,
+    "topPct": 10
+   },
+   {
+    "minScore": 4,
+    "topPct": 30
+   },
+   {
+    "minScore": 3,
+    "topPct": 55
+   },
+   {
+    "minScore": 2,
+    "topPct": 75
+   },
+   {
+    "minScore": 0,
+    "topPct": 90
+   }
+  ],
+  "single1": null
+ },
+ "shareCard": {
+  "version": "5.0",
+  "formats": {
+   "feed": {
+    "width": 900,
+    "height": 1200,
+    "aspect": "3:4",
+    "label": {
+     "ko": "피드 카드 900×1200",
+     "en": "Feed card 900×1200"
+    },
+    "safe": {
+     "top": 48,
+     "bottom": 96,
+     "left": 60,
+     "right": 60
+    },
+    "qrPx": 168,
+    "dotPx": 48,
+    "dotGapPx": 16,
+    "dotCols": 12
+   },
+   "story": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "label": {
+     "ko": "스토리 카드 1080×1920",
+     "en": "Story card 1080×1920"
+    },
+    "safe": {
+     "top": 250,
+     "bottom": 340,
+     "left": 72,
+     "right": 72
+    },
+    "qrPx": 200,
+    "dotPx": 56,
+    "dotGapPx": 16,
+    "dotCols": 12
+   }
+  },
+  "deeplink": {
+   "doc": "결과 카드 QR·링크가 여는 허브 주소. 쿼리는 화면 상태만 담는다(PII 0). canonical·og:url은 쿼리 없는 고정 URL 유지.",
+   "ko": "https://seoposi.github.io/brain-traps-quiz.html",
+   "en": "https://seoposi.github.io/en/brain-traps-quiz.html",
+   "params": {
+    "s": {
+     "values": [
+      "all",
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "default": "all",
+     "meaning": "목록 시즌 탭을 열고 #browse로 스크롤"
+    },
+    "r": {
+     "pattern": "^(\\d{1,2})\\.(\\d{2})\\.(none|perception|physics|attention|spatial|logic|math|prob|count)$",
+     "meaning": "<score>.<total>.<topFamily> — 친구 기록 도전 토큰",
+     "constraints": [
+      "0 <= score <= total",
+      "1 <= total <= 48",
+      "topFamily는 taxonomy.families 또는 none"
+     ],
+     "storage": "절대 내 최고 기록으로 저장하지 않음 — 배너 표시 전용"
+    }
+   },
+   "example": {
+    "ko": "https://seoposi.github.io/brain-traps-quiz.html?s=s4&r=43.48.perception",
+    "en": "https://seoposi.github.io/en/brain-traps-quiz.html?s=s4&r=43.48.perception"
+   },
+   "rejectPolicy": "패턴 불일치·범위 밖 값은 조용히 무시(오류 표시 0, 배너 미표시) — GA4 share_link_open에는 has_r=0만."
+  },
+  "qr": {
+   "ecc": "M",
+   "quietZoneModules": 4,
+   "minPx": {
+    "feed": 168,
+    "story": 200
+   },
+   "note": "QR은 빌드 시 생성해 모듈 행렬(0/1 문자열)을 내장하거나 오프라인 인코더로 그린다. 외부 QR 서비스 0."
+  },
+  "og": {
+   "static": true,
+   "ogImage": "https://seoposi.github.io/og-image.png",
+   "ogImagePx": {
+    "width": 1200,
+    "height": 630
+   },
+   "twitterCard": "summary_large_image",
+   "note": "GitHub Pages 정적 호스팅은 크롤러에게 결과별 동적 OG 이미지를 줄 수 없다. v5는 (1) 고정 OG 카피를 48문항·시즌 4로 갱신하고 (2) 결과 이미지는 Web Share API 파일 첨부/다운로드로 공유하며 (3) 링크 미리보기는 고정 OG를 쓴다."
+  }
+ },
+ "storage": {
+  "version": 5,
+  "prefix": "bt5:",
+  "keys": {
+   "progress": "bt5:progress:{lang}",
+   "best": "bt5:best:{lang}",
+   "streak": "bt5:streak:{lang}"
+  },
+  "legacy": {
+   "bestKeyPrefix": {
+    "ko": "bt_quiz_best_ko_v3_",
+    "en": "bt_quiz_best_v3_"
+   },
+   "modes": [
+    "full",
+    "quick",
+    "single"
+   ],
+   "rule": "첫 v5 부팅 때 1회 이관. legacy full/quick 값은 total=38 레코드로만 저장하고, total이 다른(48) 기록과 비교하지 않는다. legacy 키는 삭제하지 않는다(롤백 대비)."
+  },
+  "progressTtlHours": 168,
+  "streakTtlHours": 24,
+  "maxProgressBytes": 8192,
+  "pii": "없음 — 문항 id, 선택지 인덱스, 정답 여부, 남은 시간(0.1s), 점수·연속 수만 저장"
+ },
+ "ga4Events": [
+  {
+   "name": "quiz_start",
+   "status": "keep",
+   "params": [
+    "mode",
+    "total",
+    "first_id",
+    "season"
+   ]
+  },
+  {
+   "name": "quiz_answer",
+   "status": "keep+extend",
+   "params": [
+    "mode",
+    "id",
+    "choice",
+    "correct",
+    "time_left",
+    "season",
+    "trap_family",
+    "trap_type"
+   ]
+  },
+  {
+   "name": "quiz_timeout",
+   "status": "keep+extend",
+   "params": [
+    "mode",
+    "id",
+    "season"
+   ]
+  },
+  {
+   "name": "quiz_skip",
+   "status": "keep",
+   "params": [
+    "mode",
+    "id"
+   ]
+  },
+  {
+   "name": "quiz_filter",
+   "status": "keep",
+   "params": [
+    "filter",
+    "lang"
+   ]
+  },
+  {
+   "name": "quiz_complete",
+   "status": "keep+extend",
+   "params": [
+    "mode",
+    "score",
+    "total",
+    "accuracy",
+    "season",
+    "best_streak",
+    "top_family"
+   ]
+  },
+  {
+   "name": "share_done",
+   "status": "keep+extend",
+   "params": [
+    "kind",
+    "mode",
+    "score",
+    "total",
+    "format",
+    "method"
+   ]
+  },
+  {
+   "name": "season_data_load",
+   "status": "new",
+   "params": [
+    "season",
+    "lang",
+    "ok",
+    "ms",
+    "cached"
+   ]
+  },
+  {
+   "name": "quiz_resume",
+   "status": "new",
+   "params": [
+    "mode",
+    "index",
+    "total"
+   ]
+  },
+  {
+   "name": "share_card_render",
+   "status": "new",
+   "params": [
+    "format",
+    "mode",
+    "season",
+    "top_family"
+   ]
+  },
+  {
+   "name": "share_link_open",
+   "status": "new",
+   "params": [
+    "s",
+    "has_r",
+    "top_family"
+   ]
+  },
+  {
+   "name": "challenge_start",
+   "status": "new",
+   "params": [
+    "s",
+    "top_family",
+    "total"
+   ]
+  }
+ ],
+ "validation": {
+  "idPattern": "^p(?:[1-9]|[1-3][0-9]|4[0-8])$",
+  "codePattern": "^P(?:[1-9]|[1-3][0-9]|4[0-8])$",
+  "optionsCount": {
+   "min": 2,
+   "max": 5
+  },
+  "correctTrapDistinct": true,
+  "diagramViewBox": "0 0 320 180",
+  "enHangulMax": 0,
+  "forbiddenInEn": "[가-힣]",
+  "piiRegex": [
+   "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+",
+   "\\+?82[- ]?10[- ]?\\d{4}[- ]?\\d{4}",
+   "01\\d[- ]?\\d{3,4}[- ]?\\d{4}"
+  ]
+ },
+ "impl": {
+  "candidate": "v5_impl",
+  "buildVersion": "5.0.0-impl.20261229.1",
+  "root": "/workspace/brain_traps_hub_v5_impl",
+  "frozenInputs": {
+   "/workspace/brain_traps_hub_v4_1/brain-traps-quiz.html": {
+    "bytes": 227971,
+    "md5": "a4f5ed7e5808896c86aabc059d6eb82b"
+   },
+   "/workspace/brain_traps_hub_v4_1/en/brain-traps-quiz.html": {
+    "bytes": 217477,
+    "md5": "8b5a6dc9e7d1cb3ade4ae3410a308e6a"
+   },
+   "/workspace/seoposi-deploy-candidate-v11/brain-traps-quiz.html": {
+    "bytes": 228149,
+    "md5": "5c7cc9dfe967e885f6aa9de6628967d2"
+   },
+   "/workspace/seoposi-deploy-candidate-v11/en/brain-traps-quiz.html": {
+    "bytes": 217570,
+    "md5": "14cae1ed729ff48327ad5bb82a398736"
+   },
+   "/workspace/brain_traps_hub_v5_design/season_registry_v5_schema.json": {
+    "bytes": 37437,
+    "md5": "16a6055f736acd671b128e92b016512b"
+   }
+  },
+  "slimManifest": "per-language manifest inlined in each shell (<script id=\"bt-manifest\">); registry.json is the build/CI source of truth",
+  "activation": {
+   "rule": "planned->live 무중단 확장: data/s4.{ko,en}.json 배치 + seasons[3].status='live' + counts 갱신(+ slots trapType/trapFamily) -> build_v5_impl.py 재빌드 -> 배포. 셸 코드 수정 0.",
+   "steps": [
+    "1. brain-traps/data/s4.ko.json · s4.en.json 배치 (count=10, questions 10, lang별 한글 0자 EN)",
+    "2. registry.json: seasons[3].status='live', counts{ko:10,en:10}, slots[].trapType/trapFamily 채움 (proposedTrapType 유지 무해)",
+    "3. python3 build_v5_impl.py -> 탭 'S4 10' 활성·전체 48·문구/매니페스트 자동 갱신",
+    "4. verify_v5_impl.py -> 배포 순서(data 먼저 -> KO 셸 -> EN 셸)"
+   ]
+  }
+ }
+}

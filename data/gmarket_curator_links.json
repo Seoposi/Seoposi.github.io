@@ -1,0 +1,383 @@
+{
+  "schema": "truedeal.gmarket_curator_links.v1",
+  "generated_at": "2027-01-02T02:23:00+09:00",
+  "updated_at": "2027-01-02T02:23:00+09:00",
+  "source": "최종진 님 G마켓 큐레이터 가입·활동 채널 등록 완료 · 2027-01-01 11:24 KST 수동 발급 링크 4종·실측 TOP5 반영 · 2027-01-02 02:23 KST 전체 인기 상품 TOP5 최신 반영(오메가3 2위)·오메가3 실제 제휴 링크(phszMSMg) 발급·5종 실판매가(쿠폰가) 실측·쿠팡 현재가 비교 반영",
+  "consumer_render_rule": "로더는 각 슬롯의 public 객체만 소비자 화면에 렌더한다. 카드에는 public.price_label(굵은 실판매가)·price_note·compare_label(쿠팡 현재가 비교 배지)을 표시한다.",
+  "url_policy": {
+    "allowed_prefix": "https://link.gmarket.co.kr/gate/curator/",
+    "allowed_schemes": [
+      "https:"
+    ],
+    "rejected_schemes": [
+      "javascript:",
+      "data:",
+      "vbscript:",
+      "file:"
+    ],
+    "required_host": "link.gmarket.co.kr",
+    "required_path_prefix": "/gate/curator/",
+    "token_pattern": "^[A-Za-z0-9_-]+$",
+    "max_length": 512,
+    "reject_whitespace_or_control": true,
+    "reject_credentials": true,
+    "reject_query_or_fragment": true
+  },
+  "preview": {
+    "label": "예시 시안 (수동 링크 주입 전)",
+    "issued_status_text": "실제 발급 링크 반영 (배포 대기)",
+    "example_slots_usage": "example_slots 는 UI 시안 전용이다. 배포 로더는 data-gmm-preview=\"1\" 인 시안 문서에서만 example_slots 를 읽는다."
+  },
+  "slots": [
+    {
+      "slot_id": "gm-hot-01",
+      "deal_id": "gmarket-curator-hktzMSMg",
+      "kind": "gmarket_hot",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "{5봉세트}지후떡뻥/맛선택/롱스틱쌀과자 5종/현미팝 5봉/아이간식/떡뻥",
+        "popularity_rank": 1,
+        "enabled": true,
+        "url": "https://link.gmarket.co.kr/gate/curator/hktzMSMg",
+        "link_status": "issued_live",
+        "unit_badge": "1봉 약 2,418원",
+        "popularity_badge": "실시간 인기(검증)",
+        "price_label": "12,090원 (쿠폰가)",
+        "price_note": "정가 13,000원 · [월첫세일] 7% 쿠폰(−910원) · 무료배송",
+        "compare_label": "",
+        "compare_url": "",
+        "compare_note": ""
+      }
+    },
+    {
+      "slot_id": "gm-hot-02",
+      "deal_id": "gmarket-curator-gktzMSMg",
+      "kind": "gmarket_hot",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "시그니앙75 오션 70매 20팩 캡형 75g 고평량 엠보 아기물티슈",
+        "popularity_rank": 5,
+        "enabled": true,
+        "url": "https://link.gmarket.co.kr/gate/curator/gktzMSMg",
+        "link_status": "issued_live",
+        "unit_badge": "약 12.1원/매",
+        "popularity_badge": "실시간 인기(검증)",
+        "price_label": "16,900원 (쿠폰가)",
+        "price_note": "정가 19,200원 · G마켓 쿠폰가 적용 · 무료배송 · 1매당 약 12.1원",
+        "compare_label": "쿠팡 19,000원 → G마켓 2,100원 저렴",
+        "compare_url": "https://link.coupang.com/a/jXM2fNoUZo",
+        "compare_note": "쿠팡 동일 상품 20팩 19,000원(무료배송, 판매자 알파벳마켓) · 2027-01-02 쿠팡 파트너스 API 확인"
+      }
+    },
+    {
+      "slot_id": "gm-hot-03",
+      "deal_id": "gmarket-curator-phszMSMg",
+      "kind": "gmarket_hot",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "스포츠리서치 오메가3 180정×3병",
+        "popularity_rank": 2,
+        "enabled": true,
+        "url": "https://link.gmarket.co.kr/gate/curator/phszMSMg",
+        "link_status": "issued_live",
+        "unit_badge": "1정 약 298원",
+        "popularity_badge": "실시간 인기(검증)",
+        "price_label": "161,000원 (쿠폰가)",
+        "price_note": "정가 180,000원 · 해외직구 5% 할인쿠폰(−9,000원) + [월첫세일] 5만원 이상 7% 쿠폰(−10,000원) · 무료배송",
+        "compare_label": "쿠팡 155,600원보다 5,400원 높음",
+        "compare_url": "",
+        "compare_note": "쿠팡 180정×3개(1040mg 트리플 스트렝스) 가격추적 집계 155,600원(2027-01-02) 기준 · 쿠팡 직접 조회 불가로 추적 집계 사용(변동 가능)"
+      }
+    },
+    {
+      "slot_id": "gm-hot-04",
+      "deal_id": "gmarket-curator-3ktzMSMg",
+      "kind": "gmarket_hot",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "(신선집중) 알참참 haccp 난각번호1번 유정란 60구 계란 생란",
+        "popularity_rank": 3,
+        "enabled": true,
+        "url": "https://link.gmarket.co.kr/gate/curator/3ktzMSMg",
+        "link_status": "issued_live",
+        "unit_badge": "약 358원/구",
+        "popularity_badge": "실시간 인기(검증)",
+        "price_label": "21,480원 (쿠폰가)",
+        "price_note": "정가 24,400원 · 마트 장보기 5% 쿠폰(−1,220원) + [월첫세일] 7% 쿠폰(−1,700원) · 무료배송",
+        "compare_label": "쿠팡 30,860원 → G마켓 9,380원 저렴",
+        "compare_url": "https://link.coupang.com/a/jXM2fY36ya",
+        "compare_note": "쿠팡 동일 상품(파손보상 알참참 난각번호1번 유정란 60구) 30,860원(무료배송) · 2027-01-02 쿠팡 파트너스 API 확인"
+      }
+    },
+    {
+      "slot_id": "gm-hot-05",
+      "deal_id": "gmarket-curator-CltzMSMg",
+      "kind": "gmarket_hot",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "(신선집중) 긴급확보 도드람한돈 1등급 등심꽃살 1kg 외 17종 택1",
+        "popularity_rank": 4,
+        "enabled": true,
+        "url": "https://link.gmarket.co.kr/gate/curator/CltzMSMg",
+        "link_status": "issued_live",
+        "unit_badge": "100g당 약 1,170원",
+        "popularity_badge": "실시간 인기(검증)",
+        "price_label": "11,700원 (쿠폰가)",
+        "price_note": "정가 26,800원 · 판매자할인·G마켓 추가할인·[월첫세일] 7% 쿠폰 · 배송비 2,500원(2개 구매 시 무료)",
+        "compare_label": "쿠팡 15,900원 → G마켓 4,200원 저렴",
+        "compare_url": "https://link.coupang.com/a/jXM2fSRlVQ",
+        "compare_note": "쿠팡 도드람한돈 1등급 등심꽃살 구이용(냉장) 1kg 15,900원(로켓배송) · G마켓 배송비 2,500원 별도(2개 구매 시 무료, 합계 14,200원) · 2027-01-02 쿠팡 파트너스 API 확인"
+      }
+    },
+    {
+      "slot_id": "gm-focus-01",
+      "deal_id": "gmarket-focus-01",
+      "kind": "focus",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "에어프라이어 5.5~6L",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "",
+        "link_status": "empty_slot_awaiting_manual_link",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-focus-02",
+      "deal_id": "gmarket-focus-02",
+      "kind": "focus",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "전자레인지 20L",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "",
+        "link_status": "empty_slot_awaiting_manual_link",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-focus-03",
+      "deal_id": "gmarket-focus-03",
+      "kind": "focus",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "전기밥솥 3~6인용",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "",
+        "link_status": "empty_slot_awaiting_manual_link",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-focus-04",
+      "deal_id": "gmarket-focus-04",
+      "kind": "focus",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "무선 핸디청소기",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "",
+        "link_status": "empty_slot_awaiting_manual_link",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-focus-05",
+      "deal_id": "gmarket-focus-05",
+      "kind": "focus",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "가습기 3~5L",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "",
+        "link_status": "empty_slot_awaiting_manual_link",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-focus-06",
+      "deal_id": "gmarket-focus-06",
+      "kind": "focus",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "전기히터·온풍기",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "",
+        "link_status": "empty_slot_awaiting_manual_link",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-focus-07",
+      "deal_id": "gmarket-focus-07",
+      "kind": "focus",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "냄비·프라이팬 세트",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "",
+        "link_status": "empty_slot_awaiting_manual_link",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-focus-08",
+      "deal_id": "gmarket-focus-08",
+      "kind": "focus",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "블렌더·믹서기",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "",
+        "link_status": "empty_slot_awaiting_manual_link",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-focus-09",
+      "deal_id": "gmarket-focus-09",
+      "kind": "focus",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "온열매트·전기요",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "",
+        "link_status": "empty_slot_awaiting_manual_link",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-focus-10",
+      "deal_id": "gmarket-focus-10",
+      "kind": "focus",
+      "example_only": false,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "전동칫솔",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "",
+        "link_status": "empty_slot_awaiting_manual_link",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    }
+  ],
+  "example_slots": [
+    {
+      "slot_id": "gm-example-01",
+      "deal_id": "td-example-rk-6784715012",
+      "kind": "compare_example",
+      "example_only": true,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "쿠쿠 전자레인지 다이얼식 20L",
+        "popularity_rank": null,
+        "enabled": true,
+        "url": "https://link.gmarket.co.kr/gate/curator/EXAMPLE_CMP_01",
+        "link_status": "example_slot_preview_only",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-example-02",
+      "deal_id": "td-example-gb-7863259411",
+      "kind": "compare_example",
+      "example_only": true,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "필립스 3000시리즈 에그 쿠커 계란찜기",
+        "popularity_rank": null,
+        "enabled": true,
+        "url": "https://link.gmarket.co.kr/gate/curator/EXAMPLE_CMP_02",
+        "link_status": "example_slot_preview_only",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-example-empty-01",
+      "deal_id": "td-example-rk-6773488903",
+      "kind": "compare_example",
+      "example_only": true,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "포첸 2단 쿼츠 히터",
+        "popularity_rank": null,
+        "enabled": true,
+        "url": "",
+        "link_status": "example_slot_empty_url",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    },
+    {
+      "slot_id": "gm-example-disabled-01",
+      "deal_id": "td-example-gb-8074429608",
+      "kind": "compare_example",
+      "example_only": true,
+      "public": {
+        "mall": "gmarket",
+        "mall_label": "G마켓",
+        "display_name": "브라이튼 셀본 확장형 캐리어 20인치 24인치 28인치",
+        "popularity_rank": null,
+        "enabled": false,
+        "url": "https://link.gmarket.co.kr/gate/curator/EXAMPLE_CMP_04",
+        "link_status": "example_slot_disabled",
+        "unit_badge": "",
+        "popularity_badge": ""
+      }
+    }
+  ]
+}

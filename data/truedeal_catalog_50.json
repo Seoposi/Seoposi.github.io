@@ -1,0 +1,1895 @@
+{
+  "schema": "truedeal.catalog.v2",
+  "title": "TrueDeal Radar 생필품 50종 확장 카탈로그",
+  "generated_at": "2026-12-30T15:45:00+09:00",
+  "currency": "KRW",
+  "inherited_from": {
+    "source": "truedeal_calc_50_patch/truedeal-calc.html (var ITEMS 50종 · 단가 계산기 50종 후보)",
+    "existing30": 30,
+    "added20": 20
+  },
+  "sample_fixture": {
+    "is_sample": true,
+    "note": "참고 예시값(sample fixture)입니다. 규격·기준 단위·참고가 범위는 2026-12 기준 자체 설계 참고치이며 실시간 시세·최저가 이력이 아닙니다.",
+    "reference_range": "reference_price_krw 는 단가 경계 great·mid × 예시 팩 수량으로 계산한 참고 범위(원)이며 실측 판매가가 아닙니다.",
+    "offers": "data/truedeal_offers_50.json 의 몰별 가격은 UI·검증용 예시값이며 승인 전이라 모든 링크(url)는 null 입니다."
+  },
+  "category_count": 7,
+  "item_count": 50,
+  "categories": [
+    {
+      "id": "convenience",
+      "label": "간편식·냉동",
+      "emoji": "🥟",
+      "order": 1,
+      "count": 7
+    },
+    {
+      "id": "fresh",
+      "label": "정육·수산·통조림",
+      "emoji": "🥚",
+      "order": 2,
+      "count": 6
+    },
+    {
+      "id": "pantry",
+      "label": "곡물·조미·간식",
+      "emoji": "🌾",
+      "order": 3,
+      "count": 7
+    },
+    {
+      "id": "drinks-carbonated",
+      "label": "커피·탄산음료",
+      "emoji": "☕",
+      "order": 4,
+      "count": 7
+    },
+    {
+      "id": "drinks-dairy",
+      "label": "생수·유제품·주스",
+      "emoji": "💧",
+      "order": 5,
+      "count": 6
+    },
+    {
+      "id": "bath-health",
+      "label": "욕실·건강",
+      "emoji": "🧴",
+      "order": 6,
+      "count": 9
+    },
+    {
+      "id": "cleaning-goods",
+      "label": "세제·위생·잡화",
+      "emoji": "🧻",
+      "order": 7,
+      "count": 8
+    }
+  ],
+  "items": [
+    {
+      "item_id": "mandu",
+      "deal_id": "mandu",
+      "name": "만두",
+      "emoji": "🥟",
+      "category_id": "convenience",
+      "category_label": "간편식·냉동",
+      "category_order": 1,
+      "order_in_category": 0,
+      "keywords": [
+        "교자",
+        "왕교자",
+        "군만두",
+        "비비고",
+        "냉동만두"
+      ],
+      "spec": "비비고 왕교자 1.05kg",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 1050,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 8400,
+        "max": 11550
+      },
+      "reference_unit_price_krw": {
+        "great": 800,
+        "hot": 920,
+        "mid": 1100
+      },
+      "example_pack_price_krw": 9130,
+      "origin": "calc50_existing30",
+      "pop": true,
+      "tip": "비비고 왕교자 1.05kg 기준 — 8,400원 이하면 역대급, 9,700원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "gomtang",
+      "deal_id": "gomtang",
+      "name": "곰탕",
+      "emoji": "🍲",
+      "category_id": "convenience",
+      "category_label": "간편식·냉동",
+      "category_order": 1,
+      "order_in_category": 1,
+      "keywords": [
+        "사골",
+        "곰탕",
+        "국물",
+        "비비고",
+        "양반"
+      ],
+      "spec": "500g×4팩",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 2000,
+      "pack_multiplier": 4,
+      "reference_price_krw": {
+        "min": 9600,
+        "max": 16000
+      },
+      "reference_unit_price_krw": {
+        "great": 480,
+        "hot": 620,
+        "mid": 800
+      },
+      "example_pack_price_krw": 12900,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "500g 1팩 2,400원 이하면 역대급, 3,100원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "tteokbokki",
+      "deal_id": "tteokbokki",
+      "name": "떡볶이",
+      "emoji": "🌶️",
+      "category_id": "convenience",
+      "category_label": "간편식·냉동",
+      "category_order": 1,
+      "order_in_category": 2,
+      "keywords": [
+        "떡볶이떡",
+        "밀떡",
+        "쌀떡",
+        "밀키트"
+      ],
+      "spec": "떡볶이떡 1kg",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 1000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 2300,
+        "max": 4000
+      },
+      "reference_unit_price_krw": {
+        "great": 230,
+        "hot": 300,
+        "mid": 400
+      },
+      "example_pack_price_krw": 3000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "떡볶이떡 1kg 2,300원 이하면 역대급, 3,000원 안팎이면 핫딜이에요. 밀키트는 양념·재료 포함이라 따로 보세요."
+    },
+    {
+      "item_id": "ramyeon",
+      "deal_id": "ramyeon",
+      "name": "라면",
+      "emoji": "🍜",
+      "category_id": "convenience",
+      "category_label": "간편식·냉동",
+      "category_order": 1,
+      "order_in_category": 3,
+      "keywords": [
+        "신라면",
+        "진라면",
+        "짜파게티",
+        "너구리",
+        "컵라면"
+      ],
+      "spec": "5입 1묶음",
+      "unit_label": "봉",
+      "unit_basis": "1봉당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 5,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 3100,
+        "max": 4750
+      },
+      "reference_unit_price_krw": {
+        "great": 620,
+        "hot": 760,
+        "mid": 950
+      },
+      "example_pack_price_krw": 4000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "5입 3,100원 이하면 역대급, 3,800원 안팎이면 핫딜이에요. (1봉 기준)"
+    },
+    {
+      "item_id": "rice",
+      "deal_id": "rice",
+      "name": "즉석밥",
+      "emoji": "🍚",
+      "category_id": "convenience",
+      "category_label": "간편식·냉동",
+      "category_order": 1,
+      "order_in_category": 4,
+      "keywords": [
+        "햇반",
+        "즉석밥",
+        "오뚜기밥",
+        "210g"
+      ],
+      "spec": "햇반 210g×24개",
+      "unit_label": "개",
+      "unit_basis": "1개당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 24,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 19200,
+        "max": 27600
+      },
+      "reference_unit_price_krw": {
+        "great": 800,
+        "hot": 950,
+        "mid": 1150
+      },
+      "example_pack_price_krw": 20700,
+      "origin": "calc50_existing30",
+      "pop": true,
+      "tip": "210g 24개 19,200원 이하면 역대급, 22,800원 안팎이면 핫딜이에요. (1개 210g 기준)"
+    },
+    {
+      "item_id": "nugget",
+      "deal_id": "nugget",
+      "name": "치킨너겟",
+      "emoji": "🍗",
+      "category_id": "convenience",
+      "category_label": "간편식·냉동",
+      "category_order": 1,
+      "order_in_category": 5,
+      "keywords": [
+        "하림",
+        "사세",
+        "너겟",
+        "치킨"
+      ],
+      "spec": "1kg",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 1000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 7000,
+        "max": 11500
+      },
+      "reference_unit_price_krw": {
+        "great": 700,
+        "hot": 900,
+        "mid": 1150
+      },
+      "example_pack_price_krw": 9900,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "1kg 7,000원 이하면 역대급, 9,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "pizza",
+      "deal_id": "pizza",
+      "name": "피자",
+      "emoji": "🍕",
+      "category_id": "convenience",
+      "category_label": "간편식·냉동",
+      "category_order": 1,
+      "order_in_category": 6,
+      "keywords": [
+        "냉동피자",
+        "콤비네이션",
+        "고르곤졸라",
+        "오뚜기"
+      ],
+      "spec": "냉동피자 430g",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 430,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 4085,
+        "max": 6450
+      },
+      "reference_unit_price_krw": {
+        "great": 950,
+        "hot": 1200,
+        "mid": 1500
+      },
+      "example_pack_price_krw": 5000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "430g 1판 4,100원 이하면 역대급, 5,160원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "egg",
+      "deal_id": "egg",
+      "name": "달걀",
+      "emoji": "🥚",
+      "category_id": "fresh",
+      "category_label": "정육·수산·통조림",
+      "category_order": 2,
+      "order_in_category": 0,
+      "keywords": [
+        "계란",
+        "대란",
+        "특란",
+        "30구",
+        "1판"
+      ],
+      "spec": "대란 30구",
+      "unit_label": "개",
+      "unit_basis": "1개당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 30,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 6000,
+        "max": 9600
+      },
+      "reference_unit_price_krw": {
+        "great": 200,
+        "hot": 250,
+        "mid": 320
+      },
+      "example_pack_price_krw": 6900,
+      "origin": "calc50_added20",
+      "pop": true,
+      "tip": "대란 30구 기준 — 6,000원 이하면 역대급, 7,500원 안팎이면 핫딜이에요. (1개 200원·250원)"
+    },
+    {
+      "item_id": "samgyeopsal",
+      "deal_id": "samgyeopsal",
+      "name": "삼겹살",
+      "emoji": "🥓",
+      "category_id": "fresh",
+      "category_label": "정육·수산·통조림",
+      "category_order": 2,
+      "order_in_category": 1,
+      "keywords": [
+        "돼지고기",
+        "삼겹살",
+        "목살",
+        "100g",
+        "1근"
+      ],
+      "spec": "500g 1팩",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 500,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 7000,
+        "max": 11000
+      },
+      "reference_unit_price_krw": {
+        "great": 1400,
+        "hot": 1750,
+        "mid": 2200
+      },
+      "example_pack_price_krw": 8500,
+      "origin": "calc50_added20",
+      "pop": true,
+      "tip": "500g 1팩 7,000원 이하면 역대급, 8,750원 안팎이면 핫딜이에요. (행사가·등급에 따라 차이 큼)"
+    },
+    {
+      "item_id": "jjukkumi",
+      "deal_id": "jjukkumi",
+      "name": "쭈꾸미",
+      "emoji": "🐙",
+      "category_id": "fresh",
+      "category_label": "정육·수산·통조림",
+      "category_order": 2,
+      "order_in_category": 2,
+      "keywords": [
+        "주꾸미",
+        "냉동",
+        "자숙",
+        "양념쭈꾸미"
+      ],
+      "spec": "냉동 쭈꾸미 1kg",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 1000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 11000,
+        "max": 18000
+      },
+      "reference_unit_price_krw": {
+        "great": 1100,
+        "hot": 1400,
+        "mid": 1800
+      },
+      "example_pack_price_krw": 15000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "냉동 자숙 쭈꾸미 1kg 11,000원 이하면 역대급, 14,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "tuna",
+      "deal_id": "tuna",
+      "name": "참치",
+      "emoji": "🐟",
+      "category_id": "fresh",
+      "category_label": "정육·수산·통조림",
+      "category_order": 2,
+      "order_in_category": 3,
+      "keywords": [
+        "동원",
+        "참치",
+        "살코기",
+        "캔참치",
+        "150g"
+      ],
+      "spec": "150g×8캔",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 1200,
+      "pack_multiplier": 8,
+      "reference_price_krw": {
+        "min": 12600,
+        "max": 19200
+      },
+      "reference_unit_price_krw": {
+        "great": 1050,
+        "hot": 1280,
+        "mid": 1600
+      },
+      "example_pack_price_krw": 15000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "150g 1캔 1,575원 이하면 역대급, 1,920원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "sausage",
+      "deal_id": "sausage",
+      "name": "소세지",
+      "emoji": "🌭",
+      "category_id": "fresh",
+      "category_label": "정육·수산·통조림",
+      "category_order": 2,
+      "order_in_category": 4,
+      "keywords": [
+        "프랑크",
+        "비엔나",
+        "비비고",
+        "소시지"
+      ],
+      "spec": "1kg",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 1000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 4800,
+        "max": 8000
+      },
+      "reference_unit_price_krw": {
+        "great": 480,
+        "hot": 620,
+        "mid": 800
+      },
+      "example_pack_price_krw": 6990,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "1kg 4,800원 이하면 역대급, 6,200원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "spam",
+      "deal_id": "spam",
+      "name": "스팸",
+      "emoji": "🥫",
+      "category_id": "fresh",
+      "category_label": "정육·수산·통조림",
+      "category_order": 2,
+      "order_in_category": 5,
+      "keywords": [
+        "스팸",
+        "클래식",
+        "340g",
+        "200g",
+        "캔햄",
+        "햄"
+      ],
+      "spec": "스팸 340g 1캔",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 340,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 3570,
+        "max": 5440
+      },
+      "reference_unit_price_krw": {
+        "great": 1050,
+        "hot": 1300,
+        "mid": 1600
+      },
+      "example_pack_price_krw": 3110,
+      "origin": "calc50_existing30",
+      "pop": true,
+      "tip": "340g 1캔 3,570원 이하면 역대급, 4,420원 안팎이면 핫딜이에요. (배송비 포함으로 보세요)"
+    },
+    {
+      "item_id": "rice-bag",
+      "deal_id": "rice-bag",
+      "name": "쌀",
+      "emoji": "🌾",
+      "category_id": "pantry",
+      "category_label": "곡물·조미·간식",
+      "category_order": 3,
+      "order_in_category": 0,
+      "keywords": [
+        "백미",
+        "쌀",
+        "10kg",
+        "20kg",
+        "햅쌀"
+      ],
+      "spec": "쌀 10kg",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 10000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 28000,
+        "max": 40000
+      },
+      "reference_unit_price_krw": {
+        "great": 280,
+        "hot": 330,
+        "mid": 400
+      },
+      "example_pack_price_krw": 32000,
+      "origin": "calc50_added20",
+      "pop": true,
+      "tip": "10kg 28,000원 이하면 역대급, 33,000원 안팎이면 핫딜이에요. (등급·산지에 따라 차이 큼)"
+    },
+    {
+      "item_id": "cookingoil",
+      "deal_id": "cookingoil",
+      "name": "식용유",
+      "emoji": "🛢️",
+      "category_id": "pantry",
+      "category_label": "곡물·조미·간식",
+      "category_order": 3,
+      "order_in_category": 1,
+      "keywords": [
+        "콩기름",
+        "해바라기유",
+        "카놀라유",
+        "1.8L"
+      ],
+      "spec": "1.8L",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 1800,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 5040,
+        "max": 7560
+      },
+      "reference_unit_price_krw": {
+        "great": 280,
+        "hot": 340,
+        "mid": 420
+      },
+      "example_pack_price_krw": 5500,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "1.8L 5,040원 이하면 역대급, 6,120원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "gochujang",
+      "deal_id": "gochujang",
+      "name": "고추장",
+      "emoji": "🌶️",
+      "category_id": "pantry",
+      "category_label": "곡물·조미·간식",
+      "category_order": 3,
+      "order_in_category": 2,
+      "keywords": [
+        "태양초",
+        "고추장",
+        "500g",
+        "1kg"
+      ],
+      "spec": "500g",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 500,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 5000,
+        "max": 8000
+      },
+      "reference_unit_price_krw": {
+        "great": 1000,
+        "hot": 1250,
+        "mid": 1600
+      },
+      "example_pack_price_krw": 6900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "500g 5,000원 이하면 역대급, 6,250원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "soy-sauce",
+      "deal_id": "soy-sauce",
+      "name": "간장",
+      "emoji": "🍶",
+      "category_id": "pantry",
+      "category_label": "곡물·조미·간식",
+      "category_order": 3,
+      "order_in_category": 3,
+      "keywords": [
+        "진간장",
+        "국간장",
+        "양조간장",
+        "1.7L"
+      ],
+      "spec": "1.7L",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 1700,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 7140,
+        "max": 11050
+      },
+      "reference_unit_price_krw": {
+        "great": 420,
+        "hot": 520,
+        "mid": 650
+      },
+      "example_pack_price_krw": 8500,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "1.7L 7,140원 이하면 역대급, 8,840원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "sesameoil",
+      "deal_id": "sesameoil",
+      "name": "참기름",
+      "emoji": "🫙",
+      "category_id": "pantry",
+      "category_label": "곡물·조미·간식",
+      "category_order": 3,
+      "order_in_category": 4,
+      "keywords": [
+        "참기름",
+        "들기름",
+        "500ml",
+        "통참깨"
+      ],
+      "spec": "500ml",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 500,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 11000,
+        "max": 18000
+      },
+      "reference_unit_price_krw": {
+        "great": 2200,
+        "hot": 2800,
+        "mid": 3600
+      },
+      "example_pack_price_krw": 13900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "500ml 11,000원 이하면 역대급, 14,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "ferrero",
+      "deal_id": "ferrero",
+      "name": "페레로로쉐",
+      "emoji": "🍫",
+      "category_id": "pantry",
+      "category_label": "곡물·조미·간식",
+      "category_order": 3,
+      "order_in_category": 5,
+      "keywords": [
+        "초콜릿",
+        "T3",
+        "24알",
+        "페레로"
+      ],
+      "spec": "24알",
+      "unit_label": "알",
+      "unit_basis": "1알당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 24,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 14400,
+        "max": 22800
+      },
+      "reference_unit_price_krw": {
+        "great": 600,
+        "hot": 750,
+        "mid": 950
+      },
+      "example_pack_price_krw": 22000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "24알 14,400원 이하면 역대급, 18,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "homerun",
+      "deal_id": "homerun",
+      "name": "홈런볼",
+      "emoji": "⚾",
+      "category_id": "pantry",
+      "category_label": "곡물·조미·간식",
+      "category_order": 3,
+      "order_in_category": 6,
+      "keywords": [
+        "해태",
+        "홈런볼",
+        "초코",
+        "과자"
+      ],
+      "spec": "홈런볼 302g",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 302,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 4530,
+        "max": 6946
+      },
+      "reference_unit_price_krw": {
+        "great": 1500,
+        "hot": 1850,
+        "mid": 2300
+      },
+      "example_pack_price_krw": 6000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "302g 1박스 4,530원 이하면 역대급, 5,600원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "coffeemix",
+      "deal_id": "coffeemix",
+      "name": "커피믹스",
+      "emoji": "☕",
+      "category_id": "drinks-carbonated",
+      "category_label": "커피·탄산음료",
+      "category_order": 4,
+      "order_in_category": 0,
+      "keywords": [
+        "맥심",
+        "모카골드",
+        "커피믹스",
+        "스틱"
+      ],
+      "spec": "100스틱",
+      "unit_label": "스틱",
+      "unit_basis": "1스틱당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 100,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 9500,
+        "max": 15000
+      },
+      "reference_unit_price_krw": {
+        "great": 95,
+        "hot": 120,
+        "mid": 150
+      },
+      "example_pack_price_krw": 12500,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "100스틱 9,500원 이하면 역대급, 12,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "kanu",
+      "deal_id": "kanu",
+      "name": "카누미니",
+      "emoji": "☕",
+      "category_id": "drinks-carbonated",
+      "category_label": "커피·탄산음료",
+      "category_order": 4,
+      "order_in_category": 1,
+      "keywords": [
+        "카누",
+        "미니",
+        "마일드",
+        "스틱",
+        "커피"
+      ],
+      "spec": "130스틱",
+      "unit_label": "스틱",
+      "unit_basis": "1스틱당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 130,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 14300,
+        "max": 23400
+      },
+      "reference_unit_price_krw": {
+        "great": 110,
+        "hot": 140,
+        "mid": 180
+      },
+      "example_pack_price_krw": 19000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "100스틱 11,000원 이하면 역대급, 14,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "zero-cola",
+      "deal_id": "zero-cola",
+      "name": "제로콜라",
+      "emoji": "🥤",
+      "category_id": "drinks-carbonated",
+      "category_label": "커피·탄산음료",
+      "category_order": 4,
+      "order_in_category": 2,
+      "keywords": [
+        "코카콜라",
+        "제로",
+        "제로슈거",
+        "355ml",
+        "500ml"
+      ],
+      "spec": "355ml×24캔",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 8520,
+      "pack_multiplier": 24,
+      "reference_price_krw": {
+        "min": 15336,
+        "max": 22152
+      },
+      "reference_unit_price_krw": {
+        "great": 180,
+        "hot": 215,
+        "mid": 260
+      },
+      "example_pack_price_krw": 16500,
+      "origin": "calc50_existing30",
+      "pop": true,
+      "tip": "355ml 24캔 15,300원 이하면 역대급, 18,300원 안팎이면 핫딜이에요. (16,500원 = 194원/100ml 핫딜)"
+    },
+    {
+      "item_id": "zero-pepsi",
+      "deal_id": "zero-pepsi",
+      "name": "제로펩시",
+      "emoji": "🥤",
+      "category_id": "drinks-carbonated",
+      "category_label": "커피·탄산음료",
+      "category_order": 4,
+      "order_in_category": 3,
+      "keywords": [
+        "펩시",
+        "제로슈거",
+        "제로펩시",
+        "355ml"
+      ],
+      "spec": "355ml×24캔",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 8520,
+      "pack_multiplier": 24,
+      "reference_price_krw": {
+        "min": 13206,
+        "max": 19170
+      },
+      "reference_unit_price_krw": {
+        "great": 155,
+        "hot": 185,
+        "mid": 225
+      },
+      "example_pack_price_krw": 15000,
+      "origin": "calc50_existing30",
+      "pop": true,
+      "tip": "355ml 24캔 13,200원 이하면 역대급, 15,800원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "pepsi",
+      "deal_id": "pepsi",
+      "name": "펩시콜라",
+      "emoji": "🥤",
+      "category_id": "drinks-carbonated",
+      "category_label": "커피·탄산음료",
+      "category_order": 4,
+      "order_in_category": 4,
+      "keywords": [
+        "펩시",
+        "콜라",
+        "355ml"
+      ],
+      "spec": "355ml×24캔",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 8520,
+      "pack_multiplier": 24,
+      "reference_price_krw": {
+        "min": 13206,
+        "max": 19170
+      },
+      "reference_unit_price_krw": {
+        "great": 155,
+        "hot": 185,
+        "mid": 225
+      },
+      "example_pack_price_krw": 16000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "355ml 24캔 13,200원 이하면 역대급, 15,800원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "cider",
+      "deal_id": "cider",
+      "name": "사이다",
+      "emoji": "🥤",
+      "category_id": "drinks-carbonated",
+      "category_label": "커피·탄산음료",
+      "category_order": 4,
+      "order_in_category": 5,
+      "keywords": [
+        "칠성사이다",
+        "스프라이트",
+        "355ml"
+      ],
+      "spec": "355ml×24캔",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 8520,
+      "pack_multiplier": 24,
+      "reference_price_krw": {
+        "min": 14058,
+        "max": 20448
+      },
+      "reference_unit_price_krw": {
+        "great": 165,
+        "hot": 200,
+        "mid": 240
+      },
+      "example_pack_price_krw": 17000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "355ml 24캔 14,000원 이하면 역대급, 17,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "narangd",
+      "deal_id": "narangd",
+      "name": "나랑드",
+      "emoji": "🍋",
+      "category_id": "drinks-carbonated",
+      "category_label": "커피·탄산음료",
+      "category_order": 4,
+      "order_in_category": 6,
+      "keywords": [
+        "나랑드사이다",
+        "제로",
+        "250ml",
+        "사이다"
+      ],
+      "spec": "250ml×30캔",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 7500,
+      "pack_multiplier": 30,
+      "reference_price_krw": {
+        "min": 11250,
+        "max": 18000
+      },
+      "reference_unit_price_krw": {
+        "great": 150,
+        "hot": 195,
+        "mid": 240
+      },
+      "example_pack_price_krw": 16000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "250ml 30캔 11,250원 이하면 역대급, 14,600원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "water",
+      "deal_id": "water",
+      "name": "생수",
+      "emoji": "💧",
+      "category_id": "drinks-dairy",
+      "category_label": "생수·유제품·주스",
+      "category_order": 5,
+      "order_in_category": 0,
+      "keywords": [
+        "삼다수",
+        "아이시스",
+        "2L",
+        "생수",
+        "500ml"
+      ],
+      "spec": "2L×24병",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 48000,
+      "pack_multiplier": 24,
+      "reference_price_krw": {
+        "min": 10560,
+        "max": 17280
+      },
+      "reference_unit_price_krw": {
+        "great": 22,
+        "hot": 27,
+        "mid": 36
+      },
+      "example_pack_price_krw": 11500,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "2L 1병 440원 이하면 역대급, 540원 안팎이면 핫딜이에요. (2L×24박스 10,560원 이하 = 역대급)"
+    },
+    {
+      "item_id": "sparkle",
+      "deal_id": "sparkle",
+      "name": "탄산수",
+      "emoji": "🫧",
+      "category_id": "drinks-dairy",
+      "category_label": "생수·유제품·주스",
+      "category_order": 5,
+      "order_in_category": 1,
+      "keywords": [
+        "트레비",
+        "스파클링",
+        "탄산수",
+        "500ml"
+      ],
+      "spec": "500ml×20병",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 10000,
+      "pack_multiplier": 20,
+      "reference_price_krw": {
+        "min": 10000,
+        "max": 18500
+      },
+      "reference_unit_price_krw": {
+        "great": 100,
+        "hot": 135,
+        "mid": 185
+      },
+      "example_pack_price_krw": 11000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "500ml 20병 10,000원 이하면 역대급, 13,500원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "milk",
+      "deal_id": "milk",
+      "name": "멸균우유",
+      "emoji": "🥛",
+      "category_id": "drinks-dairy",
+      "category_label": "생수·유제품·주스",
+      "category_order": 5,
+      "order_in_category": 2,
+      "keywords": [
+        "우유",
+        "1L",
+        "멸균",
+        "서울우유",
+        "매일우유"
+      ],
+      "spec": "1L×12개",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 12000,
+      "pack_multiplier": 12,
+      "reference_price_krw": {
+        "min": 14400,
+        "max": 21600
+      },
+      "reference_unit_price_krw": {
+        "great": 120,
+        "hot": 145,
+        "mid": 180
+      },
+      "example_pack_price_krw": 19900,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "1L 1,200원 이하면 역대급, 1,450원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "orange-juice",
+      "deal_id": "orange-juice",
+      "name": "오렌지주스",
+      "emoji": "🍊",
+      "category_id": "drinks-dairy",
+      "category_label": "생수·유제품·주스",
+      "category_order": 5,
+      "order_in_category": 3,
+      "keywords": [
+        "오렌지",
+        "주스",
+        "1L",
+        "썬키스트",
+        "쥬시쿨"
+      ],
+      "spec": "1L",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 1000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 2500,
+        "max": 4000
+      },
+      "reference_unit_price_krw": {
+        "great": 250,
+        "hot": 320,
+        "mid": 400
+      },
+      "example_pack_price_krw": 2900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "1L 2,500원 이하면 역대급, 3,200원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "sports-drink",
+      "deal_id": "sports-drink",
+      "name": "이온음료",
+      "emoji": "🧃",
+      "category_id": "drinks-dairy",
+      "category_label": "생수·유제품·주스",
+      "category_order": 5,
+      "order_in_category": 4,
+      "keywords": [
+        "포카리스웨트",
+        "게토레이",
+        "이온음료",
+        "500ml"
+      ],
+      "spec": "500ml×20개",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 10000,
+      "pack_multiplier": 20,
+      "reference_price_krw": {
+        "min": 13000,
+        "max": 22000
+      },
+      "reference_unit_price_krw": {
+        "great": 130,
+        "hot": 170,
+        "mid": 220
+      },
+      "example_pack_price_krw": 15900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "500ml 20개 13,000원 이하면 역대급, 17,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "soymilk",
+      "deal_id": "soymilk",
+      "name": "두유",
+      "emoji": "🫘",
+      "category_id": "drinks-dairy",
+      "category_label": "생수·유제품·주스",
+      "category_order": 5,
+      "order_in_category": 5,
+      "keywords": [
+        "두유",
+        "베지밀",
+        "삼육",
+        "190ml"
+      ],
+      "spec": "190ml×24팩",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 4560,
+      "pack_multiplier": 24,
+      "reference_price_krw": {
+        "min": 12312,
+        "max": 18240
+      },
+      "reference_unit_price_krw": {
+        "great": 270,
+        "hot": 330,
+        "mid": 400
+      },
+      "example_pack_price_krw": 14900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "190ml 24팩 12,300원 이하면 역대급, 15,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "shampoo",
+      "deal_id": "shampoo",
+      "name": "샴푸",
+      "emoji": "🧴",
+      "category_id": "bath-health",
+      "category_label": "욕실·건강",
+      "category_order": 6,
+      "order_in_category": 0,
+      "keywords": [
+        "샴푸",
+        "1L",
+        "대용량",
+        "헤드앤숄더",
+        "려"
+      ],
+      "spec": "1L",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 1000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 7000,
+        "max": 13000
+      },
+      "reference_unit_price_krw": {
+        "great": 700,
+        "hot": 950,
+        "mid": 1300
+      },
+      "example_pack_price_krw": 8900,
+      "origin": "calc50_added20",
+      "pop": true,
+      "tip": "1L 7,000원 이하면 역대급, 9,500원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "toothpaste",
+      "deal_id": "toothpaste",
+      "name": "치약",
+      "emoji": "🪥",
+      "category_id": "bath-health",
+      "category_label": "욕실·건강",
+      "category_order": 6,
+      "order_in_category": 1,
+      "keywords": [
+        "치약",
+        "120g",
+        "6개",
+        "세트",
+        "페리오",
+        "2080"
+      ],
+      "spec": "120g×6개",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 720,
+      "pack_multiplier": 6,
+      "reference_price_krw": {
+        "min": 9360,
+        "max": 16560
+      },
+      "reference_unit_price_krw": {
+        "great": 1300,
+        "hot": 1700,
+        "mid": 2300
+      },
+      "example_pack_price_krw": 11900,
+      "origin": "calc50_added20",
+      "pop": true,
+      "tip": "120g 6개 9,360원 이하면 역대급, 12,240원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "soap",
+      "deal_id": "soap",
+      "name": "비누",
+      "emoji": "🧼",
+      "category_id": "bath-health",
+      "category_label": "욕실·건강",
+      "category_order": 6,
+      "order_in_category": 2,
+      "keywords": [
+        "비누",
+        "세안",
+        "비누",
+        "뷰티바"
+      ],
+      "spec": "130g×10개",
+      "unit_label": "100g",
+      "unit_basis": "100g당",
+      "dim": "g",
+      "factor": 100,
+      "pack_quantity": 1300,
+      "pack_multiplier": 10,
+      "reference_price_krw": {
+        "min": 7150,
+        "max": 12350
+      },
+      "reference_unit_price_krw": {
+        "great": 550,
+        "hot": 720,
+        "mid": 950
+      },
+      "example_pack_price_krw": 8900,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "1개 130g 기준 715원 이하면 역대급, 940원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "listerine",
+      "deal_id": "listerine",
+      "name": "리스테린",
+      "emoji": "🌿",
+      "category_id": "bath-health",
+      "category_label": "욕실·건강",
+      "category_order": 6,
+      "order_in_category": 3,
+      "keywords": [
+        "리스테린",
+        "쿨민트",
+        "구강청결제",
+        "가글",
+        "1L"
+      ],
+      "spec": "1L",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 1000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 10000,
+        "max": 15500
+      },
+      "reference_unit_price_krw": {
+        "great": 1000,
+        "hot": 1250,
+        "mid": 1550
+      },
+      "example_pack_price_krw": 14900,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "1L 10,000원 이하면 역대급, 12,500원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "razor",
+      "deal_id": "razor",
+      "name": "면도날",
+      "emoji": "🪒",
+      "category_id": "bath-health",
+      "category_label": "욕실·건강",
+      "category_order": 6,
+      "order_in_category": 4,
+      "keywords": [
+        "질레트",
+        "퓨전",
+        "프로글라이드",
+        "면도기날"
+      ],
+      "spec": "8입",
+      "unit_label": "입",
+      "unit_basis": "1입당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 8,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 18400,
+        "max": 28000
+      },
+      "reference_unit_price_krw": {
+        "great": 2300,
+        "hot": 2800,
+        "mid": 3500
+      },
+      "example_pack_price_krw": 24000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "8입 18,400원 이하면 역대급, 22,400원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "handwash",
+      "deal_id": "handwash",
+      "name": "핸드워시",
+      "emoji": "🫧",
+      "category_id": "bath-health",
+      "category_label": "욕실·건강",
+      "category_order": 6,
+      "order_in_category": 5,
+      "keywords": [
+        "핸드워시",
+        "손세정제",
+        "500ml",
+        "항균"
+      ],
+      "spec": "500ml",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 500,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 4500,
+        "max": 8500
+      },
+      "reference_unit_price_krw": {
+        "great": 900,
+        "hot": 1250,
+        "mid": 1700
+      },
+      "example_pack_price_krw": 5900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "500ml 4,500원 이하면 역대급, 6,250원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "mask",
+      "deal_id": "mask",
+      "name": "마스크",
+      "emoji": "😷",
+      "category_id": "bath-health",
+      "category_label": "욕실·건강",
+      "category_order": 6,
+      "order_in_category": 6,
+      "keywords": [
+        "KF94",
+        "KF80",
+        "보건용",
+        "마스크",
+        "50매"
+      ],
+      "spec": "KF94 50매",
+      "unit_label": "매",
+      "unit_basis": "1매당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 50,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 12500,
+        "max": 24000
+      },
+      "reference_unit_price_krw": {
+        "great": 250,
+        "hot": 350,
+        "mid": 480
+      },
+      "example_pack_price_krw": 14900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "KF94 50매 12,500원 이하면 역대급, 17,500원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "probiotic",
+      "deal_id": "probiotic",
+      "name": "유산균",
+      "emoji": "💊",
+      "category_id": "bath-health",
+      "category_label": "욕실·건강",
+      "category_order": 6,
+      "order_in_category": 7,
+      "keywords": [
+        "락토핏",
+        "프로바이오틱스",
+        "생유산균",
+        "유산균",
+        "포"
+      ],
+      "spec": "락토핏 100포",
+      "unit_label": "포",
+      "unit_basis": "1포당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 100,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 13000,
+        "max": 22000
+      },
+      "reference_unit_price_krw": {
+        "great": 130,
+        "hot": 170,
+        "mid": 220
+      },
+      "example_pack_price_krw": 19900,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "락토핏 100포 13,000원 이하면 역대급, 17,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "vitamin",
+      "deal_id": "vitamin",
+      "name": "비타민",
+      "emoji": "💊",
+      "category_id": "bath-health",
+      "category_label": "욕실·건강",
+      "category_order": 6,
+      "order_in_category": 8,
+      "keywords": [
+        "종합비타민",
+        "멀티비타민",
+        "비타민C",
+        "100정"
+      ],
+      "spec": "100정",
+      "unit_label": "정",
+      "unit_basis": "1정당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 100,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 9000,
+        "max": 16000
+      },
+      "reference_unit_price_krw": {
+        "great": 90,
+        "hot": 120,
+        "mid": 160
+      },
+      "example_pack_price_krw": 9900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "100정 9,000원 이하면 역대급, 12,000원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "toiletpaper",
+      "deal_id": "toiletpaper",
+      "name": "두루마리 휴지",
+      "emoji": "🧻",
+      "category_id": "cleaning-goods",
+      "category_label": "세제·위생·잡화",
+      "category_order": 7,
+      "order_in_category": 0,
+      "keywords": [
+        "두루마리",
+        "휴지",
+        "30롤",
+        "화장지"
+      ],
+      "spec": "30롤(각 30m)",
+      "unit_label": "10m",
+      "unit_basis": "10m당",
+      "dim": "m",
+      "factor": 10,
+      "pack_quantity": 900,
+      "pack_multiplier": 30,
+      "reference_price_krw": {
+        "min": 9450,
+        "max": 15300
+      },
+      "reference_unit_price_krw": {
+        "great": 105,
+        "hot": 135,
+        "mid": 170
+      },
+      "example_pack_price_krw": 15000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "30롤(각 30m) 9,450원 이하면 역대급, 12,150원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "kitchentowel",
+      "deal_id": "kitchentowel",
+      "name": "키친타올",
+      "emoji": "🧻",
+      "category_id": "cleaning-goods",
+      "category_label": "세제·위생·잡화",
+      "category_order": 7,
+      "order_in_category": 1,
+      "keywords": [
+        "키친타올",
+        "페이퍼타올",
+        "3겹",
+        "100m"
+      ],
+      "spec": "3롤(각 100m)",
+      "unit_label": "10m",
+      "unit_basis": "10m당",
+      "dim": "m",
+      "factor": 10,
+      "pack_quantity": 300,
+      "pack_multiplier": 3,
+      "reference_price_krw": {
+        "min": 3300,
+        "max": 6000
+      },
+      "reference_unit_price_krw": {
+        "great": 110,
+        "hot": 150,
+        "mid": 200
+      },
+      "example_pack_price_krw": 6000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "3롤(각 100m) 3,300원 이하면 역대급, 4,500원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "wetwipes",
+      "deal_id": "wetwipes",
+      "name": "물티슈",
+      "emoji": "🧻",
+      "category_id": "cleaning-goods",
+      "category_label": "세제·위생·잡화",
+      "category_order": 7,
+      "order_in_category": 2,
+      "keywords": [
+        "물티슈",
+        "100매",
+        "10팩",
+        "엠보싱"
+      ],
+      "spec": "100매×10팩",
+      "unit_label": "매",
+      "unit_basis": "1매당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 1000,
+      "pack_multiplier": 10,
+      "reference_price_krw": {
+        "min": 9000,
+        "max": 18000
+      },
+      "reference_unit_price_krw": {
+        "great": 9,
+        "hot": 13,
+        "mid": 18
+      },
+      "example_pack_price_krw": 9900,
+      "origin": "calc50_added20",
+      "pop": true,
+      "tip": "100매 10팩 9,000원 이하면 역대급, 13,000원 안팎이면 핫딜이에요. (1매 9원·13원)"
+    },
+    {
+      "item_id": "diaper",
+      "deal_id": "diaper",
+      "name": "기저귀",
+      "emoji": "🧷",
+      "category_id": "cleaning-goods",
+      "category_label": "세제·위생·잡화",
+      "category_order": 7,
+      "order_in_category": 3,
+      "keywords": [
+        "하기스",
+        "팸퍼스",
+        "기저귀",
+        "팬티형",
+        "밴드형"
+      ],
+      "spec": "대형 282매",
+      "unit_label": "매",
+      "unit_basis": "1매당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 282,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 26790,
+        "max": 45120
+      },
+      "reference_unit_price_krw": {
+        "great": 95,
+        "hot": 120,
+        "mid": 160
+      },
+      "example_pack_price_krw": 38000,
+      "origin": "calc50_existing30",
+      "pop": false,
+      "tip": "1매 95원 이하면 역대급, 120원 안팎이면 핫딜이에요. (대형 280매 26,600원 이하 = 역대급)"
+    },
+    {
+      "item_id": "detergent",
+      "deal_id": "detergent",
+      "name": "세탁세제",
+      "emoji": "🧺",
+      "category_id": "cleaning-goods",
+      "category_label": "세제·위생·잡화",
+      "category_order": 7,
+      "order_in_category": 4,
+      "keywords": [
+        "액체세제",
+        "세탁",
+        "세제",
+        "3L",
+        "일반",
+        "드럼"
+      ],
+      "spec": "3L",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 3000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 12000,
+        "max": 20400
+      },
+      "reference_unit_price_krw": {
+        "great": 400,
+        "hot": 520,
+        "mid": 680
+      },
+      "example_pack_price_krw": 13900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "3L 12,000원 이하면 역대급, 15,600원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "dishsoap",
+      "deal_id": "dishsoap",
+      "name": "주방세제",
+      "emoji": "🍽️",
+      "category_id": "cleaning-goods",
+      "category_label": "세제·위생·잡화",
+      "category_order": 7,
+      "order_in_category": 5,
+      "keywords": [
+        "주방세제",
+        "설거지",
+        "1L",
+        "세제"
+      ],
+      "spec": "1L",
+      "unit_label": "10ml",
+      "unit_basis": "10ml당",
+      "dim": "ml",
+      "factor": 10,
+      "pack_quantity": 1000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 3800,
+        "max": 6500
+      },
+      "reference_unit_price_krw": {
+        "great": 38,
+        "hot": 50,
+        "mid": 65
+      },
+      "example_pack_price_krw": 4900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "1L 3,800원 이하면 역대급, 5,000원 안팎이면 핫딜이에요. (10ml당 기준)"
+    },
+    {
+      "item_id": "fabric-softener",
+      "deal_id": "fabric-softener",
+      "name": "섬유유연제",
+      "emoji": "🧴",
+      "category_id": "cleaning-goods",
+      "category_label": "세제·위생·잡화",
+      "category_order": 7,
+      "order_in_category": 6,
+      "keywords": [
+        "섬유유연제",
+        "2L",
+        "고농축",
+        "샤프란",
+        "다우니"
+      ],
+      "spec": "2L",
+      "unit_label": "100ml",
+      "unit_basis": "100ml당",
+      "dim": "ml",
+      "factor": 100,
+      "pack_quantity": 2000,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 8000,
+        "max": 13600
+      },
+      "reference_unit_price_krw": {
+        "great": 400,
+        "hot": 520,
+        "mid": 680
+      },
+      "example_pack_price_krw": 9900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "2L 8,000원 이하면 역대급, 10,400원 안팎이면 핫딜이에요."
+    },
+    {
+      "item_id": "battery",
+      "deal_id": "battery",
+      "name": "건전지",
+      "emoji": "🔋",
+      "category_id": "cleaning-goods",
+      "category_label": "세제·위생·잡화",
+      "category_order": 7,
+      "order_in_category": 7,
+      "keywords": [
+        "건전지",
+        "AA",
+        "AAA",
+        "24알",
+        "알카라인"
+      ],
+      "spec": "AA 24알",
+      "unit_label": "알",
+      "unit_basis": "1알당",
+      "dim": "count",
+      "factor": 1,
+      "pack_quantity": 24,
+      "pack_multiplier": 1,
+      "reference_price_krw": {
+        "min": 7920,
+        "max": 13200
+      },
+      "reference_unit_price_krw": {
+        "great": 330,
+        "hot": 420,
+        "mid": 550
+      },
+      "example_pack_price_krw": 8900,
+      "origin": "calc50_added20",
+      "pop": false,
+      "tip": "AA 24알 7,920원 이하면 역대급, 10,080원 안팎이면 핫딜이에요."
+    }
+  ]
+}

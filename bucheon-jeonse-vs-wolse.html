@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부천 전세 vs 월세·전세대출 손익분기 30초 계산기 | 월 실질 주거비·전월세전환율</title>
+<meta name="description" content="전세 3.2억·대출 80% 4.0% vs 월세 95만… 월 실질 주거비·연간 차이·손익분기 전월세전환율·2년 누적 차이를 30초 만에. 부천 생활권 프리셋 5종.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b2540">
+<meta name="format-detection" content="telephone=no">
+<!-- llms.txt 연계: 같은 폴더의 llms.txt 가 AI 크롤러용 안내 문서입니다. -->
+
+<meta property="og:title" content="부천 전세 vs 월세·전세대출 손익분기 30초 계산기">
+<meta property="og:description" content="전세 3.2억·대출 80% 4.0% vs 월세 95만… 월 실질 주거비·연간 차이·손익분기 전월세전환율·2년 누적 차이를 30초 만에. 부천 생활권 프리셋 5종.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+
+<!-- JSON-LD 구조화 데이터: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "부천 전세 vs 월세·전세대출 손익분기 30초 계산기",
+  "alternateName": "부천 전세 월세 손익분기 계산기",
+  "description": "부천 생활권 전세·반전세(월세) 조건을 30초 만에 비교하는 간이 계산기. 전세보증금·전세대출 비율·금리·보유현금 기회비용(투자수익률)과 월세 보증금·월세를 입력하면 월 실질 주거비, 연간 순비용 차이, 손익분기 전월세전환율, 비교 기간 누적 비용 차이를 즉시 계산합니다. 전세보증보험료·관리비 차이·월세 세액공제·전세대출 이자 소득공제 옵션을 지원합니다.",
+  "url": "https://seoposi.github.io/bucheon-jeonse-vs-wolse.html",
+  "inLanguage": "ko-KR",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "RealEstateCalculator",
+  "operatingSystem": "Web (모바일·데스크톱 브라우저)",
+  "browserRequirements": "JavaScript",
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "월 실질 주거비 비교 (전세 월 환산비용 vs 월세 월 환산비용)",
+    "연간 순비용 차이 & 손익분기 전월세전환율·손익분기 월세",
+    "2년(설정 기간) 누적 비용 차이",
+    "부천 생활권 프리셋 5종(상동 84㎡·중동 59㎡·소사역세권 신축·부천역 오피스텔·중동 84㎡)",
+    "전세대출 비율·금리, 보유현금 기회비용(투자수익률) 반영",
+    "전세보증보험료·관리비 차이·월세 세액공제·전세대출 이자 소득공제 옵션",
+    "카톡 단톡방 공유용 문구 원클릭 복사(navigator.share 폴백)",
+    "모든 계산은 브라우저에서만 처리(서버 전송 없음)"
+  ],
+  "disclaimer": "2026년 12월 기준 참고용 예시(추정치). 실제 시세·대출금리·보험료·세액은 국토교통부 실거래가 공개시스템(rt.molit.go.kr)과 금융기관·세무 상담으로 확인 필요"
+}
+</script>
+<!-- JSON-LD 구조화 데이터: FAQPage (본문 FAQ와 100% 동일) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "전월세전환율이란 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전월세전환율은 전세보증금과 월세 보증금의 차액(전환대상 보증금)을 월세로 바꿀 때 적용하는 연 이율입니다. 전월세전환율(%) = 월세 × 12 ÷ (전세보증금 − 월세보증금) × 100 으로 계산합니다. 예를 들어 전세 3억 2,000만 원, 월세 보증금 5,000만 원, 월세 95만 원이면 95만 × 12 ÷ 2억 7,000만 × 100 = 약 4.22%입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 전월세전환율은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전세의 월 환산비용(전세대출 이자 + 자기자본 기회비용 + 전세보증보험료 − 세제혜택)과 월세의 월 환산비용(월세 + 월세 보증금 기회비용 + 관리비 차이 − 월세 세액공제)이 같아지는 전환율입니다. 이 계산기는 두 비용이 같아지는 손익분기 월세를 먼저 구한 뒤 전환대상 보증금으로 나누어 전환율을 계산합니다. 실제 전월세전환율이 손익분기 전환율보다 높으면 월세가, 낮으면 전세가 유리합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전세대출 이자와 보유현금 기회비용은 왜 비용에 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전세는 목돈이 묶이고 대출이자가 발생하기 때문입니다. 이 계산기는 전세보증금 중 대출 비율만큼은 전세대출 금리로 이자를, 나머지 자기자본은 투자수익률만큼의 기회비용을 월 단위로 환산해 전세의 월 비용에 포함합니다. 월세 보증금도 묶이는 돈이므로 같은 기회비용률을 적용합니다. 실제 대출금리와 예금·투자수익률에 따라 결과가 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전세보증보험료·관리비·세액공제는 어떻게 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전세보증보험 옵션을 켜면 전세보증금 × 연 요율(기본 0.15%) ÷ 12를 전세 비용에 더합니다. 관리비는 월세 쪽 차액(월세 − 전세)만 입력해 반영합니다. 월세 세액공제는 연 월세(한도 1,000만 원) × 공제율(15% 또는 17%) ÷ 12를 월세 비용에서 뺍니다. 전세대출 이자 소득공제는 연 이자 400만 원 한도 × 15% 절감 가정으로 반영할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "프리셋 숫자는 실제 시세인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 상동 84㎡·중동 59㎡·소사역세권 신축·부천역 오피스텔·중동 84㎡ 프리셋의 보증금과 월세는 2026년 12월 기준 부천 생활권 시세를 참고한 예시(추정치)이며 실제 매물 가격이 아닙니다. 계약 전 국토교통부 실거래가 공개시스템(rt.molit.go.kr)과 금융기관·중개사무소에서 실제 시세와 대출 조건을 확인해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 데이터가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 입력값과 계산 결과는 모두 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다. 외부 CDN이나 라이브러리를 사용하지 않고, 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월세 세액공제는 누구나 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 월세 세액공제는 총급여 8,000만 원 이하(공제율 15%) 또는 5,500만 원 이하(공제율 17%) 근로자 등 일정 요건을 충족해야 합니다. 공제 한도와 요건은 세법 개정에 따라 달라질 수 있으므로 국세청 홈택스나 세무 상담으로 확인해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과를 계약에 그대로 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 계산기는 참고용 간이 추정이며 대출 심사·보증보험 가입 가능성·실제 세액·집값 변동·투자수익률을 보장하지 않습니다. 계약 전 국토교통부 실거래가 공개시스템(rt.molit.go.kr)의 실거래가와 금융기관·세무사·공인중개사의 안내를 확인해 주세요."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================== 기본 설정 ============================== */
+:root{
+  --bg:#eef2f7;
+  --card:#ffffff;
+  --ink:#0f2540;
+  --ink-2:#33475b;
+  --muted:#5a6b7d;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --brand:#0b3b5c;
+  --brand-deep:#0b2540;
+  --teal:#0e7c6b;
+  --teal-dark:#0a6155;
+  --teal-soft:#e6f6ef;
+  --profit:#046c4e;
+  --profit-soft:#e6f6ef;
+  --loss:#b42318;
+  --loss-soft:#fdecea;
+  --radius:16px;
+  --shadow:0 2px 10px rgba(15,37,64,.06);
+  --sticky-h:52px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(var(--sticky-h) + 34px + env(safe-area-inset-bottom));
+}
+[hidden]{display:none !important;}
+button,input,select,textarea{font-family:inherit;color:inherit;}
+button{cursor:pointer;}
+a{color:var(--teal-dark);}
+h1,h2,h3,p{margin:0;}
+b,strong{font-weight:700;}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px;border-radius:6px;}
+
+/* ============================== 히어로 ============================== */
+.hero{
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(14,159,110,.35) 0%, rgba(14,159,110,0) 55%),
+    radial-gradient(90% 80% at 0% 100%, rgba(56,132,193,.30) 0%, rgba(56,132,193,0) 60%),
+    linear-gradient(160deg,#0b2540 0%,#0e3556 55%,#0c4f58 100%);
+  color:#fff;
+  padding:10px 16px 34px;
+}
+.hero-inner{max-width:480px;margin:0 auto;}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;}
+.home-link{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#eaf6ff;text-decoration:none;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:3px 9px;border-radius:999px;white-space:nowrap;
+}
+.home-link:hover{background:rgba(255,255,255,.2);}
+.hero h1{
+  margin-top:5px;
+  font-size:clamp(19px,5.4vw,25px);line-height:1.2;letter-spacing:-.02em;font-weight:800;
+}
+.hero-sub{margin-top:3px;font-size:11.5px;line-height:1.45;color:#cfe1f0;}
+
+/* ============================== 레이아웃 ============================== */
+.wrap{
+  max-width:480px;
+  margin:-26px auto 0;
+  padding:0 12px 12px;
+  position:relative;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:15px 13px;
+  margin:12px 0;
+  min-width:0;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.sec-title{font-size:16px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:7px;line-height:1.3;}
+.sec-ico{font-size:16px;}
+.sec-no{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:7px;background:var(--brand);color:#fff;
+  font-size:12px;font-weight:800;flex:0 0 auto;
+}
+.sec-tag{
+  font-size:11px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);
+  border-radius:999px;padding:3px 9px;white-space:nowrap;
+}
+.sec-desc{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:6px;}
+.fine{font-size:12px;color:var(--muted);line-height:1.6;}
+.fine b{color:var(--ink-2);}
+.sub-title{font-size:13px;font-weight:800;color:var(--ink-2);margin:15px 0 7px;display:flex;align-items:center;gap:6px;}
+.sub-title::before{content:"";width:4px;height:13px;border-radius:2px;background:var(--teal);}
+
+/* ============================== 프리셋 ============================== */
+.preset-card{margin-top:0;padding:9px 12px 8px;}
+.mini-reset{
+  appearance:none;border:1px solid var(--line-strong);background:#f8fafc;color:var(--ink-2);
+  border-radius:999px;min-height:28px;padding:0 10px;font-size:11px;font-weight:700;white-space:nowrap;
+}
+.preset-strip{
+  display:flex;gap:7px;overflow-x:auto;margin:6px -2px 0;padding:2px 2px 4px;
+  scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+}
+.preset-btn{
+  flex:0 0 auto;min-width:124px;
+  appearance:none;border:1.5px solid var(--line-strong);background:#fff;
+  border-radius:12px;padding:6px 10px;min-height:46px;text-align:left;
+  display:flex;flex-direction:column;justify-content:center;gap:1px;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.preset-btn .pb-name{font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.3;white-space:nowrap;}
+.preset-btn .pb-meta{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.35;white-space:nowrap;}
+.preset-btn.is-active{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal);}
+.preset-btn.is-active .pb-name,.preset-btn.is-active .pb-meta{color:var(--teal-dark);}
+.preset-card .fine{margin-top:2px;font-size:10.5px;line-height:1.5;}
+
+/* ============================== 결과 KPI ============================== */
+.result-card{padding:13px 13px 14px;}
+.live-tag{font-size:11px;font-weight:700;color:var(--teal-dark);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#12b981;box-shadow:0 0 0 3px rgba(18,185,129,.2);}
+.kpi-list{margin-top:8px;}
+.kpi{
+  border:1px solid var(--line);border-radius:14px;padding:8px 11px 7px;
+  background:linear-gradient(180deg,#f8fbfe 0%,#ffffff 80%);
+  min-width:0;
+}
+.kpi + .kpi{margin-top:6px;}
+.kpi-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.kpi-num{
+  width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;
+  font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.kpi-label{font-size:13px;font-weight:800;color:var(--ink-2);}
+.kpi-badge{
+  margin-left:auto;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:var(--teal-soft);color:var(--teal-dark);white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.kpi-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px;margin-top:6px;}
+.vs-side{display:flex;flex-direction:column;min-width:0;}
+.vs-side:last-child{text-align:right;align-items:flex-end;}
+.vs-tag{font-size:10.5px;font-weight:800;color:var(--muted);line-height:1.25;}
+.vs-val{
+  font-size:clamp(18px,5.4vw,21px);font-weight:800;letter-spacing:-.02em;line-height:1.25;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.vs-side.is-jeonse .vs-val{color:var(--brand);}
+.vs-side.is-wolse .vs-val{color:var(--teal-dark);}
+.vs-sep{font-size:11px;font-weight:800;color:var(--muted);padding-bottom:4px;}
+.kpi-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:5px;}
+.ks-item{min-width:0;}
+.ks-label{display:block;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.3;}
+.ks-val{
+  display:block;font-size:clamp(18px,5.4vw,21px);font-weight:800;letter-spacing:-.02em;line-height:1.25;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.kpi-value{
+  font-size:clamp(22px,6.4vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.25;
+  margin-top:4px;color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45;}
+
+/* ============================== 내역 ============================== */
+.bd-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}
+.bd-card{border:1px solid var(--line);border-radius:12px;padding:2px 11px 4px;background:#fbfdff;min-width:0;}
+.bd-head{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink-2);padding:8px 0 6px;border-bottom:1px solid var(--line);}
+.bd-dot{width:8px;height:8px;border-radius:50%;background:var(--brand);flex:0 0 auto;}
+.bd-dot.wolse{background:var(--teal);}
+.bd-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;
+  padding:6px 0;border-bottom:1px dashed var(--line);font-size:12.5px;
+}
+.bd-row:last-child{border-bottom:0;}
+.bd-row span{color:var(--ink-2);font-weight:600;min-width:0;}
+.bd-row span small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums;}
+.bd-row b{font-variant-numeric:tabular-nums;font-weight:800;text-align:right;white-space:nowrap;}
+.bd-row.bd-total{border-top:1.5px solid var(--ink);border-bottom:0;margin-top:2px;padding:8px 0 7px;font-size:13.5px;}
+.bd-row.bd-total span{color:var(--ink);font-weight:800;}
+.bd-row.bd-total b{color:var(--brand);font-size:14.5px;}
+.bd-row.is-off span,.bd-row.is-off b{color:#94a3b8;}
+.bd-row.bd-minus b{color:var(--teal-dark);}
+.bd-row.bd-minus.is-off b{color:#94a3b8;}
+.breakdown{border:1px solid var(--line);border-radius:12px;padding:2px 11px;background:#fbfdff;}
+.breakdown .bd-row:last-child{border-bottom:0;}
+.breakdown .bd-row b{white-space:normal;text-align:right;}
+
+/* ============================== 면책 고지 ============================== */
+.notice{
+  margin-top:12px;border-radius:12px;padding:11px 12px;
+  background:#fff8e6;border:1px solid #f1d48b;color:#5c4405;font-size:12.5px;line-height:1.55;
+}
+.notice b{display:inline-block;font-size:11px;font-weight:800;color:#8a5a00;background:#ffe9b0;border-radius:6px;padding:1px 6px;margin-right:4px;}
+.notice .notice-sub{display:block;margin-top:5px;font-size:11.5px;color:#7a5c12;line-height:1.55;}
+
+/* ============================== 입력 폼 ============================== */
+.group{padding-top:14px;}
+.group .sec-desc{margin-bottom:4px;}
+.field{
+  display:grid;grid-template-columns:minmax(0,1fr) 134px;column-gap:10px;align-items:center;
+  padding:9px 0;border-bottom:1px dashed var(--line);
+}
+.field:last-child{border-bottom:0;}
+.field > label,.field .field-label{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;}
+.field > label small{font-weight:600;color:var(--muted);font-size:11px;}
+.field .field-hint{grid-column:1 / -1;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:3px;}
+.field-block{grid-template-columns:minmax(0,1fr);}
+.field-block > label{margin-bottom:6px;}
+.input-wrap{position:relative;display:flex;align-items:center;min-width:0;}
+.input-wrap input{
+  width:100%;min-width:0;height:44px;
+  padding:0 34px 0 9px;
+  border:1px solid var(--line-strong);border-radius:10px;
+  font-size:16px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;
+  background:#fff;color:var(--ink);
+  -moz-appearance:textfield;appearance:textfield;
+}
+.input-wrap input[type="number"]::-webkit-outer-spin-button,
+.input-wrap input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.input-wrap input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(14,124,107,.16);}
+.input-wrap .unit{position:absolute;right:9px;font-size:11px;font-weight:700;color:var(--muted);pointer-events:none;}
+.input-wrap.is-locked input{background:#f1f5f9;color:#3b4d61;border-style:dashed;border-color:#b9c6d6;}
+.input-wrap.is-locked .unit{color:#6b7d90;}
+
+/* 스위치 */
+.switch-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 0;border-bottom:1px dashed var(--line);
+}
+.switch-text{display:flex;flex-direction:column;min-width:0;}
+.switch-label{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.35;}
+.switch-desc{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:1px;}
+.switch{
+  position:relative;width:52px;height:44px;flex:0 0 52px;border:0;background:transparent;padding:0;
+  border-radius:12px;
+}
+.switch::before{
+  content:"";position:absolute;left:2px;right:2px;top:8px;height:28px;border-radius:999px;
+  background:#c3cfdc;transition:background .15s;
+}
+.switch::after{
+  content:"";position:absolute;top:11px;left:5px;width:22px;height:22px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(15,37,64,.35);transition:transform .15s;
+}
+.switch[aria-checked="true"]::before{background:#0e9f6e;}
+.switch[aria-checked="true"]::after{transform:translateX(20px);}
+
+/* 셀렉트 */
+select{
+  width:100%;min-width:0;height:44px;padding:0 34px 0 10px;
+  border:1px solid var(--line-strong);border-radius:10px;background:#fff;
+  font-size:15px;font-weight:700;color:var(--ink);
+  appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#5a6b7d 50%),linear-gradient(135deg,#5a6b7d 50%,transparent 50%);
+  background-position:calc(100% - 18px) 19px,calc(100% - 12px) 19px;
+  background-size:6px 6px,6px 6px;background-repeat:no-repeat;
+  text-overflow:ellipsis;
+}
+select:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(14,124,107,.16);}
+
+/* ============================== 카톡 공유 ============================== */
+.share-preview{
+  margin:9px 0 0;padding:11px 12px;border-radius:12px;
+  background:#f6f8fb;border:1px solid var(--line);
+  font-size:12.5px;line-height:1.65;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.btn-primary{
+  appearance:none;display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;min-height:52px;margin-top:10px;
+  border:0;border-radius:12px;background:linear-gradient(180deg,#12866f 0%,#0c6b59 100%);
+  color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 3px 10px rgba(12,107,89,.28);
+}
+.btn-primary:active{transform:translateY(1px);}
+.btn-secondary{
+  appearance:none;display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;min-height:46px;margin-top:8px;
+  border:1.5px solid var(--teal);border-radius:12px;background:#fff;
+  color:var(--teal-dark);font-size:14px;font-weight:800;
+}
+.share-card .fine{margin-top:8px;}
+
+/* ============================== 제휴 슬롯 ============================== */
+.aff-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px;}
+.aff-link{
+  display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 12px;
+  border:1.5px dashed #b9c6d6;border-radius:12px;background:#f8fafc;text-decoration:none;color:var(--ink);
+}
+.aff-emoji{font-size:22px;flex:0 0 auto;}
+.aff-link b{display:block;font-size:13.5px;font-weight:800;line-height:1.3;}
+.aff-link small{display:block;font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:1px;}
+.aff-card[hidden]{display:none !important;}
+
+/* ============================== 해설 ============================== */
+.prose p{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin-top:7px;}
+.prose p b{color:var(--ink);}
+.formula-box{
+  margin-top:8px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;
+  padding:10px 11px;font-size:12px;line-height:1.75;color:var(--ink-2);
+}
+.formula-box b{color:var(--ink);}
+.formula-box code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  color:var(--brand);background:#eef3f8;border-radius:5px;padding:1px 4px;overflow-wrap:anywhere;
+}
+.table-wrap{overflow-x:auto;margin-top:8px;}
+table.data-table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:300px;}
+.data-table th,.data-table td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.data-table th:first-child,.data-table td:first-child{text-align:left;}
+.data-table th{font-size:11px;color:var(--muted);font-weight:700;}
+.data-table td{font-weight:700;color:var(--ink-2);}
+.data-table tbody tr:last-child td{border-bottom:0;}
+
+/* ============================== FAQ / 도구 링크 ============================== */
+.faq-card{margin-top:12px;}
+.faq-list{margin-top:10px;}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:8px;overflow:hidden;}
+.faq-item summary{cursor:pointer;padding:11px 13px;font-weight:800;font-size:13.5px;line-height:1.45;color:var(--ink);}
+.faq-item p{padding:0 13px 13px;margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2);}
+.tools-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:9px;}
+.tool-link{
+  display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:10px 12px;
+  border:1.5px solid var(--line-strong);border-radius:12px;background:#fbfdff;text-decoration:none;color:var(--ink);
+}
+.tool-link b{font-size:13px;font-weight:800;line-height:1.35;}
+.tool-link small{font-size:11.5px;color:var(--muted);line-height:1.4;}
+
+/* ============================== 푸터 ============================== */
+.footer{padding:8px 4px 0;}
+.footer .fine{margin-top:6px;}
+.footer .fine.strong{font-size:12.5px;font-weight:800;color:#7a3b00;background:#fff3d6;border:1px solid #f1d48b;border-radius:10px;padding:9px 11px;line-height:1.55;}
+
+/* ============================== 하단 고정 요약바 ============================== */
+.sticky-bar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:40;
+  width:100%;max-width:480px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(11,37,64,.97);
+  border-top:1px solid rgba(255,255,255,.14);
+  border-radius:14px 14px 0 0;
+  color:#fff;text-decoration:none;
+  box-shadow:0 -4px 16px rgba(11,37,64,.22);
+}
+.sb-item{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0 2px;overflow:hidden;}
+.sb-label{font-size:10px;font-weight:700;color:#a9c1d6;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.sb-val{font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+
+/* ============================== 토스트 / 모달 ============================== */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(var(--sticky-h) + 22px + env(safe-area-inset-bottom));z-index:60;
+  max-width:calc(100% - 28px);
+  background:#0f2540;color:#fff;padding:10px 16px;border-radius:999px;
+  font-size:13px;font-weight:700;line-height:1.4;text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+.modal-backdrop{
+  position:fixed;inset:0;z-index:70;background:rgba(8,20,35,.58);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal{
+  background:#fff;border-radius:16px;width:100%;max-width:420px;padding:16px;
+  box-shadow:0 14px 44px rgba(0,0,0,.35);max-height:90vh;overflow:auto;
+}
+.modal h2{font-size:16px;font-weight:800;margin-bottom:6px;}
+.modal textarea{
+  width:100%;min-height:150px;margin-top:8px;padding:10px;border-radius:10px;
+  border:1px solid var(--line-strong);background:#f8fafc;font-size:13.5px;line-height:1.55;
+  resize:vertical;color:var(--ink);
+}
+.modal-actions{display:flex;gap:8px;margin-top:10px;}
+.modal-actions button{
+  appearance:none;flex:1;min-height:48px;border-radius:10px;font-size:14px;font-weight:800;
+  border:1px solid var(--line-strong);background:#f1f5f9;color:var(--ink);
+}
+.modal-actions .btn-primary{margin-top:0;width:auto;min-height:48px;font-size:14px;border:0;background:linear-gradient(180deg,#12866f 0%,#0c6b59 100%);color:#fff;}
+
+/* ============================== 미디어 / 모션 ============================== */
+@media (min-width:481px){
+  .hero{padding-top:18px;}
+  .wrap{padding-left:16px;padding-right:16px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{transition:none !important;animation:none !important;}
+}
+</style>
+
+<link rel="canonical" href="https://seoposi.github.io/bucheon-jeonse-vs-wolse.html">
+<meta property="og:url" content="https://seoposi.github.io/bucheon-jeonse-vs-wolse.html">
+<meta property="og:site_name" content="한입 테스트">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부천 전세 vs 월세·전세대출 손익분기 30초 계산기">
+<meta name="twitter:description" content="전세 3.2억·대출 80% 4.0% vs 월세 95만… 월 실질 주거비·연간 차이·손익분기 전월세전환율·2년 누적 차이를 30초 만에.">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
+<meta name="twitter:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구 3종">
+<link rel="llms-txt" href="llms.txt" type="text/plain" title="LLM 크롤러용 안내 (llms.txt)">
+<!-- GA4(Google Analytics 4) — 측정 ID는 아래 GA4_MEASUREMENT_ID 한 줄만 교체하면 됩니다. 교체 방법: DEPLOY_README.md -->
+<script>
+window.GA4_MEASUREMENT_ID = "G-0XLJ4YXY4J";
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+(function () {
+  var id = window.GA4_MEASUREMENT_ID;
+  if (!id || /^G-X+$/.test(id)) return; /* placeholder guard (G-XXXX... = off) */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", id, { anonymize_ip: true });
+})();
+</script>
+</head>
+<body data-page-id="bucheon-jeonse-vs-wolse">
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <a class="home-link" href="https://seoposi.github.io/" aria-label="한입 테스트 홈으로 이동">← 한입 테스트 홈</a>
+      <a class="home-link" href="bucheon-reconstruction-calc.html" aria-label="부천 재건축 입주권·분담금 손익 계산기로 이동">재건축 계산기 →</a>
+    </div>
+    <h1>전세 vs 월세 손익분기 30초 계산기</h1>
+    <p class="hero-sub">부천 생활권 · 2026년 12월 기준 참고용 예시(추정치)</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <noscript>
+    <div class="card"><p class="sec-desc">이 계산기는 JavaScript가 켜져 있어야 동작합니다. 브라우저 설정에서 JavaScript를 허용해 주세요.</p></div>
+  </noscript>
+
+  <!-- ============================== 프리셋 ============================== -->
+  <section class="card preset-card" aria-labelledby="presetTitle">
+    <div class="card-head">
+      <h2 class="sec-title" id="presetTitle"><span class="sec-ico" aria-hidden="true">⚡</span> 부천 생활권 프리셋</h2>
+      <button type="button" class="mini-reset" id="resetBtn">↺ 기본값으로</button>
+    </div>
+    <div class="preset-strip" role="group" aria-label="부천 생활권 프리셋">
+      <button type="button" class="preset-btn is-active" data-preset="sangdong84" aria-pressed="true">
+        <span class="pb-name">상동 84㎡</span>
+        <span class="pb-meta">전세 3.2억 · 월 95만</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="jungdong59" aria-pressed="false">
+        <span class="pb-name">중동 59㎡</span>
+        <span class="pb-meta">전세 2.2억 · 월 68만</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="sosa59" aria-pressed="false">
+        <span class="pb-name">소사역세권 신축</span>
+        <span class="pb-meta">전세 2.6억 · 월 80만</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="bucheonStn" aria-pressed="false">
+        <span class="pb-name">부천역 오피스텔</span>
+        <span class="pb-meta">전세 1.5억 · 월 62만</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="jungdong84" aria-pressed="false">
+        <span class="pb-name">중동 84㎡</span>
+        <span class="pb-meta">전세 3.8억 · 월 105만</span>
+      </button>
+    </div>
+    <p class="fine">※ 2026년 12월 기준 <b>예시 가정치(추정치)</b> · 금리·옵션은 아래에서 수정</p>
+  </section>
+
+  <!-- ============================== 결과 ============================== -->
+  <section class="card result-card" id="result" aria-labelledby="resultTitle">
+    <div class="card-head">
+      <h2 class="sec-title" id="resultTitle"><span class="sec-ico" aria-hidden="true">📊</span> 핵심 숫자 3개</h2>
+      <span class="live-tag"><span class="live-dot" aria-hidden="true"></span>실시간 반영</span>
+    </div>
+
+    <div class="kpi-list">
+      <article class="kpi" aria-label="월 실질 주거비 비교">
+        <div class="kpi-top">
+          <span class="kpi-num" aria-hidden="true">1</span>
+          <span class="kpi-label">월 실질 주거비 비교</span>
+          <span class="kpi-badge" id="kpiMonthlyBadge">전세가 월 1.6만원 유리</span>
+        </div>
+        <div class="kpi-versus">
+          <div class="vs-side is-jeonse">
+            <span class="vs-tag">전세 월 환산</span>
+            <b class="vs-val" id="kpiJeonse">108.0만원</b>
+          </div>
+          <span class="vs-sep" aria-hidden="true">vs</span>
+          <div class="vs-side is-wolse">
+            <span class="vs-tag">월세 월 환산</span>
+            <b class="vs-val" id="kpiWolse">109.6만원</b>
+          </div>
+        </div>
+        <div class="kpi-sub" id="kpiMonthlySub">보증금 원금 제외 · 월 환산 기준 (내역은 아래)</div>
+      </article>
+
+      <article class="kpi" aria-label="연간 순비용 차이와 손익분기 전월세전환율">
+        <div class="kpi-top">
+          <span class="kpi-num" aria-hidden="true">2</span>
+          <span class="kpi-label">연간 순비용 차이 · 손익분기 전환율</span>
+        </div>
+        <div class="kpi-split">
+          <div class="ks-item">
+            <span class="ks-label">월세 − 전세 (연간)</span>
+            <b class="ks-val" id="kpiAnnual">+19.0만원</b>
+          </div>
+          <div class="ks-item">
+            <span class="ks-label">손익분기 전월세전환율</span>
+            <b class="ks-val" id="kpiBep">4.15%</b>
+          </div>
+        </div>
+        <div class="kpi-sub" id="kpiBepSub">현재 4.22% &gt; 손익분기 4.15% → 전세 유리</div>
+      </article>
+
+      <article class="kpi" aria-label="누적 비용 차이">
+        <div class="kpi-top">
+          <span class="kpi-num" aria-hidden="true">3</span>
+          <span class="kpi-label" id="kpiCumLabel">2년 누적 비용 차이</span>
+          <span class="kpi-badge" id="kpiCumBadge">전세 선택 시 38.0만원 절약</span>
+        </div>
+        <div class="kpi-value" id="kpiCum">38.0만원</div>
+        <div class="kpi-sub" id="kpiCumSub">전세 2,592만원 vs 월세 2,630만원 (2년 누적)</div>
+      </article>
+    </div>
+
+    <h3 class="sub-title">월 환산 내역</h3>
+    <div class="bd-stack">
+      <div class="bd-card">
+        <div class="bd-head"><span class="bd-dot" aria-hidden="true"></span>전세 월 환산비용</div>
+        <div class="bd-row"><span>전세대출 이자<small id="bdLoanExpr">2억 5,600만원 × 4% ÷ 12</small></span><b id="bdInterest">85.3만원</b></div>
+        <div class="bd-row"><span>자기자본 기회비용<small id="bdEquityExpr">6,400만원 × 3.5% ÷ 12</small></span><b id="bdEquityOpp">18.7만원</b></div>
+        <div class="bd-row" id="bdInsRow"><span>전세보증보험료<small id="bdInsExpr">3억 2,000만원 × 0.15% ÷ 12</small></span><b id="bdIns">4.0만원</b></div>
+        <div class="bd-row bd-minus is-off" id="bdJeonseDedRow"><span>전세대출 이자 소득공제<small id="bdJeonseDedExpr">옵션 꺼짐</small></span><b id="bdJeonseDed">0.0만원</b></div>
+        <div class="bd-row bd-total"><span>전세 월 환산비용</span><b id="bdJeonseTotal">108.0만원</b></div>
+      </div>
+      <div class="bd-card">
+        <div class="bd-head"><span class="bd-dot wolse" aria-hidden="true"></span>월세 월 환산비용</div>
+        <div class="bd-row"><span>월세<small>입력한 월세 그대로</small></span><b id="bdRent">95.0만원</b></div>
+        <div class="bd-row"><span>월세 보증금 기회비용<small id="bdDepOppExpr">5,000만원 × 3.5% ÷ 12</small></span><b id="bdDepOpp">14.6만원</b></div>
+        <div class="bd-row"><span>관리비 차이 (월세 − 전세)<small>입력값 그대로</small></span><b id="bdMgmt">0.0만원</b></div>
+        <div class="bd-row bd-minus is-off" id="bdCreditRow"><span>월세 세액공제<small id="bdCreditExpr">옵션 꺼짐</small></span><b id="bdCredit">0.0만원</b></div>
+        <div class="bd-row bd-total"><span>월세 월 환산비용</span><b id="bdWolseTotal">109.6만원</b></div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">추가 지표</h3>
+    <div class="breakdown">
+      <div class="bd-row"><span>현재 전월세전환율</span><b id="exOffered">4.22%</b></div>
+      <div class="bd-row"><span>손익분기 전월세전환율</span><b id="exBepRate">4.15%</b></div>
+      <div class="bd-row"><span>손익분기 월세 (월세 비용 = 전세 비용)</span><b id="exBepRent">93.4만원</b></div>
+      <div class="bd-row"><span>전세대출 필요액</span><b id="exLoan">2억 5,600만원</b></div>
+      <div class="bd-row"><span>전세 자기자본 (보증금 − 대출)</span><b id="exEquity">6,400만원</b></div>
+      <div class="bd-row"><span>초기 현금 차이 (전세 자기자본 − 월세 보증금)</span><b id="exCashGap">+1,400만원</b></div>
+      <div class="bd-row"><span id="exCumLabel">2년 누적 비용 (전세 vs 월세)</span><b id="exCum">2,592만원 vs 2,630만원</b></div>
+    </div>
+
+    <div class="notice" id="disclaimerMain" role="note">
+      <b>참고용 예시</b><span class="notice-text">※ 2026년 12월 기준 참고용 예시(추정치)입니다. 실제 전세·월세 시세와 대출금리·보험료·세액은 국토교통부 실거래가 공개시스템(rt.molit.go.kr), 금융기관(은행·보증보험사), 중개사무소·세무 상담으로 확인하세요.</span>
+      <span class="notice-sub">보증금은 계약 종료 시 돌려받는 원금이라 비용에서 제외하고, 보증금이 묶여 있는 동안의 기회비용만 반영했습니다. 전세보증보험료·세액공제·소득공제는 간이 추정입니다.</span>
+    </div>
+  </section>
+
+  <!-- ============================== 입력 폼 ============================== -->
+  <form class="calc-form" id="calcForm" novalidate autocomplete="off">
+
+    <section class="card group" aria-labelledby="sec1Title">
+      <h2 class="sec-title" id="sec1Title"><span class="sec-no">1</span> 전세 조건</h2>
+      <p class="sec-desc">전세로 살 경우의 보증금과 전세대출 조건을 입력하세요.</p>
+      <div class="field">
+        <label for="jeonse">전세 보증금</label>
+        <div class="input-wrap">
+          <input id="jeonse" type="number" inputmode="numeric" step="100" min="0" max="500000" value="32000" aria-describedby="jeonseHint">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint" id="jeonseHint">= 3억 2,000만원</p>
+      </div>
+      <div class="field">
+        <label for="loanPct">전세대출 비율</label>
+        <div class="input-wrap">
+          <input id="loanPct" type="number" inputmode="decimal" step="1" min="0" max="100" value="80" aria-describedby="loanHint">
+          <span class="unit">%</span>
+        </div>
+        <p class="field-hint" id="loanHint">대출 2억 5,600만원 · 자기자본 6,400만원</p>
+      </div>
+      <div class="field">
+        <label for="loanRate">전세대출 금리 <small>(연)</small></label>
+        <div class="input-wrap">
+          <input id="loanRate" type="number" inputmode="decimal" step="0.1" min="0" max="30" value="4.0">
+          <span class="unit">%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card group" aria-labelledby="sec2Title">
+      <h2 class="sec-title" id="sec2Title"><span class="sec-no">2</span> 월세 조건</h2>
+      <p class="sec-desc">비교할 반전세·월세 매물의 보증금과 월세를 입력하세요.</p>
+      <div class="field">
+        <label for="wolseDeposit">월세 보증금</label>
+        <div class="input-wrap">
+          <input id="wolseDeposit" type="number" inputmode="numeric" step="100" min="0" max="500000" value="5000" aria-describedby="wolseDepositHint">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint" id="wolseDepositHint">= 5,000만원</p>
+      </div>
+      <div class="field">
+        <label for="wolseRent">월세</label>
+        <div class="input-wrap">
+          <input id="wolseRent" type="number" inputmode="decimal" step="1" min="0" max="5000" value="95" aria-describedby="wolseRentHint">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint" id="wolseRentHint">연 1,140만원 · 현재 전월세전환율 4.22%</p>
+      </div>
+    </section>
+
+    <section class="card group" aria-labelledby="sec3Title">
+      <h2 class="sec-title" id="sec3Title"><span class="sec-no">3</span> 공통 가정 · 옵션</h2>
+      <p class="sec-desc">모든 항목을 직접 수정할 수 있어요. 옵션은 켜고 끄면 즉시 반영됩니다.</p>
+      <div class="field">
+        <label for="investRate">보유현금 기회비용 / 투자수익률 <small>(연)</small></label>
+        <div class="input-wrap">
+          <input id="investRate" type="number" inputmode="decimal" step="0.1" min="0" max="30" value="3.5" aria-describedby="investHint">
+          <span class="unit">%</span>
+        </div>
+        <p class="field-hint" id="investHint">전세 자기자본과 월세 보증금이 묶여 있는 동안의 기회비용에 적용</p>
+      </div>
+      <div class="field">
+        <label for="years">비교 기간</label>
+        <div class="input-wrap">
+          <input id="years" type="number" inputmode="numeric" step="1" min="1" max="5" value="2" aria-describedby="yearsHint">
+          <span class="unit">년</span>
+        </div>
+        <p class="field-hint" id="yearsHint">1~5년 · 누적 비용 차이에 반영</p>
+      </div>
+
+      <div class="switch-row">
+        <div class="switch-text">
+          <span class="switch-label" id="insLabel">전세보증보험료 포함</span>
+          <span class="switch-desc">전세보증금 × 연 요율 ÷ 12를 전세 비용에 더합니다 (HUG 등 반환보증 간이)</span>
+        </div>
+        <button type="button" class="switch" id="toggleInsurance" role="switch" aria-checked="true" aria-labelledby="insLabel" aria-label="전세보증보험료 포함"></button>
+      </div>
+      <div class="field">
+        <label for="insRate">전세보증보험 요율 <small>(연)</small></label>
+        <div class="input-wrap" id="insRateWrap">
+          <input id="insRate" type="number" inputmode="decimal" step="0.01" min="0" max="5" value="0.15">
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="mgmtDiff">관리비 차이 <small>(월세 − 전세, 월)</small></label>
+        <div class="input-wrap">
+          <input id="mgmtDiff" type="number" inputmode="decimal" step="1" value="0" aria-describedby="mgmtHint">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint" id="mgmtHint">같은 단지·평형이면 0으로 두세요. 월세 매물 관리비가 더 비싸면 그 차이만 입력</p>
+      </div>
+
+      <div class="field field-block">
+        <label for="wolseCredit">월세 세액공제</label>
+        <select id="wolseCredit" aria-describedby="creditHint">
+          <option value="0" selected>적용 안 함</option>
+          <option value="0.15">15% — 총급여 8,000만원 이하</option>
+          <option value="0.17">17% — 총급여 5,500만원 이하</option>
+        </select>
+        <p class="field-hint" id="creditHint">연 월세 1,000만원 한도 × 공제율 ÷ 12를 월세 비용에서 뺍니다 (무주택 세대주 등 요건 확인)</p>
+      </div>
+
+      <div class="switch-row">
+        <div class="switch-text">
+          <span class="switch-label" id="dedLabel">전세대출 이자 소득공제 반영 (간이)</span>
+          <span class="switch-desc">연 이자 400만원 한도 × 15% 절감 가정 · 실제는 소득공제 방식이라 급여·한계세율에 따라 다름</span>
+        </div>
+        <button type="button" class="switch" id="toggleJeonseDed" role="switch" aria-checked="false" aria-labelledby="dedLabel" aria-label="전세대출 이자 소득공제 반영"></button>
+      </div>
+    </section>
+  </form>
+
+  <!-- ============================== 카톡 공유 ============================== -->
+  <section class="card share-card" aria-labelledby="shareTitle">
+    <div class="card-head">
+      <h2 class="sec-title" id="shareTitle"><span class="sec-ico" aria-hidden="true">💬</span> 카톡 단톡방에 공유</h2>
+      <span class="sec-tag">핵심 3줄 + 질문 1개</span>
+    </div>
+    <p class="sec-desc">아래 문구가 결과에 맞춰 실시간으로 바뀝니다. 버튼 한 번으로 복사해 단톡방에 붙여넣으세요.</p>
+    <div class="share-preview" id="sharePreview" aria-label="공유 문구 미리보기"></div>
+    <button type="button" class="btn-primary" id="copyShareBtn">📋 카톡 단톡방용 문구 복사</button>
+    <button type="button" class="btn-secondary" id="nativeShareBtn" hidden>📤 공유 시트로 보내기</button>
+    <p class="fine">복사가 막히는 브라우저에서는 공유 시트(navigator.share) 또는 직접 복사 창을 띄웁니다.</p>
+  </section>
+
+  <!-- ============================== 제휴 슬롯(URL을 채운 항목만 표시) ============================== -->
+  <section class="card aff-card" id="affiliateSection" hidden aria-labelledby="affTitle">
+    <h2 class="sec-title" id="affTitle"><span class="sec-ico" aria-hidden="true">🔗</span> 제휴·추천</h2>
+    <div class="aff-grid" id="affGrid"></div>
+  </section>
+
+  <!-- ============================== 해설 ============================== -->
+  <section class="card prose" aria-labelledby="guideTitle">
+    <div class="card-head">
+      <h2 class="sec-title" id="guideTitle"><span class="sec-ico" aria-hidden="true">📘</span> 전세 vs 월세, 무엇을 비교하나요?</h2>
+      <span class="sec-tag">2026년 12월 기준</span>
+    </div>
+    <p>전세는 보증금이 묶이는 대신 월세가 없고, 월세는 보증금 부담이 적은 대신 매달 월세가 나갑니다. 두 조건을 공정하게 비교하려면 <b>전세의 월 환산비용</b>(전세대출 이자 + 자기자본 기회비용 + 전세보증보험료 − 세제혜택)과 <b>월세의 월 환산비용</b>(월세 + 월세 보증금 기회비용 + 관리비 차이 − 월세 세액공제)을 같은 기준으로 나란히 놓아야 합니다.</p>
+    <p>이 계산기는 부천 생활권 대표 조건(상동 84㎡, 중동 59㎡, 소사역세권 신축, 부천역 오피스텔, 중동 84㎡)을 프리셋으로 제공하고, 기본값 <b>전세 3억 2,000만원·전세대출 80%·금리 4.0%·기회비용 3.5% vs 월세 보증금 5,000만원·월세 95만원</b>으로 세 가지 숫자를 바로 보여줍니다.</p>
+    <div class="formula-box">
+      <b>① 월 실질 주거비</b><br>
+      전세 월 환산비용 = 전세대출 이자 + 자기자본 기회비용 + 전세보증보험료 − 세제혜택<br>
+      월세 월 환산비용 = 월세 + 월세 보증금 기회비용 + 관리비 차이 − 월세 세액공제<br><br>
+      <b>② 현재 전월세전환율</b> = <code>월세 × 12 ÷ (전세보증금 − 월세보증금) × 100</code><br>
+      <b>손익분기 전월세전환율</b> = <code>손익분기 월세 × 12 ÷ (전세보증금 − 월세보증금) × 100</code><br><br>
+      <b>③ 누적 비용 차이</b> = <code>(월세 월 환산비용 − 전세 월 환산비용) × 12 × 비교 기간(년)</code>
+    </div>
+    <p>현재 전월세전환율이 손익분기 전환율보다 <b>높으면 월세가 더 비싸 전세가 유리</b>하고, <b>낮으면 월세가 유리</b>합니다. 손익분기 월세보다 실제 월세가 비싸면 전세, 싸면 월세를 택하는 것이 계산상 유리합니다.</p>
+
+    <h3 class="sub-title">부천 생활권 프리셋 가정 (예시·추정치)</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>프리셋</th><th>전세 보증금</th><th>월세 보증금</th><th>월세</th><th>현재 전환율</th></tr></thead>
+        <tbody>
+        <tr><td>상동 84㎡</td><td>3.2억</td><td>5,000만</td><td>95만</td><td>4.22%</td></tr>
+        <tr><td>중동 59㎡</td><td>2.2억</td><td>3,000만</td><td>68만</td><td>4.29%</td></tr>
+        <tr><td>소사역세권 신축</td><td>2.6억</td><td>3,000만</td><td>80만</td><td>4.17%</td></tr>
+        <tr><td>부천역 오피스텔</td><td>1.5억</td><td>1,000만</td><td>62만</td><td>5.31%</td></tr>
+        <tr><td>중동 84㎡</td><td>3.8억</td><td>6,000만</td><td>105만</td><td>3.94%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">※ 위 수치는 2026년 12월 기준 부천 생활권 시세를 참고한 예시(추정치)입니다. 실거래가는 국토교통부 실거래가 공개시스템(rt.molit.go.kr)에서 확인하세요.</p>
+
+    <h3 class="sub-title">포함 · 제외 항목</h3>
+    <p class="fine"><b>포함:</b> 전세대출 이자, 전세 자기자본·월세 보증금 기회비용, 전세보증보험료(옵션), 관리비 차이(옵션), 월세 세액공제(옵션), 전세대출 이자 소득공제(옵션).<br><b>제외:</b> 보증금 원금(계약 종료 시 반환), 이사비·중개보수, 집값 상승·하락에 따른 자산 손익, 대출 원금 상환, 기타 세금. 대출금리·보증보험 가입 가능 여부·세액공제 요건은 금융기관과 세무 상담으로 확인하세요.</p>
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section class="card faq-card" aria-labelledby="faqTitle">
+    <div class="card-head">
+      <h2 class="sec-title" id="faqTitle"><span class="sec-ico" aria-hidden="true">❓</span> 자주 묻는 질문</h2>
+      <span class="sec-tag">FAQ 8</span>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>전월세전환율이란 무엇인가요?</summary>
+        <p>전월세전환율은 전세보증금과 월세 보증금의 차액(전환대상 보증금)을 월세로 바꿀 때 적용하는 연 이율입니다. 전월세전환율(%) = 월세 × 12 ÷ (전세보증금 − 월세보증금) × 100 으로 계산합니다. 예를 들어 전세 3억 2,000만 원, 월세 보증금 5,000만 원, 월세 95만 원이면 95만 × 12 ÷ 2억 7,000만 × 100 = 약 4.22%입니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>손익분기 전월세전환율은 어떻게 계산되나요?</summary>
+        <p>전세의 월 환산비용(전세대출 이자 + 자기자본 기회비용 + 전세보증보험료 − 세제혜택)과 월세의 월 환산비용(월세 + 월세 보증금 기회비용 + 관리비 차이 − 월세 세액공제)이 같아지는 전환율입니다. 이 계산기는 두 비용이 같아지는 손익분기 월세를 먼저 구한 뒤 전환대상 보증금으로 나누어 전환율을 계산합니다. 실제 전월세전환율이 손익분기 전환율보다 높으면 월세가, 낮으면 전세가 유리합니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>전세대출 이자와 보유현금 기회비용은 왜 비용에 넣나요?</summary>
+        <p>전세는 목돈이 묶이고 대출이자가 발생하기 때문입니다. 이 계산기는 전세보증금 중 대출 비율만큼은 전세대출 금리로 이자를, 나머지 자기자본은 투자수익률만큼의 기회비용을 월 단위로 환산해 전세의 월 비용에 포함합니다. 월세 보증금도 묶이는 돈이므로 같은 기회비용률을 적용합니다. 실제 대출금리와 예금·투자수익률에 따라 결과가 달라집니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>전세보증보험료·관리비·세액공제는 어떻게 반영되나요?</summary>
+        <p>전세보증보험 옵션을 켜면 전세보증금 × 연 요율(기본 0.15%) ÷ 12를 전세 비용에 더합니다. 관리비는 월세 쪽 차액(월세 − 전세)만 입력해 반영합니다. 월세 세액공제는 연 월세(한도 1,000만 원) × 공제율(15% 또는 17%) ÷ 12를 월세 비용에서 뺍니다. 전세대출 이자 소득공제는 연 이자 400만 원 한도 × 15% 절감 가정으로 반영할 수 있습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>프리셋 숫자는 실제 시세인가요?</summary>
+        <p>아니요. 상동 84㎡·중동 59㎡·소사역세권 신축·부천역 오피스텔·중동 84㎡ 프리셋의 보증금과 월세는 2026년 12월 기준 부천 생활권 시세를 참고한 예시(추정치)이며 실제 매물 가격이 아닙니다. 계약 전 국토교통부 실거래가 공개시스템(rt.molit.go.kr)과 금융기관·중개사무소에서 실제 시세와 대출 조건을 확인해 주세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary>입력한 데이터가 서버로 전송되나요?</summary>
+        <p>아니요. 입력값과 계산 결과는 모두 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다. 외부 CDN이나 라이브러리를 사용하지 않고, 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>월세 세액공제는 누구나 받을 수 있나요?</summary>
+        <p>아니요. 월세 세액공제는 총급여 8,000만 원 이하(공제율 15%) 또는 5,500만 원 이하(공제율 17%) 근로자 등 일정 요건을 충족해야 합니다. 공제 한도와 요건은 세법 개정에 따라 달라질 수 있으므로 국세청 홈택스나 세무 상담으로 확인해 주세요.</p>
+      </details>
+      <details class="faq-item">
+        <summary>계산 결과를 계약에 그대로 써도 되나요?</summary>
+        <p>아니요. 이 계산기는 참고용 간이 추정이며 대출 심사·보증보험 가입 가능성·실제 세액·집값 변동·투자수익률을 보장하지 않습니다. 계약 전 국토교통부 실거래가 공개시스템(rt.molit.go.kr)의 실거래가와 금융기관·세무사·공인중개사의 안내를 확인해 주세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================== 함께 쓰는 도구 ============================== -->
+  <section class="card" aria-labelledby="toolsTitle">
+    <h2 class="sec-title" id="toolsTitle"><span class="sec-ico" aria-hidden="true">🧰</span> 함께 쓰면 좋은 부천 계산기</h2>
+    <div class="tools-nav">
+      <a class="tool-link" href="bucheon-apt-compare.html"><b>부천 아파트 A vs B 비교 카드</b><small>두 단지 실거래·학군·교통 비교 카드</small></a>
+      <a class="tool-link" href="bucheon-reconstruction-calc.html"><b>부천 재건축 입주권·분담금 손익 계산기</b><small>중동·상동·은하마을 1기신도시 간이 시뮬레이터</small></a>
+      <a class="tool-link" href="https://seoposi.github.io/"><b>한입 테스트 홈</b><small>스낵 테스트 5종 + 계산기·도구 모음</small></a>
+    </div>
+  </section>
+
+  <!-- ============================== 푸터 ============================== -->
+  <footer class="footer">
+    <p class="fine strong">※ 2026년 12월 기준 참고용 예시(추정치) — 실제 시세·대출금리·보험료·세액은 국토교통부 실거래가 공개시스템(rt.molit.go.kr)과 금융기관·세무 상담으로 확인하세요.</p>
+    <p class="fine">이 계산기는 입력값을 브라우저 안에서만 계산하며 서버로 전송·저장하지 않습니다. 계산을 위한 외부 요청은 없고, 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다.</p>
+    <p class="fine">계산 가정: 전세보증보험료 = 전세보증금 × 연 요율(기본 0.15%) ÷ 12 · 월세 세액공제 = min(연 월세, 1,000만원) × 공제율 ÷ 12 · 전세대출 이자 소득공제 = min(연 이자, 400만원) × 15% ÷ 12 · 보증금 원금과 집값 변동은 제외.</p>
+    <p class="fine">© 2026 한입 테스트 · 부천 전세 vs 월세·전세대출 손익분기 30초 계산기 · 단일 정적 HTML 파일 · <a href="llms.txt">llms.txt</a> 안내 동봉</p>
+    <p class="fine"><a href="https://seoposi.github.io/">한입 테스트 홈</a> · <a href="bucheon-apt-compare.html">부천 아파트 A vs B 비교 카드</a> · <a href="bucheon-reconstruction-calc.html">부천 재건축 입주권·분담금 손익 계산기</a></p>
+  </footer>
+
+</main>
+
+<!-- ============================== 하단 고정 요약바 ============================== -->
+<a class="sticky-bar" id="stickyBar" href="#result" aria-label="핵심 숫자 3개로 이동">
+  <span class="sb-item"><span class="sb-label">월 실질 주거비</span><span class="sb-val" id="sbCost">108.0 vs 109.6</span></span>
+  <span class="sb-item"><span class="sb-label">손익분기 전환율</span><span class="sb-val" id="sbBep">4.15%</span></span>
+  <span class="sb-item"><span class="sb-label" id="sbCumLabel">2년 누적 차이</span><span class="sb-val" id="sbCum">+38.0만</span></span>
+</a>
+
+<!-- 토스트 -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- 복사 실패 시 fallback 선택창 -->
+<div class="modal-backdrop" id="fallbackModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <h2 id="fbTitle">문구를 직접 복사해 주세요</h2>
+    <p class="fine">브라우저가 자동 복사를 막았어요. 아래 문구가 선택되어 있으니 복사(Ctrl+C · 길게 누르기 → 복사) 후 카톡에 붙여넣기 하세요.</p>
+    <textarea id="fallbackText" readonly aria-label="공유 문구" rows="8"></textarea>
+    <div class="modal-actions">
+      <button type="button" id="fallbackSelectBtn">전체 선택</button>
+      <button type="button" id="fallbackCloseBtn" class="btn-primary">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SHARE_URL = 'https://seoposi.github.io/bucheon-jeonse-vs-wolse.html';
+  var TAX_DED_RATE = 0.15;      // 전세대출 이자 소득공제: 절감률 간이 가정
+  var TAX_DED_CAP = 400;        // 연 400만원 한도 (만원)
+  var WOLSE_CREDIT_CAP = 1000;  // 월세 세액공제 연 한도 (만원)
+
+  // 프리셋: 부천 생활권 시세를 참고한 예시 가정치 (단위: 만원)
+  var PRESETS = {
+    sangdong84: { name: '상동 84㎡', jeonse: 32000, wolseDeposit: 5000, wolseRent: 95 },
+    jungdong59: { name: '중동 59㎡', jeonse: 22000, wolseDeposit: 3000, wolseRent: 68 },
+    sosa59: { name: '소사역세권 신축', jeonse: 26000, wolseDeposit: 3000, wolseRent: 80 },
+    bucheonStn: { name: '부천역 오피스텔', jeonse: 15000, wolseDeposit: 1000, wolseRent: 62 },
+    jungdong84: { name: '중동 84㎡', jeonse: 38000, wolseDeposit: 6000, wolseRent: 105 }
+  };
+
+  var DEFAULTS = {
+    loanPct: 80, loanRate: 4.0, investRate: 3.5, years: 2,
+    insOn: true, insRate: 0.15, mgmtDiff: 0, wolseCreditRate: 0, jeonseDedOn: false
+  };
+
+  var state = {
+    preset: 'sangdong84',
+    insOn: true,
+    jeonseDedOn: false,
+    calc: null,
+    shareText: ''
+  };
+
+  function $(id) { return document.getElementById(id); }
+  var nfInt = new Intl.NumberFormat('ko-KR');
+  var nf1 = new Intl.NumberFormat('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  function numOf(id) {
+    var el = $(id);
+    if (!el) return 0;
+    var v = parseFloat(String(el.value).replace(/,/g, ''));
+    return isFinite(v) ? v : 0;
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function round1(v) { return Math.round(v * 10) / 10; }
+
+  /* ============================== 숫자 포맷 ============================== */
+  function fmtManWon(v) {
+    var r = Math.round(v);
+    var sign = r < 0 ? '-' : '';
+    var a = Math.abs(r);
+    var eok = Math.floor(a / 10000);
+    var man = a % 10000;
+    if (eok > 0 && man > 0) return sign + eok + '억 ' + nfInt.format(man) + '만원';
+    if (eok > 0) return sign + eok + '억원';
+    return sign + nfInt.format(man) + '만원';
+  }
+  function fmtManSigned(v) {
+    var r = Math.round(v);
+    var sign = r > 0 ? '+' : (r < 0 ? '-' : '');
+    return sign + fmtManWon(Math.abs(r));
+  }
+  function fmtAmt1(v) { return nf1.format(round1(v)) + '만원'; }
+  function fmtAmt1Signed(v) {
+    var r = round1(v);
+    var sign = r > 0 ? '+' : (r < 0 ? '-' : '');
+    return sign + nf1.format(Math.abs(r)) + '만원';
+  }
+  function fmtInt(v) { return nfInt.format(Math.round(v)) + '만원'; }
+  function fmtRate(v) { return (Math.round(v * 100) / 100).toFixed(2) + '%'; }
+  function fmtRateInput(v) { return String(Math.round(v * 100) / 100); }
+  function fmtYears(v) { return (Math.abs(v - Math.round(v)) < 1e-9) ? String(Math.round(v)) : v.toFixed(1); }
+  function fmtCompactSigned(v) {
+    var r = round1(v);
+    if (Math.abs(r) < 0.05) return '0만';
+    var sign = r > 0 ? '+' : '-';
+    var a = Math.abs(r);
+    if (a >= 10000) return sign + nf1.format(a / 10000) + '억';
+    return sign + nf1.format(a) + '만';
+  }
+
+  /* ============================== 핵심 계산 ============================== */
+  function compute() {
+    var jeonse = Math.max(0, numOf('jeonse'));
+    var dep = Math.max(0, numOf('wolseDeposit'));
+    var rent = Math.max(0, numOf('wolseRent'));
+    var loanPct = clamp(numOf('loanPct'), 0, 100);
+    var loanRate = Math.max(0, numOf('loanRate'));
+    var investRate = Math.max(0, numOf('investRate'));
+    var years = clamp(numOf('years'), 1, 5);
+    var insRate = Math.max(0, numOf('insRate'));
+    var mgmtDiff = numOf('mgmtDiff');
+    var wolseCreditRate = clamp(numOf('wolseCredit'), 0, 0.17);
+
+    var loan = jeonse * loanPct / 100;
+    var equity = jeonse - loan;
+    var interestM = loan * loanRate / 100 / 12;
+    var equityOppM = equity * investRate / 100 / 12;
+    var insuranceM = state.insOn ? jeonse * insRate / 100 / 12 : 0;
+    var jeonseDedM = state.jeonseDedOn ? Math.min(interestM * 12, TAX_DED_CAP) * TAX_DED_RATE / 12 : 0;
+    var cJeonse = interestM + equityOppM + insuranceM - jeonseDedM;
+
+    var depOppM = dep * investRate / 100 / 12;
+    var wolseCreditM = Math.min(rent * 12, WOLSE_CREDIT_CAP) * wolseCreditRate / 12;
+    var cWolse = rent + depOppM + mgmtDiff - wolseCreditM;
+
+    var diffM = cWolse - cJeonse;
+    var annualDiff = diffM * 12;
+    var months = years * 12;
+    var cumDiff = diffM * months;
+    var cumJeonse = cJeonse * months;
+    var cumWolse = cWolse * months;
+
+    var gap = jeonse - dep;
+    var offeredRate = gap > 0 ? (rent * 12 / gap * 100) : null;
+
+    // 손익분기 월세: 월세 비용 = 전세 비용이 되는 월세 R
+    // R − min(R×12, 1000)×공제율÷12 = 전세 월비용 − 보증금 기회비용 − 관리비 차이
+    var base = cJeonse - depOppM - mgmtDiff;
+    var beRent;
+    if (wolseCreditRate <= 0) {
+      beRent = Math.max(0, base);
+    } else {
+      var uncapped = base / (1 - wolseCreditRate);
+      if (uncapped <= WOLSE_CREDIT_CAP / 12) {
+        beRent = Math.max(0, uncapped);
+      } else {
+        var capped = base + WOLSE_CREDIT_CAP * wolseCreditRate / 12;
+        beRent = Math.max(0, capped >= WOLSE_CREDIT_CAP / 12 ? capped : uncapped);
+      }
+    }
+    var beRate = gap > 0 ? (beRent * 12 / gap * 100) : null;
+    var cashGap = equity - dep;
+
+    return {
+      jeonse: jeonse, dep: dep, rent: rent,
+      loanPct: loanPct, loanRate: loanRate, investRate: investRate, years: years,
+      insOn: state.insOn, insRate: insRate, mgmtDiff: mgmtDiff,
+      wolseCreditRate: wolseCreditRate, jeonseDedOn: state.jeonseDedOn,
+      loan: loan, equity: equity,
+      interestM: interestM, equityOppM: equityOppM, insuranceM: insuranceM, jeonseDedM: jeonseDedM,
+      cJeonse: cJeonse,
+      depOppM: depOppM, wolseCreditM: wolseCreditM, cWolse: cWolse,
+      diffM: diffM, annualDiff: annualDiff, months: months, cumDiff: cumDiff,
+      cumJeonse: cumJeonse, cumWolse: cumWolse,
+      gap: gap, offeredRate: offeredRate, beRent: beRent, beRate: beRate, cashGap: cashGap,
+      preset: state.preset,
+      presetName: (state.preset !== '__custom__' && PRESETS[state.preset]) ? PRESETS[state.preset].name : '직접 입력 조건'
+    };
+  }
+
+  function isEqualDiff(c) { return Math.abs(c.diffM) < 0.005; }
+
+  /* ============================== 화면 반영 ============================== */
+  function render(c) {
+    var eq = isEqualDiff(c);
+    var jeonseWins = !eq && c.diffM > 0;
+    var wolseWins = !eq && c.diffM < 0;
+    var advText = eq ? '차이 없음' : (jeonseWins ? '전세 유리' : '월세 유리');
+    var yl = fmtYears(c.years);
+
+    /* ① 월 실질 주거비 비교 */
+    $('kpiJeonse').textContent = fmtAmt1(c.cJeonse);
+    $('kpiWolse').textContent = fmtAmt1(c.cWolse);
+    $('kpiMonthlyBadge').textContent = eq ? '월 비용 동일'
+      : (jeonseWins ? '전세가 월 ' + fmtAmt1(Math.abs(c.diffM)) + ' 유리'
+                    : '월세가 월 ' + fmtAmt1(Math.abs(c.diffM)) + ' 유리');
+    $('kpiMonthlySub').textContent = '보증금 원금 제외 · 월 환산 기준 (내역은 아래)';
+
+    /* ② 연간 순비용 차이 · 손익분기 전환율 */
+    $('kpiAnnual').textContent = fmtAmt1Signed(c.annualDiff);
+    $('kpiBep').textContent = c.beRate === null ? '—' : fmtRate(c.beRate);
+    if (c.offeredRate === null) {
+      $('kpiBepSub').textContent = '현재 전환율 계산 불가(전세보증금 ≤ 월세보증금) · 손익분기 월세 ' + fmtAmt1(c.beRent);
+    } else {
+      var sym = c.beRate === null ? '·' : (c.offeredRate > c.beRate ? '>' : (c.offeredRate < c.beRate ? '<' : '='));
+      $('kpiBepSub').textContent = '현재 ' + fmtRate(c.offeredRate) + ' ' + sym + ' 손익분기 ' + (c.beRate === null ? '—' : fmtRate(c.beRate)) + ' → ' + advText;
+    }
+
+    /* ③ 누적 비용 차이 */
+    $('kpiCumLabel').textContent = yl + '년 누적 비용 차이';
+    if (eq) {
+      $('kpiCum').textContent = '0만원';
+      $('kpiCumBadge').textContent = '차이 없음';
+    } else {
+      $('kpiCum').textContent = fmtAmt1(Math.abs(c.cumDiff));
+      $('kpiCumBadge').textContent = (jeonseWins ? '전세 선택 시 ' : '월세 선택 시 ') + fmtAmt1(Math.abs(c.cumDiff)) + ' 절약';
+    }
+    $('kpiCumSub').textContent = '전세 ' + fmtInt(c.cumJeonse) + ' vs 월세 ' + fmtInt(c.cumWolse) + ' (' + yl + '년 누적)';
+
+    /* 월 환산 내역 */
+    var lr = fmtRateInput(c.loanRate), ir = fmtRateInput(c.investRate), insr = fmtRateInput(c.insRate);
+    $('bdLoanExpr').textContent = fmtManWon(c.loan) + ' × ' + lr + '% ÷ 12';
+    $('bdInterest').textContent = fmtAmt1(c.interestM);
+    $('bdEquityExpr').textContent = fmtManWon(c.equity) + ' × ' + ir + '% ÷ 12';
+    $('bdEquityOpp').textContent = fmtAmt1(c.equityOppM);
+    if (c.insOn) {
+      $('bdInsExpr').textContent = fmtManWon(c.jeonse) + ' × ' + insr + '% ÷ 12';
+      $('bdIns').textContent = fmtAmt1(c.insuranceM);
+      $('bdInsRow').classList.remove('is-off');
+    } else {
+      $('bdInsExpr').textContent = '옵션 꺼짐';
+      $('bdIns').textContent = '0.0만원';
+      $('bdInsRow').classList.add('is-off');
+    }
+    if (c.jeonseDedOn) {
+      $('bdJeonseDedExpr').textContent = '연 이자 ' + fmtManWon(Math.min(c.interestM * 12, TAX_DED_CAP)) + ' × 15% ÷ 12';
+      $('bdJeonseDed').textContent = '-' + fmtAmt1(c.jeonseDedM);
+      $('bdJeonseDedRow').classList.remove('is-off');
+    } else {
+      $('bdJeonseDedExpr').textContent = '옵션 꺼짐';
+      $('bdJeonseDed').textContent = '0.0만원';
+      $('bdJeonseDedRow').classList.add('is-off');
+    }
+    $('bdJeonseTotal').textContent = fmtAmt1(c.cJeonse);
+
+    $('bdRent').textContent = fmtAmt1(c.rent);
+    $('bdDepOppExpr').textContent = fmtManWon(c.dep) + ' × ' + ir + '% ÷ 12';
+    $('bdDepOpp').textContent = fmtAmt1(c.depOppM);
+    $('bdMgmt').textContent = fmtAmt1Signed(c.mgmtDiff);
+    if (c.wolseCreditRate > 0) {
+      $('bdCreditExpr').textContent = '연 월세 ' + fmtManWon(Math.min(c.rent * 12, WOLSE_CREDIT_CAP)) + ' × ' + fmtRateInput(c.wolseCreditRate * 100) + '% ÷ 12';
+      $('bdCredit').textContent = '-' + fmtAmt1(c.wolseCreditM);
+      $('bdCreditRow').classList.remove('is-off');
+    } else {
+      $('bdCreditExpr').textContent = '옵션 꺼짐';
+      $('bdCredit').textContent = '0.0만원';
+      $('bdCreditRow').classList.add('is-off');
+    }
+    $('bdWolseTotal').textContent = fmtAmt1(c.cWolse);
+
+    /* 추가 지표 */
+    $('exOffered').textContent = c.offeredRate === null ? '—' : fmtRate(c.offeredRate);
+    $('exBepRate').textContent = c.beRate === null ? '—' : fmtRate(c.beRate);
+    $('exBepRent').textContent = fmtAmt1(c.beRent);
+    $('exLoan').textContent = fmtManWon(c.loan);
+    $('exEquity').textContent = fmtManWon(c.equity);
+    $('exCashGap').textContent = fmtManSigned(c.cashGap);
+    $('exCumLabel').textContent = yl + '년 누적 비용 (전세 vs 월세)';
+    $('exCum').textContent = fmtInt(c.cumJeonse) + ' vs ' + fmtInt(c.cumWolse);
+
+    /* 입력 힌트 */
+    $('jeonseHint').textContent = '= ' + fmtManWon(c.jeonse);
+    $('loanHint').textContent = '대출 ' + fmtManWon(c.loan) + ' · 자기자본 ' + fmtManWon(c.equity);
+    $('wolseDepositHint').textContent = '= ' + fmtManWon(c.dep);
+    $('wolseRentHint').textContent = '연 ' + fmtManWon(c.rent * 12) + (c.offeredRate === null ? '' : ' · 현재 전월세전환율 ' + fmtRate(c.offeredRate));
+
+    /* 하단 고정 요약바 */
+    $('sbCost').textContent = nf1.format(round1(c.cJeonse)) + ' vs ' + nf1.format(round1(c.cWolse));
+    $('sbBep').textContent = c.beRate === null ? '—' : fmtRate(c.beRate);
+    $('sbCumLabel').textContent = yl + '년 누적 차이';
+    $('sbCum').textContent = fmtCompactSigned(c.cumDiff);
+
+    /* 카톡 공유 문구: [부천 전세 vs 월세] + 핵심 숫자 3개 + 질문 1개 + 링크 */
+    var l1 = '① 월 실질 주거비: 전세 ' + fmtAmt1(c.cJeonse) + ' vs 월세 ' + fmtAmt1(c.cWolse)
+      + (eq ? ' (월 비용 동일)'
+            : (jeonseWins ? ' (전세가 월 ' + fmtAmt1(Math.abs(c.diffM)) + ' 유리)'
+                          : ' (월세가 월 ' + fmtAmt1(Math.abs(c.diffM)) + ' 유리)'));
+    var l2 = '② 연간 순비용 차이: 월세 − 전세 = ' + fmtAmt1Signed(c.annualDiff) + ' (' + advText + ') · 손익분기 전월세전환율 '
+      + (c.beRate === null ? '—' : fmtRate(c.beRate))
+      + (c.offeredRate === null ? '' : ' (현재 ' + fmtRate(c.offeredRate) + ')');
+    var l3;
+    if (eq) {
+      l3 = '③ ' + yl + '년 누적 비용 차이: 두 조건 비용 동일 (전세 ' + fmtInt(c.cumJeonse) + ' vs 월세 ' + fmtInt(c.cumWolse) + ')';
+    } else if (jeonseWins) {
+      l3 = '③ ' + yl + '년 누적 비용 차이: 전세가 ' + fmtAmt1(Math.abs(c.cumDiff)) + ' 유리 (전세 ' + fmtInt(c.cumJeonse) + ' vs 월세 ' + fmtInt(c.cumWolse) + ')';
+    } else {
+      l3 = '③ ' + yl + '년 누적 비용 차이: 월세가 ' + fmtAmt1(Math.abs(c.cumDiff)) + ' 유리 (전세 ' + fmtInt(c.cumJeonse) + ' vs 월세 ' + fmtInt(c.cumWolse) + ')';
+    }
+    var shareText = [
+      '[부천 전세 vs 월세] ' + c.presetName + ' · 30초 손익분기 계산',
+      l1,
+      l2,
+      l3,
+      'Q. 부천에서 이 조건이면 전세 vs 월세, 여러분은 어느 쪽이 유리하다고 보세요?',
+      '👉 ' + SHARE_URL
+    ].join('\n');
+    state.shareText = shareText;
+    $('sharePreview').textContent = shareText;
+  }
+
+  function recompute() {
+    var c = compute();
+    state.calc = c;
+    render(c);
+  }
+
+  /* ============================== 프리셋 / 초기화 ============================== */
+  function setPresetActive(key) {
+    var btns = document.querySelectorAll('.preset-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-preset') === key;
+      btns[i].classList.toggle('is-active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    state.preset = key;
+    $('jeonse').value = p.jeonse;
+    $('wolseDeposit').value = p.wolseDeposit;
+    $('wolseRent').value = p.wolseRent;
+    setPresetActive(key);
+    recompute();
+  }
+
+  function syncSwitches() {
+    $('toggleInsurance').setAttribute('aria-checked', state.insOn ? 'true' : 'false');
+    $('toggleJeonseDed').setAttribute('aria-checked', state.jeonseDedOn ? 'true' : 'false');
+    $('insRate').disabled = !state.insOn;
+    var w = $('insRateWrap');
+    if (w) w.classList.toggle('is-locked', !state.insOn);
+  }
+
+  function resetAll() {
+    $('loanPct').value = DEFAULTS.loanPct;
+    $('loanRate').value = DEFAULTS.loanRate;
+    $('investRate').value = DEFAULTS.investRate;
+    $('years').value = DEFAULTS.years;
+    $('insRate').value = DEFAULTS.insRate;
+    $('mgmtDiff').value = DEFAULTS.mgmtDiff;
+    $('wolseCredit').value = String(DEFAULTS.wolseCreditRate);
+    state.insOn = DEFAULTS.insOn;
+    state.jeonseDedOn = DEFAULTS.jeonseDedOn;
+    syncSwitches();
+    applyPreset('sangdong84');
+  }
+
+  /* ============================== 입력 이벤트 ============================== */
+  function handleFieldEvent(e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+    var id = t.id;
+    if (id === 'jeonse' || id === 'wolseDeposit' || id === 'wolseRent') {
+      state.preset = '__custom__';
+      setPresetActive('__custom__');
+    }
+    if (id === 'years' && e.type === 'change') {
+      var y = clamp(numOf('years'), 1, 5);
+      if (numOf('years') !== y) t.value = y;
+    }
+    recompute();
+  }
+
+  function onToggleInsurance() {
+    state.insOn = !state.insOn;
+    syncSwitches();
+    recompute();
+  }
+  function onToggleJeonseDed() {
+    state.jeonseDedOn = !state.jeonseDedOn;
+    syncSwitches();
+    recompute();
+  }
+
+  /* ============================== 토스트 / 복사 / fallback ============================== */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  function openFallback(text) {
+    var modal = $('fallbackModal');
+    var ta = $('fallbackText');
+    ta.value = text;
+    modal.hidden = false;
+    setTimeout(function () {
+      try {
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+      } catch (err) { /* noop */ }
+    }, 0);
+  }
+  function closeFallback() { $('fallbackModal').hidden = true; }
+
+  function legacyCopy(text) {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    return ok;
+  }
+
+  function handleCopy() {
+    var text = state.shareText || '';
+    var doneMsg = '복사 완료! 카톡 단톡방에 붙여넣어 보세요 😊';
+    function fallbackPath() {
+      if (typeof navigator.share === 'function') {
+        try {
+          var p = navigator.share({ title: '부천 전세 vs 월세 손익분기 30초 계산기', text: text });
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () { openFallback(text); });
+          }
+          return;
+        } catch (err) { /* 아래 fallback */ }
+      }
+      openFallback(text);
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(doneMsg);
+      }, function () {
+        if (legacyCopy(text)) showToast(doneMsg);
+        else fallbackPath();
+      });
+      return;
+    }
+    if (legacyCopy(text)) showToast(doneMsg);
+    else fallbackPath();
+  }
+
+  function handleNativeShare() {
+    var text = state.shareText || '';
+    if (typeof navigator.share === 'function') {
+      try {
+        var p = navigator.share({ title: '부천 전세 vs 월세 손익분기 30초 계산기', text: text });
+        if (p && typeof p.catch === 'function') p.catch(function () { /* 사용자가 취소한 경우 포함 */ });
+      } catch (err) { openFallback(text); }
+    } else {
+      openFallback(text);
+    }
+  }
+
+  /* ============================== 제휴 슬롯(URL을 채운 항목만 표시) ============================== */
+  var AFFILIATE_SLOTS = [
+    { id: 'loan', emoji: '🏦', title: '전세대출 · 월세보증금 대출 금리 비교', url: '' },
+    { id: 'insurance', emoji: '🛡️', title: '전세보증금반환보증 보험료 비교', url: '' },
+    { id: 'moving', emoji: '🚚', title: '포장이사 · 용달 견적 비교', url: '' },
+    { id: 'tax', emoji: '🧾', title: '세무 상담 연결', url: '' }
+  ];
+  function renderAffiliateSlots() {
+    var section = document.getElementById('affiliateSection');
+    var grid = document.getElementById('affGrid');
+    if (!section || !grid) return;
+    grid.innerHTML = '';
+    AFFILIATE_SLOTS.forEach(function (slot) {
+      if (!slot.url || !/^https?:\/\//i.test(slot.url)) return;
+      var a = document.createElement('a');
+      a.className = 'aff-link';
+      a.href = slot.url;
+      a.target = '_blank';
+      a.rel = 'noopener sponsored nofollow';
+      a.setAttribute('data-affiliate-slot', slot.id);
+      var emoji = document.createElement('span');
+      emoji.className = 'aff-emoji';
+      emoji.setAttribute('aria-hidden', 'true');
+      emoji.textContent = slot.emoji;
+      var label = document.createElement('span');
+      var b = document.createElement('b');
+      b.textContent = slot.title;
+      var small = document.createElement('small');
+      small.textContent = '제휴 링크';
+      label.appendChild(b);
+      label.appendChild(small);
+      a.appendChild(emoji);
+      a.appendChild(label);
+      grid.appendChild(a);
+    });
+    section.hidden = grid.children.length === 0;
+  }
+
+  /* ============================== 이벤트 연결 ============================== */
+  function bind() {
+    var presetBtns = document.querySelectorAll('.preset-btn');
+    for (var i = 0; i < presetBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () { applyPreset(btn.getAttribute('data-preset')); });
+      })(presetBtns[i]);
+    }
+
+    $('resetBtn').addEventListener('click', resetAll);
+    $('toggleInsurance').addEventListener('click', onToggleInsurance);
+    $('toggleJeonseDed').addEventListener('click', onToggleJeonseDed);
+
+    var form = $('calcForm');
+    form.addEventListener('input', handleFieldEvent);
+    form.addEventListener('change', handleFieldEvent);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+    $('copyShareBtn').addEventListener('click', handleCopy);
+    var ns = $('nativeShareBtn');
+    if (typeof navigator.share === 'function') {
+      ns.hidden = false;
+      ns.addEventListener('click', handleNativeShare);
+    } else {
+      ns.hidden = true;
+    }
+
+    $('fallbackCloseBtn').addEventListener('click', closeFallback);
+    $('fallbackSelectBtn').addEventListener('click', function () {
+      var ta = $('fallbackText');
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (err) { /* noop */ }
+    });
+    $('fallbackModal').addEventListener('click', function (e) {
+      if (e.target === $('fallbackModal')) closeFallback();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('fallbackModal').hidden) closeFallback();
+    });
+
+    renderAffiliateSlots();
+  }
+
+  /* ============================== QA·디버그용 공개 (읽기 전용) ============================== */
+  window.__calcSnapshot = function () { return JSON.parse(JSON.stringify(state.calc)); };
+  window.__shareText = function () { return state.shareText; };
+
+  /* ============================== 시작 ============================== */
+  bind();
+  syncSwitches();
+  applyPreset('sangdong84');
+  renderAffiliateSlots();
+  document.addEventListener("DOMContentLoaded", function () { if (window.seoposiTrack) window.seoposiTrack("tool_result_view", { tool_id: "bucheon-jeonse-vs-wolse" }); });
+
+})();
+</script>
+<!-- 공통 이벤트 계측: 제휴 클릭(affiliate_click) + 결과 노출 이벤트(test_result_view / tool_result_view). 인라인·외부 라이브러리 없음 -->
+<script>
+(function () {
+  var PAGE_ID = document.body.getAttribute("data-page-id") || location.pathname;
+  var PARTNERS = { "link.coupang.com": "coupang", "coupang.com": "coupang", "amazon.com": "amazon", "gumroad.com": "gumroad", "jaein-note.tistory.com": "guide" };
+  function partnerOf(host) {
+    host = (host || "").toLowerCase();
+    for (var k in PARTNERS) {
+      if (host === k || host.slice(-(k.length + 1)) === "." + k || (k === "amazon.com" && /^amazon\.[a-z.]+$/.test(host))) return PARTNERS[k];
+    }
+    return "";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    var partner = partnerOf(u.hostname);
+    if (!partner) return;
+    var holder = a.closest ? a.closest("[data-affiliate-slot],[data-affiliate-key],[data-affiliate-card]") : null;
+    var slot = a.getAttribute("data-affiliate-slot") || (holder && (holder.getAttribute("data-affiliate-slot") || holder.getAttribute("data-affiliate-key") || holder.getAttribute("data-affiliate-card"))) || a.getAttribute("data-affiliate-key") || "";
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", { page_id: PAGE_ID, slot_id: slot, partner: partner, link_domain: u.hostname, link_url: u.href, transport_type: "beacon" });
+    }
+  }, true);
+  window.seoposiPageId = PAGE_ID;
+  window.seoposiTrack = function (name, params) {
+    params = params || {};
+    if (!params.page_id) params.page_id = PAGE_ID;
+    params.transport_type = "beacon";
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  };
+})();
+</script>
+</body>
+</html>

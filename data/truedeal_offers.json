@@ -1,0 +1,108 @@
+{
+  "schema": "truedeal.offers.v1",
+  "generated_at": "2027-01-02T15:23:37+09:00",
+  "generator": "truedeal-offers-pipeline/1.0.0",
+  "currency": "KRW",
+  "disclosure": {
+    "required": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    "rule": "공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」: 확정형 문구를 페이지 최상단 배너와 제휴 고지에 그대로 표기한다. 조건부 표현('받을 수 있습니다' 등)은 쓰지 않는다."
+  },
+  "affiliate": {
+    "coupang_partners": {
+      "program": "coupang_partners",
+      "channel_id": "AF7062424",
+      "approved": true
+    },
+    "linkprice": {
+      "enabled": false,
+      "merchant_id_env": "LINKPRICE_A_ID",
+      "deeplink_env": "LINKPRICE_API_KEY"
+    }
+  },
+  "pipeline": {
+    "workflow": ".github/workflows/truedeal-offers.yml",
+    "cadence": "1일 3회 (GitHub Actions schedule, 09:20/15:20/21:20 KST)",
+    "requires_secrets": [
+      "COUPANG_ACCESS_KEY",
+      "COUPANG_SECRET_KEY",
+      "LINKPRICE_A_ID",
+      "LINKPRICE_API_KEY"
+    ],
+    "secret_values_included": false,
+    "overwrites": "data/truedeal_offers.json"
+  },
+  "sample_fixture": {
+    "is_sample": false,
+    "based_on": [
+      "data/deals.json (truedeal.deals.v1 · 라이브 딜 목록)",
+      "쿠팡 파트너스 Open API products/search + deeplink 응답 (실호출)"
+    ],
+    "observed": "쿠팡 오퍼의 가격·배송·단가·제휴 링크는 파이프라인이 쿠팡 파트너스 Open API 실응답에서 만든 값이다.",
+    "links": "live 오퍼의 url 은 POST /deeplink 응답의 shortenUrl(link.coupang.com)이며 landingUrl 에 lptag=AF7062424 를 확인한 것만 쓴다."
+  },
+  "summary": {
+    "deals": 3,
+    "offers": 3,
+    "by_status": {
+      "live": 3,
+      "pending_approval": 0,
+      "soldout": 0
+    },
+    "by_mall": {
+      "coupang": 3
+    }
+  },
+  "offers": [
+    {
+      "offer_id": "kca-1308-20-coupang",
+      "deal_id": "kca:1308:20",
+      "mall": "coupang",
+      "price_krw": 18360,
+      "shipping_krw": 0,
+      "unit_price_krw": 2700.0,
+      "unit_label": "100ml",
+      "url": "https://link.coupang.com/a/jYGZF0vcVE",
+      "is_affiliate": true,
+      "affiliate_channel": "AF7062424",
+      "source_type": "coupang_api",
+      "checked_at": "2027-01-02T15:23:37+09:00",
+      "expires_at": "2027-01-04T15:23:37+09:00",
+      "status": "live",
+      "note": "productId=202634777 · 미쟝센 퍼펙트 오리지널 세럼 샴푸 680ml 1개 + 컨디셔너 680ml 1개 · deeplink ok"
+    },
+    {
+      "offer_id": "kca-1317-933-coupang",
+      "deal_id": "kca:1317:933",
+      "mall": "coupang",
+      "price_krw": 13760,
+      "shipping_krw": 0,
+      "unit_price_krw": 1274.07,
+      "unit_label": "100g",
+      "url": "https://link.coupang.com/a/jYGZGah0xw",
+      "is_affiliate": true,
+      "affiliate_channel": "AF7062424",
+      "source_type": "coupang_api",
+      "checked_at": "2027-01-02T15:23:37+09:00",
+      "expires_at": "2027-01-04T15:23:37+09:00",
+      "status": "live",
+      "note": "productId=3197386 · 메디안 치석 케어 오리지널 치약, 90g, 12개 · deeplink ok"
+    },
+    {
+      "offer_id": "kca-1317-135-coupang",
+      "deal_id": "kca:1317:135",
+      "mall": "coupang",
+      "price_krw": 13760,
+      "shipping_krw": 0,
+      "unit_price_krw": 1274.07,
+      "unit_label": "100g",
+      "url": "https://link.coupang.com/a/jYGZGah0xw",
+      "is_affiliate": true,
+      "affiliate_channel": "AF7062424",
+      "source_type": "coupang_api",
+      "checked_at": "2027-01-02T15:23:37+09:00",
+      "expires_at": "2027-01-04T15:23:37+09:00",
+      "status": "live",
+      "note": "productId=3197386 · 메디안 치석 케어 오리지널 치약, 90g, 12개 · deeplink ok"
+    }
+  ]
+}

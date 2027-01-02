@@ -1,0 +1,24 @@
+# 한입 테스트 (seoposi.github.io) robots.txt
+# 검색엔진 및 AI 검색·크롤러 전체 허용. 사이트맵은 48개 정규 URL만 수록합니다(레거시 리다이렉트·404.html 등 noindex 페이지 제외).
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://seoposi.github.io/sitemap.xml

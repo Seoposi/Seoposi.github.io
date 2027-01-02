@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="한입 테스트">
+  <!-- Snack Paper v1 로고마크 — 다크 v2 단색(#FFD43B) 한입 물린 스낵 실루엣. 그라디언트·텍스트 없음. -->
+  <mask id="sp-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+    <rect width="48" height="48" fill="#fff"/>
+    <circle cx="42" cy="6" r="14" fill="#000"/>
+    <circle cx="15.5" cy="27.5" r="2.4" fill="#000"/>
+    <circle cx="25" cy="34" r="2.4" fill="#000"/>
+    <circle cx="14.5" cy="17.5" r="2.4" fill="#000"/>
+  </mask>
+  <circle cx="23" cy="26" r="18" fill="#FFD43B" mask="url(#sp-bite)"/>
+</svg>

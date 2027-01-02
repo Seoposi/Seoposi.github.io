@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Brain Traps 퀴즈 허브 — Dark High-Contrast v2 (한글판 다크 v2 톤 통일)
+   --------------------------------------------------------------------------
+   로드 순서 : snack-paper.css → brain-traps-snack-paper.css → 이 파일(마지막).
+   레이아웃·간격·타이포 스케일은 두 원본 CSS를 한 글자도 고치지 않고 그대로 쓰고,
+   색·테두리·그림자·표면만 이 레이어에서 덮어쓴다.
+
+   핵심 3색 (한글판 다크 v2와 동일)
+     배경 #0B1020 · 카드 #121A33 (한 단계 올린 면 #1A2444)
+     글자 #FFFFFF · 보조 #CBD5E1 · 3차 #A7B4C8
+     강조 #FFD43B — CTA·정답·스트릭·활성 상태. #FFD43B 위 글자는 #0B1020 (13.28:1)
+   실측 대비 (WCAG 2.1 상대휘도)
+     #FFFFFF on #0B1020 18.93:1 · on #121A33 17.20:1
+     #CBD5E1 on #0B1020 12.75:1 · on #121A33 11.58:1
+     #A7B4C8 on #0B1020  9.02:1 · on #121A33  8.19:1
+     #FFD43B on #0B1020 13.28:1 · on #121A33 12.06:1
+     #0B1020 on #FFD43B 13.28:1
+   상태색
+     정답·성공 = #FFD43B 계열(강조 옐로) · 오답 = #FF9A9A 계열(레드) · 건너뜀 = #CBD5E1 계열
+   SVG 도식
+     68종 SVG는 자체 배경 rect(#fffdf8 46 · #F3EDE2 20 · #25222f 2)를 품고 있다.
+     어두운 컨테이너(.trap-art · .q-diagram = #0B1020) 위에서 도식 자체의 밝은
+     라운드 패널이 그대로 드러나도록 컨테이너만 어둡게 두고 SVG 내부는 건드리지 않는다.
+   ========================================================================== */
+
+/* ── 0. 다크 v2 토큰 ─────────────────────────────────────────────────────── */
+:root{
+  color-scheme:dark;
+  --dk-bg:#0B1020;
+  --dk-card:#121A33;
+  --dk-card-2:#1A2444;
+  --dk-card-3:#233157;
+  --dk-line:#2C3856;          /* 카드 외곽·구분선 — 미세 레이어 */
+  --dk-line-strong:#5A6B94;   /* 선택지·입력·보조버튼 경계 (카드 대비 3.25:1) */
+  --dk-text:#FFFFFF;
+  --dk-text-2:#CBD5E1;
+  --dk-text-3:#A7B4C8;
+  --dk-yellow:#FFD43B;
+  --dk-yellow-hi:#FFDD55;
+  --dk-ink:#0B1020;
+  --dk-yellow-soft:rgba(255,212,59,.14);
+  --dk-yellow-soft-2:rgba(255,212,59,.11);
+  --dk-yellow-line:rgba(255,212,59,.55);
+  --dk-red:#FF9A9A;
+  --dk-red-line:#FF7B7B;
+  --dk-red-soft:rgba(255,107,107,.14);
+  --dk-neutral:#CBD5E1;
+  --dk-neutral-soft:rgba(203,213,225,.12);
+  --dk-muted:#7B8AA5;         /* 장식 점·건너뜀 도트 (비텍스트) */
+  --dk-warn:#FFC24D;          /* 타이머 경고 링 */
+  --dk-shadow:0 1px 2px rgba(0,0,0,.45);
+  --dk-shadow-2:0 12px 32px rgba(0,0,0,.45);
+  --dk-glow:0 10px 32px rgba(255,212,59,.16);
+}
+
+/* ── 1. 기존 --sp-* 토큰을 다크 값으로 재정의 ─────────────────────────────── */
+:root{
+  --sp-bg:#0B1020;
+  --sp-white:#121A33;
+  --sp-ink:#FFFFFF;
+  --sp-ink-2:#CBD5E1;
+  --sp-ink-3:#A7B4C8;
+  --sp-muted:#7B8AA5;
+  --sp-line:#5A6B94;
+  --sp-line-2:#2C3856;
+  --sp-blue:#FFD43B;
+  --sp-blue-600:#FFD43B;
+  --sp-blue-bright:#FFDD55;
+  --sp-blue-50:rgba(255,212,59,.14);
+  --sp-accent:#FFC24D;
+  --sp-accent-700:#FFD43B;
+  --sp-accent-50:rgba(255,212,59,.12);
+  --sp-green:#FFD43B;
+  --sp-green-600:#FFD43B;
+  --sp-green-50:rgba(255,212,59,.12);
+  --sp-warn:#CBD5E1;
+  --sp-warn-50:rgba(203,213,225,.12);
+  --sp-danger:#FF9A9A;
+  --sp-danger-50:rgba(255,107,107,.14);
+  --sp-note-bg:#1A2444;
+  --sp-note-ink:#CBD5E1;
+  --sp-dark:#121A33;
+  --sp-dark-ink:#CBD5E1;
+  --sp-dark-bright:#FFD43B;
+  --sp-sh-1:0 1px 2px rgba(0,0,0,.45);
+  --sp-sh-2:0 12px 32px rgba(0,0,0,.45);
+  --sp-sh-glow:0 10px 32px rgba(255,212,59,.16);
+}
+
+/* ── 2. 베이스 ───────────────────────────────────────────────────────────── */
+html{background:var(--dk-bg)}
+body{background:var(--dk-bg);color:var(--dk-text)}
+::selection{background:var(--dk-yellow);color:var(--dk-ink)}
+.skip-link{background:var(--dk-yellow);color:var(--dk-ink);font-weight:700}
+
+/* ── 3. 공통 셸 (GNB · 밴드 · 푸터) ──────────────────────────────────────── */
+.sp-gnb{background:rgba(11,16,32,.90);border-bottom:1px solid var(--dk-line)}
+.sp-gnb-link{color:var(--dk-text-2)}
+.sp-gnb-link:hover{background:rgba(255,255,255,.08);color:var(--dk-text)}
+.sp-gnb-link.is-active{color:var(--dk-yellow);background:var(--dk-yellow-soft)}
+.sp-gnb-lang{color:var(--dk-text-2);border-color:var(--dk-line-strong)}
+.sp-gnb-lang:hover{color:var(--dk-text);background:var(--dk-card-2)}
+.sp-brand-name{color:var(--dk-text)}
+.sp-brand-sub{color:var(--dk-text-3)}
+
+.sp-band-in{background:var(--dk-card);border:1px solid var(--dk-yellow-line);color:var(--dk-text)}
+.sp-band-in::after{background:radial-gradient(circle at 30% 30%,rgba(255,212,59,.26),rgba(255,212,59,0) 70%)}
+.sp-band-tag{color:var(--dk-yellow)}
+.sp-band-title{color:var(--dk-text)}
+.sp-band-text{color:var(--dk-text-2)}
+.sp-band-go{background:var(--dk-yellow);color:var(--dk-ink)}
+.sp-band-go:hover{background:var(--dk-yellow-hi)}
+
+.sp-footer{background:var(--dk-card);border-top:1px solid var(--dk-line)}
+.sp-footer-links{color:var(--dk-text-2)}
+.sp-footer-links a:hover{color:var(--dk-yellow)}
+.sp-footer-copy{color:var(--dk-text-3)}
+.sp-footer-disc{color:var(--dk-text-3);border-top-color:var(--dk-line)}
+.sp-footer-disc a{color:var(--dk-text-2)}
+.sp-footer-disc a:hover{color:var(--dk-yellow)}
+
+/* 공통 셸 컴포넌트 보정(이 페이지 미사용이지만 셸을 다른 페이지에 얹을 때 대비 붕괴 방지) */
+.sp-btn-primary{background:var(--dk-yellow);color:var(--dk-ink)}
+.sp-btn-primary:hover{background:var(--dk-yellow-hi)}
+.sp-btn-ghost{background:var(--dk-card);color:var(--dk-text);border-color:var(--dk-line-strong)}
+.sp-card,.sp-accordion,.sp-more{background:var(--dk-card);border-color:var(--dk-line);color:var(--dk-text)}
+.sp-chip.is-on,.sp-seg-btn.is-on{background:var(--dk-yellow);border-color:var(--dk-yellow);color:var(--dk-ink)}
+
+/* ── 4. Hero ─────────────────────────────────────────────────────────────── */
+.hero{
+  background:linear-gradient(180deg,#141E3C 0%,#0B1020 100%);
+  border-bottom:1px solid var(--dk-line);
+}
+.eyebrow{background:var(--dk-yellow-soft);color:var(--dk-yellow)}
+.eyebrow i{background:var(--dk-yellow)}
+.hero h1{color:var(--dk-text)}
+.hero h1 .hl,.hero h1 .c-mint{color:var(--dk-yellow)}
+.hero .lead{color:var(--dk-text-2)}
+.hero .lead b{color:var(--dk-text)}
+.hero-note{color:var(--dk-text-3)}
+
+/* ── 5. 버튼 ─────────────────────────────────────────────────────────────── */
+.btn-primary,.btn-amber{background:var(--dk-yellow);color:var(--dk-ink);box-shadow:0 6px 18px rgba(255,212,59,.22)}
+.btn-primary:hover,.btn-amber:hover{background:var(--dk-yellow-hi)}
+.btn-dark{background:var(--dk-card-2);color:var(--dk-text);border-color:var(--dk-line-strong)}
+.btn-dark:hover{background:var(--dk-card-3);border-color:var(--dk-muted)}
+.btn-soft{background:var(--dk-card);color:var(--dk-text);border-color:var(--dk-line-strong)}
+.btn-soft:hover{background:var(--dk-card-2)}
+
+/* ── 6. 섹션 ─────────────────────────────────────────────────────────────── */
+.section-head h2{color:var(--dk-text)}
+.section-head p{color:var(--dk-text-3)}
+
+/* ── 7. 오늘의 함정 3문항 (일일 카드 · 스트릭) ──────────────────────────── */
+.daily-card{background:var(--dk-card);border-color:var(--dk-line);box-shadow:var(--dk-shadow)}
+.daily-fire{background:var(--dk-yellow-soft)}
+.daily-kicker{color:var(--dk-yellow)}
+.daily-title{color:var(--dk-text)}
+.daily-title span{color:var(--dk-text-3)}
+.daily-dot{background:#26314F;color:var(--dk-text-2)}
+.daily-dot.done{background:var(--dk-yellow);color:var(--dk-ink)}
+.daily-dot.today{background:var(--dk-card);color:var(--dk-yellow);box-shadow:inset 0 0 0 2px var(--dk-yellow)}
+.daily-label{color:var(--dk-text-3)}
+.daily-strip li.is-today .daily-label{color:var(--dk-yellow)}
+.daily-status{color:var(--dk-text-2)}
+.daily-cta{background:var(--dk-yellow);color:var(--dk-ink);box-shadow:0 6px 18px rgba(255,212,59,.22)}
+.daily-cta:hover{background:var(--dk-yellow-hi)}
+.daily-cta.mint{background:var(--dk-card-2);color:var(--dk-text);border-color:var(--dk-line-strong);box-shadow:none}
+.daily-cta.mint:hover{background:var(--dk-card-3)}
+.daily-picks{color:var(--dk-text-3)}
+.daily-picks b{color:var(--dk-text-3)}
+.daily-pick{background:var(--dk-bg);border-color:var(--dk-line);color:var(--dk-text-2)}
+.daily-foot{color:var(--dk-text-3)}
+
+/* ── 8. 필터 칩 (선택 = 옐로) ────────────────────────────────────────────── */
+.filter-btn{background:var(--dk-card);color:var(--dk-text-2);border-color:var(--dk-line-strong)}
+.filter-btn:hover{border-color:var(--dk-yellow);color:var(--dk-text)}
+.filter-btn.active{background:var(--dk-yellow);border-color:var(--dk-yellow);color:var(--dk-ink);font-weight:700}
+.filter-btn.active:hover{color:var(--dk-ink)}
+.filter-note{color:var(--dk-text-3)}
+
+/* ── 9. 68개 함정 카드 ───────────────────────────────────────────────────── */
+.trap-card{background:var(--dk-card);border-color:var(--dk-line);box-shadow:var(--dk-shadow)}
+/* SVG 도식 컨테이너 = 페이지와 같은 #0B1020 → SVG 자체의 밝은 배경 패널이 그대로 드러난다 */
+.trap-art{background:var(--dk-bg);border-bottom:1px solid var(--dk-line)}
+.trap-art svg{border-radius:12px}
+.trap-code{background:var(--dk-yellow);color:var(--dk-ink)}
+.trap-cat,.trap-type,.trap-diff,.trap-diff.d1,.trap-diff.d2,.trap-diff.d3{background:var(--dk-bg);color:var(--dk-text-2);border-color:var(--dk-line)}
+.trap-card h3{color:var(--dk-text)}
+.trap-card .trap-q{color:var(--dk-text-2)}
+.trap-play{background:var(--dk-yellow-soft);color:var(--dk-yellow)}
+.trap-play:hover{background:var(--dk-yellow);color:var(--dk-ink)}
+
+/* ── 10. 도전 방식 (모드 카드) ───────────────────────────────────────────── */
+.mode-card{background:var(--dk-card);border-color:var(--dk-line);box-shadow:var(--dk-shadow)}
+.mode-card.featured{background:var(--dk-card);color:var(--dk-text);border-color:var(--dk-yellow-line)}
+.mode-num{background:var(--dk-bg);color:var(--dk-text-2);border-color:var(--dk-line)}
+.mode-card.featured .mode-num:first-child{background:var(--dk-yellow);border-color:var(--dk-yellow);color:var(--dk-ink)}
+.mode-card h3{color:var(--dk-text)}
+.mode-card p,.mode-card.featured p{color:var(--dk-text-2)}
+.mode-tags li,.mode-card.featured .mode-tags li{background:var(--dk-bg);color:var(--dk-text-2);border-color:var(--dk-line)}
+
+/* ── 11. 하는 법 ─────────────────────────────────────────────────────────── */
+.how-card{background:var(--dk-card);border-color:var(--dk-line);box-shadow:var(--dk-shadow)}
+.how-card > p{color:var(--dk-text-2)}
+.how-steps li{background:var(--dk-bg)}
+.how-steps .step-num{background:var(--dk-yellow-soft);color:var(--dk-yellow)}
+.how-steps li > div > span{color:var(--dk-text-2)}
+
+/* ── 12. FAQ ─────────────────────────────────────────────────────────────── */
+.faq-item{background:var(--dk-card);border-color:var(--dk-line);box-shadow:var(--dk-shadow)}
+.faq-item summary{color:var(--dk-text)}
+.faq-item summary::after{border-right-color:var(--dk-text-3);border-bottom-color:var(--dk-text-3)}
+.faq-item p{color:var(--dk-text-2)}
+
+/* ── 13. 퀴즈 화면 ───────────────────────────────────────────────────────── */
+.chip{background:var(--dk-card);border-color:var(--dk-line-strong);color:var(--dk-text-2)}
+.chip.dark{background:var(--dk-yellow);color:var(--dk-ink);border-color:var(--dk-yellow)}
+.progress-track{background:#232E4D}
+.progress-fill{background:var(--dk-yellow)}
+.score-box{background:var(--dk-card);border-color:var(--dk-line);box-shadow:var(--dk-shadow)}
+.score-box .s-label{color:var(--dk-text-3)}
+.score-box .s-value{color:var(--dk-text)}
+.score-box .s-value small{color:var(--dk-text-3)}
+.score-box .s-streak{color:var(--dk-yellow);background:var(--dk-yellow-soft)}
+.timer .ring-bg{stroke:#2C3856}
+.timer .ring-fg{stroke:var(--dk-yellow)}
+.timer.warn .ring-fg{stroke:var(--dk-warn)}
+.timer.danger .ring-fg{stroke:var(--dk-red-line)}
+.timer-num{color:var(--dk-text)}
+.timer.over .timer-num{color:var(--dk-red)}
+.btn-timer{background:var(--dk-card);border-color:var(--dk-line-strong);color:var(--dk-text-2)}
+.btn-timer:hover{background:var(--dk-card-2)}
+.btn-timer.primary{background:var(--dk-yellow);border-color:var(--dk-yellow);color:var(--dk-ink)}
+.btn-timer.primary:hover{background:var(--dk-yellow-hi)}
+.q-card{background:var(--dk-card);border-color:var(--dk-line);box-shadow:var(--dk-shadow)}
+.q-code{background:var(--dk-yellow);color:var(--dk-ink)}
+.q-cat{background:var(--dk-bg);color:var(--dk-text-2);border-color:var(--dk-line)}
+.q-title{color:var(--dk-text)}
+/* SVG 도식 컨테이너 = #0B1020 — 도식은 자체 밝은 배경 패널로 떠 보인다 */
+.q-diagram{background:var(--dk-bg);border-color:var(--dk-line)}
+.q-text{color:var(--dk-text)}
+.opt{background:var(--dk-card);border-color:var(--dk-line-strong);color:var(--dk-text)}
+.opt:hover:not(:disabled){border-color:var(--dk-yellow);background:var(--dk-card-2)}
+.opt .opt-key{background:#2A3552;color:var(--dk-text-2)}
+.opt.correct{border-color:var(--dk-yellow);background:var(--dk-yellow-soft);color:var(--dk-yellow)}
+.opt.correct .opt-key{background:var(--dk-yellow);color:var(--dk-ink)}
+.opt.wrong{border-color:var(--dk-red-line);background:var(--dk-red-soft);color:var(--dk-red)}
+.opt.wrong .opt-key{background:var(--dk-red);color:var(--dk-ink)}
+.opt.dim{opacity:.42}
+.reveal{border-top-color:var(--dk-line)}
+.verdict .v-ico{background:#fff;color:var(--dk-ink)}
+.verdict.good{background:var(--dk-yellow-soft-2);color:var(--dk-yellow)}
+.verdict.good .v-ico{background:var(--dk-yellow);color:var(--dk-ink)}
+.verdict.bad{background:var(--dk-red-soft);color:var(--dk-red)}
+.verdict.bad .v-ico{background:var(--dk-red);color:var(--dk-ink)}
+.verdict.skip{background:var(--dk-neutral-soft);color:var(--dk-neutral)}
+.verdict.skip .v-ico{background:var(--dk-neutral);color:var(--dk-ink)}
+.cmp{background:var(--dk-bg);border-color:var(--dk-line)}
+.cmp span{color:var(--dk-text-3)}
+.cmp b{color:var(--dk-text)}
+.cmp.trap{background:var(--dk-red-soft)}
+.cmp.trap b{color:var(--dk-red)}
+.cmp.twist{background:var(--dk-yellow-soft-2)}
+.cmp.twist b{color:var(--dk-yellow)}
+.explain li{color:var(--dk-text-2)}
+.explain li::before{background:var(--dk-yellow)}
+.rule{background:var(--dk-yellow-soft-2)}
+.rule span{color:var(--dk-yellow)}
+.rule b{color:var(--dk-text)}
+
+/* ── 14. 결과 화면 (강조 카드 = 1.5px #FFD43B + 옐로 glow) ──────────────── */
+.result-card{background:var(--dk-card);border:1.5px solid var(--dk-yellow);box-shadow:var(--dk-glow)}
+.result-head .res-headline{color:var(--dk-text)}
+.result-head .res-headline .l2{color:var(--dk-yellow)}
+.rating-pill{background:var(--dk-yellow-soft);color:var(--dk-yellow)}
+.res-title{color:var(--dk-text)}
+.acc-line{color:var(--dk-text-2)}
+.res-note{color:var(--dk-text-3)}
+.res-badge{background:var(--dk-bg);border-color:var(--dk-line)}
+.res-badge .ord{background:var(--dk-yellow);color:var(--dk-ink)}
+.res-badge small,.res-badge .sub{color:var(--dk-text-3)}
+.res-badge b{color:var(--dk-text)}
+.rdot{background:#2A3552}
+.rdot.ok{background:var(--dk-yellow)}
+.rdot.wrong{background:var(--dk-red-line)}
+.rdot.skip{background:var(--dk-muted)}
+.res-legend{color:var(--dk-text-2)}
+.res-legend .lg.ok i{background:var(--dk-yellow)}
+.res-legend .lg.no i{background:var(--dk-red-line)}
+.res-legend .lg.sk i{background:var(--dk-muted)}
+.best-line{color:var(--dk-text-3)}
+.daily-line{background:var(--dk-yellow-soft);color:var(--dk-yellow)}
+.share-panel{background:var(--dk-card);border-color:var(--dk-line);box-shadow:var(--dk-shadow)}
+.share-sub{color:var(--dk-text-3)}
+.share-btn{background:var(--dk-bg);border-color:var(--dk-line-strong);color:var(--dk-text)}
+.share-btn.alt{background:var(--dk-yellow);border-color:var(--dk-yellow);color:var(--dk-ink)}
+.linkline{color:var(--dk-text-3)}
+.card-preview canvas{border-color:var(--dk-line)}
+.review-head h3{color:var(--dk-text)}
+.review-head p{color:var(--dk-text-3)}
+.review-item{background:var(--dk-card);border-color:var(--dk-line)}
+.rv-badge.good{background:var(--dk-yellow-soft);color:var(--dk-yellow)}
+.rv-badge.bad{background:var(--dk-red-soft);color:var(--dk-red)}
+.rv-badge.skip{background:var(--dk-neutral-soft);color:var(--dk-neutral)}
+.rv-title{color:var(--dk-text)}
+.rv-sub{color:var(--dk-text-3)}
+.rv-caret{color:var(--dk-text-3)}
+.rv-body{color:var(--dk-text-2)}
+.rv-body b{color:var(--dk-text)}
+.top-line{color:var(--dk-red)}
+
+/* ── 15. 제휴 자리 · 상태 배너 · 토스트 ──────────────────────────────────── */
+.affiliate{background:var(--dk-card);border-color:var(--dk-line);box-shadow:var(--dk-shadow)}
+.aff-card{background:var(--dk-bg);border-color:var(--dk-line)}
+.aff-card span{color:var(--dk-text-2)}
+.aff-disclosure{color:var(--dk-text-3)}
+.ban-lite{background:var(--dk-card);border-color:var(--dk-line);box-shadow:var(--dk-shadow);color:var(--dk-text)}
+.ban-lite .ban-text{color:var(--dk-text)}
+.ban-lite.resume{background:var(--dk-yellow-soft);border-color:transparent;color:var(--dk-yellow)}
+.ban-lite.challenge{background:var(--dk-yellow-soft);border-color:transparent;color:var(--dk-yellow)}
+.toast{background:var(--dk-text);color:var(--dk-ink);box-shadow:var(--dk-shadow-2);font-weight:700}

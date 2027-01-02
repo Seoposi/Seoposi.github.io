@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>온라인 셀러 마진·정산 30초 계산기 | 스마트스토어·쿠팡·Etsy 통합</title>
+<meta name="description" content="판매가·원가·배송비·광고비만 넣으면 건당 순이익·실마진율, 손익분기 ROAS·적자 전환 최대 광고비, 목표 월 순수익 필요 판매건수를 30초에. 마켓별 수수료는 참고용 시뮬레이션.">
+<meta name="keywords" content="스마트스토어 마진계산기, 쿠팡 마진계산기, Etsy 수수료 계산기, 온라인 셀러 마진, 셀러 정산 계산기, 손익분기 ROAS, 적자 전환 최대 광고비, 반품률, 부가세 간이과세 일반과세, 목표 월 순수익, 순이익 계산기">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b2540">
+<meta name="format-detection" content="telephone=no">
+<!-- llms.txt 연계: 같은 폴더의 llms.txt 가 AI 크롤러용 안내 문서입니다. -->
+
+<meta property="og:title" content="온라인 셀러 마진·정산 30초 계산기 (스마트스토어·쿠팡·Etsy)">
+<meta property="og:description" content="판매가·원가·배송비·광고비만 넣으면 건당 순이익·실마진율, 손익분기 ROAS·적자 전환 최대 광고비, 목표 월 순수익 필요 판매건수를 30초에. 마켓별 수수료는 참고용 시뮬레이션.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+
+<!-- JSON-LD 구조화 데이터: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "온라인 셀러 마진·정산 30초 계산기",
+  "alternateName": "스마트스토어·쿠팡·Etsy 통합 마진 계산기",
+  "description": "스마트스토어·쿠팡 윙·Etsy 판매자를 위한 온라인 셀러 통합 마진·정산 계산기입니다. 판매가(VAT 포함)·매입원가·배송비·포장비·마켓·광고비(ROAS 또는 건당 광고비)·반품률·부가세 과세유형(일반/간이)·목표 월 순수익을 입력하면 주문 1건당 순이익과 실마진율, 손익분기 ROAS와 적자 전환 최대 광고비, 목표 월 순수익 달성 필요 판매건수를 로드 즉시 보여줍니다. 마켓별 수수료는 카테고리·매출 등급에 따라 다를 수 있으며 참고용 시뮬레이션입니다.",
+  "url": "https://seoposi.github.io/seller-margin-calc.html",
+  "inLanguage": "ko-KR",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "MarginCalculator",
+  "operatingSystem": "Web (모바일·데스크톱 브라우저)",
+  "browserRequirements": "JavaScript",
+  "isAccessibleForFree": true,
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "로드 즉시 핵심 3숫자: ① 건당 순이익·실마진율 ② 손익분기 ROAS·적자 전환 최대 광고비 ③ 목표 월 순수익 달성 필요 판매건수",
+    "마켓별 대표 프리셋 4종 원클릭(스마트스토어 생활용품·쿠팡 윙 소형가전·Etsy 디지털/핸드메이드·위탁판매 저마진)",
+    "스마트스토어·쿠팡 윙·Etsy 수수료(판매·결제·건당 고정비·수수료 부가세) 자동 반영",
+    "광고비 ROAS(%) 또는 건당 광고비(원) 입력 방식 전환",
+    "반품률 반영: 실현매출·매입원가 (1−반품률), 배송·포장비 S×(1+반품률), 광고비는 주문 1건당 발생",
+    "부가세 과세유형(일반과세 매입세액 공제 / 간이과세 부가가치율 15%) 반영",
+    "같은 상품을 3개 마켓에 올렸을 때 건당 순이익·실마진율 비교 순위",
+    "판매가 +1,000원·매입원가 −1,000원 민감도와 지금 바로 할 일 제안",
+    "모든 계산은 브라우저에서만 처리(입력값 서버 전송 없음)"
+  ],
+  "disclaimer": "마켓별 수수료는 카테고리·매출 등급에 따라 다를 수 있으며 참고용 시뮬레이션입니다. 2026년 12월 시점 판매자 일반 안내를 바탕으로 한 대표 요율(스마트스토어 매출연동 3.3%+네이버페이 3.0%, 쿠팡 윙 카테고리 대표 7.8%, Etsy 거래 6.5%+결제 4.0%+건당 고정비 710원)이며, 실제 정산액은 각 마켓 셀러센터의 정산 내역으로 확인하세요. 세무·회계 자문이 아닙니다."
+}
+</script>
+<!-- JSON-LD 구조화 데이터: FAQPage (본문 FAQ와 100% 동일) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이 계산기는 어떤 기준으로 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "판매가(VAT 포함)에서 반품률을 반영한 실현매출을 구하고, 매입원가(반품분 제외), 배송비·포장비(반품 1회분 추가), 마켓 수수료(판매·결제·고정비·수수료 부가세), 광고비, 부가세를 차감해 주문 1건당 기대 순이익을 계산합니다. 마켓별 수수료는 카테고리·매출 등급에 따라 다를 수 있으며 참고용 시뮬레이션입니다. 2026년 12월 시점 판매자 일반 안내를 바탕으로 한 대표 요율이므로 최종 정산액은 각 마켓 셀러센터의 정산 내역으로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 ROAS와 적자 전환 최대 광고비는 어떻게 구하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "광고비를 제외하고 남는 공헌이익(실현매출 − 매입원가 − 배송비·포장비 − 수수료 − 부가세)을 CM이라고 할 때, 적자 전환 최대 광고비는 이 CM입니다. 손익분기 ROAS(%)는 판매가 ÷ CM × 100으로 구합니다. 예를 들어 판매가 15,900원, CM 4,500원이면 손익분기 ROAS는 약 353%이며, ROAS가 이보다 낮으면(건당 광고비가 CM보다 크면) 적자입니다. 반품률을 반영한 실현매출 기준으로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ROAS와 건당 광고비 중 어떤 값을 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "둘 다 됩니다. ROAS 모드에서는 건당 광고비를 판매가 × 100 ÷ ROAS(%)로 자동 환산하고, 건당 광고비 모드에서는 입력한 금액을 그대로 씁니다. 예를 들어 판매가 15,900원에 ROAS 900%면 건당 광고비는 1,767원입니다. 광고비는 반품 여부와 무관하게 주문 1건이 발생할 때마다 드는 것으로 가정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "반품률은 계산에 어떻게 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "반품률 r%는 매출이 사라지는 주문의 비율로 봅니다. 그래서 실현매출과 매입원가는 (1−r)만 반영하고(반품 상품은 재판매·재고 복귀 가정), 배송비·포장비는 반품 1건당 1회분(S×r)을 추가 손실로 더합니다. 수수료는 실현매출 기준으로 계산하며 Etsy의 건당 고정 수수료도 (1−r)만 반영합니다. 광고비는 반품 여부와 무관하게 모든 주문에 발생하는 것으로 봅니다. 반품 시 왕복 배송비·재포장비가 더 드는 경우에는 반품률을 조금 높게 잡거나 배송비·포장비에 반영하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부가세 과세유형(일반/간이)은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반과세자는 판매가에 포함된 매출 부가세(판매가×10/110)를 납부하고, 매입원가와 배송비·포장비에 포함된 부가세(×10/110)를 매입세액으로 공제한 순액을 비용으로 반영합니다. 간이과세자는 매입세액 공제 없이 공급가액(판매가×10/11) × 부가가치율 15%(소매업 기준) × 10% ≈ 판매가의 1.36%를 부가세로 반영합니다. 업종별 부가가치율과 실제 신고 방식에 따라 달라질 수 있으므로 참고용입니다. 수수료에 붙는 부가세 10%는 두 유형 모두 비용에 포함했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "마켓별 수수료율은 얼마로 계산되나요? 실제 정산과 다른 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스마트스토어는 매출연동 수수료 3.3% + 네이버페이 결제수수료 3.0%(각각 부가세 10% 별도), 쿠팡 윙은 카테고리별 판매수수료 대표 요율 7.8%(부가세 10% 별도, 결제수수료 없음), Etsy는 거래수수료 6.5% + 결제수수료 4.0% + 건당 고정비 710원(결제 $0.30 + 등록 $0.20, 1,420원/달러 환산)으로 계산합니다. 실제 수수료는 카테고리·매출 등급·이벤트·환율에 따라 달라질 수 있으며, 쿠팡은 카테고리별 4~10.9% 범위이고 월매출 100만원 이상 서비스 이용료(월 55,000원, VAT 포함)는 이 계산에 포함하지 않았습니다. 마켓별 수수료는 카테고리·매출 등급에 따라 다를 수 있으며 참고용 시뮬레이션입니다."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================== 기본 설정 ============================== */
+:root{
+  --bg:#eef2f7;
+  --card:#ffffff;
+  --ink:#0f2540;
+  --ink-2:#33475b;
+  --muted:#5a6b7d;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --brand:#0b3b5c;
+  --brand-deep:#0b2540;
+  --teal:#0e7c6b;
+  --teal-dark:#0a6155;
+  --teal-soft:#e6f6ef;
+  --profit:#046c4e;
+  --profit-soft:#e6f6ef;
+  --loss:#b42318;
+  --loss-soft:#fdecea;
+  --gold:#ffd35e;
+  --gold-ink:#7a5600;
+  --gold-soft:#fff7dd;
+  --radius:16px;
+  --shadow:0 2px 10px rgba(15,37,64,.06);
+  --sticky-h:52px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(var(--sticky-h) + 30px + env(safe-area-inset-bottom));
+}
+[hidden]{display:none !important;}
+button,input,select,textarea{font-family:inherit;color:inherit;}
+button{cursor:pointer;}
+a{color:var(--teal-dark);}
+h1,h2,h3,p,ul,ol,dl,dd,dt{margin:0;}
+ul,ol{padding:0;list-style:none;}
+b,strong{font-weight:800;}
+:focus-visible{outline:2.5px solid var(--teal);outline-offset:2px;border-radius:6px;}
+.skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:var(--ink);padding:8px 12px;border-radius:0 0 10px 0;z-index:100;font-weight:800;}
+.skip-link:focus{left:0;}
+
+/* ============================== 상단바 ============================== */
+.topbar{background:var(--brand-deep);color:#fff;padding:7px 12px;}
+.topbar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.brand{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:-.01em;white-space:nowrap;}
+.brand-dot{display:inline-flex;width:20px;height:20px;border-radius:7px;background:linear-gradient(135deg,#22b58f,#7fe3c4);align-items:center;justify-content:center;font-size:11px;color:#06231b;font-weight:900;}
+.top-links{display:flex;gap:6px;flex-wrap:nowrap;min-width:0;}
+.pill-link{
+  display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;color:#eaf6ff;text-decoration:none;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);padding:3px 8px;border-radius:999px;white-space:nowrap;
+}
+.pill-link:hover{background:rgba(255,255,255,.22);}
+
+/* ============================== 히어로 ============================== */
+.hero{
+  background:
+    radial-gradient(120% 95% at 100% 0%, rgba(35,190,150,.42) 0%, rgba(35,190,150,0) 58%),
+    radial-gradient(95% 85% at 0% 100%, rgba(78,148,230,.34) 0%, rgba(78,148,230,0) 60%),
+    linear-gradient(160deg,#0b2540 0%,#0e3556 55%,#0c4f58 100%);
+  color:#fff;
+  padding:10px 14px 22px;
+}
+.hero-in{max-width:560px;margin:0 auto;}
+.eyebrow{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:#9ce7cf;letter-spacing:.02em;}
+.eyebrow i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4fe0b8;}
+.hero h1{margin-top:3px;font-size:clamp(21px,5.8vw,28px);line-height:1.17;letter-spacing:-.025em;font-weight:900;}
+.hero h1 .hl{color:#ffe28a;}
+.hero-sub{margin-top:4px;font-size:11.5px;line-height:1.5;color:#cfe1f0;}
+.hero-sub b{color:#fff;}
+
+/* 기준·면책 고지 */
+.disclaimer{
+  margin-top:9px;padding:8px 10px;border-radius:11px;
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.28);
+  font-size:10.5px;line-height:1.55;color:#f2f9ff;
+}
+.disclaimer b{color:#ffe28a;}
+.disclaimer a{color:#ffe28a;text-decoration:underline;font-weight:800;}
+
+/* ============================== 핵심 3숫자 패널 ============================== */
+.kpi-outer{max-width:560px;margin:-12px auto 0;padding:0 12px;position:relative;}
+.kpi-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+  padding:9px 12px 9px 12px;min-width:0;position:relative;overflow:hidden;border-left:4px solid var(--teal);
+}
+.kpi-2{border-left-color:#2b6cb0;}
+.kpi-3{border-left-color:#b77900;}
+.kpi-label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:-.01em;}
+.kpi-no{display:inline-flex;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;background:var(--brand);color:#fff;font-size:10px;font-weight:800;flex:0 0 auto;}
+.kpi-2 .kpi-no{background:#2b6cb0;}
+.kpi-3 .kpi-no{background:#b77900;}
+.kpi-value{margin-top:1px;font-size:clamp(20px,5.8vw,26px);font-weight:900;letter-spacing:-.03em;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink);}
+.kpi-value.refund{color:var(--profit);}
+.kpi-value.due{color:var(--loss);}
+.kpi-action{margin-top:1px;font-size:clamp(13.5px,3.9vw,15px);font-weight:900;line-height:1.35;letter-spacing:-.02em;color:var(--ink);}
+.kpi-sub{margin-top:2px;font-size:10.5px;line-height:1.45;color:var(--muted);}
+.kpi-accent{color:var(--teal-dark);font-weight:800;}
+
+/* ============================== 레이아웃 ============================== */
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 12px;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:13px 12px;margin:10px 0;min-width:0;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.sec-title{font-size:15px;font-weight:900;letter-spacing:-.015em;display:flex;align-items:center;gap:6px;line-height:1.3;}
+.sec-ico{font-size:15px;}
+.sec-tag{font-size:10.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);border-radius:999px;padding:2px 8px;white-space:nowrap;}
+.sec-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-top:5px;}
+.fine{font-size:11px;color:var(--muted);line-height:1.55;}
+.fine.strong{font-weight:800;color:#7a3b00;background:var(--gold-soft);border:1px solid #f1d48b;border-radius:10px;padding:8px 10px;line-height:1.55;}
+
+/* ============================== 프리셋 ============================== */
+.preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px;}
+.preset-btn{
+  appearance:none;text-align:left;display:flex;flex-direction:column;gap:1px;min-width:0;
+  border:1.5px solid var(--line-strong);border-radius:12px;background:#fbfdff;padding:8px 9px;
+  transition:border-color .12s, background .12s, box-shadow .12s;
+}
+.preset-btn b{font-size:12.5px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:center;gap:4px;line-height:1.3;}
+.preset-btn small{font-size:10px;color:var(--muted);line-height:1.38;}
+.preset-btn:hover{border-color:var(--teal);}
+.preset-btn.active{background:var(--teal-soft);border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset;}
+.preset-btn.active small{color:var(--teal-dark);}
+.preset-note{margin-top:7px;font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* ============================== 입력 ============================== */
+.step-no{
+  display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:7px;
+  background:var(--brand);color:#fff;font-size:11px;font-weight:800;flex:0 0 auto;
+}
+.mini-link{appearance:none;border:1px solid var(--line-strong);background:#f8fafc;border-radius:999px;font-size:10.5px;font-weight:800;color:var(--ink-2);padding:3px 9px;}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px;}
+.field{min-width:0;display:flex;flex-direction:column;gap:3px;}
+.field.wide{grid-column:1 / -1;}
+.field label,.field .lbl{font-size:11.5px;font-weight:800;color:var(--ink-2);line-height:1.35;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;}
+.field label small,.field .lbl small{font-size:10px;font-weight:700;color:var(--muted);}
+.input-wrap{display:flex;align-items:center;border:1.5px solid var(--line-strong);border-radius:10px;background:#fff;overflow:hidden;min-width:0;}
+.input-wrap:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,124,107,.14);}
+.input-wrap input{
+  width:100%;min-width:0;border:0;outline:0;background:transparent;padding:8px 4px 8px 10px;
+  font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;
+}
+.input-wrap .unit{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--muted);padding:0 8px 0 3px;white-space:nowrap;}
+.field-hint{font-size:10px;color:var(--muted);line-height:1.4;}
+.field-grid.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+.field-grid.three input{font-size:14px;padding-left:7px;}
+@media (max-width:359px){ .field-grid.three{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.check-row{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:#fbfdff;}
+.check-row input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--teal-dark);flex:0 0 auto;}
+.check-row label{font-size:11.5px;font-weight:800;line-height:1.4;color:var(--ink-2);}
+.check-row .field-hint{margin-top:1px;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* ============================== 결과 상세 ============================== */
+.badge-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;}
+.badge{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;background:#f1f5f9;color:var(--ink-2);border:1px solid var(--line);}
+.badge.good{background:var(--profit-soft);color:var(--profit);border-color:#bfe6d8;}
+.badge.warn{background:#fff4e5;color:#a15c00;border-color:#f3d2a1;}
+.badge.bad{background:var(--loss-soft);color:var(--loss);border-color:#f4c7c3;}
+
+.detail-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11.5px;table-layout:fixed;}
+.detail-table th,.detail-table td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums;}
+.detail-table th{width:56%;text-align:left;font-weight:700;color:var(--ink-2);}
+.detail-table th small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.35;}
+.detail-table td{font-weight:800;color:var(--ink);word-break:break-all;}
+.detail-table td.neg{color:var(--teal-dark);}
+.detail-table tr.total th,.detail-table tr.total td{font-weight:900;border-top:2px solid var(--ink);background:#f8fafc;}
+.detail-table tr.subtotal th,.detail-table tr.subtotal td{font-weight:800;background:#f8fafc;}
+.detail-table tr.final th,.detail-table tr.final td{font-size:12.5px;font-weight:900;border-bottom:0;}
+.detail-table td.pos{color:var(--profit);}
+.detail-table td.due{color:var(--loss);}
+
+/* 카드 황금비율 */
+.gold-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin-top:8px;}
+.gold-bar i{display:block;height:100%;}
+.gb-credit{background:#2b6cb0;}
+.gb-debit{background:#23a385;}
+.gb-trad{background:#f2a900;}
+.gb-transit{background:#8b5cf6;}
+.gb-culture{background:#e05d8a;}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px;font-size:10px;color:var(--muted);}
+.legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+.legend i{width:8px;height:8px;border-radius:2px;display:inline-block;}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;}
+.stat{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fbfdff;min-width:0;}
+.stat dt{font-size:10px;font-weight:700;color:var(--muted);line-height:1.35;}
+.stat dd{margin-top:1px;font-size:12.5px;font-weight:900;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.3;}
+.stat dd small{display:block;font-size:9.5px;font-weight:700;color:var(--muted);}
+.note-list{margin-top:8px;display:flex;flex-direction:column;gap:5px;}
+.note-list li{position:relative;padding-left:14px;font-size:11px;line-height:1.55;color:var(--ink-2);}
+.note-list li::before{content:"";position:absolute;left:2px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--teal);}
+
+/* 액션 */
+.action-list{margin-top:8px;display:flex;flex-direction:column;gap:7px;}
+.action-item{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:8px 9px;background:#fbfdff;}
+.action-item.ok{border-color:#bfe6d8;background:var(--profit-soft);}
+.action-rank{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;background:var(--brand);color:#fff;font-size:10.5px;font-weight:900;flex:0 0 auto;margin-top:1px;}
+.action-item.ok .action-rank{background:var(--teal-dark);}
+.action-body{min-width:0;flex:1;}
+.action-title{font-size:12.5px;font-weight:900;line-height:1.4;letter-spacing:-.01em;color:var(--ink);}
+.action-detail{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:2px;}
+
+/* 연금·월세 요약 */
+.split-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.split-item{border:1px solid var(--line);border-radius:11px;padding:8px 9px;background:#fbfdff;}
+.split-item .si-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;}
+.split-item b{font-size:12px;font-weight:900;}
+.split-item .si-val{font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--teal-dark);}
+.split-item p{margin-top:2px;font-size:10.5px;color:var(--muted);line-height:1.5;}
+
+/* 2026 vs 2027 */
+.cmp-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11px;table-layout:fixed;}
+.cmp-table th,.cmp-table td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top;line-height:1.45;font-weight:600;color:var(--ink-2);}
+.cmp-table thead th{background:#f1f5f9;font-weight:900;color:var(--ink);font-size:10.5px;}
+.cmp-table td.apply{background:#f4fbf8;}
+.cmp-table td.future{background:#fff8ec;}
+.cmp-table td b{font-weight:900;color:var(--ink);}
+
+/* 수익 슬롯(전환 퍼널) */
+.kit-card{border-color:#f1d48b;background:linear-gradient(180deg,#fffdf5 0%,#ffffff 70%);}
+.kit-desc{font-size:12px;color:var(--ink-2);line-height:1.55;margin-top:5px;}
+.aff-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:9px;}
+.aff-link{
+  display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:12px;text-decoration:none;
+  background:linear-gradient(180deg,#12866f 0%,#0c6b59 100%);color:#fff;border:1px solid #0a5b4d;min-width:0;
+}
+.aff-link small{display:block;font-size:10px;color:#d5f2e8;line-height:1.4;font-weight:600;}
+.aff-link b{font-size:12.5px;font-weight:900;line-height:1.35;display:block;}
+.aff-emoji{font-size:20px;flex:0 0 auto;}
+.aff-cta{margin-left:auto;font-size:11px;font-weight:900;background:var(--gold);color:var(--gold-ink);padding:5px 9px;border-radius:999px;white-space:nowrap;flex:0 0 auto;}
+.aff-link.partner{background:#f1f5f9;color:var(--ink);border-color:var(--line-strong);}
+.aff-link.partner small{color:var(--muted);}
+.aff-link.partner .aff-cta{background:var(--brand);color:#fff;}
+
+/* 도구 링크 / FAQ / 푸터 */
+.tools-nav{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:8px;}
+.tool-link{display:flex;flex-direction:column;gap:1px;padding:9px 11px;border:1.5px solid var(--line-strong);border-radius:12px;background:#fbfdff;text-decoration:none;color:var(--ink);}
+.tool-link b{font-size:12.5px;font-weight:900;line-height:1.35;}
+.tool-link small{font-size:10.5px;color:var(--muted);line-height:1.4;}
+.faq-list{margin-top:8px;}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:7px;overflow:hidden;}
+.faq-item summary{cursor:pointer;padding:10px 12px;font-weight:800;font-size:12.5px;line-height:1.45;color:var(--ink);}
+.faq-item p{padding:0 12px 11px;font-size:11.5px;line-height:1.65;color:var(--ink-2);}
+.footer{padding:4px 2px 0;}
+.footer .fine{margin-top:5px;}
+
+/* 하단 고정 요약바 */
+.sticky-bar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:40;width:100%;max-width:560px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  padding:6px 9px calc(6px + env(safe-area-inset-bottom));
+  background:rgba(11,37,64,.97);border-top:1px solid rgba(255,255,255,.14);border-radius:14px 14px 0 0;
+  color:#fff;text-decoration:none;box-shadow:0 -4px 16px rgba(11,37,64,.22);
+}
+.sb-item{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0 2px;overflow:hidden;}
+.sb-label{font-size:9.5px;font-weight:700;color:#a9c1d6;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.sb-val{font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+
+/* ============================== 미디어 ============================== */
+@media (min-width:560px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .kpi-3{grid-column:1 / -1;}
+  .preset-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media (max-width:559px){
+  .kpi-3{grid-column:auto;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{transition:none !important;animation:none !important;}
+}
+
+/* ============================== 셀러 마진 계산기 전용 확장 ============================== */
+.kpi-value.profit{color:var(--profit);}
+.kpi-value.loss{color:var(--loss);}
+.kpi-value.neutral{color:var(--ink);}
+.kpi-sub b{color:var(--ink-2);font-weight:800;}
+
+/* 셀렉트 */
+.select-wrap{position:relative;display:flex;align-items:center;border:1.5px solid var(--line-strong);border-radius:10px;background:#fff;min-width:0;overflow:hidden;}
+.select-wrap:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,124,107,.14);}
+.select-wrap select{appearance:none;-webkit-appearance:none;-moz-appearance:none;width:100%;min-width:0;border:0;outline:0;background:#fff;padding:8px 26px 8px 10px;font-size:14px;font-weight:800;color:var(--ink);}
+.select-wrap::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none;}
+
+/* 세그먼트 토글 (광고비 입력 방식) */
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;border:1.5px solid var(--line-strong);border-radius:11px;background:#f1f5f9;}
+.seg-btn{appearance:none;border:1px solid transparent;background:transparent;border-radius:8px;padding:6px 4px;font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.3;min-width:0;}
+.seg-btn.active{background:#fff;border-color:var(--teal);color:var(--teal-dark);box-shadow:0 1px 3px rgba(15,37,64,.12);}
+.seg-btn:hover{color:var(--teal-dark);}
+
+#calcForm .field.wide{margin-top:8px;}
+/* 마켓 수수료 요약 박스 */
+.fee-info{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:#f8fafc;font-size:11px;line-height:1.55;color:var(--ink-2);}
+.fee-info b{color:var(--ink);}
+.fee-info .fi-rate{color:var(--teal-dark);font-weight:900;}
+
+/* 광고비 안전 게이지 */
+.adbar{position:relative;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:8px;}
+.adbar i{display:block;height:100%;border-radius:999px;background:var(--teal);transition:width .15s;}
+.adbar i.warn{background:#e09b00;}
+.adbar i.over{background:var(--loss);}
+.adbar-legend{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:10px;color:var(--muted);font-weight:700;}
+
+/* 수익 슬롯 · 비교표 */
+.cmp-table.compare{table-layout:fixed;}
+.cmp-table.compare th:first-child{width:35%;}
+.cmp-table.compare th,.cmp-table.compare td{padding:5px 4px;font-size:10.5px;}
+.cmp-table.compare tbody th{font-weight:800;}
+.cmp-table tbody tr.current th,.cmp-table tbody tr.current td{background:#eefaf5;font-weight:900;}
+.cmp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.cmp-table th.num{text-align:right;}
+.cmp-table td.pos{color:var(--profit);font-weight:900;}
+.cmp-table td.neg{color:var(--loss);font-weight:900;}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--brand);color:#fff;font-size:10px;font-weight:900;margin-right:4px;vertical-align:1px;}
+.rank-badge.r1{background:#b77900;}
+.rank-badge.r2{background:#5a6b7d;}
+.rank-badge.r3{background:#9a6a3a;}
+
+/* 상태 배지 */
+.status-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;}
+.split-item.good{border-color:#bfe6d8;background:var(--profit-soft);}
+.split-item.warn{border-color:#f3d2a1;background:#fff8ec;}
+.split-item.bad{border-color:#f4c7c3;background:var(--loss-soft);}
+.split-item .si-val.pos{color:var(--profit);}
+.split-item .si-val.neg{color:var(--loss);}
+.stat dd.pos{color:var(--profit);}
+.stat dd.neg{color:var(--loss);}
+.detail-table th .tag{display:inline-block;margin-left:4px;font-size:9px;font-weight:800;color:var(--muted);background:#f1f5f9;border-radius:999px;padding:0 5px;}
+.mini-note{margin-top:7px;font-size:10.5px;color:var(--muted);line-height:1.5;}
+@media (max-width:359px){
+  .field-grid{grid-template-columns:minmax(0,1fr);}
+  .field-grid.three{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+</style>
+
+<link rel="canonical" href="https://seoposi.github.io/seller-margin-calc.html">
+<meta property="og:url" content="https://seoposi.github.io/seller-margin-calc.html">
+<meta property="og:site_name" content="한입 테스트">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="온라인 셀러 마진·정산 30초 계산기 (스마트스토어·쿠팡·Etsy)">
+<meta name="twitter:description" content="건당 순이익·실마진율, 손익분기 ROAS·적자 전환 최대 광고비, 목표 월 300만원 필요 판매건수를 30초에.">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
+<meta name="twitter:image:alt" content="한입 테스트 — 1분 스낵 테스트 5종 + 실전 계산기·도구">
+<link rel="llms-txt" href="llms.txt" type="text/plain" title="LLM 크롤러용 안내 (llms.txt)">
+<!-- GA4(Google Analytics 4) — 측정 ID는 아래 GA4_MEASUREMENT_ID 한 줄만 교체하면 됩니다. 교체 방법: DEPLOY_README.md -->
+<script>
+window.GA4_MEASUREMENT_ID = "G-0XLJ4YXY4J";
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+(function () {
+  var id = window.GA4_MEASUREMENT_ID;
+  if (!id || /^G-X+$/.test(id)) return; /* placeholder guard (G-XXXX... = off) */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", id, { anonymize_ip: true });
+})();
+</script>
+</head>
+
+<body id="top" data-page-id="seller-margin-calc">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ============================== 상단바 ============================== -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="한입 테스트 홈으로 이동"><span class="brand-dot" aria-hidden="true">한</span>한입 테스트</a>
+    <nav class="top-links" aria-label="사이트 이동">
+      <a class="pill-link" href="index.html">← 테스트 목록</a>
+      <a class="pill-link" href="tax-refund-check.html">연말정산 계산기 →</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================== 히어로 ============================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-in">
+    <p class="eyebrow"><i aria-hidden="true"></i>스마트스토어 · 쿠팡 윙 · Etsy · 2026년 12월 참고 요율</p>
+    <h1 id="hero-title">온라인 셀러 <span class="hl">마진·정산 30초 계산기</span></h1>
+    <p class="hero-sub">판매가·매입원가·배송비·광고비만 넣으면 <b>건당 순이익</b>, <b>손익분기 ROAS</b>, <b>목표 월 순수익 필요 판매건수</b>를 바로 보여줘요.</p>
+    <p class="disclaimer" role="note"><b>마켓별 수수료는 카테고리·매출 등급에 따라 다를 수 있으며 참고용 시뮬레이션입니다.</b> 2026년 12월 시점 판매자 일반 안내 기준 대표 요율이며, 실제 정산액은 각 마켓 셀러센터의 정산 내역으로 확인하세요. 세무·회계 자문이 아닙니다.</p>
+  </div>
+</section>
+
+<main id="main">
+
+  <!-- ============================== 핵심 3숫자 ============================== -->
+  <section class="kpi-outer" aria-label="핵심 결과 3가지">
+    <div class="kpi-grid" id="kpiGrid">
+      <article class="kpi kpi-1" id="kpi1Card">
+        <p class="kpi-label"><span class="kpi-no" aria-hidden="true">①</span>건당 순이익 · 실마진율</p>
+        <p class="kpi-value" id="kpi1Value">2,745원</p>
+        <p class="kpi-sub" id="kpi1Sub">실마진율 18.6% · 실현매출 14,787원 기준</p>
+      </article>
+      <article class="kpi kpi-2" id="kpi2Card">
+        <p class="kpi-label"><span class="kpi-no" aria-hidden="true">②</span>손익분기 ROAS · 적자 전환 최대 광고비</p>
+        <p class="kpi-value" id="kpi2Value">352%</p>
+        <p class="kpi-sub" id="kpi2Sub">적자 전환 최대 광고비 4,512원 · 현재 ROAS 900% 여유 2,745원</p>
+      </article>
+      <article class="kpi kpi-3" id="kpi3Card">
+        <p class="kpi-label"><span class="kpi-no" aria-hidden="true">③</span><span id="kpi3Target">목표 월 순수익 300만원 필요 판매건수</span></p>
+        <p class="kpi-value" id="kpi3Value">1,093건</p>
+        <p class="kpi-sub" id="kpi3Sub">하루 약 36.4건 · 월 실현매출 1,616만원</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- ============================== 마켓 프리셋 ============================== -->
+    <section class="card" aria-labelledby="preset-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="preset-title"><span class="sec-ico" aria-hidden="true">⚡</span>마켓 프리셋 원클릭</h2>
+        <span class="sec-tag">프리셋 4종</span>
+      </div>
+      <div class="preset-grid" role="group" aria-label="마켓별 프리셋">
+        <button type="button" class="preset-btn" data-preset="smartstore" aria-pressed="false"><b><span aria-hidden="true">🛒</span>스마트스토어 생활용품</b><small>판매가 15,900 · 원가 5,900 · 배송 3,000 · ROAS 900%</small></button>
+        <button type="button" class="preset-btn" data-preset="coupang" aria-pressed="false"><b><span aria-hidden="true">📦</span>쿠팡 윙 소형가전</b><small>판매가 39,900 · 원가 18,900 · 배송 4,000 · ROAS 700%</small></button>
+        <button type="button" class="preset-btn" data-preset="etsy" aria-pressed="false"><b><span aria-hidden="true">🎨</span>Etsy 디지털/핸드메이드</b><small>판매가 29,000 · 원가 1,000 · 배송 0 · ROAS 500%</small></button>
+        <button type="button" class="preset-btn" data-preset="consignment" aria-pressed="false"><b><span aria-hidden="true">🚚</span>위탁판매 저마진</b><small>판매가 19,900 · 원가 11,900 · 반품 12% · ROAS 1100%</small></button>
+      </div>
+      <p class="preset-note" id="presetNote">🛒 스마트스토어 생활용품 기준으로 계산했어요. 프리셋은 예시 가정이며, 아래에서 내 숫자로 바꿀 수 있어요.</p>
+    </section>
+
+    <form id="calcForm" novalidate autocomplete="off">
+
+      <!-- ============================== STEP 1 · 판매가·원가·배송 ============================== -->
+      <section class="card" aria-labelledby="step1-title">
+        <div class="card-head">
+          <h2 class="sec-title" id="step1-title"><span class="step-no" aria-hidden="true">1</span>판매가 · 원가 · 배송비</h2>
+          <button type="button" class="mini-link" id="resetBtn">예시값으로 되돌리기</button>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-price">판매가 <small>(VAT 포함)</small></label>
+            <div class="input-wrap"><input id="in-price" type="number" inputmode="numeric" min="0" step="100" value="15900" aria-describedby="priceHint"><span class="unit">원</span></div>
+            <p class="field-hint" id="priceHint">고객이 결제하는 금액</p>
+          </div>
+          <div class="field">
+            <label for="in-cost">매입원가 <small>(VAT 포함)</small></label>
+            <div class="input-wrap"><input id="in-cost" type="number" inputmode="numeric" min="0" step="100" value="5900" aria-describedby="costHint"><span class="unit">원</span></div>
+            <p class="field-hint" id="costHint">사입·제작 원가 (반품 시 재고 복귀 가정)</p>
+          </div>
+          <div class="field">
+            <label for="in-ship">배송비·포장비 <small>(판매자 부담)</small></label>
+            <div class="input-wrap"><input id="in-ship" type="number" inputmode="numeric" min="0" step="100" value="3000" aria-describedby="shipHint"><span class="unit">원</span></div>
+            <p class="field-hint" id="shipHint">택배비+포장재. 반품 시 1회분 추가 반영</p>
+          </div>
+          <div class="field">
+            <label for="in-return">반품률</label>
+            <div class="input-wrap"><input id="in-return" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="7" aria-describedby="returnHint"><span class="unit">%</span></div>
+            <p class="field-hint" id="returnHint">반품·취소로 매출이 사라지는 비율 (0~100)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== STEP 2 · 마켓·수수료 ============================== -->
+      <section class="card" aria-labelledby="step2-title">
+        <div class="card-head">
+          <h2 class="sec-title" id="step2-title"><span class="step-no" aria-hidden="true">2</span>마켓 · 부가세 유형</h2>
+          <span class="sec-tag">수수료 자동 반영</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-market">마켓 선택</label>
+            <div class="select-wrap">
+              <select id="in-market" aria-describedby="marketFeeInfo">
+                <option value="smartstore" selected>스마트스토어</option>
+                <option value="coupang">쿠팡 윙</option>
+                <option value="etsy">Etsy</option>
+              </select>
+            </div>
+            <p class="field-hint">마켓별 판매·결제 수수료 자동 적용</p>
+          </div>
+          <div class="field">
+            <label for="in-taxtype">부가세 과세유형</label>
+            <div class="select-wrap">
+              <select id="in-taxtype">
+                <option value="general" selected>일반과세자</option>
+                <option value="simple">간이과세자</option>
+              </select>
+            </div>
+            <p class="field-hint">일반: 매입세액 공제 · 간이: 부가가치율 15%</p>
+          </div>
+        </div>
+        <p class="fee-info" id="marketFeeInfo">스마트스토어 수수료: 판매수수료 <b>3.3%</b> + 결제수수료 <b>3.0%</b> + 수수료 부가세 <b>10%</b> → 판매가의 <span class="fi-rate">약 6.93%</span></p>
+      </section>
+
+      <!-- ============================== STEP 3 · 광고비·목표 ============================== -->
+      <section class="card" aria-labelledby="step3-title">
+        <div class="card-head">
+          <h2 class="sec-title" id="step3-title"><span class="step-no" aria-hidden="true">3</span>광고비 · 목표 월 순수익</h2>
+          <span class="sec-tag">30초 핵심</span>
+        </div>
+        <div class="field wide">
+          <span class="lbl" id="admode-lbl">광고비 입력 방식</span>
+          <div class="seg" role="group" aria-labelledby="admode-lbl">
+            <button type="button" class="seg-btn" data-admode="roas" aria-pressed="true">ROAS (%)</button>
+            <button type="button" class="seg-btn" data-admode="cpa" aria-pressed="false">건당 광고비 (원)</button>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field" id="roasField">
+            <label for="in-roas">ROAS <small>(광고 매출 ÷ 광고비 × 100)</small></label>
+            <div class="input-wrap"><input id="in-roas" type="number" inputmode="numeric" min="0" step="10" value="900" aria-describedby="roasHint"><span class="unit">%</span></div>
+            <p class="field-hint" id="roasHint">예: 900% → 건당 광고비 = 판매가 ÷ 9</p>
+          </div>
+          <div class="field" id="cpaField" hidden>
+            <label for="in-cpa">건당 광고비 <small>(주문 1건당)</small></label>
+            <div class="input-wrap"><input id="in-cpa" type="number" inputmode="numeric" min="0" step="10" value="1800" aria-describedby="cpaHint"><span class="unit">원</span></div>
+            <p class="field-hint" id="cpaHint">반품 여부와 무관하게 주문 1건당 발생</p>
+          </div>
+          <div class="field">
+            <label for="in-target">목표 월 순수익</label>
+            <div class="input-wrap"><input id="in-target" type="number" inputmode="numeric" min="0" step="10" value="300" aria-describedby="targetHint"><span class="unit">만원</span></div>
+            <p class="field-hint" id="targetHint">기본 300만원 — 내 목표로 바꿔 보세요</p>
+          </div>
+        </div>
+      </section>
+
+    </form>
+
+    <!-- ============================== 결과: 정산 내역 ============================== -->
+    <section class="card" aria-labelledby="detail-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="detail-title"><span class="sec-ico" aria-hidden="true">🧮</span>주문 1건 정산 내역</h2>
+        <span class="sec-tag" id="detailBadge">건당 기대값</span>
+      </div>
+      <table class="detail-table" aria-describedby="detailNote">
+        <caption class="sr-only">주문 1건 기준 마진·정산 계산 내역</caption>
+        <tbody id="detailBody"></tbody>
+      </table>
+      <p class="fine" id="detailNote" style="margin-top:7px;">반품률을 반영한 주문 1건당 기대값입니다. 실현매출·매입원가는 (1−반품률), 배송·포장비는 S×(1+반품률), 광고비는 반품과 무관하게 1건당 발생으로 계산했습니다. 부가세는 일반과세자면 (실현매출−실현원가−배송·포장비)×10/110, 간이과세자면 공급가액×부가가치율 15%×10%입니다.</p>
+    </section>
+
+    <!-- ============================== 결과: 손익분기 ROAS ============================== -->
+    <section class="card" aria-labelledby="be-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="be-title"><span class="sec-ico" aria-hidden="true">⚖️</span>손익분기 ROAS · 광고비 안전 점검</h2>
+        <span class="badge good" id="adVerdictBadge">안전</span>
+      </div>
+      <p class="sec-desc" id="adVerdictText">현재 광고비가 적자 전환 한도 안에 있어요.</p>
+      <div class="adbar" aria-hidden="true"><i id="adBarNow" style="width:39%"></i></div>
+      <div class="adbar-legend"><span id="adBarLeft">현재 광고비 1,767원</span><span id="adBarRight">적자 전환 한도 4,512원</span></div>
+      <dl class="stat-grid">
+        <div class="stat"><dt>손익분기 ROAS</dt><dd id="statBeRoas">352%</dd></div>
+        <div class="stat"><dt>적자 전환 최대 광고비</dt><dd id="statMaxAd">4,512원</dd></div>
+        <div class="stat"><dt>현재 건당 광고비</dt><dd id="statCurAd">1,767원</dd></div>
+        <div class="stat"><dt>광고 후 건당 순이익</dt><dd id="statProfit">2,745원</dd></div>
+      </dl>
+      <p class="fine" style="margin-top:7px;">공헌이익(CM) = 실현매출 − 매입원가 − 배송·포장비 − 수수료 − 부가세. CM을 넘는 광고비를 쓰면 적자입니다. 손익분기 ROAS = 판매가 ÷ CM × 100.</p>
+    </section>
+
+    <!-- ============================== 결과: 목표 달성 계획 ============================== -->
+    <section class="card" aria-labelledby="plan-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="plan-title"><span class="sec-ico" aria-hidden="true">🎯</span>목표 월 순수익 달성 계획</h2>
+        <span class="sec-tag" id="planTag">월 300만원</span>
+      </div>
+      <dl class="stat-grid">
+        <div class="stat"><dt>필요 판매건수 (월)</dt><dd id="planUnits">1,093건</dd></div>
+        <div class="stat"><dt>하루 필요 판매 (30일)</dt><dd id="planDaily">36.4건</dd></div>
+        <div class="stat"><dt>필요 월 실현매출</dt><dd id="planRevenue">1,616만원</dd></div>
+        <div class="stat"><dt>예상 월 광고비</dt><dd id="planAd">193만원</dd></div>
+      </dl>
+      <p class="fine" id="planNote" style="margin-top:7px;">건당 순이익 2,745원 기준으로 목표 월 순수익 300만원에 필요한 판매건수입니다. 반품률·광고비를 반영한 주문 1건당 기대값 기준.</p>
+    </section>
+
+    <!-- ============================== 결과: 마켓 3곳 비교 ============================== -->
+    <section class="card" aria-labelledby="cmp-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="cmp-title"><span class="sec-ico" aria-hidden="true">🏆</span>같은 상품, 마켓 3곳 비교</h2>
+        <span class="sec-tag">현재 입력값 기준</span>
+      </div>
+      <table class="cmp-table compare">
+        <caption class="sr-only">스마트스토어·쿠팡 윙·Etsy 건당 순이익 비교</caption>
+        <thead><tr><th scope="col">순위·마켓</th><th scope="col" class="num">실효 수수료율</th><th scope="col" class="num">건당 순이익</th><th scope="col" class="num">실마진율</th></tr></thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+      <p class="fine" id="cmpNote" style="margin-top:7px;">현재 판매가·원가·배송·광고·반품률·과세유형을 그대로 두고 마켓만 바꿨을 때의 비교입니다. 실효 수수료율은 판매·결제·고정비·수수료 부가세 합계 ÷ 실현매출입니다.</p>
+    </section>
+
+    <!-- ============================== 결과: 지금 바로 할 일 ============================== -->
+    <section class="card" aria-labelledby="action-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="action-title"><span class="sec-ico" aria-hidden="true">✅</span>지금 바로 할 일</h2>
+        <span class="sec-tag">우선순위 순</span>
+      </div>
+      <ol class="action-list" id="actionList"></ol>
+    </section>
+
+    <!-- ============================== 수익 슬롯(전환 퍼널) — URL 채우면 자동 활성화 ============================== -->
+    <section class="card kit-card" id="affiliateSection" hidden aria-labelledby="kitTitle">
+      <div class="card-head">
+        <h2 class="sec-title" id="kitTitle"><span class="sec-ico" aria-hidden="true">📒</span>K-셀러 마진 장부 템플릿</h2>
+      </div>
+      <p class="kit-desc" id="kitDesc">계산만으로는 부족할 때 — 스마트스토어·쿠팡·Etsy 통합 마진 장부(Google Sheets/XLSX)로 상품 200개 마진·채널 비교·월별 결산을 한 번에 관리하세요. 이 링크를 통해 구매하면 일정액의 수수료를 제공받습니다(대가성 표시).</p>
+      <div class="aff-grid" id="affGrid"></div>
+    </section>
+
+    <!-- ============================== 계산 가정 ============================== -->
+    <section class="card" aria-labelledby="assume-title">
+      <div class="card-head">
+        <h2 class="sec-title" id="assume-title"><span class="sec-ico" aria-hidden="true">📋</span>수수료·세금 계산 가정</h2>
+        <span class="sec-tag">2026년 12월 참고</span>
+      </div>
+      <table class="cmp-table">
+        <caption class="sr-only">마켓별 대표 수수료 요율표</caption>
+        <thead><tr><th scope="col">마켓</th><th scope="col">판매·거래 수수료</th><th scope="col">결제수수료</th><th scope="col">건당 고정비</th><th scope="col">수수료 부가세</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">스마트스토어</th><td>3.3%</td><td>3.0%</td><td>—</td><td>10%</td></tr>
+          <tr><th scope="row">쿠팡 윙</th><td>7.8% (대표)</td><td>없음</td><td>—</td><td>10%</td></tr>
+          <tr><th scope="row">Etsy</th><td>6.5%</td><td>4.0%</td><td>710원</td><td>없음</td></tr>
+        </tbody>
+      </table>
+      <ul class="note-list">
+        <li>스마트스토어: 매출연동 수수료 3.3% + 네이버페이 결제수수료 3.0% (각각 부가세 10% 별도 → 판매가의 약 6.93%). 카테고리·매출 등급·연동 방식에 따라 달라집니다.</li>
+        <li>쿠팡 윙: 판매수수료는 카테고리별 4~10.9%로, 소형가전 대표 7.8%를 적용했습니다(부가세 10% 별도, 결제수수료 없음). 월매출 100만원 이상 서비스 이용료 월 55,000원(VAT 포함)은 반영하지 않았습니다.</li>
+        <li>Etsy: 거래수수료 6.5% + 결제수수료 4.0% + 건당 고정비 710원(결제 $0.30 + 등록 $0.20, 1,420원/달러 환산). 달러 정산이라 환율·국가별 요율에 따라 달라집니다.</li>
+        <li>반품: 실현매출·매입원가는 (1−r), 배송·포장비는 S×(1+r), 광고비는 반품과 무관하게 주문 1건당 발생으로 가정합니다.</li>
+        <li>부가세: 일반과세자는 매출 부가세 − 매입세액(원가+배송·포장비) 순액, 간이과세자는 공급가액 × 부가가치율 15% × 10%(소매업 기준). 실제 신고·공제 방식과 다를 수 있습니다.</li>
+      </ul>
+      <p class="fine" style="margin-top:7px;">마켓별 수수료는 카테고리·매출 등급에 따라 다를 수 있으며 참고용 시뮬레이션입니다.</p>
+    </section>
+
+    <!-- ============================== 함께 쓰는 도구 ============================== -->
+    <section class="card" aria-labelledby="tools-title">
+      <h2 class="sec-title" id="tools-title"><span class="sec-ico" aria-hidden="true">🧰</span>함께 쓰면 좋은 도구</h2>
+      <div class="tools-nav">
+        <a class="tool-link" href="index.html"><b>한입 테스트 홈</b><small>스낵 테스트 5종 + 실전 계산기·도구 모음</small></a>
+        <a class="tool-link" href="tax-refund-check.html"><b>연말정산 12월 막차 30초 절세·환급 계산기</b><small>연금·카드·월세까지 넣고 추가 절세 여력·예상 환급액 확인</small></a>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="card faq-card" aria-labelledby="faq-title">
+      <h2 class="sec-title" id="faq-title"><span class="sec-ico" aria-hidden="true">❓</span>자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>이 계산기는 어떤 기준으로 계산하나요?</summary>
+          <p>판매가(VAT 포함)에서 반품률을 반영한 실현매출을 구하고, 매입원가(반품분 제외), 배송비·포장비(반품 1회분 추가), 마켓 수수료(판매·결제·고정비·수수료 부가세), 광고비, 부가세를 차감해 주문 1건당 기대 순이익을 계산합니다. 마켓별 수수료는 카테고리·매출 등급에 따라 다를 수 있으며 참고용 시뮬레이션입니다. 2026년 12월 시점 판매자 일반 안내를 바탕으로 한 대표 요율이므로 최종 정산액은 각 마켓 셀러센터의 정산 내역으로 확인하세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>손익분기 ROAS와 적자 전환 최대 광고비는 어떻게 구하나요?</summary>
+          <p>광고비를 제외하고 남는 공헌이익(실현매출 − 매입원가 − 배송비·포장비 − 수수료 − 부가세)을 CM이라고 할 때, 적자 전환 최대 광고비는 이 CM입니다. 손익분기 ROAS(%)는 판매가 ÷ CM × 100으로 구합니다. 예를 들어 판매가 15,900원, CM 4,500원이면 손익분기 ROAS는 약 353%이며, ROAS가 이보다 낮으면(건당 광고비가 CM보다 크면) 적자입니다. 반품률을 반영한 실현매출 기준으로 계산합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>ROAS와 건당 광고비 중 어떤 값을 넣어야 하나요?</summary>
+          <p>둘 다 됩니다. ROAS 모드에서는 건당 광고비를 판매가 × 100 ÷ ROAS(%)로 자동 환산하고, 건당 광고비 모드에서는 입력한 금액을 그대로 씁니다. 예를 들어 판매가 15,900원에 ROAS 900%면 건당 광고비는 1,767원입니다. 광고비는 반품 여부와 무관하게 주문 1건이 발생할 때마다 드는 것으로 가정합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>반품률은 계산에 어떻게 반영되나요?</summary>
+          <p>반품률 r%는 매출이 사라지는 주문의 비율로 봅니다. 그래서 실현매출과 매입원가는 (1−r)만 반영하고(반품 상품은 재판매·재고 복귀 가정), 배송비·포장비는 반품 1건당 1회분(S×r)을 추가 손실로 더합니다. 수수료는 실현매출 기준으로 계산하며 Etsy의 건당 고정 수수료도 (1−r)만 반영합니다. 광고비는 반품 여부와 무관하게 모든 주문에 발생하는 것으로 봅니다. 반품 시 왕복 배송비·재포장비가 더 드는 경우에는 반품률을 조금 높게 잡거나 배송비·포장비에 반영하세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary>부가세 과세유형(일반/간이)은 어떻게 다른가요?</summary>
+          <p>일반과세자는 판매가에 포함된 매출 부가세(판매가×10/110)를 납부하고, 매입원가와 배송비·포장비에 포함된 부가세(×10/110)를 매입세액으로 공제한 순액을 비용으로 반영합니다. 간이과세자는 매입세액 공제 없이 공급가액(판매가×10/11) × 부가가치율 15%(소매업 기준) × 10% ≈ 판매가의 1.36%를 부가세로 반영합니다. 업종별 부가가치율과 실제 신고 방식에 따라 달라질 수 있으므로 참고용입니다. 수수료에 붙는 부가세 10%는 두 유형 모두 비용에 포함했습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>마켓별 수수료율은 얼마로 계산되나요? 실제 정산과 다른 이유는 무엇인가요?</summary>
+          <p>스마트스토어는 매출연동 수수료 3.3% + 네이버페이 결제수수료 3.0%(각각 부가세 10% 별도), 쿠팡 윙은 카테고리별 판매수수료 대표 요율 7.8%(부가세 10% 별도, 결제수수료 없음), Etsy는 거래수수료 6.5% + 결제수수료 4.0% + 건당 고정비 710원(결제 $0.30 + 등록 $0.20, 1,420원/달러 환산)으로 계산합니다. 실제 수수료는 카테고리·매출 등급·이벤트·환율에 따라 달라질 수 있으며, 쿠팡은 카테고리별 4~10.9% 범위이고 월매출 100만원 이상 서비스 이용료(월 55,000원, VAT 포함)는 이 계산에 포함하지 않았습니다. 마켓별 수수료는 카테고리·매출 등급에 따라 다를 수 있으며 참고용 시뮬레이션입니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================== 푸터 ============================== -->
+    <footer class="footer">
+      <p class="fine strong">※ 마켓별 수수료는 카테고리·매출 등급에 따라 다를 수 있으며 참고용 시뮬레이션입니다. 2026년 12월 시점 판매자 일반 안내 기준 대표 요율이며, 실제 정산액은 각 마켓 셀러센터의 정산 내역으로 확인하세요. 세무·회계 자문이 아닙니다.</p>
+      <p class="fine">이 계산기는 입력값을 브라우저 안에서만 계산하며 서버로 전송·저장하지 않습니다. 계산을 위한 외부 요청은 없고, 방문 통계만 Google Analytics(GA4)로 익명 집계됩니다.</p>
+      <p class="fine">계산 가정: 판매가·매입원가·배송비·포장비는 VAT 포함 기준 · 반품률 r% → 실현매출·원가 (1−r), 배송·포장비 S×(1+r), 광고비 1건당 발생 · 수수료는 판매가가 아닌 실현매출 기준 · 일반과세자 매출 부가세 10/110·매입세액 (원가+배송·포장비)×10/110 · 간이과세자 공급가액×부가가치율 15%×10% · 손익분기 ROAS = 판매가 ÷ 공헌이익 × 100 · 필요 판매건수 = ceil(목표 월 순수익 ÷ 건당 순이익).</p>
+      <p class="fine">© 2026 한입 테스트 · 온라인 셀러 마진·정산 30초 계산기 · 단일 정적 HTML 파일 · <a href="llms.txt">llms.txt</a> 안내 동봉</p>
+      <p class="fine"><a href="index.html">한입 테스트 홈</a> · <a href="tax-refund-check.html">연말정산 12월 막차 계산기</a> · <a href="llms.txt">llms.txt</a></p>
+    </footer>
+
+  </div>
+</main>
+
+<!-- ============================== 하단 고정 요약바 ============================== -->
+<a class="sticky-bar" id="stickyBar" href="#kpiGrid" aria-label="핵심 결과 3가지로 이동">
+  <span class="sb-item"><span class="sb-label">① 건당 순이익</span><span class="sb-val" id="sb1">2,745원</span></span>
+  <span class="sb-item"><span class="sb-label">② 손익분기 ROAS</span><span class="sb-val" id="sb2">352%</span></span>
+  <span class="sb-item"><span class="sb-label">③ 필요 판매건수</span><span class="sb-val" id="sb3">1,093건</span></span>
+</a>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================== 마켓별 대표 수수료 요율 (2026년 12월 참고) ============================== */
+  var MARKETS = {
+    smartstore: { id: 'smartstore', name: '스마트스토어', saleFeePct: 3.3, payFeePct: 3.0, fixedFee: 0, feeVatPct: 10 },
+    coupang:    { id: 'coupang',    name: '쿠팡 윙',     saleFeePct: 7.8, payFeePct: 0,   fixedFee: 0, feeVatPct: 10 },
+    etsy:       { id: 'etsy',       name: 'Etsy',       saleFeePct: 6.5, payFeePct: 4.0, fixedFee: 710, feeVatPct: 0 }
+  };
+  var MARKET_ORDER = ['smartstore', 'coupang', 'etsy'];
+
+  /* ============================== 세금 상수 ============================== */
+  var VAT_RATIO = 10 / 110;               // 일반과세: 매출·매입 부가세 (VAT 포함가 기준)
+  var SIMPLE_VALUE_ADDED_RATE = 0.15;     // 간이과세 소매업 부가가치율
+  var SIMPLE_VAT_RATE = 0.10;             // 부가세율
+  var LEVER_UNIT = 1000;                  // 판매가·원가 민감도 1,000원
+
+  /* ============================== 프리셋 4종 ============================== */
+  var PRESETS = {
+    smartstore: {
+      id: 'smartstore', name: '스마트스토어 생활용품', emoji: '🛒',
+      market: 'smartstore', price: 15900, cost: 5900, ship: 3000, returnRate: 7,
+      adMode: 'roas', roas: 900, cpa: 1800, taxType: 'general', targetMan: 300
+    },
+    coupang: {
+      id: 'coupang', name: '쿠팡 윙 소형가전', emoji: '📦',
+      market: 'coupang', price: 39900, cost: 18900, ship: 4000, returnRate: 10,
+      adMode: 'roas', roas: 700, cpa: 5700, taxType: 'general', targetMan: 300
+    },
+    etsy: {
+      id: 'etsy', name: 'Etsy 디지털/핸드메이드', emoji: '🎨',
+      market: 'etsy', price: 29000, cost: 1000, ship: 0, returnRate: 1,
+      adMode: 'roas', roas: 500, cpa: 5800, taxType: 'general', targetMan: 300
+    },
+    consignment: {
+      id: 'consignment', name: '위탁판매 저마진', emoji: '🚚',
+      market: 'smartstore', price: 19900, cost: 11900, ship: 3000, returnRate: 12,
+      adMode: 'roas', roas: 1100, cpa: 1809, taxType: 'simple', targetMan: 300
+    }
+  };
+  var PRESET_ORDER = ['smartstore', 'coupang', 'etsy', 'consignment'];
+
+  /* ============================== 수익 슬롯 (url: "" 이면 화면 비노출) ============================== */
+  var AFFILIATE_SLOTS = [
+    {
+      id: 'kseller-margin-ledger', kind: 'gumroad', emoji: '📒',
+      title: '스마트스토어·쿠팡·Etsy 통합 마진·정산 자동계산 장부 — 엑셀 키트 ($9.90)',
+      desc: 'seller-margin-ledger-2026.xlsx · 한국어 .xlsx 4시트 · 수식 285개 — 단건 마진 시뮬레이터(부가세 4유형·손익분기 ROAS) · 월간 정산 매출장부 40행 · 마켓별 수수료 기준표 · 사용안내',
+      cta: '장부 보기', url: ''
+    },
+    {
+      id: 'seller-supplies', kind: 'partner', emoji: '📦',
+      title: '셀러 필수품 모음 (제휴)',
+      desc: '라벨지·포장재·바코드 라벨프린터',
+      cta: '보러 가기', url: ''
+    }
+  ];
+
+  /* ============================== 상태 ============================== */
+  var state = { presetId: 'smartstore', adMode: 'roas', result: null };
+
+  function $(id) { return document.getElementById(id); }
+  var NF = new Intl.NumberFormat('ko-KR');
+
+  /* ============================== 숫자 헬퍼 ============================== */
+  function num(v, d) { var x = Number(v); return isFinite(x) ? x : d; }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function roundWon(x) { return Math.round(x); }
+  function round1(x) { return Math.round(x * 10) / 10; }
+  function round2(x) { return Math.round(x * 100) / 100; }
+
+  function fmtWon(v) { return NF.format(Math.round(v)) + '원'; }
+  function fmtSignedWon(v) { var r = Math.round(v); return r < 0 ? '−' + NF.format(-r) + '원' : NF.format(r) + '원'; }
+  function fmtShort(v) {
+    var a = Math.abs(v);
+    if (a >= 100000000) { var eok = Math.round(v / 1000000) / 100; return NF.format(eok) + '억원'; }
+    if (a >= 10000) return NF.format(Math.round(v / 10000)) + '만원';
+    return NF.format(Math.round(v)) + '원';
+  }
+  function ded(v) { return Math.round(v) > 0 ? '−' + fmtWon(v) : fmtWon(v); }
+  function trimNum(x) { return String(Math.round(x * 100) / 100); }
+
+  /* ============================== 마켓 1곳 계산 (원 단위 반올림 포함) ============================== */
+  function calcMarket(inp, marketId) {
+    var M = MARKETS[marketId] || MARKETS.smartstore;
+    var P = Math.max(0, num(inp.price, 0));
+    var C = Math.max(0, num(inp.cost, 0));
+    var S = Math.max(0, num(inp.ship, 0));
+    var r = clamp(num(inp.returnRate, 0), 0, 100) / 100;
+    var keep = 1 - r;
+    var roas = Math.max(0, num(inp.roas, 0));
+    var cpa = Math.max(0, num(inp.cpa, 0));
+    var simple = inp.taxType === 'simple';
+
+    var R = P * keep;                                             // 실현매출
+    var Cg = C * keep;                                            // 실현 매입원가
+    var Sh = S * (1 + r);                                         // 배송·포장비 (반품 1회분 추가)
+    var saleFee = R * M.saleFeePct / 100;                         // 판매(거래)수수료
+    var payFee = R * M.payFeePct / 100 + M.fixedFee * keep;       // 결제수수료 + 건당 고정비
+    var feeVat = (saleFee + payFee) * M.feeVatPct / 100;          // 수수료 부가세
+    var totalFee = saleFee + payFee + feeVat;                     // 총 수수료
+    var ad = inp.adMode === 'cpa' ? cpa : (roas > 0 ? P * 100 / roas : 0);   // 건당 광고비
+    var vat = simple
+      ? (R * 10 / 11) * SIMPLE_VALUE_ADDED_RATE * SIMPLE_VAT_RATE   // 간이과세: 공급가액 × 부가가치율 15% × 10%
+      : (R - Cg - Sh) * VAT_RATIO;                                  // 일반과세: (매출 − 매입) × 10/110
+    var cm = R - Cg - Sh - totalFee - vat;                        // 광고 전 공헌이익
+    var profit = cm - ad;                                         // 건당 기대 순이익
+    var marginPct = R > 0 ? profit / R * 100 : 0;                 // 실마진율 (실현매출 대비)
+    var beRoas = cm > 0 ? P / cm * 100 : null;                    // 손익분기 ROAS (%)
+    var adRatio = cm > 0 ? ad / cm : null;                        // 현재 광고비 ÷ 적자 전환 한도
+    var effectiveFeePct = R > 0 ? totalFee / R * 100 : 0;         // 실효 수수료율
+
+    return {
+      market: marketId, marketName: M.name,
+      saleFeePct: M.saleFeePct, payFeePct: M.payFeePct, fixedFee: M.fixedFee, feeVatPct: M.feeVatPct,
+      price: P, cost: C, ship: S, returnRate: round2(r * 100), keep: keep, roas: roas, cpa: cpa,
+      realizedRevenueRaw: R, realizedCostRaw: Cg, shippingRaw: Sh,
+      saleFeeRaw: saleFee, payFeeRaw: payFee, feeVatRaw: feeVat, totalFeeRaw: totalFee,
+      adRaw: ad, vatRaw: vat, cmRaw: cm, profitRaw: profit, marginPctRaw: marginPct, beRoasRaw: beRoas,
+      adRatioRaw: adRatio, effectiveFeePctRaw: effectiveFeePct,
+
+      realizedRevenue: roundWon(R), realizedCost: roundWon(Cg), shipping: roundWon(Sh),
+      saleFee: roundWon(saleFee), payFee: roundWon(payFee), feeVat: roundWon(feeVat), totalFee: roundWon(totalFee),
+      adSpend: roundWon(ad), vat: roundWon(vat), cm: roundWon(cm), profit: roundWon(profit),
+      marginPct: round1(marginPct),
+      beRoas: beRoas === null ? null : round1(beRoas),
+      adRatio: adRatio === null ? null : round2(adRatio),
+      effectiveFeePct: round1(effectiveFeePct)
+    };
+  }
+
+  function withOverride(inp, key, value) {
+    var copy = {};
+    for (var k in inp) { if (Object.prototype.hasOwnProperty.call(inp, k)) copy[k] = inp[k]; }
+    copy[key] = value;
+    return copy;
+  }
+
+  /* ============================== 전체 계산 ============================== */
+  function calc(inp) {
+    var mainMarket = MARKETS[inp.market] ? inp.market : 'smartstore';
+    var m = calcMarket(inp, mainMarket);
+    var targetMan = Math.max(0, num(inp.targetMan, 0));
+    var target = targetMan * 10000;
+    var unitsNeeded = m.profitRaw > 0 ? Math.ceil(target / m.profitRaw) : null;
+    var dailyUnits = unitsNeeded === null ? null : unitsNeeded / 30;
+    var monthlyRevenueNeeded = unitsNeeded === null ? null : unitsNeeded * m.realizedRevenueRaw;
+    var monthlyAdNeeded = unitsNeeded === null ? null : unitsNeeded * m.adRaw;
+    var safetyPct = m.cmRaw > 0 ? (1 - m.adRaw / m.cmRaw) * 100 : null;
+
+    var marginLevel = m.profitRaw <= 0 ? 'loss' : (m.marginPctRaw < 10 ? 'thin' : (m.marginPctRaw < 20 ? 'ok' : 'strong'));
+    var adStatus;
+    if (m.cmRaw <= 0) adStatus = 'nogain';
+    else if (m.adRaw <= 0) adStatus = 'noad';
+    else if (m.adRaw > m.cmRaw) adStatus = 'over';
+    else if (m.adRaw >= m.cmRaw * 0.7) adStatus = 'warn';
+    else adStatus = 'safe';
+
+    // 민감도: 판매가 +1,000원 / 원가 −1,000원
+    var up = calcMarket(withOverride(inp, 'price', m.price + LEVER_UNIT), mainMarket);
+    var down = calcMarket(withOverride(inp, 'cost', Math.max(0, m.cost - LEVER_UNIT)), mainMarket);
+
+    // 같은 상품을 3개 마켓에 올렸을 때 비교 (순이익 내림차순, 동점이면 MARKET_ORDER 순)
+    var comps = MARKET_ORDER.map(function (mid, idx) {
+      var c = calcMarket(inp, mid);
+      return { market: mid, name: MARKETS[mid].name, idx: idx, profitRaw: c.profitRaw, profit: c.profit, marginPct: c.marginPct, effectiveFeePct: c.effectiveFeePct };
+    });
+    comps.sort(function (a, b) { return (b.profitRaw - a.profitRaw) || (a.idx - b.idx); });
+    var comparison = comps.map(function (c, i) {
+      return { rank: i + 1, market: c.market, name: c.name, profit: c.profit, marginPct: c.marginPct, effectiveFeePct: c.effectiveFeePct };
+    });
+
+    return {
+      market: mainMarket, marketName: m.marketName,
+      adMode: inp.adMode === 'cpa' ? 'cpa' : 'roas',
+      taxType: inp.taxType === 'simple' ? 'simple' : 'general',
+      price: m.price, cost: m.cost, ship: m.ship, returnRate: m.returnRate,
+      roas: m.roas, cpa: m.cpa, targetMan: targetMan, target: target,
+      saleFeePct: m.saleFeePct, payFeePct: m.payFeePct, fixedFee: m.fixedFee, feeVatPct: m.feeVatPct,
+      realizedRevenue: m.realizedRevenue, realizedCost: m.realizedCost, shipping: m.shipping,
+      saleFee: m.saleFee, payFee: m.payFee, feeVat: m.feeVat, totalFee: m.totalFee,
+      adSpend: m.adSpend, vat: m.vat, cm: m.cm, maxAd: m.cmRaw > 0 ? roundWon(m.cmRaw) : 0,
+      profit: m.profit, marginPct: m.marginPct,
+      beRoas: m.beRoas,
+      adRatio: m.adRatio,
+      safetyPct: safetyPct === null ? null : round1(safetyPct),
+      effectiveFeePct: m.effectiveFeePct,
+      unitsNeeded: unitsNeeded,
+      dailyUnits: dailyUnits === null ? null : round1(dailyUnits),
+      monthlyRevenueNeeded: monthlyRevenueNeeded === null ? null : roundWon(monthlyRevenueNeeded),
+      monthlyAdNeeded: monthlyAdNeeded === null ? null : roundWon(monthlyAdNeeded),
+      marginLevel: marginLevel,
+      adStatus: adStatus,
+      priceUp1000Delta: roundWon(up.profitRaw - m.profitRaw),
+      costDown1000Delta: roundWon(down.profitRaw - m.profitRaw),
+      comparison: comparison
+    };
+  }
+
+  /* ============================== 입력 읽기 ============================== */
+  function readInputs() {
+    return {
+      price: Number($('in-price').value),
+      cost: Number($('in-cost').value),
+      ship: Number($('in-ship').value),
+      returnRate: Number($('in-return').value),
+      market: $('in-market').value,
+      taxType: $('in-taxtype').value,
+      adMode: state.adMode,
+      roas: Number($('in-roas').value),
+      cpa: Number($('in-cpa').value),
+      targetMan: Number($('in-target').value)
+    };
+  }
+
+  /* ============================== KPI 3숫자 렌더 ============================== */
+  function renderKpi(res) {
+    var k1 = $('kpi1Value');
+    k1.className = 'kpi-value ' + (res.profit < 0 ? 'loss' : (res.profit === 0 ? 'neutral' : 'profit'));
+    k1.textContent = fmtSignedWon(res.profit);
+    $('kpi1Sub').textContent = '실마진율 ' + res.marginPct.toFixed(1) + '% · 실현매출 ' + fmtWon(res.realizedRevenue) + ' 기준';
+
+    var k2 = $('kpi2Value');
+    var k2s = $('kpi2Sub');
+    if (res.beRoas === null) {
+      k2.className = 'kpi-value loss';
+      k2.textContent = '—';
+      k2s.textContent = '광고를 0원으로 해도 적자 — 가격·원가·수수료를 점검하세요';
+    } else {
+      k2.className = 'kpi-value ' + (res.adStatus === 'over' ? 'loss' : 'neutral');
+      k2.textContent = Math.round(res.beRoas) + '%';
+      var adLabel = res.adMode === 'roas'
+        ? ('현재 ROAS ' + trimNum(res.roas) + '%')
+        : ('현재 건당 광고비 ' + fmtWon(res.adSpend));
+      if (res.adStatus === 'over') {
+        k2s.textContent = '적자 전환 최대 광고비 ' + fmtWon(res.maxAd) + ' · ' + adLabel + ' → ' + fmtWon(res.adSpend - res.maxAd) + ' 초과';
+      } else {
+        k2s.textContent = '적자 전환 최대 광고비 ' + fmtWon(res.maxAd) + ' · ' + adLabel + ' 여유 ' + fmtWon(res.maxAd - res.adSpend);
+      }
+    }
+
+    $('kpi3Target').textContent = '목표 월 순수익 ' + NF.format(res.targetMan) + '만원 필요 판매건수';
+    var k3 = $('kpi3Value');
+    var k3s = $('kpi3Sub');
+    if (res.unitsNeeded === null) {
+      k3.className = 'kpi-value loss';
+      k3.textContent = '달성 불가';
+      k3s.textContent = '건당 순이익 ' + fmtSignedWon(res.profit) + ' — 가격·원가·광고비를 점검하세요';
+    } else {
+      k3.className = 'kpi-value neutral';
+      k3.textContent = NF.format(res.unitsNeeded) + '건';
+      k3s.textContent = '하루 약 ' + res.dailyUnits.toFixed(1) + '건 · 월 실현매출 ' + fmtShort(res.monthlyRevenueNeeded);
+    }
+
+    $('sb1').textContent = fmtSignedWon(res.profit);
+    $('sb2').textContent = res.beRoas === null ? '—' : Math.round(res.beRoas) + '%';
+    $('sb3').textContent = res.unitsNeeded === null ? '달성 불가' : NF.format(res.unitsNeeded) + '건';
+  }
+
+  /* ============================== 정산 내역 테이블 ============================== */
+  function renderDetail(res) {
+    var tb = $('detailBody');
+    tb.innerHTML = '';
+    function row(label, sub, value, cls, tdCls) {
+      var tr = document.createElement('tr');
+      if (cls) tr.className = cls;
+      var th = document.createElement('th');
+      th.scope = 'row';
+      th.appendChild(document.createTextNode(label));
+      if (sub) { var sm = document.createElement('small'); sm.textContent = sub; th.appendChild(sm); }
+      var td = document.createElement('td');
+      if (tdCls) td.className = tdCls;
+      td.textContent = value;
+      tr.appendChild(th); tr.appendChild(td); tb.appendChild(tr);
+    }
+    var keepTxt = (1 - res.returnRate / 100).toFixed(2);
+
+    row('판매가 (VAT 포함)', null, fmtWon(res.price));
+    row('실현매출', '반품률 ' + trimNum(res.returnRate) + '% 반영 (× ' + keepTxt + ')', fmtWon(res.realizedRevenue));
+    row('− 매입원가', '실현 기준 — 반품분 제외', ded(res.realizedCost));
+    row('− 배송비·포장비', '반품 1회분(' + trimNum(res.returnRate) + '%) 추가 포함', ded(res.shipping));
+    row('− 판매수수료', res.saleFeePct.toFixed(1) + '%' + (res.market === 'coupang' ? ' (카테고리 대표 요율)' : ''), ded(res.saleFee));
+    row('− 결제수수료', res.payFeePct.toFixed(1) + '%' + (res.fixedFee > 0 ? ' + 건당 고정비 ' + fmtWon(res.fixedFee) + '×' + keepTxt : '') + (res.payFeePct === 0 && res.fixedFee === 0 ? ' (마켓 정산에 포함)' : ''), ded(res.payFee));
+    row('− 수수료 부가세', res.feeVatPct > 0 ? '수수료 합계 × ' + res.feeVatPct + '%' : 'Etsy는 수수료 부가세 없음', ded(res.feeVat));
+    row('− 광고비', res.adMode === 'roas' ? ('ROAS ' + trimNum(res.roas) + '% 환산 = 판매가 × 100 ÷ ROAS') : '건당 광고비 (주문 1건당)', ded(res.adSpend));
+    row('− 부가세', res.taxType === 'simple' ? '간이과세: 공급가액 × 부가가치율 15% × 10%' : '일반과세: (실현매출 − 실현원가 − 배송·포장비) × 10/110', res.vat < 0 ? '+' + fmtWon(-res.vat) : ded(res.vat));
+    row('= 건당 순이익', '주문 1건당 기대값 (반품·광고·부가세 반영)', fmtSignedWon(res.profit), 'total', res.profit < 0 ? 'due' : 'pos');
+    row('실마진율', '건당 순이익 ÷ 실현매출', res.marginPct.toFixed(1) + '%', 'final', res.marginPct < 0 ? 'due' : 'pos');
+  }
+
+  /* ============================== 손익분기 ROAS · 광고비 안전 점검 ============================== */
+  function renderBe(res) {
+    var badge = $('adVerdictBadge');
+    var txt = $('adVerdictText');
+    var bar = $('adBarNow');
+    var clsMap = {
+      safe: ['badge good', '안전', ''],
+      warn: ['badge warn', '주의', 'warn'],
+      over: ['badge bad', '적자', 'over'],
+      nogain: ['badge bad', '광고 전 적자', 'over'],
+      noad: ['badge good', '광고 없음', '']
+    };
+    var cm = clsMap[res.adStatus] || clsMap.safe;
+    badge.className = cm[0];
+    badge.textContent = cm[1];
+    bar.className = cm[2];
+
+    var pct = res.adRatio === null ? 100 : clamp(res.adRatio * 100, 0, 100);
+    bar.style.width = Math.round(pct) + '%';
+
+    $('adBarLeft').textContent = '현재 광고비 ' + fmtWon(res.adSpend);
+    $('adBarRight').textContent = '적자 전환 한도 ' + fmtWon(res.maxAd);
+
+    if (res.adStatus === 'nogain') {
+      txt.textContent = '광고비를 0원으로 해도 적자입니다(공헌이익 ' + fmtSignedWon(res.cm) + '). 가격·원가·수수료 구조를 먼저 고치세요.';
+    } else if (res.adStatus === 'noad') {
+      txt.textContent = '현재 광고비 0원 — 광고 없이 ' + fmtSignedWon(res.profit) + ' 흑자입니다. 광고를 시작하면 ROAS ' + Math.round(res.beRoas) + '% 이상이어야 합니다.';
+    } else if (res.adStatus === 'over') {
+      txt.textContent = '현재 광고비 ' + fmtWon(res.adSpend) + '가 적자 전환 한도 ' + fmtWon(res.maxAd) + '를 ' + fmtWon(res.adSpend - res.maxAd) + ' 초과했습니다. ROAS ' + Math.round(res.beRoas) + '% 이상이어야 본전입니다.';
+    } else if (res.adStatus === 'warn') {
+      txt.textContent = '현재 광고비가 적자 전환 한도의 ' + Math.round(res.adRatio * 100) + '%입니다. 광고비 여유는 ' + fmtWon(res.maxAd - res.adSpend) + '뿐이니 ROAS가 조금만 나빠져도 적자입니다.';
+    } else {
+      txt.textContent = '현재 광고비 ' + fmtWon(res.adSpend) + '는 적자 전환 한도 ' + fmtWon(res.maxAd) + '의 ' + Math.round(res.adRatio * 100) + '% — 여유 ' + fmtWon(res.maxAd - res.adSpend) + '입니다.';
+    }
+
+    $('statBeRoas').textContent = res.beRoas === null ? '—' : Math.round(res.beRoas) + '%';
+    $('statMaxAd').textContent = fmtWon(res.maxAd);
+    var cur = $('statCurAd');
+    if (res.adMode === 'roas') {
+      cur.innerHTML = '';
+      cur.appendChild(document.createTextNode(fmtWon(res.adSpend)));
+      var sm = document.createElement('small');
+      sm.textContent = res.roas > 0 ? ('ROAS ' + trimNum(res.roas) + '% 환산') : '광고 없음 (ROAS 0%)';
+      cur.appendChild(sm);
+    } else {
+      cur.textContent = fmtWon(res.adSpend);
+    }
+    var sp = $('statProfit');
+    sp.textContent = fmtSignedWon(res.profit);
+    sp.className = res.profit < 0 ? 'neg' : 'pos';
+  }
+
+  /* ============================== 목표 달성 계획 ============================== */
+  function renderPlan(res) {
+    $('planTag').textContent = '월 ' + NF.format(res.targetMan) + '만원';
+    if (res.unitsNeeded === null) {
+      $('planUnits').textContent = '달성 불가';
+      $('planDaily').textContent = '—';
+      $('planRevenue').textContent = '—';
+      $('planAd').textContent = '—';
+      $('planNote').textContent = '건당 순이익이 ' + fmtSignedWon(res.profit) + '이라 목표 월 순수익 ' + fmtWon(res.target) + '을 달성할 수 없어요. 판매가 인상·원가 절감·광고비 축소 후 다시 확인하세요.';
+      return;
+    }
+    $('planUnits').textContent = NF.format(res.unitsNeeded) + '건';
+    $('planDaily').textContent = res.dailyUnits.toFixed(1) + '건';
+    $('planRevenue').textContent = fmtShort(res.monthlyRevenueNeeded);
+    $('planAd').textContent = fmtShort(res.monthlyAdNeeded);
+    $('planNote').textContent = '건당 순이익 ' + fmtSignedWon(res.profit) + ' 기준으로 목표 월 순수익 ' + fmtWon(res.target) + '에 필요한 주문 건수입니다. 예상 월 광고비 = 건당 광고비 ' + fmtWon(res.adSpend) + ' × ' + NF.format(res.unitsNeeded) + '건.';
+  }
+
+  /* ============================== 마켓 3곳 비교 ============================== */
+  function renderComparison(res) {
+    var tb = $('cmpBody');
+    tb.innerHTML = '';
+    res.comparison.forEach(function (c) {
+      var tr = document.createElement('tr');
+      if (c.market === res.market) tr.className = 'current';
+      var th = document.createElement('th');
+      th.scope = 'row';
+      var rb = document.createElement('span');
+      rb.className = 'rank-badge r' + c.rank;
+      rb.textContent = String(c.rank);
+      th.appendChild(rb);
+      th.appendChild(document.createTextNode(c.name + (c.market === res.market ? ' (현재)' : '')));
+      var tdFee = document.createElement('td');
+      tdFee.className = 'num';
+      tdFee.textContent = c.effectiveFeePct.toFixed(1) + '%';
+      var tdProfit = document.createElement('td');
+      tdProfit.className = 'num ' + (c.profit < 0 ? 'neg' : 'pos');
+      tdProfit.textContent = fmtSignedWon(c.profit);
+      var tdMargin = document.createElement('td');
+      tdMargin.className = 'num';
+      tdMargin.textContent = c.marginPct.toFixed(1) + '%';
+      tr.appendChild(th); tr.appendChild(tdFee); tr.appendChild(tdProfit); tr.appendChild(tdMargin);
+      tb.appendChild(tr);
+    });
+  }
+
+  /* ============================== 지금 바로 할 일 ============================== */
+  function renderActions(res) {
+    var list = $('actionList');
+    list.innerHTML = '';
+    var items = [];
+
+    // 1) 마진 진단
+    if (res.marginLevel === 'loss') {
+      items.push({ cls: '', title: '적자 상품 — 지금 구조로는 팔수록 손해', detail: '건당 ' + fmtSignedWon(res.profit) + '. 광고비를 0원으로 줄여도 ' + fmtSignedWon(res.cm) + '입니다. 판매가 인상·원가 협상·광고비 축소 순으로 점검하세요.' });
+    } else if (res.marginLevel === 'thin') {
+      items.push({ cls: '', title: '저마진 경고 — 실마진율 ' + res.marginPct.toFixed(1) + '%', detail: '건당 ' + fmtSignedWon(res.profit) + '. 반품·광고비가 조금만 늘어도 적자로 돌아섭니다. 판매가를 1,000원 올리면 건당 순이익이 ' + fmtWon(res.priceUp1000Delta) + ' 늘어납니다.' });
+    } else if (res.marginLevel === 'ok') {
+      items.push({ cls: '', title: '무난한 마진 ' + res.marginPct.toFixed(1) + '% — 광고비 상한 관리', detail: '건당 ' + fmtSignedWon(res.profit) + ', 적자 전환 최대 광고비 ' + fmtWon(res.maxAd) + '. 판매가를 1,000원 올리면 건당 순이익이 ' + fmtWon(res.priceUp1000Delta) + ' 늘어납니다.' });
+    } else {
+      items.push({ cls: 'ok', title: '두터운 마진 ' + res.marginPct.toFixed(1) + '% — 광고·확장 여력 있음', detail: '건당 ' + fmtSignedWon(res.profit) + '. 광고비를 ' + fmtWon(res.maxAd) + '까지 써도 본전이니 손익분기 ROAS ' + (res.beRoas === null ? '—' : Math.round(res.beRoas) + '%') + ' 이상을 유지하며 확장을 시도해 보세요.' });
+    }
+
+    // 2) 광고비 진단
+    var roasTxt = trimNum(res.roas);
+    if (res.adStatus === 'nogain') {
+      items.push({ cls: '', title: '광고비 0원에서도 적자 — 가격·원가부터', detail: '공헌이익 ' + fmtSignedWon(res.cm) + '. 광고를 끄고 판매가·매입원가·수수료 구조를 먼저 손보세요.' });
+    } else if (res.adStatus === 'over') {
+      items.push({ cls: '', title: '광고비가 한도를 ' + fmtWon(res.adSpend - res.maxAd) + ' 초과 — 적자', detail: '적자 전환 최대 광고비 ' + fmtWon(res.maxAd) + '. ' + (res.adMode === 'roas' ? 'ROAS를 ' + Math.round(res.beRoas) + '% 이상으로 올리거나(현재 ' + roasTxt + '%) ' : '건당 광고비를 ' + fmtWon(res.maxAd) + ' 이하로 줄이세요. ') + '또는 판매가를 올려야 본전입니다.' });
+    } else if (res.adStatus === 'warn') {
+      items.push({ cls: '', title: '광고비가 한도의 ' + Math.round(res.adRatio * 100) + '% — 아슬아슬', detail: '여유 ' + fmtWon(res.maxAd - res.adSpend) + '. ROAS가 조금만 나빠져도 적자로 돌아섭니다.' });
+    } else if (res.adStatus === 'noad') {
+      items.push({ cls: 'ok', title: '광고 없이 ' + fmtSignedWon(res.profit) + ' 흑자', detail: '광고를 시작하려면 손익분기 ROAS ' + Math.round(res.beRoas) + '% 이상이어야 합니다.' });
+    } else {
+      items.push({ cls: 'ok', title: '광고 여유 ' + fmtWon(res.maxAd - res.adSpend) + ' — 손익분기 ROAS ' + Math.round(res.beRoas) + '%', detail: '현재 건당 광고비 ' + fmtWon(res.adSpend) + '는 한도의 ' + Math.round(res.adRatio * 100) + '%입니다. ROAS가 ' + Math.round(res.beRoas) + '% 아래로 내려가면 적자입니다.' });
+    }
+
+    // 3) 목표 달성
+    if (res.unitsNeeded === null) {
+      items.push({ cls: '', title: '목표 월 ' + NF.format(res.targetMan) + '만원 — 현재 구조로는 달성 불가', detail: '건당 순이익이 ' + fmtSignedWon(res.profit) + '이에요. 판매가·원가·광고비를 바꿔 건당 순이익을 플러스로 만드세요.' });
+    } else {
+      items.push({ cls: '', title: '목표 월 ' + NF.format(res.targetMan) + '만원 → 월 ' + NF.format(res.unitsNeeded) + '건 · 하루 ' + res.dailyUnits.toFixed(1) + '건', detail: '필요 월 실현매출 ' + fmtShort(res.monthlyRevenueNeeded) + ' · 예상 월 광고비 ' + fmtShort(res.monthlyAdNeeded) + '. 목표가 멀면 판매가·광고비부터 조정하세요.' });
+    }
+
+    // 4) 가격·원가 레버
+    items.push({ cls: '', title: '가격·원가 레버: 판매가 +1,000원 → ' + fmtWon(res.priceUp1000Delta) + ' · 원가 −1,000원 → ' + fmtWon(res.costDown1000Delta), detail: '건당 순이익이 ' + fmtSignedWon(res.profit) + ' 기준입니다. 판매가를 1,000원 올릴 때와 매입원가를 1,000원 낮출 때의 순이익 변화입니다(다른 조건 동일).' });
+
+    items.forEach(function (it, i) {
+      var li = document.createElement('li');
+      li.className = 'action-item' + (it.cls ? ' ' + it.cls : '');
+      var rank = document.createElement('span');
+      rank.className = 'action-rank';
+      rank.textContent = String(i + 1);
+      var body = document.createElement('div');
+      body.className = 'action-body';
+      var t = document.createElement('p');
+      t.className = 'action-title';
+      t.textContent = it.title;
+      var d = document.createElement('p');
+      d.className = 'action-detail';
+      d.textContent = it.detail;
+      body.appendChild(t); body.appendChild(d);
+      li.appendChild(rank); li.appendChild(body);
+      list.appendChild(li);
+    });
+  }
+
+  /* ============================== 마켓 수수료 요약 ============================== */
+  function renderFeeInfo(res) {
+    var M = MARKETS[res.market] || MARKETS.smartstore;
+    var box = $('marketFeeInfo');
+    box.innerHTML = '';
+    var b1 = document.createElement('b');
+    b1.textContent = M.name + ' 수수료: ';
+    box.appendChild(b1);
+    var parts = [];
+    parts.push('판매' + (M.id === 'etsy' ? '·거래' : '') + '수수료 ');
+    var sb = document.createElement('b');
+    sb.textContent = M.saleFeePct.toFixed(1) + '%';
+    box.appendChild(document.createTextNode(parts.join('')));
+    box.appendChild(sb);
+    if (M.payFeePct > 0 || M.fixedFee > 0) {
+      box.appendChild(document.createTextNode(' + 결제수수료 '));
+      var pb = document.createElement('b');
+      pb.textContent = M.payFeePct.toFixed(1) + '%' + (M.fixedFee > 0 ? ' + 건당 ' + fmtWon(M.fixedFee) : '');
+      box.appendChild(pb);
+    } else {
+      box.appendChild(document.createTextNode(' · 결제수수료 없음(정산에 포함)'));
+    }
+    if (M.feeVatPct > 0) {
+      box.appendChild(document.createTextNode(' + 수수료 부가세 '));
+      var vb = document.createElement('b');
+      vb.textContent = M.feeVatPct + '%';
+      box.appendChild(vb);
+    } else {
+      box.appendChild(document.createTextNode(' · 수수료 부가세 없음'));
+    }
+    box.appendChild(document.createTextNode(' → 실현매출의 '));
+    var rate = document.createElement('span');
+    rate.className = 'fi-rate';
+    rate.textContent = '약 ' + res.effectiveFeePct.toFixed(1) + '%';
+    box.appendChild(rate);
+  }
+
+  /* ============================== 렌더 ============================== */
+  function render(res) {
+    renderKpi(res);
+    renderFeeInfo(res);
+    renderDetail(res);
+    renderBe(res);
+    renderPlan(res);
+    renderComparison(res);
+    renderActions(res);
+  }
+
+  function recalc() {
+    var res = calc(readInputs());
+    state.result = res;
+    render(res);
+  }
+
+  /* ============================== 프리셋 · 광고비 모드 ============================== */
+  function markPresetActive(pid) {
+    var btns = document.querySelectorAll('.preset-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-preset') === pid;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function setAdMode(mode) {
+    state.adMode = mode === 'cpa' ? 'cpa' : 'roas';
+    var btns = document.querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-admode') === state.adMode;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    $('roasField').hidden = state.adMode === 'cpa';
+    $('cpaField').hidden = state.adMode !== 'cpa';
+  }
+
+  function applyPreset(pid, opts) {
+    opts = opts || {};
+    var p = PRESETS[pid] || PRESETS.smartstore;
+    $('in-price').value = p.price;
+    $('in-cost').value = p.cost;
+    $('in-ship').value = p.ship;
+    $('in-return').value = p.returnRate;
+    $('in-market').value = p.market;
+    $('in-taxtype').value = p.taxType;
+    $('in-roas').value = p.roas;
+    $('in-cpa').value = p.cpa;
+    $('in-target').value = p.targetMan;
+    state.presetId = p.id;
+    setAdMode(p.adMode);
+    markPresetActive(p.id);
+    $('presetNote').textContent = p.emoji + ' ' + p.name + ' 기준으로 계산했어요. 프리셋은 예시 가정이며, 아래에서 내 숫자로 바꿀 수 있어요.';
+    recalc();
+    if (opts.track && window.seoposiTrack) {
+      window.seoposiTrack('seller_preset_select', { preset_id: p.id, preset_name: p.name, market: p.market });
+    }
+  }
+
+  /* ============================== 수익 슬롯 렌더 ============================== */
+  function renderAffiliateSlots() {
+    var section = $('affiliateSection');
+    var grid = $('affGrid');
+    if (!section || !grid) return;
+    grid.innerHTML = '';
+    AFFILIATE_SLOTS.forEach(function (slot) {
+      if (!slot.url || !/^https?:\/\//i.test(slot.url)) return;
+      var a = document.createElement('a');
+      a.className = 'aff-link' + (slot.kind === 'partner' ? ' partner' : '');
+      a.href = slot.url;
+      a.target = '_blank';
+      a.rel = 'noopener sponsored nofollow';
+      a.setAttribute('data-affiliate-slot', slot.id);
+      var emoji = document.createElement('span');
+      emoji.className = 'aff-emoji';
+      emoji.setAttribute('aria-hidden', 'true');
+      emoji.textContent = slot.emoji;
+      var body = document.createElement('span');
+      body.style.minWidth = '0';
+      var b = document.createElement('b');
+      b.textContent = slot.title;
+      var small = document.createElement('small');
+      small.textContent = slot.desc;
+      body.appendChild(b);
+      body.appendChild(small);
+      var cta = document.createElement('span');
+      cta.className = 'aff-cta';
+      cta.textContent = slot.cta || '보러 가기';
+      a.appendChild(emoji);
+      a.appendChild(body);
+      a.appendChild(cta);
+      grid.appendChild(a);
+    });
+    section.hidden = grid.children.length === 0;
+  }
+
+  /* ============================== 이벤트 ============================== */
+  function onManualInput(e) {
+    var t = e.target;
+    if (!t || !t.id) return;
+    state.presetId = null;
+    markPresetActive(null);
+    $('presetNote').textContent = '✏️ 직접 입력한 값으로 계산 중이에요. 프리셋을 누르면 예시값으로 되돌아갑니다.';
+    recalc();
+  }
+
+  function bind() {
+    var btns = document.querySelectorAll('.preset-btn');
+    for (var i = 0; i < btns.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          applyPreset(btn.getAttribute('data-preset'), { track: true });
+        });
+      })(btns[i]);
+    }
+    var segs = document.querySelectorAll('.seg-btn');
+    for (var j = 0; j < segs.length; j++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          setAdMode(btn.getAttribute('data-admode'));
+          state.presetId = null;
+          markPresetActive(null);
+          $('presetNote').textContent = '✏️ 직접 입력한 값으로 계산 중이에요. 프리셋을 누르면 예시값으로 되돌아갑니다.';
+          recalc();
+        });
+      })(segs[j]);
+    }
+    var form = $('calcForm');
+    form.addEventListener('input', onManualInput);
+    form.addEventListener('change', onManualInput);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    $('resetBtn').addEventListener('click', function () {
+      applyPreset('smartstore', { track: true });
+    });
+  }
+
+  /* ============================== QA·디버그용 공개 (읽기 전용) ============================== */
+  window.__SELLER_MARGIN__ = {
+    getState: function () { return { presetId: state.presetId, adMode: state.adMode, inputs: readInputs() }; },
+    snapshot: function () { return JSON.parse(JSON.stringify(state.result)); },
+    calc: calc,
+    MARKETS: MARKETS,
+    PRESETS: PRESETS,
+    PRESET_ORDER: PRESET_ORDER,
+    AFFILIATE_SLOTS: AFFILIATE_SLOTS,
+    renderAffiliateSlots: renderAffiliateSlots,
+    applyPreset: function (pid) { applyPreset(pid); },
+    setAdMode: function (m) { setAdMode(m); recalc(); }
+  };
+  window.__calcSnapshot = function () { return JSON.parse(JSON.stringify(state.result)); };
+
+  /* ============================== 시작 ============================== */
+  bind();
+  renderAffiliateSlots();
+  applyPreset('smartstore');
+
+  function fireToolResultView() {
+    if (window.seoposiTrack) window.seoposiTrack('tool_result_view', { tool_id: 'seller-margin-calc' });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fireToolResultView);
+  else setTimeout(fireToolResultView, 0);
+
+})();
+</script>
+<!-- 공통 이벤트 계측: 제휴 클릭(affiliate_click) + 결과 노출 이벤트(test_result_view / tool_result_view). 인라인·외부 라이브러리 없음 -->
+<script>
+(function () {
+  var PAGE_ID = document.body.getAttribute("data-page-id") || location.pathname;
+  var PARTNERS = { "link.coupang.com": "coupang", "coupang.com": "coupang", "amazon.com": "amazon", "gumroad.com": "gumroad", "jaein-note.tistory.com": "guide" };
+  function partnerOf(host) {
+    host = (host || "").toLowerCase();
+    for (var k in PARTNERS) {
+      if (host === k || host.slice(-(k.length + 1)) === "." + k || (k === "amazon.com" && /^amazon\.[a-z.]+$/.test(host))) return PARTNERS[k];
+    }
+    return "";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || /^(#|mailto:|tel:|javascript:)/i.test(href)) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    var partner = partnerOf(u.hostname);
+    if (!partner) return;
+    var holder = a.closest ? a.closest("[data-affiliate-slot],[data-affiliate-key],[data-affiliate-card]") : null;
+    var slot = a.getAttribute("data-affiliate-slot") || (holder && (holder.getAttribute("data-affiliate-slot") || holder.getAttribute("data-affiliate-key") || holder.getAttribute("data-affiliate-card"))) || a.getAttribute("data-affiliate-key") || "";
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "affiliate_click", { page_id: PAGE_ID, slot_id: slot, partner: partner, link_domain: u.hostname, link_url: u.href, transport_type: "beacon" });
+    }
+  }, true);
+  window.seoposiPageId = PAGE_ID;
+  window.seoposiTrack = function (name, params) {
+    params = params || {};
+    if (!params.page_id) params.page_id = PAGE_ID;
+    params.transport_type = "beacon";
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  };
+})();
+</script>
+</body>
+</html>

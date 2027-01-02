@@ -1,0 +1,236 @@
+# ============================================================================
+# Seoposi(한입 테스트 / TrueDeal Radar) — Cloudflare Pages `_headers`
+# 2027-01-01 통합 배포 패치 대응 (v2.1 · 통합 64파일 + r6 12페이지 / main 762304db 기준)
+# ============================================================================
+# 위치  : Cloudflare Pages 프로젝트의 "빌드 출력 디렉터리" 루트
+#         (이 저장소는 빌드가 없으므로 저장소 루트 = index.html 옆)
+# 대체  : cloudflare_pages_prep_2027_01_01/_headers (v1.0 · md5 9e0bfa129955b4aca48248f2721d6026)
+# 기준  : main 762304db99721f364619e0580c7b869bc08d490b (2027-01-01 09:29:51 KST)
+#         + seoposi-unified-2027-01-01.tar.gz (64파일 오버레이 M42·A22 ·
+#           md5 01d08e8746f9d9ddf46b4acc6e7b05b5 · mtime 고정·uid/gid 0)
+#         통합 후 sitemap.xml 49 URL (44 + target-prices·about·privacy·terms·contact)
+# 규격  : https://developers.cloudflare.com/pages/configuration/headers/
+# 한도  : 규칙(블록) 최대 100개 · 줄당 최대 2,000자(공백·이름·값 포함)
+#         https://developers.cloudflare.com/pages/platform/limits/#headers
+# 동작  : 이 파일 자체는 정적 자산으로 서빙되지 않음.
+#         경로가 "들어온 요청의 URL"과 매칭되며, 여러 규칙에 걸리면
+#         모든 규칙의 헤더를 상속한다. 같은 헤더가 두 번 걸리면 쉼표로
+#         이어붙는다(Cache-Control처럼 충돌하는 값은 `! Cache-Control`로
+#         먼저 지우고 다시 세팅해야 한다). 규칙은 위에서 아래 순서로 적용된다.
+#
+# [v1.0 → v2.0 변경점 — 통합 패치 64파일 실측 반영]
+#   ① `404.html` 이 통합 패치에 포함된다(19,927 B · md5 0525bca5f9ae2801e5583c60ee3b07b3).
+#      → Cloudflare Pages 의 SPA 폴백(루트 404.html 이 없으면 없는 경로를
+#        index.html 200 으로 응답)이 꺼지고, 없는 경로는 진짜 404 + 404.html 이 된다.
+#        `/data/goldbox_history.json` 도 이제 200(HTML)이 아니라 404 다.
+#      → 404 응답에도 `/*` 보안 헤더는 적용된다. 요청 URL 이 `/foo` 인 404 응답은
+#        `/*.html` 규칙에 매칭되지 않으므로 캐시는 Pages 기본값을 쓴다.
+#   ② CSP `img-src` 의 `https://*.coupangcdn.com` 유지·확정(정적 전수 스캔).
+#      · 통합 트리 골드박스 픽스처 `truedeal_goldbox_149_2e421c7.json`(149건) ·
+#        `truedeal_goldbox_2113b37_153.json`(153건): 이미지 호스트 26개 전부
+#        `*.coupangcdn.com`(https).
+#      · 2027-01-01 09:37 KST 라이브 `data/truedeal_goldbox.json` 143건·25호스트도
+#        전부 `*.coupangcdn.com`.
+#      · 통합 트리 64파일에서 그 밖의 이미지 호스트는 0개(로컬 `data:` 아이콘·SVG 인라인 포함).
+#   ③ G마켓(G마켓 큐레이터 TOP 5) — CSP 추가 허용 불필요(정적 스캔 실측).
+#      · `gmarket_multimall_card.js` 는 같은 출처 `/data/gmarket_curator_links.json` 만
+#        fetch 한다(→ connect-src 'self'). 카드는 텍스트 카드로 이미지 0개,
+#        링크는 `<a href target="_blank" rel="sponsored noopener noreferrer">` 이동만.
+#      · `link.gmarket.co.kr` 은 `<a href>` 이동 · JSON 데이터 · 로더 화이트리스트에만 등장한다.
+#        CSP fetch/script/img 대상이 아니므로 G마켓 호스트를 허용 목록에 넣지 않는다.
+#      · `/gmarket_multimall_card.js` 는 script-src 'self' 와 아래 `/*.js` 캐시 규칙으로 커버.
+#      · `truedeal-board.html` 의 `data-gmm-src="/data/gmarket_curator_links.json"` ·
+#        `target-prices.html` 의 상대 fetch `data/target_prices.json` 모두 같은 출처다.
+#   ④ `/data/*` 에 `X-Robots-Tag: noindex` 추가.
+#      `data/gmarket_curator_links.json` 은 공개 정적 JSON 이지만 internal_management
+#      (수수료율·예상수수료) 필드를 포함한다 → 검색 색인 노출을 헤더로 한 번 더 막는다.
+#      `/data/*` 경로에만 붙으므로 HTML·커스텀 도메인 본문에는 영향이 없다.
+#   ⑤ `/data/*` 현행 파일 10개: deals · history · truedeal_catalog_50 · truedeal_goldbox ·
+#      truedeal_offers · truedeal_offers_50 · truedeal_offers.schema(이상 main 보존) +
+#      target_prices · gmarket_curator_links · gmarket_curator_links.schema(통합 신규).
+#      `goldbox_history.json` 은 통합 트리 0건 · 파이프라인/워크플로 참조 0건(서빙 안 함).
+#   ⑥ `/*.js` 비해시 파일 2개: `/truedeal-radar-loader.js` · `/gmarket_multimall_card.js`
+#      (같은 규칙으로 5분 캐시 + 1시간 stale-while-revalidate).
+#
+# [v2.0 → v2.1 변경점 — Pretendard 경량 서브셋 폰트 자체 호스팅 대응]
+#   ① 폰트 Cache-Control 충돌 해결(블록 8 신설).
+#      v2.0 에서는 폰트 URL(`/assets/fonts/*.woff2`)에 두 규칙이 함께 매칭됐다:
+#        · `/*.woff2`  → Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+#        · `/assets/*` → ! Cache-Control ; Cache-Control: public, max-age=31536000, immutable
+#      Cloudflare Pages 문서상 규칙은 파일 순서대로 적용되고 `! 헤더` 는 그 위 규칙이
+#      이미 넣은 값만 지운다. v2.0 은 `/assets/*` Detach 가 `/*.woff2` 보다 아래라
+#      실제 결과는 immutable 하나로 접히지만, 두 규칙이 다른 절에 흩어져 있어
+#      순서가 바뀌거나 새 규칙이 사이에 끼면
+#      `public, max-age=2592000, stale-while-revalidate=86400, public, max-age=31536000, immutable`
+#      처럼 쉼표로 이어붙어 충돌한다(RFC 9111 §4.2.1 — 같은 지시자가 중복되면 캐시는
+#      첫 값만 쓰거나 응답을 stale 로 본다. 오류 없이 조용히 어긋난다).
+#      → 파일 맨 끝에 가장 좁은 규칙 8) `/assets/fonts/*.woff2` 를 두어
+#        `! Cache-Control` 로 앞선 모든 값을 지우고 immutable 하나만 세팅한다.
+#   ② 폰트 파일은 `assets/fonts/PretendardVariable-seoposi-safe-ksx1001.woff2`
+#      (455,084 B · 원본 2,057,688 B 의 22.12% · −77.88%). 파일명에 서브셋 버전
+#      (`-ksx1001`)을 박아 1년 immutable 의 전제(URL 내용 불변)를 만족한다.
+#      서브셋을 다시 만들면 파일명 버전과 CSS `@font-face`·12페이지 preload href 를 함께 올린다.
+#   ③ CSP 는 변경 없음 — 기존 `font-src 'self'` 가 자체 호스팅 폰트(preload 포함)를
+#      그대로 허용한다(외부 폰트 호스트 0).
+#
+# [반드시 읽을 것 ①] Cloudflare Pages의 HTML URL 정규화
+#   Pages는 `*.html` 파일을 확장자 없는 URL로 서빙하고, `.html`로 들어온 요청은
+#   308로 확장자 없는 URL로 보낸다(예: `/about.html` → 308 → `/about` → 200).
+#   https://developers.cloudflare.com/pages/configuration/serving-pages/
+#   _headers 매칭은 "요청 URL" 기준이므로 200 응답을 받는 확장자 없는 URL
+#   (`/truedeal-board`·`/about` 등)은 `/*.html` 규칙에 닿지 않는다 →
+#   그 200 HTML 캐시는 Pages 기본값 `Cache-Control: public, max-age=0, must-revalidate`.
+#   `/` 와 `/en/` 만 같은 값을 명시해 둔다.
+#
+# [반드시 읽을 것 ②] 충돌 방지 설계
+#   Cache-Control을 세팅하는 규칙은 서로 겹치지 않게 나눴고, 겹치는 규칙은
+#   넓은 규칙 먼저 → 좁은 규칙 나중 순서로 두어 좁은 규칙 안의 `! Cache-Control`
+#   Detach 가 앞선 값을 지우고 다시 세팅한다.
+#     · `/assets/*`          ← `/*.png`·`/*.svg`·`/*.webp`·`/*.woff2`·`/*.js` 등 위 규칙 전부
+#     · `/assets/fonts/*.woff2` (블록 8) ← `/*.woff2` + `/assets/*` 둘 다
+#
+# [반드시 읽을 것 ③] CSP는 Report-Only로 시작한다
+#   인라인 <script>/<style> 이 다수(통합 트리 HTML 27개 전부 인라인 스크립트/스타일 보유)라
+#   'unsafe-inline' 이 필요하다. Report-Only 는 차단 없이 콘솔에만 위반을 남기므로
+#   배포 후 실제 콘솔을 확인한 뒤에만 enforcing 전환을 검토한다.
+#   (이 파일에는 enforcing `Content-Security-Policy` 헤더를 두지 않는다.)
+# ============================================================================
+
+# ── 1) 모든 응답: 보안 헤더 ─────────────────────────────────────────────
+#  - X-Content-Type-Options / Referrer-Policy 는 Pages 기본값과 같은 값으로 명시.
+#  - X-Frame-Options: DENY — 트리 내 <iframe> 0개, 클릭재킹 차단(CSP frame-ancestors 'none' 과 동일).
+#  - Permissions-Policy — 쓰지 않는 권한만 닫는다.
+#    clipboard-write=(self)·web-share=(self) 는 페이지가 쓰므로(복사·공유 버튼)
+#    기본 허용값을 명시적으로 유지한다. 404.html 포함 전 페이지 공통.
+#  - CSP Report-Only — 외부는 GA4(www.googletagmanager.com, *.google-analytics.com,
+#    *.analytics.google.com) + 쿠팡 상품 이미지 CDN(*.coupangcdn.com)만 허용.
+#    쿠팡(link.coupang.com)·G마켓(link.gmarket.co.kr) 링크는 <a href> 이동이라
+#    CSP fetch/script 대상이 아니다(허용 불필요). 커뮤니티 6곳은 config 에서 전량 OFF
+#    (브라우저 요청 0) — 도메인을 CSP 에 넣지 않는다.
+#    * 예약(현재 미사용): https://ads-partners.coupang.com — 파트너스 배너 도입 시
+#      콘솔 위반 리포트를 확인한 뒤 추가한다(지금은 넣지 않음).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), usb=(), xr-spatial-tracking=(), clipboard-write=(self), web-share=(self)
+  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.coupangcdn.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://www.googletagmanager.com; manifest-src 'self'; worker-src 'none'
+
+# ── 2) HTML — 짧은 캐시(max-age=0, must-revalidate) ─────────────────────
+#  /*.html : .html 로 들어온 요청(308 리다이렉트 응답)이 브라우저에 오래
+#            남지 않게 한다. 실제 HTML 200 응답은 확장자 없는 URL에서
+#            Pages 기본값이 이미 같은 값이다(위 ① 참고).
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+#  루트·영문 루트 index — 확장자 없는 `/`, `/en/` 이 200 정본.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/en/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# ── 3) TrueDeal 데이터(JSON) — 최신 가격 반영용 짧은 캐시 + 색인 차단 ────
+#  /data 아래 10개 파일 전부 .json(위 ⑤). GitHub Actions 가 하루 3회
+#  (KST 09:10/15:10/21:10) data/deals.json·data/history.json 을, 골드박스 자동
+#  동기화가 data/truedeal_goldbox.json·data/truedeal_offers.json 을 커밋·푸시한다.
+#  Cloudflare CDN 캐시는 "배포 단위"라 푸시→새 배포가 일어나면 새 자산이 된다.
+#  아래는 브라우저 캐시 상한(60초) + 만료 후 300초 stale-while-revalidate.
+#  X-Robots-Tag: noindex — 데이터 JSON 은 검색 색인 대상이 아니며,
+#  gmarket_curator_links.json 의 internal_management(내부 수수료 지표) 노출을 줄인다.
+#  ※ goldbox_history.json 은 88b56d7 에서 삭제된 뒤 통합 트리에도 없다 → 404.html 로 404.
+/data/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=300
+  X-Robots-Tag: noindex
+
+# ── 4) JS — 비해시 파일명 2개(radar-loader · gmarket_multimall_card) ──────
+#  content hash 가 없는 파일명이므로 immutable 금지. 5분 + 1시간 SWR.
+/*.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+# ── 5) 이미지 — 현재 모든 png 는 og-*.png(비해시 파일명) ──────────────────
+#  파일명에 해시가 없으므로 1년 immutable 을 주면 이미지가 바뀌어도
+#  기존 방문자는 옛 이미지를 본다. → 7일 캐시(+1일 SWR)로 절충.
+#  (og 이미지는 소셜 스크래퍼가 자기 캐시를 따로 쓰므로 영향 없고,
+#   브라우저 주소창으로 직접 열 때만 영향을 받는다.)
+/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+#  r6 트리의 /assets 밖 파일: svg 1(`assets/snack-paper-logo.svg` 은 /assets 아래),
+#  webp 0, woff2 0. 폰트 woff2 1개는 /assets/fonts/ 아래에 있어 아래 블록 8) 이 덮는다.
+#  이 30일 규칙(`/*.woff2`)은 /assets 밖의 비해시 woff2 를 위한 안전망 — 현재 매치 0건.
+/*.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/*.woff2
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# ── 6) /assets/* — 정적 자산 (r6 트리 7파일) ─────────────────────────────
+#  r6 트리의 /assets/* 7파일: snack-paper.css · snack-paper-core6.css ·
+#  viral2-saju.css · viral2-office-escape.css · calc_data.js · snack-paper-logo.svg ·
+#  fonts/PretendardVariable-seoposi-safe-ksx1001.woff2.
+#  HTML 은 넣지 말 것(아래 Detach 가 HTML 캐시까지 1년으로 덮는다).
+#  /*.png·/*.webp·/*.woff2 등과 겹치므로 앞 규칙이 세팅한 Cache-Control 을
+#  `! Cache-Control` 로 지운 뒤 다시 세팅한다(규칙 순서 중요: 뒤에 온다).
+#  ※ 관찰(v2.1 은 동작을 바꾸지 않고 기록만 남김): 이 7파일 중 파일명에 해시가
+#    있는 것은 폰트(`-ksx1001`)뿐이다. 나머지 6개(비해시 파일명)에도 이 규칙으로
+#    1년 immutable 이 붙는다 — 내용을 바꿔도 URL 이 같으면 기존 방문자는 옛 파일을
+#    본다. 후속 판단: (a) 내용 변경 시 파일명/쿼리 버전을 올리거나,
+#    (b) `/assets/*.css`·`/assets/*.js` 를 좁은 규칙으로 덮어 짧은 캐시로 내린다.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# ── 7) *.pages.dev 색인 차단 — 통합본도 "켜 둔 상태" ──────────────────────
+#  목적: 테스트 기간(정본 = https://seoposi.github.io/)에 같은 내용이
+#        <project>.pages.dev 로도 검색에 잡히는 중복 색인을 막는다.
+#
+#  [안전장치 — 커스텀 도메인에 절대 새지 않는 이유]
+#   · 아래 두 블록은 host 가 명시된 절대 URL 패턴이다(`https://:project.pages.dev/*`).
+#     Cloudflare Pages Headers 공식 문서의 매칭 표에서도
+#     `https://myproject.pages.dev/*` 규칙은 `https://custom.domain/...` 요청에
+#     적용되지 않는다(문서: "URL patterns"·예시 표).
+#     → 커스텀 도메인(예: seoposi.com·seoposi.kr)을 연결해도 이 noindex 는
+#       커스텀 도메인에 붙지 않는다. pages.dev 미러에만 남는다.
+#   · 절대 `/*` 블록에 `X-Robots-Tag: noindex` 를 추가하지 말 것.
+#     그 순간 정본(커스텀 도메인 포함) 전체가 검색에서 빠진다.
+#   · `:project` 는 프로젝트 이름 1개 라벨과 매칭된다(예: seoposi.pages.dev).
+#     `:version` 은 프리뷰 배포 해시 라벨과 매칭된다(예: 1a2b3c4d.seoposi.pages.dev).
+#   · 프리뷰 URL(<hash>.<project>.pages.dev)에는 Pages 가 자동으로
+#     `X-Robots-Tag: noindex` 를 붙인다(Serving Pages 문서 "Headers sometimes added").
+#     아래 두 번째 블록은 공식 문서 예시대로 이중으로 걸어 둔 것이다.
+#
+#  [언제 바꾸나 — CF_UNIFIED_MIGRATION_SHEET.md §6·롤백 절 참고]
+#   · 기본(테스트 단계)            : 켜둠 (이 파일 그대로)
+#   · 커스텀 도메인 연결(정본 이동): 그대로 둔다 — 커스텀 도메인에는 영향 없음
+#   · pages.dev 자체가 최종 주소로 확정: 아래 두 블록을 **삭제**하고 재배포.
+#     (noindex 를 켠 채로 pages.dev 를 정본으로 쓰면 사이트 전체가 검색에서 빠진다)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# ── 8) Snack Paper v1 자체 호스팅 폰트 — 1년 immutable ──────────────────────
+#  대상: /assets/fonts/PretendardVariable-seoposi-safe-ksx1001.woff2 (455,084 B)
+#        r6 12페이지가 <link rel="preload" as="font" crossorigin> + snack-paper.css
+#        @font-face 로 로드한다(외부 폰트 요청 0 · font-src 'self').
+#  이 URL 에는 앞선 두 규칙이 함께 걸린다:
+#    · `/*.woff2`  → 30일 + 1일 stale-while-revalidate
+#    · `/assets/*` → 1년 immutable (`! Cache-Control` Detach)
+#  가장 좁은 이 규칙을 파일 맨 뒤에 두어, 앞선 규칙들이 넣은 Cache-Control 을
+#  전부 지우고(`! Cache-Control`) 하나만 세팅한다.
+#  ※ Detach 는 반드시 이 좁은 규칙 안, 넓은 규칙들보다 아래에 있어야 한다 —
+#    위로 올리면 앞선 규칙이 나중에 값을 더해 쉼표로 충돌한다.
+#  ※ immutable 전제: 이 URL 의 내용은 바뀌지 않는다. 서브셋을 재생성하면 파일명
+#    버전을 올리고(`-ksx1001` → `-ksx1002` 또는 md5 8자) CSS `@font-face` 와
+#    12페이지 preload href 를 함께 수정한다.
+#  ※ 공식 Dynamic Subset 92조각을 같은 폴더에 넣게 되면 이 규칙(`/assets/fonts/*.woff2`)
+#    하나가 조각까지 함께 덮는다. CSS(`/assets/fonts/pretendard-dynamic-subset.css`)는
+#    `/assets/*` 규칙을 따른다.
+/assets/fonts/*.woff2
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

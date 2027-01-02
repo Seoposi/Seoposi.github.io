@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생필품 적정 목표가 기준표 — TrueDeal Radar</title>
+<meta name="description" content="생필품 20종 단위당 적정 목표가 기준표 v2 — 🔥 찐특가(목표가 대비 20% 이상 저렴) / 🟢 목표가 이하 / 🟡 보통 / 🔴 비쌈 배지를 실시간 판정·재정렬. 단위당 단가를 넣으면 배지가 바로 바뀝니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F7F8FA">
+<link rel="icon" type="image/svg+xml" href="assets/snack-paper-logo.svg">
+<link rel="preload" href="/assets/fonts/SeoposiPaperSansVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/snack-paper.css">
+<link rel="stylesheet" href="assets/snack-paper-core6.css">
+<!-- P0-B: GA4 + canonical/OG + JSON-LD (v18.2 기준선 · 삽입 전용) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0XLJ4YXY4J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0XLJ4YXY4J');
+</script>
+<link rel="canonical" href="https://seoposi.github.io/target-prices.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="생필품 적정 목표가 기준표 — TrueDeal Radar">
+<meta property="og:description" content="생필품 20종을 단위당 단가로 넣으면 목표가 이하·보통·비쌈을 즉시 판정하고 🔥 찐특가 → 🟢 → 🟡 → 🔴 순으로 다시 정렬하는 기준표. 참고 기준가이며 실측 시세가 아닙니다.">
+<meta property="og:url" content="https://seoposi.github.io/target-prices.html">
+<meta property="og:site_name" content="한입 테스트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://seoposi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한입 테스트 — 생필품 적정 목표가 기준표">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="생필품 적정 목표가 기준표 — TrueDeal Radar">
+<meta name="twitter:description" content="생필품 20종 단위당 목표가 기준표 — 단가를 넣으면 🔥 찐특가·🟢 목표가 이하·🟡 보통·🔴 비쌈을 즉시 판정합니다.">
+<meta name="twitter:image" content="https://seoposi.github.io/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "생필품 적정 목표가 기준표 — TrueDeal Radar",
+  "alternateName": "TrueDeal 목표가 기준표",
+  "url": "https://seoposi.github.io/target-prices.html",
+  "description": "생필품 20종을 단위당 단가로 넣으면 목표가 이하·보통·비쌈을 즉시 판정하고 🔥 찐특가 → 🟢 → 🟡 → 🔴 순으로 다시 정렬하는 무료 기준표. 모든 단가는 참고 기준가이며 실측 시세가 아닙니다.",
+  "applicationCategory": "ShoppingApplication",
+  "applicationSubCategory": "생필품 단위당 목표가 기준표 · 단가 판정",
+  "operatingSystem": "최신 웹 브라우저 (iOS, Android, Windows, macOS)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "featureList": [
+    "생필품 20종 단위당(1매·100ml·100g·1롤·1개·1봉·1병·1L) 목표가 기준표",
+    "단가를 넣으면 🔥 찐특가(목표가 대비 20% 이상 저렴) / 🟢 목표가 이하 / 🟡 보통 / 🔴 비쌈 즉시 판정·재정렬",
+    "한국소비자원 참가격 공공데이터 · TrueDeal 단가 계산기 밴드 · 시장 참고 추정 기준",
+    "data/target_prices.json 20종 기준을 읽어 최신 기준으로 갱신"
+  ]
+}
+</script>
+</head>
+<body id="top" data-page-id="target_prices">
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="sp-gnb">
+  <div class="sp-wrap">
+    <a class="sp-brand" href="index.html" aria-label="한입 테스트 홈">
+      <img class="sp-brand-logo" src="assets/snack-paper-logo.svg" alt="" width="30" height="30">
+      <span class="sp-brand-name">한입 테스트</span>
+      <span class="sp-brand-sub">SNACK TEST CLUB</span>
+    </a>
+    <nav class="sp-gnb-nav" aria-label="주요 메뉴">
+      <a class="sp-gnb-link" href="truedeal-board.html"><span class="sp-long">찐특가 레이더</span><span class="sp-short">찐특가</span></a>
+      <a class="sp-gnb-link" href="truedeal-calc.html"><span class="sp-long">단가 계산기</span><span class="sp-short">계산기</span></a>
+      <a class="sp-gnb-link sp-hide-m" href="index.html">홈</a>
+      <a class="sp-gnb-lang" href="en/" aria-label="English" hreflang="en">EN</a>
+    </nav>
+  </div>
+</header>
+
+<div class="c6-hero">
+  <div class="sp-wrap c6-tp-hero c6-hero-in">
+    <span class="sp-eyebrow"><span class="sp-eyebrow-dot"></span>TrueDeal Radar · 목표가 기준표 v2</span>
+    <h1 id="pageTitle" class="sp-h1 c6-title c6-tp-title">생필품 적정 목표가 기준표</h1>
+    <p class="sp-lead c6-hero-lead c6-tp-lead">생필품 20종을 단위당 가격으로 비교해, 지금 이 가격이면 사도 되는지 <b>4단계 등급</b>으로 바로 판정하는 참고 기준표예요.</p>
+    <ul class="c6-legend" aria-label="등급 안내">
+      <li class="is-hot">🔥 찐특가</li>
+      <li class="is-good">🟢 목표가 이하</li>
+      <li class="is-mid">🟡 보통</li>
+      <li class="is-bad">🔴 비쌈</li>
+    </ul>
+    <p class="c6-tp-legend-note" title="찐특가는 🟢 목표가(good_price_max)보다 20% 이상 저렴한 경우입니다"><b>🔥 찐특가</b> = 목표가보다 20% 이상 저렴</p>
+    <div class="chips c6-chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+    <p class="c6-tp-hint">단위당 단가를 넣으면 배지가 바로 바뀌고 <b>🔥 찐특가 → 🟢 → 🟡 → 🔴</b> 순으로 자동 재정렬돼요 · 기본값은 예시</p>
+  </div>
+</div>
+
+<main id="main" class="sp-wrap c6-main" tabindex="-1">
+  <h2 class="sr-only">생필품 20종 목표가 기준표 목록</h2>
+  <ul class="cards c6-cards" id="cards"></ul>
+
+  <section class="c6-tp-foot" aria-label="근거와 안내">
+    <p><b>근거</b> 한국소비자원 참가격(price.go.kr, 2026-12-18) · TrueDeal 단가 계산기 50종 밴드 · 시장 참고 추정<br>모든 단가는 <b>참고 기준가 — 실구매가 변동 가능</b> · data/target_prices.json 20종 · v2(찐특가 20% 기준·실시간 정렬)</p>
+    <nav class="c6-tp-links" aria-label="관련 페이지">
+      <a class="sp-btn sp-btn-ghost" href="truedeal-board.html">← TrueDeal Radar</a>
+      <a class="sp-btn sp-btn-ghost" href="truedeal-calc.html">🧮 단가 계산기</a>
+      <a class="sp-btn sp-btn-ghost" href="index.html">한입 테스트 홈</a>
+    </nav>
+  </section>
+</main>
+
+<footer class="sp-footer">
+  <div class="sp-wrap">
+    <span class="sp-footer-brand">
+      <img class="sp-footer-logo" src="assets/snack-paper-logo.svg" alt="" width="22" height="22">
+      <span class="sp-footer-name">한입 테스트</span>
+    </span>
+    <nav class="sp-footer-links" aria-label="푸터 링크">
+      <a href="index.html">홈</a>
+<a href="truedeal-board.html">찐특가 레이더</a>
+<a href="truedeal-calc.html">단가 계산기</a>
+<a href="about.html">소개</a>
+<a href="privacy.html">개인정보처리방침</a>
+<a href="terms.html">이용약관</a>
+<a href="contact.html">문의하기</a>
+<a href="#top">맨 위로 ↑</a>
+    </nav>
+    <span class="sp-footer-copy c6-foot-copy">© 2027 Snack Test Club</span>
+    <p class="sp-footer-disc">이 사이트는 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다. 가격·재고는 수집 시점 기준이며 결제 전 최종 가격을 확인하세요.</p>
+  </div>
+</footer>
+
+<script>
+const TARGET_DATA = {"schema":"truedeal.target_prices.v1","title":"생필품 적정 목표가 기준표 (단위당)","generated_at":"2026-12-31T13:18:16+09:00","currency":"KRW","item_count":20,"unit_price_basis":"단위당 가격(원). unit_label 기준 단가와 비교한다. good_price_max 이하=🟢 목표가 이하, good_price_max 초과 ~ fair_price_max 이하=🟡 보통, fair_price_max 초과=🔴 비쌈. 🔥 찐특가 = good_price_max × (1 - hot_deal_discount_pct/100) 이하(목표가 대비 20% 이상 저렴)이며 🟢 목표가 이하에 포함된다.","hot_deal_discount_pct":20,"threshold_rule":{"hot_deal":"🔥 찐특가 = good_price_max × (1 - hot_deal_discount_pct/100) 이하. 판정은 정수 비교 price × 100 <= good_price_max × (100 - hot_deal_discount_pct)로 한다(부동소수 오차 방지). 기본 정렬은 🔥 찐특가 → 🟢 목표가 이하 → 🟡 보통 → 🔴 비쌈, 같은 등급 안에서는 price / good_price_max 오름차순(목표가 대비 저렴한 비율이 큰 순), 동률이면 원본 순서 유지. 단가 입력 공란·무효는 맨 뒤.","kca_price_go_kr":"한국소비자원 참가격 2026-12-18 조사 판매가를 unit_label 단위로 환산. reference_price=판매처 최신가 중앙값, good_price_max=최저 조사가 환산(반올림), fair_price_max=중앙값×1.1(10원 단위 올림).","internal_calc_ref":"truedeal-calc.html 50종 단가 계산기 밴드를 unit_label 단위로 환산. good_price_max=계산기 싸다 상한(핫딜 경계 b), fair_price_max=계산기 보통 상한(mid 경계 y), reference_price=계산기 예시 상품의 단위 환산 단가. 자체 참고 밴드이며 실측 시세가 아니다.","market_reference":"공공 참가격·계산기 밴드가 없는 품목의 시중 통상가 추정. reference_price=통상가 중앙 추정, good/fair는 통상가 하단·상단. 실측 시세가 아니다."},"reference_price_role":"reference_price는 표시용 참고 기준가(대표 단가)이며, 판정 경계는 good_price_max·fair_price_max만 사용한다. 🔥 찐특가 판정은 good_price_max와 hot_deal_discount_pct만 사용한다.","disclaimer":"모든 단가는 참고 기준가 — 실구매가 변동 가능. 판매처·시점·행사에 따라 실제 결제 가격은 달라지며, 최종 결제대금은 판매처 결제 화면에서 확인해야 한다. 이 파일은 Seoposi/TrueDeal 로컬 후보 데이터이며 실배포(git push)하지 않는다.","sources":{"internal_calc_ref":{"path":"seoposi_release_88b56d7_unified_v1/_work/final_tree/truedeal-calc.html","what":"50종 단가 계산기 ITEMS 밴드(g/b/y)와 예시 상품(eg)","note":"자체 참고치(2026.12) · 추가 20종은 자체 설계 참고 밴드(실측 시세 아님)"},"kca_price_go_kr":{"path":"seoposi_release_88b56d7_unified_v1/_work/final_tree/data/history.json","what":"한국소비자원 참가격(price.go.kr) 2026-12-18 조사 판매가의 최신 포인트","note":"실측 공공 참가격 · 판매처 수 제한(11~12곳)"},"market_reference":{"what":"시중 통상가 범위 추정(실측 아님)","note":"공공 참가격·계산기 밴드 없음 — 5종"}},"items":[{"id":"toilet_paper_3ply","category":"생활","name":"화장지 3겹","unit_label":"1롤당","good_price_max":930,"fair_price_max":1060,"reference_price":963,"basis_type":"kca_price_go_kr","basis_note":"한국소비자원 참가격(price.go.kr) 2026-12-18 조사 · 크리넥스 수프림소프트 3겹 화장지(30롤) 판매처 12곳 27,900~38,900원(중앙값 28,900원) → 1롤당 930~1,297원. 프리미엄 브랜드 기준이라 일반 브랜드는 더 낮음 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["화장지","두루마리","휴지","크리넥스","3겹","30롤"],"demo_price":963},{"id":"kitchen_towel","category":"생활","name":"키친타올","unit_label":"1롤당(100m)","good_price_max":1500,"fair_price_max":2000,"reference_price":2000,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(키친타올 10m당 110/150/200원) → 100m 롤 환산 1,100/1,500/2,000원. 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["키친타올","키친타월","페이퍼타올","행주대용"],"demo_price":2000},{"id":"wet_wipes","category":"생활","name":"물티슈","unit_label":"1매당","good_price_max":13,"fair_price_max":18,"reference_price":9.9,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(물티슈 1매당 9/13/18원). 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["물티슈","엠보싱","아기물티슈","리필"],"demo_price":9.9},{"id":"laundry_liquid","category":"생활","name":"세탁세제(액체)","unit_label":"100ml당","good_price_max":363,"fair_price_max":800,"reference_price":726,"basis_type":"kca_price_go_kr","basis_note":"한국소비자원 참가격(price.go.kr) 2026-12-18 조사 · 테크 실내건조 액체세제(2.7L) 판매처 11곳 9,800~19,600원(중앙값 19,600원) → 100ml당 363~726원. 자체 참고 밴드 아님(참가격 실측) · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["액체세제","세탁세제","실내건조","테크","고농축"],"demo_price":726},{"id":"laundry_capsule","category":"생활","name":"세탁세제(캡슐)","unit_label":"1캡슐당","good_price_max":450,"fair_price_max":700,"reference_price":550,"basis_type":"market_reference","basis_note":"공공 참가격·계산기 밴드 없음 — 시중 캡슐세제 통상가대(캡슐당 450~700원) 추정. 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["캡슐세제","세탁캡슐","세제캡슐","타이드","피지"],"demo_price":500},{"id":"fabric_softener","category":"생활","name":"섬유유연제","unit_label":"100ml당","good_price_max":520,"fair_price_max":680,"reference_price":495,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(섬유유연제 100ml당 400/520/680원). 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["섬유유연제","섬유유연","다우니","샤프란","고농축"],"demo_price":450},{"id":"dish_soap","category":"생활","name":"주방세제","unit_label":"100ml당","good_price_max":500,"fair_price_max":650,"reference_price":490,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(주방세제 10ml당 38/50/65원 → 100ml당 380/500/650원). 참가격에는 프리미엄 1종(메소드 532ml)만 있어 미사용. 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["주방세제","설거지","베이킹소다","식기세척"],"demo_price":490},{"id":"shampoo","category":"생활","name":"샴푸","unit_label":"100ml당","good_price_max":950,"fair_price_max":1300,"reference_price":890,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(샴푸 100ml당 700/950/1,300원). 참가격 샴푸 4종 중앙값(1,794원/100ml)은 프리미엄 편중이라 미사용. 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["샴푸","미쟝센","려","케라시스","헤어"],"demo_price":1100},{"id":"body_wash","category":"생활","name":"바디워시","unit_label":"100ml당","good_price_max":700,"fair_price_max":1100,"reference_price":850,"basis_type":"market_reference","basis_note":"공공 참가격·계산기 밴드 없음 — 시중 바디워시 통상가대(100ml당 700~1,100원) 추정. 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["바디워시","바디클렌저","바디샴푸","샤워"],"demo_price":1200},{"id":"toothpaste","category":"생활","name":"치약","unit_label":"100g당","good_price_max":1700,"fair_price_max":2300,"reference_price":1653,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(치약 100g당 1,300/1,700/2,300원). 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["치약","페리오","2080","메디안","죽염"],"demo_price":1653},{"id":"hot_pack","category":"생활","name":"핫팩","unit_label":"1매당","good_price_max":300,"fair_price_max":500,"reference_price":400,"basis_type":"market_reference","basis_note":"공공 참가격·계산기 밴드 없음 — 시중 핫팩 통상가대(1매당 300~500원) 추정. 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["핫팩","손난로","아이워머","발열팩"],"demo_price":600},{"id":"ramyeon","category":"식품","name":"라면(봉지)","unit_label":"1봉당","good_price_max":760,"fair_price_max":950,"reference_price":800,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(라면 1봉당 620/760/950원). 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["라면","진라면","신라면","안성탕면","짜파게티","봉지라면"],"demo_price":1000},{"id":"instant_rice","category":"식품","name":"즉석밥","unit_label":"1개당","good_price_max":950,"fair_price_max":1150,"reference_price":863,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(즉석밥 1개당 800/950/1,150원). 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["즉석밥","햇반","오뚜기밥","컵밥","냉동밥"],"demo_price":863},{"id":"coffee_stick","category":"식품","name":"스틱커피(믹스)","unit_label":"1스틱당","good_price_max":120,"fair_price_max":150,"reference_price":125,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(커피믹스 1스틱당 95/120/150원 · 카누미니 110/140/180원). 캡슐커피는 공공·계산기 기준 없음. 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["커피믹스","맥심","카누","스틱커피","모카골드"],"demo_price":125},{"id":"egg","category":"식품","name":"계란","unit_label":"1구당","good_price_max":250,"fair_price_max":320,"reference_price":230,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(달걀 1구당 200/250/320원). 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["계란","달걀","대란","특란","유정란"],"demo_price":230},{"id":"tofu","category":"식품","name":"두부","unit_label":"1모당(300g)","good_price_max":1500,"fair_price_max":2300,"reference_price":1800,"basis_type":"market_reference","basis_note":"공공 참가격·계산기 밴드 없음 — 시중 두부 1모(300g 내외) 통상가대(1,500~2,300원) 추정. 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["두부","찌개두부","부침두부","손두부"],"demo_price":1800},{"id":"tuna_can","category":"식품","name":"참치캔","unit_label":"100g당","good_price_max":1280,"fair_price_max":1600,"reference_price":1250,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(참치 100g당 1,050/1,280/1,600원). 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["참치","참치캔","동원참치","살코기"],"demo_price":1250},{"id":"spam_ham","category":"식품","name":"스팸·햄","unit_label":"100g당","good_price_max":1300,"fair_price_max":1600,"reference_price":915,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(스팸 100g당 1,050/1,300/1,600원). 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["스팸","햄","리챔","캔햄","런천미트"],"demo_price":1500},{"id":"water_2l","category":"음료","name":"생수 2L","unit_label":"1병당","good_price_max":540,"fair_price_max":720,"reference_price":479,"basis_type":"internal_calc_ref","basis_note":"TrueDeal 단가 계산기 밴드(생수 100ml당 22/27/36원) → 2L병 환산 440/540/720원. 500ml병은 1/4 환산(🟢 135원·🟡 180원 이하). 자체 참고 밴드 — 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["생수","먹는샘물","삼다수","아이시스","백산수","2L"],"demo_price":479},{"id":"milk","category":"음료","name":"우유(흰우유)","unit_label":"1L당","good_price_max":2300,"fair_price_max":2900,"reference_price":2600,"basis_type":"market_reference","basis_note":"공공 참가격·계산기 밴드 없음(계산기는 멸균우유 100ml당 120~180원만 존재) — 시중 흰우유 1L 통상가대(2,300~2,900원) 추정. 실측 시세 아님 · 참고 기준가 — 실구매가 변동 가능","updated_at":"2026-12-31","match_keywords":["우유","흰우유","서울우유","매일우유","1L"],"demo_price":3200}]};
+const SRC_LABEL = {kca_price_go_kr:'참가격', internal_calc_ref:'계산기 기준', market_reference:'시장 참고'};
+const TONE_LABEL = {hot:'🔥 찐특가', good:'🟢 목표가 이하', mid:'🟡 보통', bad:'🔴 비쌈'};
+const TONE_RANK = {hot:0, good:1, mid:2, bad:3};
+let DATA = TARGET_DATA; /* 활성 데이터 — http(s) 배포 시 data/target_prices.json 우선, file://·실패 시 인라인 유지 */
+function hotPctOf(doc){
+  return (doc && typeof doc.hot_deal_discount_pct === 'number' && isFinite(doc.hot_deal_discount_pct))
+    ? doc.hot_deal_discount_pct : 20;
+}
+let HOT_PCT = hotPctOf(DATA);
+const NOTICE = '참고 기준가 — 실구매가 변동 가능';
+const CATS = ['전체','생활','식품','음료'];
+
+function fmt(n){
+  return (Math.round(n*10)/10).toLocaleString('ko-KR', {maximumFractionDigits:1});
+}
+/* 🔥 찐특가: 목표가 대비 hot_deal_discount_pct% 이상 저렴. 정수 비교로 부동소수 오차 회피 */
+function isHot(price, it){
+  return price * 100 <= it.good_price_max * (100 - HOT_PCT) + 1e-9;
+}
+function toneOf(price, it){
+  if (isHot(price, it)) return 'hot';
+  if (price <= it.good_price_max) return 'good';
+  if (price <= it.fair_price_max) return 'mid';
+  return 'bad';
+}
+function parsePrice(raw){
+  const s = String(raw).replace(/,/g, '').trim();
+  if (!s) return NaN;
+  if (!/^(\d+(\.\d*)?|\.\d+)$/.test(s)) return NaN;
+  const v = Number(s);
+  return isFinite(v) && v > 0 ? v : NaN;
+}
+
+const state = [];
+
+function applyEntry(e){
+  const v = parsePrice(e.input.value);
+  e.price = v;
+  e.tone = isFinite(v) ? toneOf(v, e.it) : null;
+  e.li.dataset.tone = e.tone || '';
+  e.badge.dataset.tone = e.tone || '';
+  e.badge.textContent = e.tone ? TONE_LABEL[e.tone] : '⚪ 단가 입력';
+}
+
+function sortedEntries(){
+  return state.slice().sort(function(a, b){
+    const ra = a.tone ? TONE_RANK[a.tone] : 4;
+    const rb = b.tone ? TONE_RANK[b.tone] : 4;
+    if (ra !== rb) return ra - rb;
+    const qa = isFinite(a.price) ? a.price / a.it.good_price_max : Infinity;
+    const qb = isFinite(b.price) ? b.price / b.it.good_price_max : Infinity;
+    if (qa !== qb) return qa - qb;
+    return a.idx - b.idx;
+  });
+}
+
+/* DOM 노드는 재생성하지 않고 재배치만 한다. 포커스·커서 위치(selection) 복원. */
+function layout(){
+  const cards = document.getElementById('cards');
+  const active = document.activeElement;
+  const fe = state.find(function(e){ return e.input === active; }) || null;
+  let ss = null, se = null, sd = null;
+  if (fe) {
+    try { ss = fe.input.selectionStart; se = fe.input.selectionEnd; sd = fe.input.selectionDirection; } catch(_) {}
+  }
+  const ordered = sortedEntries();
+  let same = cards.children.length === ordered.length;
+  if (same) {
+    for (let i = 0; i < ordered.length; i++) {
+      if (cards.children[i] !== ordered[i].li) { same = false; break; }
+    }
+  }
+  if (!same) {
+    ordered.forEach(function(e){ cards.appendChild(e.li); });
+  }
+  if (fe) {
+    if (document.activeElement !== fe.input) fe.input.focus({preventScroll:true});
+    if (ss !== null && ss !== undefined) {
+      try { fe.input.setSelectionRange(ss, se, sd || undefined); } catch(_) {}
+    }
+  }
+}
+
+function render(){
+  const cards = document.getElementById('cards');
+  cards.innerHTML = '';
+  DATA.items.forEach(function(it, idx){
+    const li = document.createElement('li');
+    li.className = 'tcard';
+    li.dataset.id = it.id;
+    li.dataset.cat = it.category;
+    li.innerHTML =
+      '<div class="trow"><strong class="tname"></strong>' +
+        '<span class="tags"><span class="unit"></span><span class="src" data-b="' + it.basis_type + '"></span></span></div>' +
+      '<div class="trow mid"><span class="badge" role="status"></span>' +
+        '<label class="amt"><span class="sr-only">단가 (원)</span>' +
+        '<input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="' + it.name + ' 단가"> <span>원</span></label></div>' +
+      '<p class="thr">🔥 <span class="hotline">' + fmt(it.good_price_max * (100 - HOT_PCT) / 100) + '원</span> 이하 · 🟢 <b>' + fmt(it.good_price_max) + '원</b> 이하 · 🟡 <b>' + fmt(it.fair_price_max) + '원</b> 이하</p>' +
+      '<p class="notice">' + NOTICE + '</p>';
+    li.querySelector('.tname').textContent = it.name;
+    li.querySelector('.unit').textContent = it.unit_label;
+    li.querySelector('.src').textContent = SRC_LABEL[it.basis_type] || '';
+    const input = li.querySelector('input');
+    input.value = it.demo_price;
+    const entry = {it: it, idx: idx, li: li, input: input, badge: li.querySelector('.badge'), price: NaN, tone: null};
+    input.addEventListener('input', function(){ applyEntry(entry); layout(); });
+    state.push(entry);
+    applyEntry(entry);
+    cards.appendChild(li);
+  });
+  layout();
+}
+
+function renderChips(){
+  const box = document.getElementById('chips');
+  box.innerHTML = '';
+  CATS.forEach(function(cat, idx){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    const n = cat === '전체' ? DATA.items.length : DATA.items.filter(function(x){return x.category === cat;}).length;
+    b.innerHTML = cat + ' <span>' + n + '</span>';
+    b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+    b.addEventListener('click', function(){
+      box.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      document.querySelectorAll('#cards .tcard').forEach(function(li){
+        li.hidden = cat !== '전체' && li.dataset.cat !== cat;
+      });
+    });
+    box.appendChild(b);
+  });
+}
+
+renderChips();
+render();
+
+/* 웹 배포 호환 — http(s)로 열리면 data/target_prices.json(같은 스키마 truedeal.target_prices.v1)을 우선 읽어 다시 그린다.
+   file:// 이거나 fetch 실패·스키마 불일치면 인라인 TARGET_DATA 그대로 동작한다(추가 요청 0). */
+function mergeExternalData(ext){
+  if (!ext || ext.schema !== 'truedeal.target_prices.v1' || !Array.isArray(ext.items)) return null;
+  if (ext.items.length !== TARGET_DATA.items.length) return null;
+  const demo = {};
+  TARGET_DATA.items.forEach(function(it){ demo[it.id] = it.demo_price; });
+  const items = ext.items.map(function(it){
+    const copy = Object.assign({}, it);
+    if (typeof demo[it.id] === 'number' && typeof copy.demo_price !== 'number') copy.demo_price = demo[it.id];
+    if (typeof copy.demo_price !== 'number') copy.demo_price = copy.reference_price;
+    return copy;
+  });
+  return Object.assign({}, TARGET_DATA, ext, {items: items});
+}
+(function loadExternalJson(){
+  if (!/^https?:$/.test(location.protocol) || typeof fetch !== 'function') return;
+  fetch('data/target_prices.json', {cache: 'no-cache'})
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(ext){
+      const merged = mergeExternalData(ext);
+      if (!merged) return;
+      DATA = merged;
+      HOT_PCT = hotPctOf(DATA);
+      state.length = 0;
+      renderChips();
+      render();
+    })
+    .catch(function(){});
+})();
+</script>
+
+<!-- P0-B: GA4 이벤트 (td_tp_grade · td_calc_click) — 기존 판정·정렬 코드는 한 줄도 바꾸지 않는다 -->
+<script id="td-tp-analytics">
+/* TrueDeal 기준표 GA4 이벤트 v1 (P0-B)
+ * - td_tp_grade  : 단가 입력으로 등급이 표시될 때(항목별 600ms 디바운스, 등급이 바뀐 경우만)
+ *                  params = item, grade(hot|good|mid|bad), is_hot(Y|N), page_id, variant
+ * - td_calc_click: 단가 계산기(truedeal-calc.html) 링크 클릭
+ *                  params = link, page_id, variant, transport_type=beacon
+ * - 판정·정렬·렌더 코드는 건드리지 않고 document 위임(delegation)으로만 붙는다. */
+(function () {
+  'use strict';
+  var PAGE_ID = 'target_prices';   /* seoposi_ga4_ab_tracker CSV의 page_id */
+  var VARIANT = '';                /* 단일 변형 페이지(트래커 규칙: 비워 두면 단일 변형) */
+  var DEBOUNCE_MS = 600;
+  var timers = {};
+  var lastGrade = {};
+
+  function send(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {}
+  }
+
+  function cardOf(el) {
+    return (el && el.closest) ? el.closest('#cards .tcard') : null;
+  }
+
+  function flushGrade(card) {
+    if (!card) return;
+    var item = card.getAttribute('data-id') || '';
+    var grade = card.getAttribute('data-tone') || '';
+    if (!item) return;
+    if (!grade) { delete lastGrade[item]; return; }
+    if (lastGrade[item] === grade) return;
+    lastGrade[item] = grade;
+    send('td_tp_grade', {
+      item: item,
+      grade: grade,
+      is_hot: grade === 'hot' ? 'Y' : 'N',
+      page_id: PAGE_ID,
+      variant: VARIANT
+    });
+  }
+
+  document.addEventListener('input', function (ev) {
+    var card = cardOf(ev.target);
+    if (!card) return;
+    var item = card.getAttribute('data-id') || '';
+    if (!item) return;
+    if (timers[item]) clearTimeout(timers[item]);
+    timers[item] = setTimeout(function () {
+      delete timers[item];
+      flushGrade(card);
+    }, DEBOUNCE_MS);
+  }, true);
+
+  document.addEventListener('click', function (ev) {
+    var a = (ev.target && ev.target.closest) ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (!/(^|\/)truedeal-calc\.html([?#]|$)/.test(href)) return;
+    send('td_calc_click', {
+      link: 'truedeal-calc.html',
+      page_id: PAGE_ID,
+      variant: VARIANT,
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+</body>
+</html>

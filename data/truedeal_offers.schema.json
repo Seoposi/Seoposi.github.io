@@ -1,0 +1,480 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seoposi.github.io/data/truedeal_offers.schema.json",
+  "title": "TrueDeal Radar 멀티몰 오퍼 (truedeal.offers.v1)",
+  "description": "TrueDeal Radar(truedeal-board.html)의 '판매처에서 보기' 몰별 가격 비교 오버레이가 읽는 공개 데이터 계약. deals.json의 deals[].id와 offer.deal_id로 결합한다. 이 파일에는 공개 상품·가격·제휴 링크 정보만 담으며 API 키·토큰·비밀값은 0건이어야 한다. 승인 전 링크는 url=null + status=pending_approval 로만 표현하고 가짜·임시·더미 URL을 넣지 않는다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "generated_at", "currency", "disclosure", "affiliate", "offers"],
+  "properties": {
+    "schema": {
+      "const": "truedeal.offers.v1"
+    },
+    "generated_at": {
+      "$ref": "#/$defs/isoDateTime"
+    },
+    "generator": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "currency": {
+      "const": "KRW"
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "rule"],
+      "properties": {
+        "required": {
+          "const": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    },
+    "affiliate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coupang_partners"],
+      "properties": {
+        "coupang_partners": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["program", "channel_id", "approved"],
+          "properties": {
+            "program": {
+              "const": "coupang_partners"
+            },
+            "channel_id": {
+              "const": "AF7062424"
+            },
+            "approved": {
+              "type": "boolean",
+              "description": "쿠팡 파트너스 Open API 최종 승인(누적 판매 15만 원) 여부. false면 쿠팡 오퍼는 pending_approval만 허용한다."
+            }
+          }
+        },
+        "linkprice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled"],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "merchant_id_env": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{2,39}$",
+              "description": "링크프라이스 제휴 ID를 담는 GitHub Secret / .env 변수 이름(값 아님)."
+            },
+            "deeplink_env": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{2,39}$",
+              "description": "링크프라이스 딥링크 API 키를 담는 환경변수 이름(값 아님)."
+            }
+          }
+        }
+      }
+    },
+    "pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workflow", "cadence", "requires_secrets", "secret_values_included", "overwrites"],
+      "properties": {
+        "workflow": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "cadence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "requires_secrets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{2,39}$"
+          },
+          "description": "파이프라인이 읽는 GitHub Secrets / .env 변수 이름 목록. 값은 절대 이 JSON에 쓰지 않는다."
+        },
+        "secret_values_included": {
+          "const": false
+        },
+        "overwrites": {
+          "const": "data/truedeal_offers.json"
+        }
+      }
+    },
+    "sample_fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["is_sample"],
+      "properties": {
+        "is_sample": {
+          "type": "boolean"
+        },
+        "based_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "observed": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "illustrative": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "links": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deals", "offers", "by_status", "by_mall"],
+      "properties": {
+        "deals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "offers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["live", "pending_approval", "soldout"],
+          "properties": {
+            "live": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pending_approval": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "soldout": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "by_mall": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "coupang": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gmarket": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "auction": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lotteon": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "11st": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "aliexpress": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/offer"
+      }
+    }
+  },
+  "$defs": {
+    "isoDateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:[+-]\\d{2}:\\d{2}|Z)$"
+    },
+    "httpsUrl": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^https://(?!(?:[a-z0-9-]+\\.)*(?:example\\.(?:com|org|net)|localhost)(?:[/:?]|$))(?![^\\s]*?(?:PLACEHOLDER|placeholder|TODO|TBD|dummy|dryrun))[^\\s\"'<>]+$",
+      "description": "실제 https 링크만 허용. example.com·localhost·PLACEHOLDER·TODO/TBD·dummy·dryrun 같은 더미 URL은 스키마에서 거부한다."
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offer_id",
+        "deal_id",
+        "mall",
+        "price_krw",
+        "shipping_krw",
+        "unit_price_krw",
+        "url",
+        "is_affiliate",
+        "source_type",
+        "checked_at",
+        "expires_at",
+        "status"
+      ],
+      "properties": {
+        "offer_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$",
+          "description": "오퍼 고유 ID(문서 내 유일). 예: coffee-coupang"
+        },
+        "deal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "data/deals.json 의 deals[].id (loader가 카드에 붙이는 data-deal-id)와 정확히 같은 결합 키."
+        },
+        "mall": {
+          "enum": ["coupang", "gmarket", "auction", "lotteon", "11st", "aliexpress"]
+        },
+        "price_krw": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "상품가(원). 승인 전 가격 미확인이면 null."
+        },
+        "shipping_krw": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "배송비(원). 0이면 무료, null이면 미확인."
+        },
+        "unit_price_krw": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "개당·용량당 단가(원). unit_label과 짝."
+        },
+        "unit_label": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 12,
+          "description": "단가 기준 단위(개·롤·100ml 등)."
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/httpsUrl"
+            }
+          ],
+          "description": "구매 이동 링크. 링크 미확보(live 아님)면 반드시 null."
+        },
+        "is_affiliate": {
+          "type": "boolean",
+          "description": "제휴 링크 여부. true면 화면 이동 버튼에 rel=\"sponsored noopener noreferrer\" target=\"_blank\"를 붙인다."
+        },
+        "affiliate_channel": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Z0-9]{4,32}$",
+          "description": "제휴 채널 ID(공개값). 쿠팡 오퍼는 AF7062424 고정, 비제휴는 null."
+        },
+        "source_type": {
+          "enum": ["coupang_api", "linkprice_ep", "linkprice_deeplink", "manual"],
+          "description": "coupang_api=쿠팡 파트너스 Open API, linkprice_ep=링크프라이스 EP 가격/상품 피드, linkprice_deeplink=링크프라이스 딥링크 API 변환 링크, manual=운영자 수동 등록."
+        },
+        "checked_at": {
+          "$ref": "#/$defs/isoDateTime",
+          "description": "가격·링크를 마지막으로 확인한 시각(ISO 8601, 오프셋 포함)."
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/isoDateTime"
+            }
+          ],
+          "description": "오퍼 유효 만료 시각. 지나면 화면에서 '기한 지남'으로 표시하고 최저가 판정에서 제외한다."
+        },
+        "status": {
+          "enum": ["live", "pending_approval", "soldout"],
+          "description": "live=가격·링크 모두 확보, pending_approval=승인 전·링크 미확보(준비중), soldout=품절."
+        },
+        "note": {
+          "type": ["string", "null"],
+          "maxLength": 200
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["status"],
+            "properties": {
+              "status": {
+                "const": "live"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "$ref": "#/$defs/httpsUrl"
+              },
+              "price_krw": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["status"],
+            "properties": {
+              "status": {
+                "enum": ["pending_approval", "soldout"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "url": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["mall"],
+            "properties": {
+              "mall": {
+                "const": "coupang"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_type": {
+                "enum": ["coupang_api", "manual"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["mall"],
+            "properties": {
+              "mall": {
+                "enum": ["gmarket", "auction", "lotteon", "11st", "aliexpress"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_type": {
+                "enum": ["linkprice_ep", "linkprice_deeplink", "manual"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["source_type"],
+            "properties": {
+              "source_type": {
+                "const": "coupang_api"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mall": {
+                "const": "coupang"
+              },
+              "is_affiliate": {
+                "const": true
+              },
+              "affiliate_channel": {
+                "const": "AF7062424"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["source_type"],
+            "properties": {
+              "source_type": {
+                "const": "linkprice_deeplink"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "is_affiliate": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["is_affiliate", "mall"],
+            "properties": {
+              "is_affiliate": {
+                "const": true
+              },
+              "mall": {
+                "const": "coupang"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "affiliate_channel": {
+                "const": "AF7062424"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["is_affiliate"],
+            "properties": {
+              "is_affiliate": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "affiliate_channel": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

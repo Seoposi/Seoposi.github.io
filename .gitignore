@@ -1,0 +1,12 @@
+# Python / truedeal_pipeline
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 비밀·환경 파일 (커밋 금지)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.tmp
